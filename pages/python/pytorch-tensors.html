@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PyTorch Tensors | ML Mastery</title>
+    <meta name="description"
+        content="Master PyTorch tensors: creation, operations, GPU acceleration, broadcasting, and NumPy conversion.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#python">Python</a><span>/</span>
+                <a href="pytorch.html">PyTorch</a><span>/</span>
+                <span>Tensors</span>
+            </div>
+            <h1 class="page-title">🔢 PyTorch Tensors</h1>
+            <p class="page-subtitle">The foundation of all PyTorch operations</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <div class="info-box note">
+                    <div class="info-box-title">💡 What is a Tensor?</div>
+                    <p>A tensor is a multi-dimensional array, like NumPy's ndarray, but with GPU acceleration and
+                        automatic differentiation support. Tensors are the core data structure in PyTorch.</p>
+                </div>
+
+                <!-- Creating Tensors -->
+                <section id="creation">
+                    <h2>Creating Tensors</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch
+
+<span class="comment"># From Python list</span>
+x = torch.<span class="function">tensor</span>([[<span class="number">1</span>, <span class="number">2</span>], [<span class="number">3</span>, <span class="number">4</span>]])
+<span class="keyword">print</span>(x.shape)  <span class="comment"># torch.Size([2, 2])</span>
+
+<span class="comment"># Specify dtype</span>
+x = torch.<span class="function">tensor</span>([<span class="number">1.0</span>, <span class="number">2.0</span>], dtype=torch.float32)
+
+<span class="comment"># Common creation functions</span>
+zeros = torch.<span class="function">zeros</span>(<span class="number">3</span>, <span class="number">4</span>)          <span class="comment"># 3x4 of zeros</span>
+ones = torch.<span class="function">ones</span>(<span class="number">3</span>, <span class="number">4</span>)            <span class="comment"># 3x4 of ones</span>
+rand = torch.<span class="function">rand</span>(<span class="number">3</span>, <span class="number">4</span>)            <span class="comment"># 3x4 uniform [0,1)</span>
+randn = torch.<span class="function">randn</span>(<span class="number">3</span>, <span class="number">4</span>)          <span class="comment"># 3x4 normal dist</span>
+arange = torch.<span class="function">arange</span>(<span class="number">0</span>, <span class="number">10</span>, <span class="number">2</span>)    <span class="comment"># [0, 2, 4, 6, 8]</span>
+linspace = torch.<span class="function">linspace</span>(<span class="number">0</span>, <span class="number">1</span>, <span class="number">5</span>) <span class="comment"># 5 points from 0 to 1</span>
+eye = torch.<span class="function">eye</span>(<span class="number">3</span>)                 <span class="comment"># 3x3 identity</span>
+
+<span class="comment"># Like existing tensor</span>
+x_zeros = torch.<span class="function">zeros_like</span>(x)      <span class="comment"># Same shape as x</span>
+x_ones = torch.<span class="function">ones_like</span>(x)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tensor Attributes -->
+                <section id="attributes">
+                    <h2>Tensor Attributes</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre>x = torch.<span class="function">randn</span>(<span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>)
+
+<span class="keyword">print</span>(x.shape)       <span class="comment"># torch.Size([3, 4, 5])</span>
+<span class="keyword">print</span>(x.size())      <span class="comment"># Same as shape</span>
+<span class="keyword">print</span>(x.ndim)        <span class="comment"># 3 (number of dimensions)</span>
+<span class="keyword">print</span>(x.numel())     <span class="comment"># 60 (total elements)</span>
+<span class="keyword">print</span>(x.dtype)       <span class="comment"># torch.float32</span>
+<span class="keyword">print</span>(x.device)      <span class="comment"># cpu or cuda:0</span>
+<span class="keyword">print</span>(x.requires_grad)  <span class="comment"># False (for autograd)</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Operations -->
+                <section id="operations">
+                    <h2>Tensor Operations</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Element-wise operations</span>
+a = torch.<span class="function">tensor</span>([<span class="number">1.0</span>, <span class="number">2.0</span>, <span class="number">3.0</span>])
+b = torch.<span class="function">tensor</span>([<span class="number">4.0</span>, <span class="number">5.0</span>, <span class="number">6.0</span>])
+
+<span class="keyword">print</span>(a + b)         <span class="comment"># [5, 7, 9]</span>
+<span class="keyword">print</span>(a * b)         <span class="comment"># [4, 10, 18]</span>
+<span class="keyword">print</span>(a ** <span class="number">2</span>)        <span class="comment"># [1, 4, 9]</span>
+<span class="keyword">print</span>(torch.<span class="function">exp</span>(a))  <span class="comment"># element-wise exp</span>
+<span class="keyword">print</span>(torch.<span class="function">sqrt</span>(a)) <span class="comment"># element-wise sqrt</span>
+
+<span class="comment"># Aggregations</span>
+x = torch.<span class="function">randn</span>(<span class="number">3</span>, <span class="number">4</span>)
+<span class="keyword">print</span>(x.<span class="function">sum</span>())        <span class="comment"># Sum all elements</span>
+<span class="keyword">print</span>(x.<span class="function">mean</span>())       <span class="comment"># Mean of all elements</span>
+<span class="keyword">print</span>(x.<span class="function">max</span>())        <span class="comment"># Maximum value</span>
+<span class="keyword">print</span>(x.<span class="function">argmax</span>())     <span class="comment"># Index of maximum</span>
+
+<span class="comment"># Along dimensions</span>
+<span class="keyword">print</span>(x.<span class="function">sum</span>(dim=<span class="number">0</span>))   <span class="comment"># Sum along rows → shape [4]</span>
+<span class="keyword">print</span>(x.<span class="function">sum</span>(dim=<span class="number">1</span>))   <span class="comment"># Sum along cols → shape [3]</span>
+<span class="keyword">print</span>(x.<span class="function">mean</span>(dim=<span class="number">1</span>, keepdim=<span class="keyword">True</span>))  <span class="comment"># Keep dims</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Matrix Operations -->
+                <section id="matrix">
+                    <h2>Matrix Operations</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Matrix multiplication</span>
+A = torch.<span class="function">randn</span>(<span class="number">3</span>, <span class="number">4</span>)
+B = torch.<span class="function">randn</span>(<span class="number">4</span>, <span class="number">5</span>)
+
+C = A @ B                    <span class="comment"># Recommended: @ operator</span>
+C = torch.<span class="function">mm</span>(A, B)           <span class="comment"># Matrix multiply</span>
+C = torch.<span class="function">matmul</span>(A, B)       <span class="comment"># Supports broadcasting</span>
+
+<span class="comment"># Batch matrix multiplication</span>
+batch_A = torch.<span class="function">randn</span>(<span class="number">32</span>, <span class="number">3</span>, <span class="number">4</span>)  <span class="comment"># 32 matrices of 3x4</span>
+batch_B = torch.<span class="function">randn</span>(<span class="number">32</span>, <span class="number">4</span>, <span class="number">5</span>)  <span class="comment"># 32 matrices of 4x5</span>
+batch_C = torch.<span class="function">bmm</span>(batch_A, batch_B)  <span class="comment"># → [32, 3, 5]</span>
+
+<span class="comment"># Transpose</span>
+<span class="keyword">print</span>(A.T)              <span class="comment"># Transpose (2D only)</span>
+<span class="keyword">print</span>(A.<span class="function">transpose</span>(<span class="number">0</span>, <span class="number">1</span>)) <span class="comment"># Swap dims 0 and 1</span>
+<span class="keyword">print</span>(A.<span class="function">permute</span>(<span class="number">1</span>, <span class="number">0</span>))   <span class="comment"># Reorder all dims</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Reshaping -->
+                <section id="reshaping">
+                    <h2>Reshaping Tensors</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre>x = torch.<span class="function">randn</span>(<span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>)  <span class="comment"># 24 elements</span>
+
+<span class="comment"># Reshape (may copy data)</span>
+y = x.<span class="function">reshape</span>(<span class="number">6</span>, <span class="number">4</span>)        <span class="comment"># → [6, 4]</span>
+y = x.<span class="function">reshape</span>(-<span class="number">1</span>, <span class="number">4</span>)       <span class="comment"># -1 = infer this dim</span>
+
+<span class="comment"># View (shares memory, requires contiguous)</span>
+y = x.<span class="function">view</span>(<span class="number">6</span>, <span class="number">4</span>)
+
+<span class="comment"># Flatten</span>
+flat = x.<span class="function">flatten</span>()         <span class="comment"># → [24]</span>
+flat = x.<span class="function">view</span>(-<span class="number">1</span>)          <span class="comment"># Same result</span>
+
+<span class="comment"># Add/remove dimensions</span>
+x = torch.<span class="function">randn</span>(<span class="number">3</span>, <span class="number">4</span>)
+y = x.<span class="function">unsqueeze</span>(<span class="number">0</span>)         <span class="comment"># → [1, 3, 4]</span>
+y = x.<span class="function">unsqueeze</span>(-<span class="number">1</span>)        <span class="comment"># → [3, 4, 1]</span>
+y = y.<span class="function">squeeze</span>()            <span class="comment"># Remove all size-1 dims</span>
+
+<span class="comment"># Concatenate and stack</span>
+a = torch.<span class="function">randn</span>(<span class="number">2</span>, <span class="number">3</span>)
+b = torch.<span class="function">randn</span>(<span class="number">2</span>, <span class="number">3</span>)
+c = torch.<span class="function">cat</span>([a, b], dim=<span class="number">0</span>)    <span class="comment"># → [4, 3]</span>
+c = torch.<span class="function">stack</span>([a, b], dim=<span class="number">0</span>)  <span class="comment"># → [2, 2, 3]</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- GPU -->
+                <section id="gpu">
+                    <h2>GPU Acceleration</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Check GPU availability</span>
+<span class="keyword">print</span>(torch.cuda.<span class="function">is_available</span>())  <span class="comment"># True if GPU available</span>
+<span class="keyword">print</span>(torch.cuda.<span class="function">device_count</span>())  <span class="comment"># Number of GPUs</span>
+
+<span class="comment"># Device setup</span>
+device = torch.<span class="function">device</span>(<span class="string">'cuda'</span> <span class="keyword">if</span> torch.cuda.<span class="function">is_available</span>() <span class="keyword">else</span> <span class="string">'cpu'</span>)
+
+<span class="comment"># Create on GPU directly</span>
+x = torch.<span class="function">randn</span>(<span class="number">3</span>, <span class="number">4</span>, device=<span class="string">'cuda'</span>)
+
+<span class="comment"># Move to GPU</span>
+x = torch.<span class="function">randn</span>(<span class="number">3</span>, <span class="number">4</span>)
+x = x.<span class="function">to</span>(<span class="string">'cuda'</span>)          <span class="comment"># Move to GPU</span>
+x = x.<span class="function">to</span>(device)           <span class="comment"># Move to device variable</span>
+x = x.<span class="function">cuda</span>()               <span class="comment"># Shorthand for to('cuda')</span>
+
+<span class="comment"># Move back to CPU</span>
+x = x.<span class="function">to</span>(<span class="string">'cpu'</span>)
+x = x.<span class="function">cpu</span>()
+
+<span class="comment"># IMPORTANT: Operations must be on same device!</span>
+a = torch.<span class="function">randn</span>(<span class="number">3</span>, <span class="number">3</span>, device=<span class="string">'cuda'</span>)
+b = torch.<span class="function">randn</span>(<span class="number">3</span>, <span class="number">3</span>, device=<span class="string">'cpu'</span>)
+<span class="comment"># a + b  ← This will ERROR!</span>
+c = a + b.<span class="function">to</span>(<span class="string">'cuda'</span>)  <span class="comment"># This works</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- NumPy Interop -->
+                <section id="numpy">
+                    <h2>NumPy Interoperability</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># NumPy → PyTorch</span>
+np_array = np.<span class="function">array</span>([[<span class="number">1</span>, <span class="number">2</span>], [<span class="number">3</span>, <span class="number">4</span>]])
+tensor = torch.<span class="function">from_numpy</span>(np_array)  <span class="comment"># Shares memory!</span>
+tensor = torch.<span class="function">tensor</span>(np_array)      <span class="comment"># Copies data</span>
+
+<span class="comment"># PyTorch → NumPy</span>
+tensor = torch.<span class="function">randn</span>(<span class="number">3</span>, <span class="number">4</span>)
+np_array = tensor.<span class="function">numpy</span>()            <span class="comment"># Shares memory (CPU only)</span>
+np_array = tensor.<span class="function">detach</span>().<span class="function">cpu</span>().<span class="function">numpy</span>()  <span class="comment"># Safe for GPU tensors</span>
+
+<span class="comment"># Warning: Shared memory!</span>
+a = np.<span class="function">array</span>([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>])
+t = torch.<span class="function">from_numpy</span>(a)
+a[<span class="number">0</span>] = <span class="number">999</span>
+<span class="keyword">print</span>(t)  <span class="comment"># tensor([999, 2, 3]) ← Changed!</span></pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Memory Sharing</div>
+                        <p><code>from_numpy()</code> and <code>.numpy()</code> share memory. Changes to one affect
+                            the other. Use <code>torch.tensor()</code> or <code>.clone()</code> to copy data.</p>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="pytorch-autograd.html" class="card" style="text-decoration: none;">
+                            <h4>⚡ Autograd</h4>
+                            <p>Automatic differentiation.</p>
+                        </a>
+                        <a href="pytorch-gpu.html" class="card" style="text-decoration: none;">
+                            <h4>🚀 GPU & Performance</h4>
+                            <p>Advanced GPU operations.</p>
+                        </a>
+                        <a href="numpy-arrays.html" class="card" style="text-decoration: none;">
+                            <h4>🔢 NumPy Arrays</h4>
+                            <p>Compare with NumPy.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

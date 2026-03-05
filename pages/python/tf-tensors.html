@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TensorFlow Tensors | ML Mastery</title>
+    <meta name="description"
+        content="Master TensorFlow tensors: constants, variables, eager execution, and @tf.function.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#python">Python</a><span>/</span>
+                <a href="tensorflow.html">TensorFlow</a><span>/</span>
+                <span>Tensors</span>
+            </div>
+            <h1 class="page-title">🔢 TensorFlow Tensors</h1>
+            <p class="page-subtitle">The fundamental data structure in TensorFlow</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <div class="info-box note">
+                    <div class="info-box-title">💡 Tensors in TensorFlow</div>
+                    <p>TensorFlow has two main tensor types: <code>tf.constant</code> (immutable) and
+                        <code>tf.Variable</code> (mutable, for model weights). All operations run eagerly by default.
+                    </p>
+                </div>
+
+                <!-- Creating Tensors -->
+                <section id="creation">
+                    <h2>Creating Tensors</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> tensorflow <span class="keyword">as</span> tf
+
+<span class="comment"># Constants (immutable)</span>
+x = tf.<span class="function">constant</span>([[<span class="number">1</span>, <span class="number">2</span>], [<span class="number">3</span>, <span class="number">4</span>]])
+<span class="keyword">print</span>(x.shape)  <span class="comment"># TensorShape([2, 2])</span>
+
+<span class="comment"># Specify dtype</span>
+x = tf.<span class="function">constant</span>([<span class="number">1.0</span>, <span class="number">2.0</span>], dtype=tf.float32)
+
+<span class="comment"># Common creation functions</span>
+zeros = tf.<span class="function">zeros</span>([<span class="number">3</span>, <span class="number">4</span>])          <span class="comment"># 3x4 of zeros</span>
+ones = tf.<span class="function">ones</span>([<span class="number">3</span>, <span class="number">4</span>])            <span class="comment"># 3x4 of ones</span>
+rand = tf.random.<span class="function">uniform</span>([<span class="number">3</span>, <span class="number">4</span>])  <span class="comment"># Uniform [0,1)</span>
+randn = tf.random.<span class="function">normal</span>([<span class="number">3</span>, <span class="number">4</span>])  <span class="comment"># Normal distribution</span>
+arange = tf.<span class="function">range</span>(<span class="number">0</span>, <span class="number">10</span>, <span class="number">2</span>)       <span class="comment"># [0, 2, 4, 6, 8]</span>
+linspace = tf.<span class="function">linspace</span>(<span class="number">0.0</span>, <span class="number">1.0</span>, <span class="number">5</span>)  <span class="comment"># 5 points</span>
+eye = tf.<span class="function">eye</span>(<span class="number">3</span>)                    <span class="comment"># 3x3 identity</span>
+
+<span class="comment"># Like existing tensor</span>
+x_zeros = tf.<span class="function">zeros_like</span>(x)
+x_ones = tf.<span class="function">ones_like</span>(x)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Variables -->
+                <section id="variables">
+                    <h2>Variables (Mutable Tensors)</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Variables are mutable - used for model weights</span>
+weights = tf.<span class="function">Variable</span>(tf.random.<span class="function">normal</span>([<span class="number">784</span>, <span class="number">256</span>]))
+bias = tf.<span class="function">Variable</span>(tf.<span class="function">zeros</span>([<span class="number">256</span>]))
+
+<span class="comment"># Modify in-place</span>
+weights.<span class="function">assign</span>(weights * <span class="number">0.9</span>)       <span class="comment"># Full reassignment</span>
+weights.<span class="function">assign_add</span>(delta)           <span class="comment"># weights += delta</span>
+weights.<span class="function">assign_sub</span>(delta)           <span class="comment"># weights -= delta</span>
+
+<span class="comment"># Indexing and assignment</span>
+weights[<span class="number">0</span>].<span class="function">assign</span>(tf.<span class="function">zeros</span>([<span class="number">256</span>]))  <span class="comment"># Assign to slice</span>
+
+<span class="comment"># Variables track gradients by default</span>
+<span class="keyword">print</span>(weights.trainable)  <span class="comment"># True</span>
+
+<span class="comment"># Freeze a variable</span>
+frozen_var = tf.<span class="function">Variable</span>([<span class="number">1.0</span>, <span class="number">2.0</span>], trainable=<span class="keyword">False</span>)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tensor Attributes -->
+                <section id="attributes">
+                    <h2>Tensor Attributes</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre>x = tf.random.<span class="function">normal</span>([<span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>])
+
+<span class="keyword">print</span>(x.shape)        <span class="comment"># TensorShape([3, 4, 5])</span>
+<span class="keyword">print</span>(x.ndim)         <span class="comment"># 3 (rank)</span>
+<span class="keyword">print</span>(tf.<span class="function">size</span>(x))     <span class="comment"># 60 (total elements)</span>
+<span class="keyword">print</span>(x.dtype)        <span class="comment"># tf.float32</span>
+<span class="keyword">print</span>(x.device)       <span class="comment"># /job:localhost/replica:0/task:0/device:CPU:0</span>
+
+<span class="comment"># Convert to Python/NumPy</span>
+<span class="keyword">print</span>(x.<span class="function">numpy</span>())      <span class="comment"># NumPy array</span>
+<span class="keyword">print</span>(<span class="function">float</span>(tf.<span class="function">constant</span>(<span class="number">3.14</span>)))  <span class="comment"># Python scalar</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Operations -->
+                <section id="operations">
+                    <h2>Tensor Operations</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Element-wise operations</span>
+a = tf.<span class="function">constant</span>([<span class="number">1.0</span>, <span class="number">2.0</span>, <span class="number">3.0</span>])
+b = tf.<span class="function">constant</span>([<span class="number">4.0</span>, <span class="number">5.0</span>, <span class="number">6.0</span>])
+
+<span class="keyword">print</span>(a + b)           <span class="comment"># tf.add(a, b)</span>
+<span class="keyword">print</span>(a * b)           <span class="comment"># tf.multiply(a, b)</span>
+<span class="keyword">print</span>(a ** <span class="number">2</span>)          <span class="comment"># tf.pow(a, 2)</span>
+<span class="keyword">print</span>(tf.<span class="function">exp</span>(a))       <span class="comment"># Element-wise exp</span>
+<span class="keyword">print</span>(tf.<span class="function">sqrt</span>(a))      <span class="comment"># Element-wise sqrt</span>
+
+<span class="comment"># Aggregations</span>
+x = tf.random.<span class="function">normal</span>([<span class="number">3</span>, <span class="number">4</span>])
+<span class="keyword">print</span>(tf.<span class="function">reduce_sum</span>(x))   <span class="comment"># Sum all</span>
+<span class="keyword">print</span>(tf.<span class="function">reduce_mean</span>(x))  <span class="comment"># Mean all</span>
+<span class="keyword">print</span>(tf.<span class="function">reduce_max</span>(x))   <span class="comment"># Max value</span>
+<span class="keyword">print</span>(tf.<span class="function">argmax</span>(x, axis=<span class="number">1</span>))  <span class="comment"># Argmax along axis</span>
+
+<span class="comment"># Along dimensions</span>
+<span class="keyword">print</span>(tf.<span class="function">reduce_sum</span>(x, axis=<span class="number">0</span>))  <span class="comment"># Sum along rows → [4]</span>
+<span class="keyword">print</span>(tf.<span class="function">reduce_sum</span>(x, axis=<span class="number">1</span>))  <span class="comment"># Sum along cols → [3]</span>
+<span class="keyword">print</span>(tf.<span class="function">reduce_sum</span>(x, axis=<span class="number">1</span>, keepdims=<span class="keyword">True</span>))  <span class="comment"># Keep dims</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Matrix Operations -->
+                <section id="matrix">
+                    <h2>Matrix Operations</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Matrix multiplication</span>
+A = tf.random.<span class="function">normal</span>([<span class="number">3</span>, <span class="number">4</span>])
+B = tf.random.<span class="function">normal</span>([<span class="number">4</span>, <span class="number">5</span>])
+
+C = A @ B                      <span class="comment"># Recommended: @ operator</span>
+C = tf.<span class="function">matmul</span>(A, B)            <span class="comment"># Explicit function</span>
+
+<span class="comment"># Batch matrix multiplication</span>
+batch_A = tf.random.<span class="function">normal</span>([<span class="number">32</span>, <span class="number">3</span>, <span class="number">4</span>])
+batch_B = tf.random.<span class="function">normal</span>([<span class="number">32</span>, <span class="number">4</span>, <span class="number">5</span>])
+batch_C = tf.<span class="function">matmul</span>(batch_A, batch_B)  <span class="comment"># → [32, 3, 5]</span>
+
+<span class="comment"># Transpose</span>
+<span class="keyword">print</span>(tf.<span class="function">transpose</span>(A))              <span class="comment"># Default: reverse all dims</span>
+<span class="keyword">print</span>(tf.<span class="function">transpose</span>(A, perm=[<span class="number">1</span>, <span class="number">0</span>]))  <span class="comment"># Explicit permutation</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Reshaping -->
+                <section id="reshaping">
+                    <h2>Reshaping Tensors</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre>x = tf.random.<span class="function">normal</span>([<span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>])  <span class="comment"># 24 elements</span>
+
+<span class="comment"># Reshape</span>
+y = tf.<span class="function">reshape</span>(x, [<span class="number">6</span>, <span class="number">4</span>])       <span class="comment"># → [6, 4]</span>
+y = tf.<span class="function">reshape</span>(x, [-<span class="number">1</span>, <span class="number">4</span>])      <span class="comment"># -1 = infer</span>
+y = tf.<span class="function">reshape</span>(x, [-<span class="number">1</span>])         <span class="comment"># Flatten</span>
+
+<span class="comment"># Add/remove dimensions</span>
+x = tf.random.<span class="function">normal</span>([<span class="number">3</span>, <span class="number">4</span>])
+y = tf.<span class="function">expand_dims</span>(x, axis=<span class="number">0</span>)    <span class="comment"># → [1, 3, 4]</span>
+y = tf.<span class="function">expand_dims</span>(x, axis=-<span class="number">1</span>)   <span class="comment"># → [3, 4, 1]</span>
+y = tf.<span class="function">squeeze</span>(y)               <span class="comment"># Remove size-1 dims</span>
+
+<span class="comment"># Concatenate and stack</span>
+a = tf.random.<span class="function">normal</span>([<span class="number">2</span>, <span class="number">3</span>])
+b = tf.random.<span class="function">normal</span>([<span class="number">2</span>, <span class="number">3</span>])
+c = tf.<span class="function">concat</span>([a, b], axis=<span class="number">0</span>)   <span class="comment"># → [4, 3]</span>
+c = tf.<span class="function">stack</span>([a, b], axis=<span class="number">0</span>)    <span class="comment"># → [2, 2, 3]</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- GPU -->
+                <section id="gpu">
+                    <h2>GPU Operations</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Check available devices</span>
+<span class="keyword">print</span>(tf.config.<span class="function">list_physical_devices</span>(<span class="string">'GPU'</span>))
+
+<span class="comment"># TensorFlow auto-places tensors on GPU if available</span>
+x = tf.<span class="function">constant</span>([[<span class="number">1.0</span>, <span class="number">2.0</span>]])  <span class="comment"># Auto GPU</span>
+
+<span class="comment"># Explicit device placement</span>
+<span class="keyword">with</span> tf.<span class="function">device</span>(<span class="string">'/GPU:0'</span>):
+    x = tf.random.<span class="function">normal</span>([<span class="number">1000</span>, <span class="number">1000</span>])
+    y = x @ x
+
+<span class="keyword">with</span> tf.<span class="function">device</span>(<span class="string">'/CPU:0'</span>):
+    x_cpu = tf.random.<span class="function">normal</span>([<span class="number">100</span>, <span class="number">100</span>])
+
+<span class="comment"># Check tensor device</span>
+<span class="keyword">print</span>(x.device)  <span class="comment"># /job:localhost/.../device:GPU:0</span>
+
+<span class="comment"># Memory growth (prevent TF from grabbing all GPU memory)</span>
+gpus = tf.config.<span class="function">list_physical_devices</span>(<span class="string">'GPU'</span>)
+<span class="keyword">for</span> gpu <span class="keyword">in</span> gpus:
+    tf.config.experimental.<span class="function">set_memory_growth</span>(gpu, <span class="keyword">True</span>)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- tf.function -->
+                <section id="tf-function">
+                    <h2>@tf.function (Graph Mode)</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># @tf.function compiles Python to TF graph for speed</span>
+<span class="decorator">@tf.function</span>
+<span class="keyword">def</span> <span class="function">compute</span>(x):
+    <span class="keyword">return</span> x ** <span class="number">2</span> + x * <span class="number">2</span> + <span class="number">1</span>
+
+<span class="comment"># First call traces the function</span>
+result = <span class="function">compute</span>(tf.<span class="function">constant</span>(<span class="number">2.0</span>))
+
+<span class="comment"># Subsequent calls are fast (use cached graph)</span>
+<span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(<span class="number">1000</span>):
+    result = <span class="function">compute</span>(tf.<span class="function">constant</span>(<span class="function">float</span>(i)))
+
+<span class="comment"># Common use: training step</span>
+<span class="decorator">@tf.function</span>
+<span class="keyword">def</span> <span class="function">train_step</span>(x, y):
+    <span class="keyword">with</span> tf.<span class="function">GradientTape</span>() <span class="keyword">as</span> tape:
+        predictions = <span class="function">model</span>(x, training=<span class="keyword">True</span>)
+        loss = <span class="function">loss_fn</span>(y, predictions)
+    gradients = tape.<span class="function">gradient</span>(loss, model.trainable_variables)
+    optimizer.<span class="function">apply_gradients</span>(<span class="function">zip</span>(gradients, model.trainable_variables))
+    <span class="keyword">return</span> loss</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="tf-keras.html" class="card" style="text-decoration: none;">
+                            <h4>🏗️ Keras API</h4>
+                            <p>Build models with Keras.</p>
+                        </a>
+                        <a href="tf-training.html" class="card" style="text-decoration: none;">
+                            <h4>🔄 Training</h4>
+                            <p>Train with GradientTape.</p>
+                        </a>
+                        <a href="pytorch-tensors.html" class="card" style="text-decoration: none;">
+                            <h4>🔥 PyTorch Tensors</h4>
+                            <p>Compare with PyTorch.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

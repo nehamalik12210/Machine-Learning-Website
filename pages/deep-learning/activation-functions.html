@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activation Functions - Complete Guide | ML Mastery</title>
+    <meta name="description"
+        content="Master all neural network activation functions: Sigmoid, ReLU, Tanh, Softmax. When to use each, formulas, derivatives, and Python code.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#deep-learning">Deep Learning</a><span>/</span>
+                <a href="neural-networks.html">Neural Networks</a><span>/</span>
+                <span>Activation Functions</span>
+            </div>
+            <h1 class="page-title">Activation Functions</h1>
+            <p class="page-subtitle">The non-linear magic that lets neural networks learn complex patterns</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <!-- Introduction -->
+                <section id="introduction">
+                    <h2>Why Do We Need Activation Functions?</h2>
+
+                    <p>An <strong>activation function</strong> is a mathematical function applied to the output of each
+                        neuron. Without activation functions, a neural network would just be a fancy linear regression -
+                        no matter how many layers you add!</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">The Problem Without Activations</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Linear only (no activation):</span>
+
+Layer 1: y₁ = W₁x + b₁
+Layer 2: y₂ = W₂y₁ + b₂ = W₂(W₁x + b₁) + b₂
+              = W₂W₁x + W₂b₁ + b₂
+              = Wx + b  <span class="comment">← Still just a linear function!</span>
+
+<span class="keyword">With activation (e.g., ReLU):</span>
+
+Layer 1: y₁ = ReLU(W₁x + b₁)
+Layer 2: y₂ = ReLU(W₂y₁ + b₂)
+              = Non-linear! <span class="comment">← Can learn complex patterns!</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box note">
+                        <div class="info-box-title">💡 Key Insight</div>
+                        <p>Stacking linear functions gives you... another linear function. Activation functions
+                            introduce <strong>non-linearity</strong>, allowing neural networks to learn complex patterns
+                            like image recognition and language understanding.</p>
+                    </div>
+                </section>
+
+                <!-- Sigmoid -->
+                <section id="sigmoid">
+                    <h2>1. Sigmoid (Logistic) Function</h2>
+
+                    <p>The <strong>sigmoid</strong> function squashes any input to a value between 0 and 1. It was the
+                        original activation function, inspired by the firing rate of biological neurons.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Sigmoid Function</div>
+                        σ(z) = 1 / (1 + e⁻ᶻ)
+                    </div>
+
+                    <div class="formula">
+                        <div class="formula-name">Sigmoid Derivative</div>
+                        σ'(z) = σ(z) × (1 - σ(z))
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Visual Shape</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+Output (σ)
+    1.0 │              ___________
+        │           __/
+    0.5 │         /
+        │       _/
+    0.0 │______/
+        └────────────────────────────
+       -6  -4  -2   0   2   4   6   Input (z)
+
+• Output range: (0, 1)
+• Centered at: z=0 → σ(0) = 0.5
+• Smooth, differentiable everywhere
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Properties</h3>
+                    <ul>
+                        <li><strong>Output range:</strong> (0, 1) - great for probabilities</li>
+                        <li><strong>Smooth gradient:</strong> Differentiable everywhere</li>
+                        <li><strong>Centered at 0.5:</strong> Not zero-centered (problem for optimization)</li>
+                    </ul>
+
+                    <h3>Problems with Sigmoid</h3>
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Vanishing Gradient Problem</div>
+                        <p>For very large or very small inputs, the gradient is nearly zero! This means neurons stop
+                            learning.</p>
+                        <ul>
+                            <li>If z = 10: σ(10) ≈ 0.9999, gradient ≈ 0.0001</li>
+                            <li>If z = -10: σ(-10) ≈ 0.0001, gradient ≈ 0.0001</li>
+                        </ul>
+                        <p>In deep networks, these tiny gradients multiply together, making early layers barely update.
+                        </p>
+                    </div>
+
+                    <h3>When to Use Sigmoid</h3>
+                    <ul>
+                        <li>✅ Output layer for <strong>binary classification</strong> (predicting probability)</li>
+                        <li>✅ Gates in <strong>LSTMs and GRUs</strong></li>
+                        <li>❌ Hidden layers (use ReLU instead)</li>
+                    </ul>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="keyword">def</span> <span class="function">sigmoid</span>(z):
+    <span class="string">"""Sigmoid activation function."""</span>
+    <span class="keyword">return</span> <span class="number">1</span> / (<span class="number">1</span> + np.<span class="function">exp</span>(-z))
+
+<span class="keyword">def</span> <span class="function">sigmoid_derivative</span>(z):
+    <span class="string">"""Derivative of sigmoid."""</span>
+    s = <span class="function">sigmoid</span>(z)
+    <span class="keyword">return</span> s * (<span class="number">1</span> - s)
+
+<span class="comment"># Example</span>
+z = np.<span class="function">array</span>([-<span class="number">2</span>, -<span class="number">1</span>, <span class="number">0</span>, <span class="number">1</span>, <span class="number">2</span>])
+<span class="keyword">print</span>(<span class="string">"Input:"</span>, z)
+<span class="keyword">print</span>(<span class="string">"Sigmoid:"</span>, np.<span class="function">round</span>(<span class="function">sigmoid</span>(z), <span class="number">3</span>))
+<span class="keyword">print</span>(<span class="string">"Derivative:"</span>, np.<span class="function">round</span>(<span class="function">sigmoid_derivative</span>(z), <span class="number">3</span>))
+
+<span class="comment"># Output:
+# Input: [-2 -1  0  1  2]
+# Sigmoid: [0.119 0.269 0.5   0.731 0.881]
+# Derivative: [0.105 0.197 0.25  0.197 0.105]</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tanh -->
+                <section id="tanh">
+                    <h2>2. Tanh (Hyperbolic Tangent)</h2>
+
+                    <p><strong>Tanh</strong> is similar to sigmoid but outputs values between -1 and 1. It's
+                        zero-centered, which can help optimization.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Tanh Function</div>
+                        tanh(z) = (eᶻ - e⁻ᶻ) / (eᶻ + e⁻ᶻ) = 2σ(2z) - 1
+                    </div>
+
+                    <div class="formula">
+                        <div class="formula-name">Tanh Derivative</div>
+                        tanh'(z) = 1 - tanh²(z)
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Visual Shape</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+Output (tanh)
+    1.0 │              ___________
+        │           __/
+    0.0 │─────────/─────────────────
+        │       _/
+   -1.0 │______/
+        └────────────────────────────
+       -6  -4  -2   0   2   4   6   Input (z)
+
+• Output range: (-1, 1)
+• Zero-centered ✓
+• Steeper gradients than sigmoid
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Tanh vs Sigmoid</h3>
+                    <ul>
+                        <li><strong>Zero-centered:</strong> Tanh outputs are centered at 0, which helps gradient descent
+                        </li>
+                        <li><strong>Steeper gradient:</strong> Max gradient is 1.0 (vs 0.25 for sigmoid)</li>
+                        <li><strong>Still has vanishing gradient:</strong> For |z| > 3, gradient approaches 0</li>
+                    </ul>
+
+                    <h3>When to Use Tanh</h3>
+                    <ul>
+                        <li>✅ Hidden layers in <strong>RNNs</strong></li>
+                        <li>✅ When you need <strong>zero-centered</strong> outputs</li>
+                        <li>❌ Deep feedforward networks (ReLU is usually better)</li>
+                    </ul>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="keyword">def</span> <span class="function">tanh</span>(z):
+    <span class="string">"""Tanh activation function."""</span>
+    <span class="keyword">return</span> np.<span class="function">tanh</span>(z)
+
+<span class="keyword">def</span> <span class="function">tanh_derivative</span>(z):
+    <span class="string">"""Derivative of tanh."""</span>
+    <span class="keyword">return</span> <span class="number">1</span> - np.<span class="function">tanh</span>(z) ** <span class="number">2</span>
+
+z = np.<span class="function">array</span>([-<span class="number">2</span>, -<span class="number">1</span>, <span class="number">0</span>, <span class="number">1</span>, <span class="number">2</span>])
+<span class="keyword">print</span>(<span class="string">"Tanh:"</span>, np.<span class="function">round</span>(<span class="function">tanh</span>(z), <span class="number">3</span>))
+<span class="keyword">print</span>(<span class="string">"Derivative:"</span>, np.<span class="function">round</span>(<span class="function">tanh_derivative</span>(z), <span class="number">3</span>))
+<span class="comment"># Tanh: [-0.964 -0.762  0.     0.762  0.964]
+# Derivative: [0.071 0.42  1.    0.42  0.071]</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ReLU -->
+                <section id="relu">
+                    <h2>3. ReLU (Rectified Linear Unit)</h2>
+
+                    <p><strong>ReLU</strong> is the most popular activation function today. It's incredibly simple but
+                        works amazingly well for deep networks.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">ReLU Function</div>
+                        ReLU(z) = max(0, z) = { z, if z > 0
+                        { 0, if z ≤ 0
+                    </div>
+
+                    <div class="formula">
+                        <div class="formula-name">ReLU Derivative</div>
+                        ReLU'(z) = { 1, if z > 0
+                        { 0, if z ≤ 0
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Visual Shape</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+Output (ReLU)
+        │              /
+    4   │            /
+        │          /
+    2   │        /
+        │      /
+    0   │_____/
+        └────────────────────────────
+       -4  -2   0   2   4   6   Input (z)
+
+• Output range: [0, ∞)
+• Dead for z ≤ 0
+• No saturation for z > 0 ✓
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Why ReLU is Great</h3>
+                    <ul>
+                        <li><strong>No vanishing gradient:</strong> Gradient is 1 for positive inputs</li>
+                        <li><strong>Computationally efficient:</strong> Just a max operation</li>
+                        <li><strong>Sparse activation:</strong> Neurons with z ≤ 0 output 0 (sparsity)</li>
+                        <li><strong>Faster convergence:</strong> Networks train 6x faster than tanh</li>
+                    </ul>
+
+                    <h3>The "Dying ReLU" Problem</h3>
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Dead Neurons</div>
+                        <p>If a neuron's weighted sum is always negative, its gradient is always 0, and it never learns.
+                            This neuron is "dead."</p>
+                        <p><strong>Causes:</strong> Large learning rates, bad initialization, or unlucky training
+                            dynamics.</p>
+                        <p><strong>Solutions:</strong> Use Leaky ReLU, careful learning rate, or He initialization.</p>
+                    </div>
+
+                    <h3>When to Use ReLU</h3>
+                    <ul>
+                        <li>✅ <strong>Default choice</strong> for hidden layers in feedforward and CNNs</li>
+                        <li>✅ Deep networks (100+ layers)</li>
+                        <li>❌ Output layer (can't produce negative/bounded outputs)</li>
+                    </ul>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="keyword">def</span> <span class="function">relu</span>(z):
+    <span class="string">"""ReLU activation function."""</span>
+    <span class="keyword">return</span> np.<span class="function">maximum</span>(<span class="number">0</span>, z)
+
+<span class="keyword">def</span> <span class="function">relu_derivative</span>(z):
+    <span class="string">"""Derivative of ReLU."""</span>
+    <span class="keyword">return</span> (z > <span class="number">0</span>).<span class="function">astype</span>(<span class="function">float</span>)
+
+z = np.<span class="function">array</span>([-<span class="number">2</span>, -<span class="number">1</span>, <span class="number">0</span>, <span class="number">1</span>, <span class="number">2</span>])
+<span class="keyword">print</span>(<span class="string">"ReLU:"</span>, <span class="function">relu</span>(z))
+<span class="keyword">print</span>(<span class="string">"Derivative:"</span>, <span class="function">relu_derivative</span>(z))
+<span class="comment"># ReLU: [0 0 0 1 2]
+# Derivative: [0. 0. 0. 1. 1.]</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Leaky ReLU -->
+                <section id="leaky-relu">
+                    <h2>4. Leaky ReLU and Variants</h2>
+
+                    <p><strong>Leaky ReLU</strong> fixes the dying ReLU problem by allowing a small gradient for
+                        negative inputs.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Leaky ReLU</div>
+                        LeakyReLU(z) = { z, if z > 0
+                        { α × z, if z ≤ 0
+                        <br><br>
+                        (typically α = 0.01)
+                    </div>
+
+                    <h3>Variants</h3>
+                    <table style="width: 100%; border-collapse: collapse; margin: var(--space-4) 0;">
+                        <thead>
+                            <tr style="background: var(--color-bg-tertiary);">
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Name</th>
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Formula (z ≤
+                                    0)</th>
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Note</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Leaky ReLU
+                                </td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">0.01z</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Fixed α =
+                                    0.01</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">PReLU</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">αz</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">α is learned
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">ELU</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">α(eᶻ - 1)
+                                </td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Smooth,
+                                    zero-centered</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">def</span> <span class="function">leaky_relu</span>(z, alpha=<span class="number">0.01</span>):
+    <span class="string">"""Leaky ReLU activation."""</span>
+    <span class="keyword">return</span> np.<span class="function">where</span>(z > <span class="number">0</span>, z, alpha * z)
+
+<span class="keyword">def</span> <span class="function">elu</span>(z, alpha=<span class="number">1.0</span>):
+    <span class="string">"""Exponential Linear Unit (ELU)."""</span>
+    <span class="keyword">return</span> np.<span class="function">where</span>(z > <span class="number">0</span>, z, alpha * (np.<span class="function">exp</span>(z) - <span class="number">1</span>))
+
+z = np.<span class="function">array</span>([-<span class="number">2</span>, -<span class="number">1</span>, <span class="number">0</span>, <span class="number">1</span>, <span class="number">2</span>])
+<span class="keyword">print</span>(<span class="string">"Leaky ReLU:"</span>, <span class="function">leaky_relu</span>(z))
+<span class="keyword">print</span>(<span class="string">"ELU:"</span>, np.<span class="function">round</span>(<span class="function">elu</span>(z), <span class="number">3</span>))
+<span class="comment"># Leaky ReLU: [-0.02 -0.01  0.    1.    2.  ]
+# ELU: [-0.865 -0.632  0.     1.     2.   ]</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Softmax -->
+                <section id="softmax">
+                    <h2>5. Softmax</h2>
+
+                    <p><strong>Softmax</strong> converts a vector of raw scores (logits) into probabilities that sum to
+                        1. It's the standard output activation for <strong>multi-class classification</strong>.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Softmax Function</div>
+                        softmax(zᵢ) = eᶻⁱ / Σⱼ eᶻʲ
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Example</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Input logits:</span> [2.0, 1.0, 0.1]
+
+<span class="keyword">Step 1: Exponentiate</span>
+e²·⁰ = 7.39,  e¹·⁰ = 2.72,  e⁰·¹ = 1.11
+
+<span class="keyword">Step 2: Sum</span>
+7.39 + 2.72 + 1.11 = 11.22
+
+<span class="keyword">Step 3: Normalize</span>
+[7.39/11.22, 2.72/11.22, 1.11/11.22]
+= [<span class="number">0.659</span>, <span class="number">0.242</span>, <span class="number">0.099</span>]
+
+Sum = 0.659 + 0.242 + 0.099 = 1.0 ✓
+
+<span class="comment">Interpretation: 65.9% probability for class 0,
+24.2% for class 1, 9.9% for class 2</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>When to Use Softmax</h3>
+                    <ul>
+                        <li>✅ <strong>Output layer</strong> for multi-class classification (mutually exclusive)</li>
+                        <li>✅ Attention mechanisms</li>
+                        <li>❌ Hidden layers</li>
+                        <li>❌ Multi-label classification (use sigmoid instead)</li>
+                    </ul>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">def</span> <span class="function">softmax</span>(z):
+    <span class="string">"""
+    Numerically stable softmax.
+    Subtracting max prevents overflow from large exponentials.
+    """</span>
+    exp_z = np.<span class="function">exp</span>(z - np.<span class="function">max</span>(z))  <span class="comment"># Stability trick</span>
+    <span class="keyword">return</span> exp_z / np.<span class="function">sum</span>(exp_z)
+
+logits = np.<span class="function">array</span>([<span class="number">2.0</span>, <span class="number">1.0</span>, <span class="number">0.1</span>])
+probs = <span class="function">softmax</span>(logits)
+<span class="keyword">print</span>(<span class="string">"Logits:"</span>, logits)
+<span class="keyword">print</span>(<span class="string">"Probabilities:"</span>, np.<span class="function">round</span>(probs, <span class="number">3</span>))
+<span class="keyword">print</span>(<span class="string">"Sum:"</span>, np.<span class="function">sum</span>(probs))
+
+<span class="comment"># Logits: [2.  1.  0.1]
+# Probabilities: [0.659 0.242 0.099]
+# Sum: 1.0</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Comparison Table -->
+                <section id="comparison">
+                    <h2>Comparison: Choosing the Right Activation</h2>
+
+                    <table
+                        style="width: 100%; border-collapse: collapse; margin: var(--space-6) 0; font-size: var(--text-sm);">
+                        <thead>
+                            <tr style="background: var(--color-bg-tertiary);">
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Function
+                                </th>
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Range</th>
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Best For
+                                </th>
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Problems
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    <strong>Sigmoid</strong></td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">(0, 1)</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Binary
+                                    output, LSTM gates</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Vanishing
+                                    gradient</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    <strong>Tanh</strong></td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">(-1, 1)</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">RNN hidden
+                                    states</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Vanishing
+                                    gradient</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    <strong>ReLU</strong></td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">[0, ∞)</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Most hidden
+                                    layers</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Dying
+                                    neurons</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    <strong>Leaky ReLU</strong></td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">(-∞, ∞)</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Alternative
+                                    to ReLU</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    Hyperparameter α</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    <strong>Softmax</strong></td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">(0, 1),
+                                    sum=1</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Multi-class
+                                    output</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Only for
+                                    output layer</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">🎯 Quick Decision Guide</div>
+                        <ul style="margin: 0;">
+                            <li><strong>Hidden layers:</strong> Start with ReLU. If dying neurons, try Leaky ReLU or
+                                ELU.</li>
+                            <li><strong>Binary classification output:</strong> Sigmoid</li>
+                            <li><strong>Multi-class output:</strong> Softmax</li>
+                            <li><strong>Multi-label output:</strong> Sigmoid (one per class)</li>
+                            <li><strong>Regression output:</strong> Linear (no activation)</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- PyTorch/TensorFlow -->
+                <section id="frameworks">
+                    <h2>Using Activation Functions in PyTorch & TensorFlow</h2>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># PyTorch</span>
+<span class="keyword">import</span> torch
+<span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn
+<span class="keyword">import</span> torch.nn.functional <span class="keyword">as</span> F
+
+<span class="comment"># As modules (for Sequential)</span>
+model = nn.<span class="function">Sequential</span>(
+    nn.<span class="function">Linear</span>(<span class="number">784</span>, <span class="number">256</span>),
+    nn.<span class="function">ReLU</span>(),
+    nn.<span class="function">Linear</span>(<span class="number">256</span>, <span class="number">128</span>),
+    nn.<span class="function">ReLU</span>(),
+    nn.<span class="function">Linear</span>(<span class="number">128</span>, <span class="number">10</span>)
+)
+<span class="comment"># Note: Softmax is usually in loss function (CrossEntropyLoss)</span>
+
+<span class="comment"># As functions (for custom forward)</span>
+<span class="keyword">class</span> <span class="function">MyNet</span>(nn.Module):
+    <span class="keyword">def</span> <span class="function">forward</span>(self, x):
+        x = F.<span class="function">relu</span>(self.fc1(x))
+        x = F.<span class="function">leaky_relu</span>(self.fc2(x), negative_slope=<span class="number">0.01</span>)
+        x = self.fc3(x)
+        <span class="keyword">return</span> x  <span class="comment"># Use with CrossEntropyLoss</span>
+
+<span class="comment"># TensorFlow/Keras</span>
+<span class="keyword">import</span> tensorflow <span class="keyword">as</span> tf
+<span class="keyword">from</span> tensorflow <span class="keyword">import</span> keras
+
+model = keras.<span class="function">Sequential</span>([
+    keras.layers.<span class="function">Dense</span>(<span class="number">256</span>, activation=<span class="string">'relu'</span>),
+    keras.layers.<span class="function">Dense</span>(<span class="number">128</span>, activation=<span class="string">'relu'</span>),
+    keras.layers.<span class="function">Dense</span>(<span class="number">10</span>, activation=<span class="string">'softmax'</span>)
+])
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Key Takeaways -->
+                <section id="key-takeaways">
+                    <h2>Key Takeaways</h2>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">📝 Summary</div>
+                        <ul style="margin: 0;">
+                            <li>Activations add <strong>non-linearity</strong> - essential for learning complex patterns
+                            </li>
+                            <li><strong>ReLU</strong> is the default choice for hidden layers</li>
+                            <li><strong>Sigmoid</strong> for binary output, <strong>Softmax</strong> for multi-class
+                                output</li>
+                            <li>Vanishing gradients plague sigmoid/tanh in deep networks</li>
+                            <li>Dying ReLU problem solved by Leaky ReLU or ELU</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="perceptron.html" class="card" style="text-decoration: none;">
+                            <h4>🧠 Perceptron</h4>
+                            <p>The single neuron with step activation.</p>
+                        </a>
+                        <a href="backpropagation.html" class="card" style="text-decoration: none;">
+                            <h4>🔄 Backpropagation</h4>
+                            <p>How gradients flow through activations.</p>
+                        </a>
+                        <a href="neural-networks.html" class="card" style="text-decoration: none;">
+                            <h4>📚 Neural Networks</h4>
+                            <p>Return to the main chapter.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery. Comprehensive Machine Learning Tutorials.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

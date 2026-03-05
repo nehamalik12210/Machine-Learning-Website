@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Probability Distributions | ML Mastery</title>
+    <meta name="description"
+        content="Master probability distributions: Normal, Bernoulli, Binomial, Poisson, Exponential and their ML applications.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#mathematics">Mathematics</a><span>/</span>
+                <a href="probability.html">Probability</a><span>/</span>
+                <span>Distributions</span>
+            </div>
+            <h1 class="page-title">📈 Probability Distributions</h1>
+            <p class="page-subtitle">Mathematical models for random variables - the building blocks of statistical ML
+            </p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <div class="info-box note">
+                    <div class="info-box-title">💡 Why Distributions Matter in ML</div>
+                    <p>Every ML model makes assumptions about data distributions. Neural networks use Gaussian weight
+                        initialization, classification uses Bernoulli/Categorical outputs, loss functions are derived
+                        from distributional assumptions (cross-entropy from Bernoulli likelihood), and generative
+                        models explicitly learn distributions.</p>
+                </div>
+
+                <!-- Section 1: Discrete vs Continuous -->
+                <section id="types">
+                    <h2>Discrete vs Continuous</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Two Types of Random Variables</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Discrete Random Variable:</span>
+    Takes countable values (0, 1, 2, ... or categories)
+    Described by Probability Mass Function (PMF)
+    P(X = x) = probability of exactly x
+    
+    Examples: coin flip, dice roll, class labels
+
+<span class="function">Continuous Random Variable:</span>
+    Takes any value in an interval
+    Described by Probability Density Function (PDF)
+    P(a ≤ X ≤ b) = ∫ₐᵇ f(x) dx
+    
+    Examples: height, temperature, neural network weights
+
+<span class="keyword">Key Difference:</span>
+    Discrete: P(X = 3) can be > 0
+    Continuous: P(X = exactly 3.0000...) = 0
+                (must ask about ranges!)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2: Normal (Gaussian) Distribution -->
+                <section id="normal">
+                    <h2>Normal (Gaussian) Distribution</h2>
+                    <p>The most important distribution in statistics and ML. Appears everywhere due to the Central
+                        Limit Theorem.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Normal Distribution PDF</div>
+                        f(x) = (1 / √(2πσ²)) × exp(-(x - μ)² / (2σ²))
+                        <br><br>
+                        μ = mean (center), σ = standard deviation (spread)
+                        <br>
+                        X ~ N(μ, σ²) means "X follows Normal with mean μ and variance σ²"
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Normal Distribution Properties</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Key Properties:</span>
+    Mean = Median = Mode = μ
+    Symmetric around μ
+    68-95-99.7 Rule:
+        68% of data within 1σ of mean
+        95% within 2σ
+        99.7% within 3σ
+
+<span class="function">Standard Normal:</span>
+    Z ~ N(0, 1)
+    Any X ~ N(μ, σ²) can be standardized:
+    Z = (X - μ) / σ
+
+<span class="keyword">Why So Common?</span>
+    Central Limit Theorem: Sum of many independent random
+    variables tends toward Normal, regardless of original distribution!
+    
+<span class="function">ML Uses:</span>
+    - Weight initialization: W ~ N(0, 0.01)
+    - Batch normalization: transforms to ~N(0, 1)
+    - Gaussian Mixture Models
+    - VAE latent space: z ~ N(0, I)
+    - Regression: assume errors are Normal
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Multivariate Normal</h3>
+                    <div class="formula">
+                        <div class="formula-name">Multivariate Gaussian</div>
+                        X ~ N(μ, Σ) where μ is mean vector, Σ is covariance matrix
+                        <br><br>
+                        f(x) = (1 / √((2π)ᵈ|Σ|)) × exp(-½(x-μ)ᵀΣ⁻¹(x-μ))
+                    </div>
+                </section>
+
+                <!-- Section 3: Bernoulli and Binomial -->
+                <section id="bernoulli">
+                    <h2>Bernoulli and Binomial</h2>
+
+                    <h3>Bernoulli Distribution</h3>
+                    <div class="formula">
+                        <div class="formula-name">Bernoulli (Single Trial)</div>
+                        X ∈ {0, 1}, P(X = 1) = p, P(X = 0) = 1 - p
+                        <br><br>
+                        Mean = p, Variance = p(1-p)
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Bernoulli in ML</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Binary Classification Output:</span>
+    Model outputs p = P(class = 1 | x)
+    This is the parameter of a Bernoulli!
+    
+    y ~ Bernoulli(sigmoid(wᵀx + b))
+
+<span class="function">Binary Cross-Entropy Loss:</span>
+    Derived from Bernoulli negative log-likelihood:
+    
+    -log(P(y|x)) = -[y log(p) + (1-y) log(1-p)]
+    
+    This IS binary cross-entropy!
+
+<span class="keyword">Connection:</span>
+    BCE loss = assuming labels follow Bernoulli
+    Minimizing BCE = Maximum Likelihood for Bernoulli
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Binomial Distribution</h3>
+                    <div class="formula">
+                        <div class="formula-name">Binomial (n Independent Trials)</div>
+                        P(X = k) = C(n,k) × pᵏ × (1-p)ⁿ⁻ᵏ
+                        <br><br>
+                        Mean = np, Variance = np(1-p)
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Binomial Examples</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Example: 10 coin flips, P(exactly 7 heads)?</span>
+    n = 10, p = 0.5, k = 7
+    
+    P(X=7) = C(10,7) × 0.5⁷ × 0.5³
+           = 120 × 0.0078 × 0.125
+           = 0.117 (about 12%)
+
+<span class="keyword">ML Use:</span>
+    Binomial is rare in ML, but understanding it
+    helps understand Bernoulli in batch contexts
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 4: Categorical and Multinomial -->
+                <section id="categorical">
+                    <h2>Categorical Distribution</h2>
+                    <p>The multi-class generalization of Bernoulli.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Categorical Distribution</div>
+                        X ∈ {1, 2, ..., K}, P(X = k) = pₖ
+                        <br><br>
+                        Σₖ pₖ = 1 (probabilities must sum to 1)
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Categorical in ML</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Multi-class Classification:</span>
+    Softmax output: [p₁, p₂, ..., pₖ]
+    This defines a Categorical distribution!
+    
+    y ~ Categorical(softmax(Wx + b))
+
+<span class="function">Categorical Cross-Entropy Loss:</span>
+    -log(P(y=c|x)) = -log(pₓ) = -Σₖ yₖ log(pₖ)
+    
+    Where y is one-hot encoded
+
+<span class="keyword">Connection:</span>
+    Softmax + Cross-Entropy = MLE for Categorical
+    
+<span class="function">Examples:</span>
+    - Image classification (cat/dog/bird)
+    - Language model next word prediction
+    - Any multi-class problem
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 5: Poisson Distribution -->
+                <section id="poisson">
+                    <h2>Poisson Distribution</h2>
+                    <p>Models count data - number of events in a fixed interval.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Poisson Distribution</div>
+                        P(X = k) = (λᵏ × e⁻λ) / k!
+                        <br><br>
+                        λ = rate parameter (average count)
+                        <br>
+                        Mean = Variance = λ
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Poisson Applications</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Real-world Examples:</span>
+    - Emails per hour
+    - Website visits per minute
+    - Accidents per day
+    - Mutations per genome region
+
+<span class="keyword">ML Uses:</span>
+    - Count regression (Poisson regression)
+    - Topic models (word counts)
+    - Anomaly detection (unusual event counts)
+
+<span class="function">Key Property:</span>
+    Poisson is limit of Binomial when n→∞, p→0, np=λ
+    Good for rare events over many trials
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 6: Exponential Distribution -->
+                <section id="exponential">
+                    <h2>Exponential Distribution</h2>
+                    <p>Models waiting times between events.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Exponential Distribution</div>
+                        f(x) = λe⁻λˣ for x ≥ 0
+                        <br><br>
+                        Mean = 1/λ, Variance = 1/λ²
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Exponential Properties</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Memoryless Property:</span>
+    P(X > s+t | X > s) = P(X > t)
+    
+    "Having waited s minutes doesn't change
+     the probability of waiting t more minutes"
+
+<span class="keyword">ML Uses:</span>
+    - Time between events
+    - Survival analysis
+    - L1 regularization (Laplace prior ∝ exp(-|x|))
+
+<span class="function">Connection to Poisson:</span>
+    If events arrive at rate λ (Poisson),
+    time between events is Exponential(λ)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 7: Python Implementation -->
+                <section id="python">
+                    <h2>Python Implementation</h2>
+
+                    <h3>Basic Distributions with SciPy</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">from</span> scipy <span class="keyword">import</span> stats
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+
+<span class="comment"># Normal distribution</span>
+normal = stats.<span class="function">norm</span>(loc=<span class="number">0</span>, scale=<span class="number">1</span>)  <span class="comment"># μ=0, σ=1</span>
+<span class="keyword">print</span>(<span class="string">"Normal PDF at 0:"</span>, normal.<span class="function">pdf</span>(<span class="number">0</span>))       <span class="comment"># 0.399</span>
+<span class="keyword">print</span>(<span class="string">"P(X < 1.96):"</span>, normal.<span class="function">cdf</span>(<span class="number">1.96</span>))       <span class="comment"># 0.975</span>
+<span class="keyword">print</span>(<span class="string">"95th percentile:"</span>, normal.<span class="function">ppf</span>(<span class="number">0.95</span>))   <span class="comment"># 1.645</span>
+
+<span class="comment"># Bernoulli distribution</span>
+bernoulli = stats.<span class="function">bernoulli</span>(p=<span class="number">0.7</span>)
+<span class="keyword">print</span>(<span class="string">"\nBernoulli P(X=1):"</span>, bernoulli.<span class="function">pmf</span>(<span class="number">1</span>))  <span class="comment"># 0.7</span>
+<span class="keyword">print</span>(<span class="string">"Bernoulli P(X=0):"</span>, bernoulli.<span class="function">pmf</span>(<span class="number">0</span>))  <span class="comment"># 0.3</span>
+
+<span class="comment"># Binomial distribution</span>
+binom = stats.<span class="function">binom</span>(n=<span class="number">10</span>, p=<span class="number">0.5</span>)
+<span class="keyword">print</span>(<span class="string">"\nBinomial P(X=5) for 10 flips:"</span>, binom.<span class="function">pmf</span>(<span class="number">5</span>))  <span class="comment"># 0.246</span>
+
+<span class="comment"># Poisson distribution</span>
+poisson = stats.<span class="function">poisson</span>(mu=<span class="number">3</span>)  <span class="comment"># λ=3</span>
+<span class="keyword">print</span>(<span class="string">"\nPoisson P(X=3):"</span>, poisson.<span class="function">pmf</span>(<span class="number">3</span>))  <span class="comment"># 0.224</span>
+
+<span class="comment"># Generate random samples</span>
+samples = {
+    <span class="string">'Normal'</span>: np.random.<span class="function">normal</span>(<span class="number">0</span>, <span class="number">1</span>, <span class="number">10000</span>),
+    <span class="string">'Binomial'</span>: np.random.<span class="function">binomial</span>(<span class="number">10</span>, <span class="number">0.5</span>, <span class="number">10000</span>),
+    <span class="string">'Poisson'</span>: np.random.<span class="function">poisson</span>(<span class="number">3</span>, <span class="number">10000</span>),
+}</pre>
+                        </div>
+                    </div>
+
+                    <h3>Visualizing Distributions</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+<span class="keyword">from</span> scipy <span class="keyword">import</span> stats
+
+fig, axes = plt.<span class="function">subplots</span>(<span class="number">2</span>, <span class="number">2</span>, figsize=(<span class="number">12</span>, <span class="number">10</span>))
+
+<span class="comment"># Normal with different parameters</span>
+x = np.<span class="function">linspace</span>(-<span class="number">5</span>, <span class="number">5</span>, <span class="number">100</span>)
+<span class="keyword">for</span> mu, sigma <span class="keyword">in</span> [(<span class="number">0</span>, <span class="number">1</span>), (<span class="number">0</span>, <span class="number">2</span>), (<span class="number">2</span>, <span class="number">1</span>)]:
+    axes[<span class="number">0</span>, <span class="number">0</span>].<span class="function">plot</span>(x, stats.<span class="function">norm</span>(mu, sigma).<span class="function">pdf</span>(x), 
+                     label=<span class="string">f'μ={mu}, σ={sigma}'</span>)
+axes[<span class="number">0</span>, <span class="number">0</span>].<span class="function">set_title</span>(<span class="string">'Normal Distribution'</span>)
+axes[<span class="number">0</span>, <span class="number">0</span>].<span class="function">legend</span>()
+
+<span class="comment"># Binomial with different n and p</span>
+<span class="keyword">for</span> n, p <span class="keyword">in</span> [(<span class="number">10</span>, <span class="number">0.5</span>), (<span class="number">20</span>, <span class="number">0.5</span>), (<span class="number">20</span>, <span class="number">0.7</span>)]:
+    k = np.<span class="function">arange</span>(<span class="number">0</span>, n+<span class="number">1</span>)
+    axes[<span class="number">0</span>, <span class="number">1</span>].<span class="function">bar</span>(k, stats.<span class="function">binom</span>(n, p).<span class="function">pmf</span>(k), 
+                    alpha=<span class="number">0.5</span>, label=<span class="string">f'n={n}, p={p}'</span>)
+axes[<span class="number">0</span>, <span class="number">1</span>].<span class="function">set_title</span>(<span class="string">'Binomial Distribution'</span>)
+axes[<span class="number">0</span>, <span class="number">1</span>].<span class="function">legend</span>()
+
+<span class="comment"># Poisson with different λ</span>
+<span class="keyword">for</span> lam <span class="keyword">in</span> [<span class="number">1</span>, <span class="number">3</span>, <span class="number">7</span>]:
+    k = np.<span class="function">arange</span>(<span class="number">0</span>, <span class="number">15</span>)
+    axes[<span class="number">1</span>, <span class="number">0</span>].<span class="function">bar</span>(k, stats.<span class="function">poisson</span>(lam).<span class="function">pmf</span>(k), 
+                    alpha=<span class="number">0.5</span>, label=<span class="string">f'λ={lam}'</span>)
+axes[<span class="number">1</span>, <span class="number">0</span>].<span class="function">set_title</span>(<span class="string">'Poisson Distribution'</span>)
+axes[<span class="number">1</span>, <span class="number">0</span>].<span class="function">legend</span>()
+
+<span class="comment"># Exponential with different λ</span>
+x = np.<span class="function">linspace</span>(<span class="number">0</span>, <span class="number">5</span>, <span class="number">100</span>)
+<span class="keyword">for</span> lam <span class="keyword">in</span> [<span class="number">0.5</span>, <span class="number">1</span>, <span class="number">2</span>]:
+    axes[<span class="number">1</span>, <span class="number">1</span>].<span class="function">plot</span>(x, stats.<span class="function">expon</span>(scale=<span class="number">1</span>/lam).<span class="function">pdf</span>(x),
+                     label=<span class="string">f'λ={lam}'</span>)
+axes[<span class="number">1</span>, <span class="number">1</span>].<span class="function">set_title</span>(<span class="string">'Exponential Distribution'</span>)
+axes[<span class="number">1</span>, <span class="number">1</span>].<span class="function">legend</span>()
+
+plt.<span class="function">tight_layout</span>()
+plt.<span class="function">show</span>()</pre>
+                        </div>
+                    </div>
+
+                    <h3>ML Connection: Cross-Entropy from Distributions</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Binary Cross-Entropy = Negative Log-Likelihood of Bernoulli</span>
+<span class="keyword">def</span> <span class="function">bce_loss</span>(y_true, y_pred):
+    <span class="string">"""Binary cross-entropy: derived from Bernoulli likelihood"""</span>
+    eps = <span class="number">1e-15</span>  <span class="comment"># Prevent log(0)</span>
+    y_pred = np.<span class="function">clip</span>(y_pred, eps, <span class="number">1</span> - eps)
+    <span class="keyword">return</span> -np.<span class="function">mean</span>(y_true * np.<span class="function">log</span>(y_pred) + (<span class="number">1</span> - y_true) * np.<span class="function">log</span>(<span class="number">1</span> - y_pred))
+
+<span class="comment"># Example</span>
+y_true = np.<span class="function">array</span>([<span class="number">1</span>, <span class="number">0</span>, <span class="number">1</span>, <span class="number">1</span>, <span class="number">0</span>])
+y_pred = np.<span class="function">array</span>([<span class="number">0.9</span>, <span class="number">0.1</span>, <span class="number">0.8</span>, <span class="number">0.7</span>, <span class="number">0.3</span>])
+
+<span class="keyword">print</span>(<span class="string">"BCE Loss:"</span>, <span class="function">bce_loss</span>(y_true, y_pred))
+
+<span class="comment"># Categorical Cross-Entropy = Negative Log-Likelihood of Categorical</span>
+<span class="keyword">def</span> <span class="function">cce_loss</span>(y_true_onehot, y_pred_probs):
+    <span class="string">"""Categorical cross-entropy: derived from Categorical likelihood"""</span>
+    eps = <span class="number">1e-15</span>
+    y_pred_probs = np.<span class="function">clip</span>(y_pred_probs, eps, <span class="number">1</span> - eps)
+    <span class="keyword">return</span> -np.<span class="function">mean</span>(np.<span class="function">sum</span>(y_true_onehot * np.<span class="function">log</span>(y_pred_probs), axis=<span class="number">1</span>))
+
+<span class="comment"># Example: 3 classes</span>
+y_true_oh = np.<span class="function">array</span>([[<span class="number">1</span>,<span class="number">0</span>,<span class="number">0</span>], [<span class="number">0</span>,<span class="number">1</span>,<span class="number">0</span>], [<span class="number">0</span>,<span class="number">0</span>,<span class="number">1</span>]])
+y_pred_oh = np.<span class="function">array</span>([[<span class="number">0.8</span>,<span class="number">0.1</span>,<span class="number">0.1</span>], [<span class="number">0.2</span>,<span class="number">0.7</span>,<span class="number">0.1</span>], [<span class="number">0.1</span>,<span class="number">0.2</span>,<span class="number">0.7</span>]])
+
+<span class="keyword">print</span>(<span class="string">"CCE Loss:"</span>, <span class="function">cce_loss</span>(y_true_oh, y_pred_oh))</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 8: Common Pitfalls -->
+                <section id="pitfalls">
+                    <h2>Common Pitfalls</h2>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Watch Out For</div>
+                        <ul>
+                            <li><strong>PDF vs PMF:</strong> PDFs can be > 1! They're densities, not probabilities.
+                            </li>
+                            <li><strong>Variance vs Std Dev:</strong> Normal takes σ (std) in some APIs, σ² (variance)
+                                in formulas.</li>
+                            <li><strong>Rate vs Scale:</strong> Exponential can use λ (rate) or 1/λ (scale) depending
+                                on library.</li>
+                            <li><strong>Log-space computation:</strong> Multiply probabilities → add log-probabilities
+                                (numerical stability).</li>
+                            <li><strong>Distribution assumptions:</strong> Real data rarely follows theoretical
+                                distributions exactly.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="probability-basics.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); font-size: 1.5rem;">
+                                🎲</div>
+                            <h4>Probability Basics</h4>
+                            <p>Fundamental probability concepts and rules.</p>
+                        </a>
+                        <a href="bayes-theorem.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); font-size: 1.5rem;">
+                                📊</div>
+                            <h4>Bayes' Theorem</h4>
+                            <p>Bayesian inference and updating beliefs.</p>
+                        </a>
+                        <a href="statistics.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); font-size: 1.5rem;">
+                                📈</div>
+                            <h4>Statistics</h4>
+                            <p>Mean, variance, and statistical inference.</p>
+                        </a>
+                        <a href="../machine-learning/loss-functions.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); font-size: 1.5rem;">
+                                📉</div>
+                            <h4>Loss Functions</h4>
+                            <p>How distributions connect to ML losses.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

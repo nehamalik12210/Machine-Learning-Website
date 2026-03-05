@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TensorFlow Training | ML Mastery</title>
+    <meta name="description"
+        content="Master TensorFlow training: model.fit(), custom training with GradientTape, and callbacks.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#python">Python</a><span>/</span>
+                <a href="tensorflow.html">TensorFlow</a><span>/</span>
+                <span>Training</span>
+            </div>
+            <h1 class="page-title">🔄 TensorFlow Training</h1>
+            <p class="page-subtitle">From model.fit() to custom training loops</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <div class="info-box note">
+                    <div class="info-box-title">💡 Two Training Approaches</div>
+                    <p><strong>model.fit()</strong> - High-level, handles everything automatically.
+                        <strong>GradientTape</strong> - Low-level, full control over training loop.
+                    </p>
+                </div>
+
+                <!-- Compile and Fit -->
+                <section id="compile-fit">
+                    <h2>model.compile() & model.fit()</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> tensorflow <span class="keyword">as</span> tf
+<span class="keyword">from</span> tensorflow <span class="keyword">import</span> keras
+
+<span class="comment"># Compile: configure training</span>
+model.<span class="function">compile</span>(
+    optimizer=<span class="string">'adam'</span>,  <span class="comment"># or keras.optimizers.Adam(lr=0.001)</span>
+    loss=<span class="string">'sparse_categorical_crossentropy'</span>,
+    metrics=[<span class="string">'accuracy'</span>]
+)
+
+<span class="comment"># Fit: train the model</span>
+history = model.<span class="function">fit</span>(
+    x_train, y_train,
+    epochs=<span class="number">10</span>,
+    batch_size=<span class="number">32</span>,
+    validation_split=<span class="number">0.2</span>,  <span class="comment"># or validation_data=(x_val, y_val)</span>
+    verbose=<span class="number">1</span>
+)
+
+<span class="comment"># Evaluate</span>
+loss, accuracy = model.<span class="function">evaluate</span>(x_test, y_test)
+<span class="keyword">print</span>(<span class="string">f"Test accuracy: {accuracy:.4f}"</span>)
+
+<span class="comment"># Predict</span>
+predictions = model.<span class="function">predict</span>(x_new)
+
+<span class="comment"># Training history</span>
+<span class="keyword">print</span>(history.history.keys())  <span class="comment"># ['loss', 'accuracy', 'val_loss', ...]</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Loss Functions -->
+                <section id="loss">
+                    <h2>Loss Functions</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Classification</span>
+loss = <span class="string">'sparse_categorical_crossentropy'</span>  <span class="comment"># Labels as integers</span>
+loss = <span class="string">'categorical_crossentropy'</span>         <span class="comment"># Labels one-hot encoded</span>
+loss = <span class="string">'binary_crossentropy'</span>               <span class="comment"># Binary classification</span>
+
+<span class="comment"># Regression</span>
+loss = <span class="string">'mse'</span>                               <span class="comment"># Mean Squared Error</span>
+loss = <span class="string">'mae'</span>                               <span class="comment"># Mean Absolute Error</span>
+loss = <span class="string">'huber'</span>                             <span class="comment"># Huber loss</span>
+
+<span class="comment"># As objects (for customization)</span>
+loss = keras.losses.<span class="function">SparseCategoricalCrossentropy</span>(from_logits=<span class="keyword">True</span>)
+loss = keras.losses.<span class="function">BinaryCrossentropy</span>(from_logits=<span class="keyword">True</span>)
+
+<span class="comment"># from_logits=True when output has no activation (raw logits)</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Optimizers -->
+                <section id="optimizers">
+                    <h2>Optimizers</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># String shortcuts</span>
+optimizer = <span class="string">'adam'</span>
+optimizer = <span class="string">'sgd'</span>
+optimizer = <span class="string">'rmsprop'</span>
+
+<span class="comment"># With custom learning rate</span>
+optimizer = keras.optimizers.<span class="function">Adam</span>(learning_rate=<span class="number">0.001</span>)
+optimizer = keras.optimizers.<span class="function">SGD</span>(learning_rate=<span class="number">0.01</span>, momentum=<span class="number">0.9</span>)
+optimizer = keras.optimizers.<span class="function">RMSprop</span>(learning_rate=<span class="number">0.001</span>)
+
+<span class="comment"># AdamW (weight decay)</span>
+optimizer = keras.optimizers.<span class="function">AdamW</span>(
+    learning_rate=<span class="number">0.001</span>,
+    weight_decay=<span class="number">0.01</span>
+)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Callbacks -->
+                <section id="callbacks">
+                    <h2>Callbacks</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> tensorflow.keras.callbacks <span class="keyword">import</span> (
+    ModelCheckpoint, EarlyStopping, ReduceLROnPlateau, TensorBoard
+)
+
+callbacks = [
+    <span class="comment"># Save best model</span>
+    <span class="function">ModelCheckpoint</span>(
+        <span class="string">'best_model.keras'</span>,
+        monitor=<span class="string">'val_loss'</span>,
+        save_best_only=<span class="keyword">True</span>,
+        verbose=<span class="number">1</span>
+    ),
+    
+    <span class="comment"># Stop when no improvement</span>
+    <span class="function">EarlyStopping</span>(
+        monitor=<span class="string">'val_loss'</span>,
+        patience=<span class="number">10</span>,
+        restore_best_weights=<span class="keyword">True</span>
+    ),
+    
+    <span class="comment"># Reduce LR on plateau</span>
+    <span class="function">ReduceLROnPlateau</span>(
+        monitor=<span class="string">'val_loss'</span>,
+        factor=<span class="number">0.5</span>,
+        patience=<span class="number">5</span>,
+        min_lr=<span class="number">1e-6</span>
+    ),
+    
+    <span class="comment"># TensorBoard logging</span>
+    <span class="function">TensorBoard</span>(log_dir=<span class="string">'./logs'</span>)
+]
+
+<span class="comment"># Use in fit()</span>
+model.<span class="function">fit</span>(x_train, y_train, epochs=<span class="number">100</span>, callbacks=callbacks)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Custom Training with GradientTape -->
+                <section id="gradient-tape">
+                    <h2>Custom Training with GradientTape</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Full control over training loop</span>
+optimizer = keras.optimizers.<span class="function">Adam</span>(learning_rate=<span class="number">0.001</span>)
+loss_fn = keras.losses.<span class="function">SparseCategoricalCrossentropy</span>(from_logits=<span class="keyword">True</span>)
+
+<span class="decorator">@tf.function</span>  <span class="comment"># Compile for speed</span>
+<span class="keyword">def</span> <span class="function">train_step</span>(x, y):
+    <span class="keyword">with</span> tf.<span class="function">GradientTape</span>() <span class="keyword">as</span> tape:
+        <span class="comment"># Forward pass</span>
+        predictions = <span class="function">model</span>(x, training=<span class="keyword">True</span>)
+        
+        <span class="comment"># Compute loss</span>
+        loss = <span class="function">loss_fn</span>(y, predictions)
+    
+    <span class="comment"># Compute gradients</span>
+    gradients = tape.<span class="function">gradient</span>(loss, model.trainable_variables)
+    
+    <span class="comment"># Update weights</span>
+    optimizer.<span class="function">apply_gradients</span>(<span class="function">zip</span>(gradients, model.trainable_variables))
+    
+    <span class="keyword">return</span> loss
+
+<span class="comment"># Training loop</span>
+epochs = <span class="number">10</span>
+<span class="keyword">for</span> epoch <span class="keyword">in</span> <span class="function">range</span>(epochs):
+    <span class="keyword">for</span> step, (x_batch, y_batch) <span class="keyword">in</span> <span class="function">enumerate</span>(train_dataset):
+        loss = <span class="function">train_step</span>(x_batch, y_batch)
+        
+        <span class="keyword">if</span> step % <span class="number">100</span> == <span class="number">0</span>:
+            <span class="keyword">print</span>(<span class="string">f"Epoch {epoch+1}, Step {step}, Loss: {loss:.4f}"</span>)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Validation Loop -->
+                <section id="validation">
+                    <h2>Complete Training with Validation</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Metrics</span>
+train_loss = keras.metrics.<span class="function">Mean</span>()
+train_accuracy = keras.metrics.<span class="function">SparseCategoricalAccuracy</span>()
+val_loss = keras.metrics.<span class="function">Mean</span>()
+val_accuracy = keras.metrics.<span class="function">SparseCategoricalAccuracy</span>()
+
+<span class="keyword">for</span> epoch <span class="keyword">in</span> <span class="function">range</span>(epochs):
+    <span class="comment"># Training</span>
+    <span class="keyword">for</span> x_batch, y_batch <span class="keyword">in</span> train_dataset:
+        <span class="keyword">with</span> tf.<span class="function">GradientTape</span>() <span class="keyword">as</span> tape:
+            predictions = <span class="function">model</span>(x_batch, training=<span class="keyword">True</span>)
+            loss = <span class="function">loss_fn</span>(y_batch, predictions)
+        
+        gradients = tape.<span class="function">gradient</span>(loss, model.trainable_variables)
+        optimizer.<span class="function">apply_gradients</span>(<span class="function">zip</span>(gradients, model.trainable_variables))
+        
+        train_loss.<span class="function">update_state</span>(loss)
+        train_accuracy.<span class="function">update_state</span>(y_batch, predictions)
+    
+    <span class="comment"># Validation</span>
+    <span class="keyword">for</span> x_batch, y_batch <span class="keyword">in</span> val_dataset:
+        predictions = <span class="function">model</span>(x_batch, training=<span class="keyword">False</span>)
+        loss = <span class="function">loss_fn</span>(y_batch, predictions)
+        val_loss.<span class="function">update_state</span>(loss)
+        val_accuracy.<span class="function">update_state</span>(y_batch, predictions)
+    
+    <span class="keyword">print</span>(<span class="string">f"Epoch {epoch+1}: "</span>
+          <span class="string">f"Loss: {train_loss.result():.4f}, Acc: {train_accuracy.result():.4f}, "</span>
+          <span class="string">f"Val Loss: {val_loss.result():.4f}, Val Acc: {val_accuracy.result():.4f}"</span>)
+    
+    <span class="comment"># Reset metrics</span>
+    train_loss.<span class="function">reset_states</span>()
+    train_accuracy.<span class="function">reset_states</span>()
+    val_loss.<span class="function">reset_states</span>()
+    val_accuracy.<span class="function">reset_states</span>()</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="tf-keras.html" class="card" style="text-decoration: none;">
+                            <h4>🏗️ Keras API</h4>
+                            <p>Building models.</p>
+                        </a>
+                        <a href="tf-data.html" class="card" style="text-decoration: none;">
+                            <h4>📦 tf.data</h4>
+                            <p>Efficient data pipelines.</p>
+                        </a>
+                        <a href="pytorch-training.html" class="card" style="text-decoration: none;">
+                            <h4>🔥 PyTorch Training</h4>
+                            <p>Compare approaches.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

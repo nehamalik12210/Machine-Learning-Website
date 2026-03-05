@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Master Machine Learning from first principles. Interactive visualizations for Math, ML, Deep Learning, NLP, Computer Vision, and Python programming.">
+    <title>ML Mastery | Learn Machine Learning Visually</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">🧠</div>
+                <span>ML Mastery</span>
+            </a>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#python" class="nav-link">Python</a></li>
+                <li><a href="#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="#deep-learning" class="nav-link">Deep Learning</a></li>
+            </ul>
+
+            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="hero-badge-dot"></span>
+                <span>Interactive Learning Platform</span>
+            </div>
+
+            <h1 class="hero-title">
+                Master <span class="hero-title-gradient">Machine Learning</span><br>
+                From First Principles
+            </h1>
+
+            <p class="hero-description">
+                Dive deep into mathematics, algorithms, and neural networks with beautiful visualizations
+                and hands-on Python examples. Learn the theory and practice that powers modern AI.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#python" class="btn btn-primary">
+                    Start Learning
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </a>
+                <a href="#all-topics" class="btn btn-secondary">
+                    Browse All Topics
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="stats-grid fade-in">
+                <div class="stat-item">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">Major Sections</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Chapters</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">80+</div>
+                    <div class="stat-label">In-Depth Topics</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Code Examples</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- PYTHON SECTION -->
+    <!-- ============================================ -->
+    <section class="section" id="python" style="background: var(--color-bg-secondary);">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">🐍 Python & Libraries</h2>
+                <p class="section-subtitle">
+                    The essential programming tools for implementing and experimenting with ML
+                </p>
+            </div>
+
+            <div class="cards-grid">
+
+                <!-- Python Basics Chapter -->
+                <div class="card fade-in">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);">🐍
+                    </div>
+                    <h3 class="card-title">Python Fundamentals</h3>
+                    <p class="card-description">Variables, data structures, control flow, functions, and OOP.</p>
+                    <div class="topic-tags" style="margin: var(--space-4) 0;">
+                        <a href="pages/python/variables-datatypes.html" class="topic-tag">Variables</a>
+                        <a href="pages/python/lists-tuples-sets.html" class="topic-tag">Lists & Tuples</a>
+                        <a href="pages/python/dictionaries.html" class="topic-tag">Dictionaries</a>
+                        <a href="pages/python/functions.html" class="topic-tag">Functions</a>
+                        <a href="pages/python/classes-oop.html" class="topic-tag">OOP</a>
+                    </div>
+                    <a href="pages/python/python-basics.html" class="card-link">
+                        View Chapter →
+                    </a>
+                </div>
+
+                <!-- NumPy Chapter -->
+                <div class="card fade-in">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);">🔢
+                    </div>
+                    <h3 class="card-title">NumPy</h3>
+                    <p class="card-description">Arrays, broadcasting, linear algebra, and numerical computing.</p>
+                    <div class="topic-tags" style="margin: var(--space-4) 0;">
+                        <a href="pages/python/numpy-arrays.html" class="topic-tag">Arrays</a>
+                        <a href="pages/python/numpy-indexing.html" class="topic-tag">Indexing</a>
+                        <a href="pages/python/numpy-operations.html" class="topic-tag">Operations</a>
+                        <a href="pages/python/numpy-linear-algebra.html" class="topic-tag">Linear Algebra</a>
+                        <a href="pages/python/numpy-broadcasting.html" class="topic-tag">Broadcasting</a>
+                    </div>
+                    <a href="pages/python/numpy.html" class="card-link">
+                        View Chapter →
+                    </a>
+                </div>
+
+                <!-- Pandas Chapter -->
+                <div class="card fade-in">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);">🐼
+                    </div>
+                    <h3 class="card-title">Pandas</h3>
+                    <p class="card-description">DataFrames, data manipulation, grouping, and merging.</p>
+                    <div class="topic-tags" style="margin: var(--space-4) 0;">
+                        <a href="pages/python/dataframes-series.html" class="topic-tag">DataFrames</a>
+                        <a href="pages/python/pandas-selection.html" class="topic-tag">Selection</a>
+                        <a href="pages/python/pandas-groupby.html" class="topic-tag">GroupBy</a>
+                        <a href="pages/python/pandas-merging.html" class="topic-tag">Merging</a>
+                        <a href="pages/python/pandas-missing-data.html" class="topic-tag">Missing Data</a>
+                        <a href="pages/python/pandas-ml.html" class="topic-tag">ML Prep</a>
+                    </div>
+                    <a href="pages/python/pandas.html" class="card-link">
+                        View Chapter →
+                    </a>
+                </div>
+
+                <!-- PyTorch Chapter -->
+                <div class="card fade-in">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #ee4c2c 0%, #ff6f00 100%);">🔥
+                    </div>
+                    <h3 class="card-title">PyTorch</h3>
+                    <p class="card-description">Dynamic computation graphs, autograd, and flexible model building.</p>
+                    <div class="topic-tags" style="margin: var(--space-4) 0;">
+                        <a href="pages/python/pytorch-tensors.html" class="topic-tag">Tensors</a>
+                        <a href="pages/python/pytorch-autograd.html" class="topic-tag">Autograd</a>
+                        <a href="pages/python/pytorch-models.html" class="topic-tag">Models</a>
+                        <a href="pages/python/pytorch-training.html" class="topic-tag">Training</a>
+                        <a href="pages/python/pytorch-data.html" class="topic-tag">DataLoader</a>
+                        <a href="pages/python/pytorch-gpu.html" class="topic-tag">GPU</a>
+                    </div>
+                    <a href="pages/python/pytorch.html" class="card-link">
+                        View Chapter →
+                    </a>
+                </div>
+
+                <!-- TensorFlow Chapter -->
+                <div class="card fade-in">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #ff6f00 0%, #ff8f00 100%);">🧠
+                    </div>
+                    <h3 class="card-title">TensorFlow</h3>
+                    <p class="card-description">Production-ready ML with Keras, tf.data, and TF Serving.</p>
+                    <div class="topic-tags" style="margin: var(--space-4) 0;">
+                        <a href="pages/python/tf-tensors.html" class="topic-tag">Tensors</a>
+                        <a href="pages/python/tf-keras.html" class="topic-tag">Keras</a>
+                        <a href="pages/python/tf-training.html" class="topic-tag">Training</a>
+                        <a href="pages/python/tf-data.html" class="topic-tag">tf.data</a>
+                        <a href="pages/python/tf-serving.html" class="topic-tag">Serving</a>
+                    </div>
+                    <a href="pages/python/tensorflow.html" class="card-link">
+                        View Chapter →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- MATHEMATICS SECTION -->
+    <!-- ============================================ -->
+    <section class="section" id="mathematics">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">📐 Mathematics Foundation</h2>
+                <p class="section-subtitle">
+                    The mathematical building blocks that underpin every machine learning algorithm
+                </p>
+            </div>
+
+            <!-- Chapter Cards -->
+            <div class="cards-grid">
+
+                <!-- Linear Algebra Chapter -->
+                <div class="card fade-in">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);">📐
+                    </div>
+                    <h3 class="card-title">Linear Algebra</h3>
+                    <p class="card-description">Vectors, matrices, transformations - the language of data and neural
+                        networks.</p>
+                    <div class="topic-tags" style="margin: var(--space-4) 0;">
+                        <a href="pages/mathematics/vectors.html" class="topic-tag">Vectors</a>
+                        <a href="pages/mathematics/matrices.html" class="topic-tag">Matrices</a>
+                        <a href="pages/mathematics/linear-transformations.html" class="topic-tag">Transformations</a>
+                        <a href="pages/mathematics/eigenvalues.html" class="topic-tag">Eigenvalues</a>
+                        <a href="pages/mathematics/svd.html" class="topic-tag">SVD</a>
+                    </div>
+                    <a href="pages/mathematics/linear-algebra.html" class="card-link">
+                        View Chapter →
+                    </a>
+                </div>
+
+                <!-- Calculus Chapter -->
+                <div class="card fade-in">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);">∫
+                    </div>
+                    <h3 class="card-title">Calculus</h3>
+                    <p class="card-description">Derivatives, gradients, and chain rule - the engine behind optimization.
+                    </p>
+                    <div class="topic-tags" style="margin: var(--space-4) 0;">
+                        <a href="pages/mathematics/derivatives.html" class="topic-tag">Derivatives</a>
+                        <a href="pages/mathematics/partial-derivatives.html" class="topic-tag">Partial Derivatives</a>
+                        <a href="pages/mathematics/gradients.html" class="topic-tag">Gradients</a>
+                        <a href="pages/mathematics/chain-rule.html" class="topic-tag">Chain Rule</a>
+                    </div>
+                    <a href="pages/mathematics/calculus.html" class="card-link">
+                        View Chapter →
+                    </a>
+                </div>
+
+                <!-- Probability Chapter -->
+                <div class="card fade-in">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);">🎲
+                    </div>
+                    <h3 class="card-title">Probability</h3>
+                    <p class="card-description">Probability theory, distributions, and Bayes' theorem for ML reasoning.
+                    </p>
+                    <div class="topic-tags" style="margin: var(--space-4) 0;">
+                        <a href="pages/mathematics/probability-basics.html" class="topic-tag">Basics</a>
+                        <a href="pages/mathematics/conditional-probability.html" class="topic-tag">Conditional</a>
+                        <a href="pages/mathematics/bayes-theorem.html" class="topic-tag">Bayes' Theorem</a>
+                        <a href="pages/mathematics/distributions.html" class="topic-tag">Distributions</a>
+                    </div>
+                    <a href="pages/mathematics/probability.html" class="card-link">
+                        View Chapter →
+                    </a>
+                </div>
+
+                <!-- Statistics Chapter -->
+                <div class="card fade-in">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);">📊
+                    </div>
+                    <h3 class="card-title">Statistics</h3>
+                    <p class="card-description">Descriptive stats, hypothesis testing, and the bias-variance tradeoff.
+                    </p>
+                    <div class="topic-tags" style="margin: var(--space-4) 0;">
+                        <a href="pages/mathematics/mean-median-mode.html" class="topic-tag">Mean/Median/Mode</a>
+                        <a href="pages/mathematics/variance-std.html" class="topic-tag">Variance</a>
+                        <a href="pages/mathematics/hypothesis-testing.html" class="topic-tag">Hypothesis Testing</a>
+                        <a href="pages/mathematics/confidence-intervals.html" class="topic-tag">Confidence</a>
+                        <a href="pages/mathematics/bias-variance.html" class="topic-tag">Bias-Variance</a>
+                    </div>
+                    <a href="pages/mathematics/statistics.html" class="card-link">
+                        View Chapter →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- MACHINE LEARNING SECTION -->
+    <!-- ============================================ -->
+    <section class="section" id="machine-learning" style="background: var(--color-bg-secondary);">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">🤖 Machine Learning</h2>
+                <p class="section-subtitle">
+                    Classic algorithms with visualizations that show exactly how they learn
+                </p>
+            </div>
+
+            <div class="cards-grid">
+
+                <!-- Optimization Chapter -->
+                <div class="card fade-in">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);">⚡
+                    </div>
+                    <h3 class="card-title">Optimization</h3>
+                    <p class="card-description">Gradient descent, learning rates, and advanced optimizers like Adam.</p>
+                    <div class="topic-tags" style="margin: var(--space-4) 0;">
+                        <a href="pages/machine-learning/gradient-descent.html" class="topic-tag">Gradient Descent</a>
+                        <a href="pages/machine-learning/cost-function.html" class="topic-tag">Cost Function</a>
+                        <a href="pages/machine-learning/sgd.html" class="topic-tag">SGD</a>
+                        <a href="pages/machine-learning/learning-rate.html" class="topic-tag">Learning Rate</a>
+                        <a href="pages/machine-learning/adam-optimizer.html" class="topic-tag">Adam</a>
+                    </div>
+                    <a href="pages/machine-learning/optimization.html" class="card-link">
+                        View Chapter →
+                    </a>
+                </div>
+
+                <!-- Regression Chapter -->
+                <div class="card fade-in">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);">📈
+                    </div>
+                    <h3 class="card-title">Regression</h3>
+                    <p class="card-description">Linear regression, polynomial features, and regularization techniques.
+                    </p>
+                    <div class="topic-tags" style="margin: var(--space-4) 0;">
+                        <a href="pages/machine-learning/linear-regression.html" class="topic-tag">Linear Regression</a>
+                        <a href="pages/machine-learning/polynomial-regression.html" class="topic-tag">Polynomial</a>
+                        <a href="pages/machine-learning/regularization.html" class="topic-tag">Ridge & Lasso</a>
+                        <a href="pages/machine-learning/feature-scaling.html" class="topic-tag">Scaling</a>
+                        <a href="pages/machine-learning/regression-metrics.html" class="topic-tag">Metrics</a>
+                    </div>
+                    <a href="pages/machine-learning/regression.html" class="card-link">
+                        View Chapter →
+                    </a>
+                </div>
+
+                <!-- Classification Chapter -->
+                <div class="card fade-in">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);">🎯
+                    </div>
+                    <h3 class="card-title">Classification</h3>
+                    <p class="card-description">Logistic regression, decision trees, SVM, and ensemble methods.</p>
+                    <div class="topic-tags" style="margin: var(--space-4) 0;">
+                        <a href="pages/machine-learning/logistic-regression.html" class="topic-tag">Logistic
+                            Regression</a>
+                        <a href="pages/machine-learning/decision-trees.html" class="topic-tag">Decision Trees</a>
+                        <a href="pages/machine-learning/gini-impurity.html" class="topic-tag">Gini Impurity</a>
+                        <a href="pages/machine-learning/information-gain.html" class="topic-tag">Info Gain</a>
+                        <a href="pages/machine-learning/svm.html" class="topic-tag">SVM</a>
+                        <a href="pages/machine-learning/classification-metrics.html" class="topic-tag">Metrics</a>
+                    </div>
+                    <a href="pages/machine-learning/classification.html" class="card-link">
+                        View Chapter →
+                    </a>
+                </div>
+
+                <!-- Clustering Chapter -->
+                <div class="card fade-in">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);">🔮
+                    </div>
+                    <h3 class="card-title">Clustering & Dimensionality</h3>
+                    <p class="card-description">K-Means, DBSCAN, PCA, and t-SNE for unsupervised learning.</p>
+                    <div class="topic-tags" style="margin: var(--space-4) 0;">
+                        <a href="pages/machine-learning/kmeans.html" class="topic-tag">K-Means</a>
+                        <a href="pages/machine-learning/kmeans-plus-plus.html" class="topic-tag">K-Means++</a>
+                        <a href="pages/machine-learning/dbscan.html" class="topic-tag">DBSCAN</a>
+                        <a href="pages/machine-learning/pca.html" class="topic-tag">PCA</a>
+                        <a href="pages/machine-learning/silhouette-score.html" class="topic-tag">Silhouette</a>
+                        <a href="pages/machine-learning/elbow-method.html" class="topic-tag">Elbow</a>
+                        <a href="pages/machine-learning/tsne.html" class="topic-tag">t-SNE</a>
+                    </div>
+                    <a href="pages/machine-learning/clustering.html" class="card-link">
+                        View Chapter →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- DEEP LEARNING SECTION -->
+    <!-- ============================================ -->
+    <section class="section" id="deep-learning">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">🧬 Deep Learning</h2>
+                <p class="section-subtitle">
+                    Neural networks, vision, and language models that power modern AI
+                </p>
+            </div>
+
+            <div class="cards-grid">
+
+                <!-- Neural Networks Chapter -->
+                <div class="card fade-in">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);">🧠
+                    </div>
+                    <h3 class="card-title">Neural Networks</h3>
+                    <p class="card-description">Perceptrons, activation functions, backpropagation, and MLPs.</p>
+                    <div class="topic-tags" style="margin: var(--space-4) 0;">
+                        <a href="pages/deep-learning/perceptron.html" class="topic-tag">Perceptron</a>
+                        <a href="pages/deep-learning/activation-functions.html" class="topic-tag">Activations</a>
+                        <a href="pages/deep-learning/backpropagation.html" class="topic-tag">Backprop</a>
+                        <a href="pages/deep-learning/mlp.html" class="topic-tag">MLP</a>
+                        <a href="pages/deep-learning/forward-propagation.html" class="topic-tag">Forward Pass</a>
+                        <a href="pages/deep-learning/weight-initialization.html" class="topic-tag">Initialization</a>
+                        <a href="pages/deep-learning/batch-normalization.html" class="topic-tag">BatchNorm</a>
+                        <a href="pages/deep-learning/dropout.html" class="topic-tag">Dropout</a>
+                    </div>
+                    <a href="pages/deep-learning/neural-networks.html" class="card-link">
+                        View Chapter →
+                    </a>
+                </div>
+
+                <!-- NLP Chapter -->
+                <div class="card fade-in">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);">💬
+                    </div>
+                    <h3 class="card-title">Natural Language Processing</h3>
+                    <p class="card-description">RNNs, LSTMs, attention, transformers, and modern LLMs.</p>
+                    <div class="topic-tags" style="margin: var(--space-4) 0;">
+                        <a href="pages/deep-learning/word-embeddings.html" class="topic-tag">Embeddings</a>
+                        <a href="pages/deep-learning/rnn-lstm.html" class="topic-tag">RNN</a>
+                        <a href="pages/deep-learning/rnn-lstm.html" class="topic-tag">LSTM</a>
+                        <a href="pages/deep-learning/attention-mechanism.html" class="topic-tag">Attention</a>
+                        <a href="pages/deep-learning/transformers.html" class="topic-tag">Transformers</a>
+                        <a href="pages/deep-learning/cross-entropy.html" class="topic-tag">Cross-Entropy</a>
+                    </div>
+                    <a href="pages/deep-learning/nlp.html" class="card-link">
+                        View Chapter →
+                    </a>
+                </div>
+
+                <!-- Computer Vision Chapter -->
+                <div class="card fade-in">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);">👁️
+                    </div>
+                    <h3 class="card-title">Computer Vision</h3>
+                    <p class="card-description">CNNs, pooling, famous architectures, and transfer learning.</p>
+                    <div class="topic-tags" style="margin: var(--space-4) 0;">
+                        <a href="pages/deep-learning/convolution.html" class="topic-tag">Convolution</a>
+                        <a href="pages/deep-learning/cnn-layers.html" class="topic-tag">CNN Layers</a>
+                        <a href="pages/deep-learning/cnn-architectures.html" class="topic-tag">Architectures</a>
+                        <a href="pages/deep-learning/transfer-learning.html" class="topic-tag">Transfer Learning</a>
+                        <a href="pages/deep-learning/object-detection.html" class="topic-tag">Detection</a>
+                    </div>
+                    <a href="pages/deep-learning/computer-vision.html" class="card-link">
+                        View Chapter →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- ALL TOPICS SECTION -->
+    <!-- ============================================ -->
+    <section class="section" id="all-topics" style="background: var(--color-bg-secondary);">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">📚 Browse All Topics</h2>
+                <p class="section-subtitle">
+                    Quick access to all detailed tutorials and sub-chapters
+                </p>
+            </div>
+
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-8);">
+
+                <!-- Mathematics Topics -->
+                <div class="card" style="padding: var(--space-6);">
+                    <h3 style="color: #f59e0b; margin-bottom: var(--space-4);">📐 Mathematics</h3>
+                    <h4
+                        style="font-size: var(--text-sm); color: var(--color-text-secondary); margin-bottom: var(--space-2);">
+                        Statistics</h4>
+                    <ul style="list-style: none; padding: 0; margin-bottom: var(--space-4);">
+                        <li><a href="pages/mathematics/mean-median-mode.html" class="topic-link"
+                                style="text-decoration: none;">→ Mean, Median,
+                                Mode</a></li>
+                        <li><a href="pages/mathematics/variance-std.html" class="topic-link"
+                                style="text-decoration: none;">→ Variance & Std
+                                Dev</a></li>
+                        <li><a href="pages/mathematics/hypothesis-testing.html" class="topic-link"
+                                style="text-decoration: none;">→ Hypothesis
+                                Testing</a></li>
+                    </ul>
+                    <h4
+                        style="font-size: var(--text-sm); color: var(--color-text-secondary); margin-bottom: var(--space-2);">
+                        More Chapters</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li><a href="pages/mathematics/linear-algebra.html" class="topic-link"
+                                style="text-decoration: none;">→ Linear Algebra</a>
+                        </li>
+                        <li><a href="pages/mathematics/calculus.html" class="topic-link"
+                                style="text-decoration: none;">→ Calculus</a></li>
+                        <li><a href="pages/mathematics/probability.html" class="topic-link"
+                                style="text-decoration: none;">→ Probability</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- ML Topics -->
+                <div class="card" style="padding: var(--space-6);">
+                    <h3 style="color: #10b981; margin-bottom: var(--space-4);">🤖 Machine Learning</h3>
+                    <h4
+                        style="font-size: var(--text-sm); color: var(--color-text-secondary); margin-bottom: var(--space-2);">
+                        Optimization</h4>
+                    <ul style="list-style: none; padding: 0; margin-bottom: var(--space-4);">
+                        <li><a href="pages/machine-learning/gradient-descent.html" class="topic-link"
+                                style="text-decoration: none;">→ Gradient
+                                Descent</a>
+                        </li>
+                        <li><a href="pages/machine-learning/cost-function.html" class="topic-link"
+                                style="text-decoration: none;">→ Cost Function
+                                (MSE)</a></li>
+                    </ul>
+                    <h4
+                        style="font-size: var(--text-sm); color: var(--color-text-secondary); margin-bottom: var(--space-2);">
+                        Classification</h4>
+                    <ul style="list-style: none; padding: 0; margin-bottom: var(--space-4);">
+                        <li><a href="pages/machine-learning/gini-impurity.html" class="topic-link"
+                                style="text-decoration: none;">→ Gini Impurity</a>
+                        </li>
+                        <li><a href="pages/machine-learning/decision-trees.html" class="topic-link"
+                                style="text-decoration: none;">→ Decision Trees</a>
+                        </li>
+                    </ul>
+                    <h4
+                        style="font-size: var(--text-sm); color: var(--color-text-secondary); margin-bottom: var(--space-2);">
+                        Clustering</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li><a href="pages/machine-learning/kmeans.html" class="topic-link"
+                                style="text-decoration: none;">→ K-Means</a></li>
+                        <li><a href="pages/machine-learning/kmeans-plus-plus.html" class="topic-link"
+                                style="text-decoration: none;">→ K-Means++ Init</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Deep Learning Topics -->
+                <div class="card" style="padding: var(--space-6);">
+                    <h3 style="color: #8b5cf6; margin-bottom: var(--space-4);">🧬 Deep Learning</h3>
+                    <h4
+                        style="font-size: var(--text-sm); color: var(--color-text-secondary); margin-bottom: var(--space-2);">
+                        Neural Networks</h4>
+                    <ul style="list-style: none; padding: 0; margin-bottom: var(--space-4);">
+                        <li><a href="pages/deep-learning/neural-networks.html" class="topic-link"
+                                style="text-decoration: none;">→ Neural Networks</a>
+                        </li>
+                        <li><a href="pages/deep-learning/backpropagation.html" class="topic-link"
+                                style="text-decoration: none;">→ Backpropagation</a>
+                        </li>
+                    </ul>
+                    <h4
+                        style="font-size: var(--text-sm); color: var(--color-text-secondary); margin-bottom: var(--space-2);">
+                        NLP & Vision</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li><a href="pages/deep-learning/nlp.html" class="topic-link" style="text-decoration: none;">→
+                                NLP Overview</a>
+                        </li>
+                        <li><a href="pages/deep-learning/computer-vision.html" class="topic-link"
+                                style="text-decoration: none;">→ Computer Vision</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Python Topics -->
+                <div class="card" style="padding: var(--space-6);">
+                    <h3 style="color: #3b82f6; margin-bottom: var(--space-4);">🐍 Python</h3>
+                    <h4
+                        style="font-size: var(--text-sm); color: var(--color-text-secondary); margin-bottom: var(--space-2);">
+                        Libraries</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li><a href="pages/python/python-basics.html" class="topic-link"
+                                style="text-decoration: none;">→ Python Basics</a>
+                        </li>
+                        <li><a href="pages/python/numpy.html" class="topic-link" style="text-decoration: none;">→
+                                NumPy</a></li>
+                        <li><a href="pages/python/pandas.html" class="topic-link" style="text-decoration: none;">→
+                                Pandas</a></li>
+                        <li><a href="pages/python/pytorch.html" class="topic-link" style="text-decoration: none;">→
+                                PyTorch</a></li>
+                        <li><a href="pages/python/tensorflow.html" class="topic-link" style="text-decoration: none;">→
+                                TensorFlow</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section">
+        <div class="container">
+            <div class="card" style="text-align: center; max-width: 800px; margin: 0 auto; padding: var(--space-12);">
+                <h2 style="font-size: var(--text-3xl); margin-bottom: var(--space-4);">Ready to Begin Your Journey?</h2>
+                <p
+                    style="font-size: var(--text-lg); margin-bottom: var(--space-8); max-width: 600px; margin-left: auto; margin-right: auto;">
+                    Start with Python fundamentals and work your way up to building neural networks from scratch.
+                </p>
+                <div class="hero-buttons" style="animation: none;">
+                    <a href="pages/python/python-basics.html" class="btn btn-primary">
+                        Start with Python
+                    </a>
+                    <a href="pages/machine-learning/optimization.html" class="btn btn-secondary">
+                        Or Jump to ML
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <div class="logo-icon">🧠</div>
+                        <span>ML Mastery</span>
+                    </div>
+                    <p>A comprehensive learning platform for machine learning, from mathematical foundations to
+                        cutting-edge deep learning.</p>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Mathematics</h4>
+                    <ul class="footer-links">
+                        <li><a href="pages/mathematics/linear-algebra.html">Linear Algebra</a></li>
+                        <li><a href="pages/mathematics/calculus.html">Calculus</a></li>
+                        <li><a href="pages/mathematics/probability.html">Probability</a></li>
+                        <li><a href="pages/mathematics/statistics.html">Statistics</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Machine Learning</h4>
+                    <ul class="footer-links">
+                        <li><a href="pages/machine-learning/gradient-descent.html">Gradient Descent</a></li>
+                        <li><a href="pages/machine-learning/linear-regression.html">Linear Regression</a></li>
+                        <li><a href="pages/machine-learning/decision-trees.html">Decision Trees</a></li>
+                        <li><a href="pages/machine-learning/kmeans.html">K-Means</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Deep Learning</h4>
+                    <ul class="footer-links">
+                        <li><a href="pages/deep-learning/neural-networks.html">Neural Networks</a></li>
+                        <li><a href="pages/deep-learning/nlp.html">NLP</a></li>
+                        <li><a href="pages/deep-learning/computer-vision.html">Computer Vision</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery. Built with ❤️ for learners everywhere.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

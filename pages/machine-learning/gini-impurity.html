@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gini Impurity | ML Mastery</title>
+    <meta name="description"
+        content="Master Gini impurity: formula, decision tree splits, comparison with entropy, and Python implementation.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#machine-learning">Machine Learning</a><span>/</span>
+                <a href="decision-trees.html">Decision Trees</a><span>/</span>
+                <span>Gini Impurity</span>
+            </div>
+            <h1 class="page-title">🎲 Gini Impurity</h1>
+            <p class="page-subtitle">Measuring class mixture in decision tree nodes</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <div class="info-box note">
+                    <div class="info-box-title">💡 Why Gini Impurity Matters</div>
+                    <p>Decision trees split data to separate classes. But how do we know if a split is good? Gini
+                        impurity measures how "mixed" a node is. Lower Gini = purer node = better split. It's the
+                        default criterion in scikit-learn's DecisionTreeClassifier and drives how Random Forests make
+                        decisions.</p>
+                </div>
+
+                <!-- Section 1: Intuitive Understanding -->
+                <section id="intuition">
+                    <h2>Intuitive Understanding</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">The Marble Bag Analogy</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Imagine picking marbles from a bag:</span>
+
+<span class="keyword">Bag A: All red marbles</span>
+    Pick one: always red
+    Pick another: still red
+    They match! Low impurity.
+    Gini = 0 (pure)
+
+<span class="keyword">Bag B: Half red, half blue</span>
+    Pick one: could be either
+    Pick another: 50% chance of mismatch
+    High impurity!
+    Gini = 0.5 (maximum for 2 classes)
+
+<span class="keyword">Bag C: 90% red, 10% blue</span>
+    Most picks are red
+    Occasional mismatch
+    Gini = 0.18 (low-ish)
+
+<span class="function">Gini measures:</span>
+    Probability that two randomly picked items are DIFFERENT classes
+    
+    Pure = 0 (no chance of mismatch)
+    Maximally mixed = 0.5 (binary) or 1 - 1/K (K classes)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2: Mathematical Formula -->
+                <section id="formula">
+                    <h2>Mathematical Formula</h2>
+
+                    <div class="formula">
+                        <div class="formula-name">Gini Impurity</div>
+                        Gini(S) = 1 - Σᵢ pᵢ²
+                        <br><br>
+                        pᵢ = proportion of class i in the set S
+                        <br>Sum is over all classes
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Understanding the Formula</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Alternative interpretation:</span>
+    Σ pᵢ² = probability two random picks are SAME class
+    1 - Σ pᵢ² = probability two random picks are DIFFERENT classes
+
+<span class="keyword">For binary classification:</span>
+    Gini = 1 - p² - (1-p)²
+         = 1 - p² - 1 + 2p - p²
+         = 2p(1-p)
+    
+    Maximum at p = 0.5: Gini = 0.5
+    Minimum at p = 0 or p = 1: Gini = 0
+
+<span class="function">For K classes (equal distribution):</span>
+    Each pᵢ = 1/K
+    Gini = 1 - K × (1/K)² = 1 - 1/K
+    
+    2 classes: max Gini = 0.5
+    3 classes: max Gini = 0.667
+    10 classes: max Gini = 0.9
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 3: Worked Examples -->
+                <section id="examples">
+                    <h2>Step-by-Step Examples</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Example Calculations</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Example 1: Pure node</span>
+    10 samples: all class A
+    p_A = 10/10 = 1.0
+    p_B = 0/10 = 0.0
+    
+    Gini = 1 - (1.0² + 0.0²) = 1 - 1 = <span class="keyword">0.0</span> ✓ Pure!
+
+<span class="function">Example 2: Maximum impurity (binary)</span>
+    10 samples: 5 class A, 5 class B
+    p_A = 5/10 = 0.5
+    p_B = 5/10 = 0.5
+    
+    Gini = 1 - (0.5² + 0.5²) = 1 - 0.5 = <span class="keyword">0.5</span> ✗ Most mixed!
+
+<span class="function">Example 3: Imbalanced</span>
+    10 samples: 8 class A, 2 class B
+    p_A = 8/10 = 0.8
+    p_B = 2/10 = 0.2
+    
+    Gini = 1 - (0.8² + 0.2²) = 1 - (0.64 + 0.04) = <span class="keyword">0.32</span>
+
+<span class="function">Example 4: Three classes</span>
+    12 samples: 6 class A, 4 class B, 2 class C
+    p_A = 6/12 = 0.5
+    p_B = 4/12 = 0.333
+    p_C = 2/12 = 0.167
+    
+    Gini = 1 - (0.5² + 0.333² + 0.167²)
+         = 1 - (0.25 + 0.111 + 0.028)
+         = 1 - 0.389 = <span class="keyword">0.611</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 4: Using Gini for Splits -->
+                <section id="splits">
+                    <h2>Using Gini for Tree Splits</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Weighted Gini for Splits</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">To evaluate a split:</span>
+    Calculate weighted average Gini of child nodes
+
+    Gini_split = (n_left/n_total) × Gini_left + (n_right/n_total) × Gini_right
+
+<span class="keyword">Example: Splitting 10 samples</span>
+    Parent: 6 class A, 4 class B  (Gini = 0.48)
+    
+    Split option 1:
+        Left: 5A, 1B (n=6)  → Gini = 1 - (0.833² + 0.167²) = 0.278
+        Right: 1A, 3B (n=4) → Gini = 1 - (0.25² + 0.75²) = 0.375
+        Weighted: (6/10)×0.278 + (4/10)×0.375 = <span class="keyword">0.317</span>
+    
+    Split option 2:
+        Left: 6A, 0B (n=6)  → Gini = 0.0 (pure!)
+        Right: 0A, 4B (n=4) → Gini = 0.0 (pure!)
+        Weighted: (6/10)×0 + (4/10)×0 = <span class="keyword">0.0</span> 🎉 Perfect split!
+
+<span class="function">Choose the split with LOWEST weighted Gini</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 5: Python Implementation -->
+                <section id="python">
+                    <h2>Python Implementation</h2>
+
+                    <h3>Basic Gini Calculation</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="keyword">def</span> <span class="function">gini_impurity</span>(y):
+    <span class="string">"""Calculate Gini impurity for a set of labels"""</span>
+    <span class="keyword">if</span> <span class="function">len</span>(y) == <span class="number">0</span>:
+        <span class="keyword">return</span> <span class="number">0</span>
+    
+    <span class="comment"># Count each class</span>
+    _, counts = np.<span class="function">unique</span>(y, return_counts=<span class="keyword">True</span>)
+    probabilities = counts / <span class="function">len</span>(y)
+    
+    <span class="comment"># Gini = 1 - sum(p_i^2)</span>
+    <span class="keyword">return</span> <span class="number">1</span> - np.<span class="function">sum</span>(probabilities ** <span class="number">2</span>)
+
+<span class="comment"># Examples</span>
+<span class="keyword">print</span>(<span class="string">"Pure node:"</span>, <span class="function">gini_impurity</span>([<span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>]))       <span class="comment"># 0.0</span>
+<span class="keyword">print</span>(<span class="string">"50-50 split:"</span>, <span class="function">gini_impurity</span>([<span class="number">0</span>, <span class="number">0</span>, <span class="number">1</span>, <span class="number">1</span>]))    <span class="comment"># 0.5</span>
+<span class="keyword">print</span>(<span class="string">"80-20 split:"</span>, <span class="function">gini_impurity</span>([<span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">1</span>])) <span class="comment"># 0.32</span></pre>
+                        </div>
+                    </div>
+
+                    <h3>Finding Best Split</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="keyword">def</span> <span class="function">weighted_gini</span>(y_left, y_right):
+    <span class="string">"""Calculate weighted Gini impurity after a split"""</span>
+    n_left, n_right = <span class="function">len</span>(y_left), <span class="function">len</span>(y_right)
+    n_total = n_left + n_right
+    
+    <span class="keyword">if</span> n_total == <span class="number">0</span>:
+        <span class="keyword">return</span> <span class="number">0</span>
+    
+    gini_left = <span class="function">gini_impurity</span>(y_left)
+    gini_right = <span class="function">gini_impurity</span>(y_right)
+    
+    <span class="keyword">return</span> (n_left/n_total) * gini_left + (n_right/n_total) * gini_right
+
+<span class="keyword">def</span> <span class="function">find_best_split</span>(X, y, feature_idx):
+    <span class="string">"""Find best split threshold for a feature"""</span>
+    best_gini = <span class="function">float</span>(<span class="string">'inf'</span>)
+    best_threshold = <span class="keyword">None</span>
+    
+    <span class="comment"># Try all unique values as thresholds</span>
+    thresholds = np.<span class="function">unique</span>(X[:, feature_idx])
+    
+    <span class="keyword">for</span> threshold <span class="keyword">in</span> thresholds:
+        <span class="comment"># Split data</span>
+        left_mask = X[:, feature_idx] <= threshold
+        y_left = y[left_mask]
+        y_right = y[~left_mask]
+        
+        <span class="comment"># Calculate weighted Gini</span>
+        gini = <span class="function">weighted_gini</span>(y_left, y_right)
+        
+        <span class="keyword">if</span> gini < best_gini:
+            best_gini = gini
+            best_threshold = threshold
+    
+    <span class="keyword">return</span> best_threshold, best_gini
+
+<span class="comment"># Example</span>
+X = np.<span class="function">array</span>([[<span class="number">1</span>], [<span class="number">2</span>], [<span class="number">3</span>], [<span class="number">4</span>], [<span class="number">5</span>], [<span class="number">6</span>], [<span class="number">7</span>], [<span class="number">8</span>]])
+y = np.<span class="function">array</span>([<span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">1</span>, <span class="number">1</span>, <span class="number">1</span>, <span class="number">1</span>])
+
+threshold, gini = <span class="function">find_best_split</span>(X, y, <span class="number">0</span>)
+<span class="keyword">print</span>(<span class="string">f"Best threshold: {threshold}, Gini: {gini:.4f}"</span>)  <span class="comment"># 4, 0.0</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 6: Gini vs Entropy -->
+                <section id="vs-entropy">
+                    <h2>Gini vs Entropy</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Comparison</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Gini Impurity:</span>
+    Formula: 1 - Σ pᵢ²
+    Range: [0, 1 - 1/K]
+    Pros: Fast (no logarithm), default in sklearn
+    Cons: Slightly less sensitive to class distribution
+
+<span class="function">Entropy (Information Gain):</span>
+    Formula: -Σ pᵢ log₂(pᵢ)
+    Range: [0, log₂(K)]
+    Pros: Information-theoretic foundation
+    Cons: Slower (logarithm), undefined for p=0
+
+<span class="keyword">In practice:</span>
+    - Both give very similar results
+    - Gini is marginally faster
+    - Use criterion='gini' (default) or criterion='entropy'
+
+<span class="function">When they differ:</span>
+    Entropy penalizes impure nodes slightly more
+    Gini tends to create larger partitions
+    Difference is usually negligible
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">🎯 Pro Tip</div>
+                        <p>Don't spend time choosing between Gini and Entropy. Focus on more impactful
+                            hyperparameters: max_depth, min_samples_split, and max_features.</p>
+                    </div>
+                </section>
+
+                <!-- Section 7: Common Pitfalls -->
+                <section id="pitfalls">
+                    <h2>Common Pitfalls</h2>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Watch Out For</div>
+                        <ul>
+                            <li><strong>Confusing Gini index with Gini coefficient:</strong> Different concepts! Gini
+                                coefficient is for inequality</li>
+                            <li><strong>Expecting Gini = 0 always good:</strong> Could be overfitting if tree is too
+                                deep</li>
+                            <li><strong>Forgetting weighted average:</strong> Split quality uses weighted Gini, not
+                                just child Gini</li>
+                            <li><strong>Multi-class max:</strong> Max Gini isn't 0.5 for more than 2 classes</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="information-gain.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); font-size: 1.5rem;">
+                                📊</div>
+                            <h4>Information Gain</h4>
+                            <p>Entropy-based alternative for splitting.</p>
+                        </a>
+                        <a href="decision-trees.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); font-size: 1.5rem;">
+                                🌳</div>
+                            <h4>Decision Trees</h4>
+                            <p>Full decision tree algorithm.</p>
+                        </a>
+                        <a href="random-forest.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); font-size: 1.5rem;">
+                                🌲</div>
+                            <h4>Random Forest</h4>
+                            <p>Ensemble of decision trees using Gini.</p>
+                        </a>
+                        <a href="../mathematics/probability-basics.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); font-size: 1.5rem;">
+                                🎲</div>
+                            <h4>Probability Basics</h4>
+                            <p>Probability concepts behind Gini.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

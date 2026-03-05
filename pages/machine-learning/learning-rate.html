@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Rate | ML Mastery</title>
+    <meta name="description"
+        content="Master learning rate: choosing values, scheduling strategies, warmup, and debugging divergence.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#machine-learning">Machine Learning</a><span>/</span>
+                <a href="optimization.html">Optimization</a><span>/</span>
+                <span>Learning Rate</span>
+            </div>
+            <h1 class="page-title">📈 Learning Rate</h1>
+            <p class="page-subtitle">The most important hyperparameter in deep learning</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <div class="info-box note">
+                    <div class="info-box-title">💡 Why Learning Rate is Critical</div>
+                    <p>The learning rate controls how much we update weights in each step. Too high → divergence,
+                        training explodes. Too low → slow training, stuck in poor minima. Getting it right often
+                        matters more than model architecture. It's the first thing to tune.</p>
+                </div>
+
+                <!-- Section 1: Intuitive Understanding -->
+                <section id="intuition">
+                    <h2>Intuitive Understanding</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">The Hill Descent Analogy</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Imagine you're blindfolded on a hill, trying to find the lowest point:</span>
+
+    Learning Rate = size of each step you take
+
+<span class="keyword">Too Large (α = 0.1):</span>
+    You take huge leaps
+    Overshoot the valley
+    Bounce around chaotically
+    Never find the bottom (divergence!)
+
+<span class="keyword">Too Small (α = 0.0001):</span>
+    Tiny baby steps
+    Takes forever to get anywhere
+    Might stop in a small dip (local minimum)
+    Training is painfully slow
+
+<span class="keyword">Just Right (α = 0.001):</span>
+    Steady, reasonable steps
+    Make progress without overshooting
+    Eventually find a good valley (minimum)
+
+<span class="function">The Update Rule:</span>
+    θ_new = θ_old - α × gradient
+    
+    gradient = direction to go
+    α = how far to go in that direction
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2: Mathematical Foundation -->
+                <section id="math">
+                    <h2>Mathematical Foundation</h2>
+
+                    <div class="formula">
+                        <div class="formula-name">Gradient Descent Update</div>
+                        θ<sub>t+1</sub> = θ<sub>t</sub> - α ∇L(θ<sub>t</sub>)
+                        <br><br>
+                        α = learning rate (step size)
+                        <br>∇L = gradient of loss with respect to parameters
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Effect of Learning Rate</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Consider loss surface L(θ) = θ²</span>
+    Gradient: ∇L = 2θ
+    
+<span class="keyword">At θ = 2, with different learning rates:</span>
+
+    α = 0.1:  θ_new = 2 - 0.1 × 4 = 1.6   ✓ Moving toward 0
+    α = 0.5:  θ_new = 2 - 0.5 × 4 = 0     ✓ Perfect!
+    α = 0.6:  θ_new = 2 - 0.6 × 4 = -0.4  ~ Overshot, but ok
+    α = 1.0:  θ_new = 2 - 1.0 × 4 = -2    ✗ Same distance, opposite side!
+    α = 1.5:  θ_new = 2 - 1.5 × 4 = -4    ✗ DIVERGING!
+
+<span class="function">Stability condition (for convex quadratic):</span>
+    α < 2/L  where L = Lipschitz constant of gradient
+    
+    In practice: if loss increases or oscillates, reduce α
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 3: Choosing Learning Rate -->
+                <section id="choosing">
+                    <h2>How to Choose Learning Rate</h2>
+
+                    <h3>Common Starting Points</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Rules of Thumb</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">By Optimizer:</span>
+    SGD:     0.1  - 0.01
+    SGD+Momentum: 0.01 - 0.001
+    Adam:    0.001 - 0.0001  (often 0.001 or 3e-4)
+    AdamW:   0.001 - 0.0001
+
+<span class="function">By Task:</span>
+    Image Classification (CNNs): 0.1 → step decay
+    NLP (Transformers): 1e-4 with warmup
+    Fine-tuning pretrained: 1e-5 to 1e-4
+    GANs: 0.0002
+
+<span class="keyword">Learning Rate Finder (empirical):</span>
+    1. Start with very small LR (1e-7)
+    2. Train for a few batches, increase LR exponentially
+    3. Plot loss vs LR
+    4. Choose LR where loss decreases fastest
+       (just before it starts exploding)
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">🎯 Pro Tip</div>
+                        <p>If you only have time to tune one hyperparameter, make it the learning rate. Use learning
+                            rate finder, then try 3x and 0.3x that value to fine-tune.</p>
+                    </div>
+                </section>
+
+                <!-- Section 4: Learning Rate Schedules -->
+                <section id="schedules">
+                    <h2>Learning Rate Schedules</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Why Schedule?</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Key Insight:</span>
+    Start HIGH: Explore the loss landscape, make fast progress
+    End LOW: Fine-tune in a good region, converge precisely
+
+<span class="keyword">Common Schedules:</span>
+
+1. <span class="function">Step Decay</span>
+   Reduce by factor γ every N epochs
+   Example: lr = 0.1, decay 0.1x at epochs 30, 60, 90
+   
+2. <span class="function">Exponential Decay</span>
+   lr = lr₀ × γ^epoch
+   Smooth, continuous decrease
+
+3. <span class="function">Cosine Annealing</span>
+   lr = lr_min + 0.5(lr_max - lr_min)(1 + cos(π × t/T))
+   Smooth decrease, often best for transformers
+
+4. <span class="function">Warmup + Decay</span>
+   Epochs 1-5: Linear increase from 0 to lr_max
+   Then: Cosine decay or step decay
+   Crucial for transformers and large batches
+
+5. <span class="function">ReduceLROnPlateau</span>
+   Monitor val_loss, reduce when it stops improving
+   Automatic, doesn't require knowing total epochs
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 5: Python Implementation -->
+                <section id="python">
+                    <h2>Python Implementation</h2>
+
+                    <h3>Learning Rate Finder</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch
+<span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+
+<span class="keyword">def</span> <span class="function">find_learning_rate</span>(model, train_loader, criterion, 
+                         start_lr=<span class="number">1e-7</span>, end_lr=<span class="number">10</span>, num_steps=<span class="number">100</span>):
+    <span class="string">"""Find optimal learning rate using the LR range test"""</span>
+    
+    model.<span class="function">train</span>()
+    optimizer = torch.optim.<span class="function">SGD</span>(model.<span class="function">parameters</span>(), lr=start_lr)
+    
+    <span class="comment"># Exponential multiplier</span>
+    gamma = (end_lr / start_lr) ** (<span class="number">1</span> / num_steps)
+    
+    lrs, losses = [], []
+    current_lr = start_lr
+    
+    <span class="keyword">for</span> step, (inputs, targets) <span class="keyword">in</span> <span class="function">enumerate</span>(train_loader):
+        <span class="keyword">if</span> step >= num_steps:
+            <span class="keyword">break</span>
+        
+        optimizer.<span class="function">zero_grad</span>()
+        outputs = model(inputs)
+        loss = <span class="function">criterion</span>(outputs, targets)
+        loss.<span class="function">backward</span>()
+        optimizer.<span class="function">step</span>()
+        
+        lrs.<span class="function">append</span>(current_lr)
+        losses.<span class="function">append</span>(loss.<span class="function">item</span>())
+        
+        <span class="comment"># Update LR</span>
+        current_lr *= gamma
+        <span class="keyword">for</span> param_group <span class="keyword">in</span> optimizer.param_groups:
+            param_group[<span class="string">'lr'</span>] = current_lr
+    
+    <span class="comment"># Plot</span>
+    plt.<span class="function">plot</span>(lrs, losses)
+    plt.<span class="function">xscale</span>(<span class="string">'log'</span>)
+    plt.<span class="function">xlabel</span>(<span class="string">'Learning Rate'</span>)
+    plt.<span class="function">ylabel</span>(<span class="string">'Loss'</span>)
+    plt.<span class="function">title</span>(<span class="string">'Learning Rate Finder'</span>)
+    plt.<span class="function">show</span>()
+    
+    <span class="keyword">return</span> lrs, losses</pre>
+                        </div>
+                    </div>
+
+                    <h3>PyTorch Schedulers</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch.optim <span class="keyword">as</span> optim
+<span class="keyword">from</span> torch.optim.lr_scheduler <span class="keyword">import</span> (
+    StepLR, ExponentialLR, CosineAnnealingLR, 
+    ReduceLROnPlateau, OneCycleLR, LinearLR, SequentialLR
+)
+
+optimizer = optim.<span class="function">Adam</span>(model.<span class="function">parameters</span>(), lr=<span class="number">0.001</span>)
+
+<span class="comment"># 1. Step Decay: multiply by 0.1 every 30 epochs</span>
+scheduler = <span class="function">StepLR</span>(optimizer, step_size=<span class="number">30</span>, gamma=<span class="number">0.1</span>)
+
+<span class="comment"># 2. Exponential Decay: lr = lr * 0.95 each epoch</span>
+scheduler = <span class="function">ExponentialLR</span>(optimizer, gamma=<span class="number">0.95</span>)
+
+<span class="comment"># 3. Cosine Annealing: smooth decay over T_max epochs</span>
+scheduler = <span class="function">CosineAnnealingLR</span>(optimizer, T_max=<span class="number">100</span>, eta_min=<span class="number">1e-6</span>)
+
+<span class="comment"># 4. Reduce on plateau: automatic based on metric</span>
+scheduler = <span class="function">ReduceLROnPlateau</span>(optimizer, mode=<span class="string">'min'</span>, patience=<span class="number">10</span>, factor=<span class="number">0.1</span>)
+
+<span class="comment"># 5. OneCycleLR: warmup + cosine (best for fast training)</span>
+scheduler = <span class="function">OneCycleLR</span>(optimizer, max_lr=<span class="number">0.01</span>, 
+                        steps_per_epoch=<span class="function">len</span>(train_loader), epochs=<span class="number">10</span>)
+
+<span class="comment"># Training loop</span>
+<span class="keyword">for</span> epoch <span class="keyword">in</span> <span class="function">range</span>(num_epochs):
+    <span class="keyword">for</span> batch <span class="keyword">in</span> train_loader:
+        loss = train_step(batch)
+        
+        <span class="comment"># For OneCycleLR: step after each batch</span>
+        <span class="comment"># scheduler.step()</span>
+    
+    <span class="comment"># For most schedulers: step after each epoch</span>
+    scheduler.<span class="function">step</span>()
+    
+    <span class="comment"># For ReduceLROnPlateau: pass the metric</span>
+    <span class="comment"># scheduler.step(val_loss)</span>
+    
+    <span class="keyword">print</span>(<span class="string">f"Epoch {epoch}, LR: {scheduler.get_last_lr()}"</span>)</pre>
+                        </div>
+                    </div>
+
+                    <h3>Warmup + Cosine Decay (Transformer Style)</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> math
+
+<span class="keyword">def</span> <span class="function">get_lr_with_warmup</span>(step, d_model, warmup_steps):
+    <span class="string">"""Original Transformer learning rate schedule"""</span>
+    <span class="keyword">return</span> (d_model ** -<span class="number">0.5</span>) * <span class="function">min</span>(
+        step ** -<span class="number">0.5</span>,
+        step * warmup_steps ** -<span class="number">1.5</span>
+    )
+
+<span class="comment"># Modern approach: Linear warmup + Cosine decay</span>
+<span class="keyword">from</span> torch.optim.lr_scheduler <span class="keyword">import</span> LambdaLR
+
+<span class="keyword">def</span> <span class="function">create_warmup_cosine_scheduler</span>(optimizer, warmup_steps, total_steps):
+    <span class="keyword">def</span> <span class="function">lr_lambda</span>(step):
+        <span class="keyword">if</span> step < warmup_steps:
+            <span class="comment"># Linear warmup</span>
+            <span class="keyword">return</span> step / warmup_steps
+        <span class="keyword">else</span>:
+            <span class="comment"># Cosine decay</span>
+            progress = (step - warmup_steps) / (total_steps - warmup_steps)
+            <span class="keyword">return</span> <span class="number">0.5</span> * (<span class="number">1</span> + math.<span class="function">cos</span>(math.pi * progress))
+    
+    <span class="keyword">return</span> <span class="function">LambdaLR</span>(optimizer, lr_lambda)
+
+<span class="comment"># Usage</span>
+scheduler = <span class="function">create_warmup_cosine_scheduler</span>(
+    optimizer, 
+    warmup_steps=<span class="number">1000</span>, 
+    total_steps=<span class="number">10000</span>
+)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 6: Debugging -->
+                <section id="debugging">
+                    <h2>Debugging Learning Rate Issues</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Symptoms and Solutions</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Loss explodes (NaN or very large):</span>
+    → LR too high
+    → Divide by 10 and retry
+
+<span class="function">Loss decreases very slowly:</span>
+    → LR too low
+    → Multiply by 3-10x
+
+<span class="function">Loss oscillates wildly:</span>
+    → LR too high for this stage
+    → Use scheduler to reduce over time
+
+<span class="function">Loss stuck at same value:</span>
+    → LR too low to escape local minimum
+    → Try warmup restart or higher initial LR
+
+<span class="function">Good training loss, bad validation:</span>
+    → Overfitting, not LR issue
+    → Add regularization
+
+<span class="keyword">Quick diagnostic:</span>
+    Plot loss curve for first 100 steps
+    Should see clear downward trend
+    If not, adjust LR and retry
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 7: Common Pitfalls -->
+                <section id="pitfalls">
+                    <h2>Common Pitfalls</h2>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Watch Out For</div>
+                        <ul>
+                            <li><strong>Using same LR for all layers:</strong> Use smaller LR for pretrained layers
+                            </li>
+                            <li><strong>Forgetting scheduler.step():</strong> LR won't change without it</li>
+                            <li><strong>OneCycleLR in wrong place:</strong> Must call per batch, not per epoch</li>
+                            <li><strong>Large batch without warmup:</strong> Large batches need LR warmup</li>
+                            <li><strong>Changing optimizer mid-training:</strong> Resets LR and momentum state</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="gradient-descent.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); font-size: 1.5rem;">
+                                📉</div>
+                            <h4>Gradient Descent</h4>
+                            <p>The optimization algorithm LR controls.</p>
+                        </a>
+                        <a href="adam-optimizer.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); font-size: 1.5rem;">
+                                ⚡</div>
+                            <h4>Adam Optimizer</h4>
+                            <p>Adaptive LR per parameter.</p>
+                        </a>
+                        <a href="batch-size.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); font-size: 1.5rem;">
+                                📦</div>
+                            <h4>Batch Size</h4>
+                            <p>LR and batch size are linked.</p>
+                        </a>
+                        <a href="../deep-learning/backpropagation.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); font-size: 1.5rem;">
+                                🔄</div>
+                            <h4>Backpropagation</h4>
+                            <p>How gradients are computed.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

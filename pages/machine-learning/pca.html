@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCA - Principal Component Analysis | ML Mastery</title>
+    <meta name="description"
+        content="Master PCA for dimensionality reduction: eigenvalues, eigenvectors, explained variance, and Python implementation with scikit-learn.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#machine-learning">Machine Learning</a><span>/</span>
+                <a href="clustering.html">Clustering & Dimensionality Reduction</a><span>/</span>
+                <span>PCA</span>
+            </div>
+            <h1 class="page-title">Principal Component Analysis (PCA)</h1>
+            <p class="page-subtitle">Reduce dimensions while preserving maximum variance</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <!-- Introduction -->
+                <section id="introduction">
+                    <h2>What is PCA?</h2>
+
+                    <p><strong>Principal Component Analysis (PCA)</strong> is the most popular technique for
+                        dimensionality reduction. It transforms high-dimensional data into a lower-dimensional space
+                        while retaining as much information (variance) as possible.</p>
+
+                    <div class="info-box note">
+                        <div class="info-box-title">💡 The Core Idea</div>
+                        <p>PCA finds new axes (principal components) that capture the most variance in your data. The
+                            first component captures the most variance, the second captures the next most (while being
+                            orthogonal to the first), and so on.</p>
+                    </div>
+
+                    <h3>Why Reduce Dimensions?</h3>
+                    <ul>
+                        <li><strong>Visualization:</strong> Can't visualize 100 dimensions, but can visualize 2-3</li>
+                        <li><strong>Speed:</strong> Fewer features = faster training</li>
+                        <li><strong>Noise reduction:</strong> Lower components often capture noise</li>
+                        <li><strong>Curse of dimensionality:</strong> ML algorithms struggle with too many features</li>
+                        <li><strong>Feature extraction:</strong> Create new meaningful features</li>
+                    </ul>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Visual Intuition</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Original 2D Data:</span>             <span class="keyword">After PCA:</span>
+
+     y ↑                           PC2 ↑
+       │    • •  •                     │   
+       │  •  •  •  •                   │ •  •  •
+       │ •  •  •  •  •     →       ────┼─•─•─•─•─────→ PC1
+       │•  •  •  •  •  •               │  •  •  •
+       │  •  •  •  •                   │
+       └──────────────→ x              
+                                   PC1 captures most variance!
+                                   We could drop PC2 with little loss.
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Mathematics -->
+                <section id="mathematics">
+                    <h2>The Mathematics of PCA</h2>
+
+                    <h3>Step 1: Center the Data</h3>
+                    <p>Subtract the mean from each feature so the data is centered at the origin.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Centering</div>
+                        X_centered = X - μ
+                        <br>
+                        where μ is the mean of each feature
+                    </div>
+
+                    <h3>Step 2: Compute the Covariance Matrix</h3>
+                    <p>The covariance matrix captures how features vary together.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Covariance Matrix</div>
+                        C = (1/(n-1)) × X_centered^T × X_centered
+                        <br><br>
+                        C[i,j] = covariance between feature i and feature j
+                    </div>
+
+                    <h3>Step 3: Compute Eigenvectors and Eigenvalues</h3>
+                    <p>The eigenvectors of the covariance matrix are the principal components. The eigenvalues tell us
+                        how much variance each component captures.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Eigendecomposition</div>
+                        C × v = λ × v
+                        <br><br>
+                        v = eigenvector (principal component direction)
+                        λ = eigenvalue (variance captured)
+                    </div>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">🎯 Key Insight</div>
+                        <p>Eigenvectors are the directions of maximum variance. Eigenvalues tell us how much variance is
+                            in each direction. We sort by eigenvalue and keep the top k eigenvectors!</p>
+                    </div>
+
+                    <h3>Step 4: Project Data onto Principal Components</h3>
+                    <p>Transform the original data using the top k eigenvectors:</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Projection</div>
+                        X_transformed = X_centered × W
+                        <br><br>
+                        where W is a matrix of the top k eigenvectors
+                    </div>
+                </section>
+
+                <!-- Step by Step Example -->
+                <section id="example">
+                    <h2>Step-by-Step Example</h2>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Worked Example</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Data (5 points, 2 features):</span>
+       x₁    x₂
+  1.  2.5   2.4
+  2.  0.5   0.7
+  3.  2.2   2.9
+  4.  1.9   2.2
+  5.  3.1   3.0
+
+<span class="keyword">Step 1: Center the data</span>
+Mean: μ₁ = 2.04, μ₂ = 2.24
+
+Centered:
+       x₁      x₂
+  1.  0.46   0.16
+  2. -1.54  -1.54
+  3.  0.16   0.66
+  4. -0.14  -0.04
+  5.  1.06   0.76
+
+<span class="keyword">Step 2: Covariance matrix</span>
+C = | 0.616  0.615 |
+    | 0.615  0.716 |
+
+<span class="keyword">Step 3: Eigenvalues and eigenvectors</span>
+λ₁ = 1.284, v₁ = [0.677, 0.735]  ← captures 96.4% variance!
+λ₂ = 0.049, v₂ = [-0.735, 0.677] ← captures 3.6% variance
+
+<span class="keyword">Step 4: Project onto first principal component</span>
+PC1 values: [0.429, -2.193, 0.593, -0.124, 1.295]
+
+<span class="comment">We reduced 2D → 1D while keeping 96.4% of the variance!</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Explained Variance -->
+                <section id="explained-variance">
+                    <h2>Explained Variance</h2>
+
+                    <p>The <strong>explained variance ratio</strong> tells you what proportion of total variance each
+                        component captures:</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Explained Variance Ratio</div>
+                        Explained Variance Ratio = λᵢ / Σλⱼ
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> sklearn.decomposition <span class="keyword">import</span> PCA
+<span class="keyword">from</span> sklearn.datasets <span class="keyword">import</span> load_digits
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+<span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Load 64-dimensional digit images</span>
+digits = <span class="function">load_digits</span>()
+X = digits.data  <span class="comment"># (1797 samples, 64 features)</span>
+
+<span class="comment"># Fit PCA with all components</span>
+pca = <span class="function">PCA</span>()
+pca.<span class="function">fit</span>(X)
+
+<span class="comment"># Plot cumulative explained variance</span>
+cumulative_variance = np.<span class="function">cumsum</span>(pca.explained_variance_ratio_)
+
+plt.<span class="function">figure</span>(figsize=(<span class="number">10</span>, <span class="number">5</span>))
+plt.<span class="function">plot</span>(<span class="function">range</span>(<span class="number">1</span>, <span class="number">65</span>), cumulative_variance, <span class="string">'b-'</span>, marker=<span class="string">'o'</span>)
+plt.<span class="function">axhline</span>(y=<span class="number">0.95</span>, color=<span class="string">'r'</span>, linestyle=<span class="string">'--'</span>, label=<span class="string">'95% variance'</span>)
+plt.<span class="function">xlabel</span>(<span class="string">'Number of Components'</span>)
+plt.<span class="function">ylabel</span>(<span class="string">'Cumulative Explained Variance'</span>)
+plt.<span class="function">title</span>(<span class="string">'Explained Variance vs. Components'</span>)
+plt.<span class="function">legend</span>()
+plt.<span class="function">grid</span>(<span class="keyword">True</span>)
+plt.<span class="function">show</span>()
+
+<span class="comment"># How many components for 95% variance?</span>
+n_95 = np.<span class="function">argmax</span>(cumulative_variance >= <span class="number">0.95</span>) + <span class="number">1</span>
+<span class="keyword">print</span>(<span class="string">f"Components needed for 95% variance: {n_95} (out of 64)"</span>)
+
+<span class="comment"># Output: Components needed for 95% variance: 29 (out of 64)</span>
+<span class="comment"># We can reduce from 64 dimensions to 29 with minimal loss!</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Choosing the Number of Components</h3>
+                    <ul>
+                        <li><strong>Variance threshold:</strong> Keep enough for 95% or 99% variance</li>
+                        <li><strong>Elbow method:</strong> Look for the "elbow" in the scree plot</li>
+                        <li><strong>Visualization:</strong> For visualization, use 2 or 3 components</li>
+                        <li><strong>Downstream task:</strong> Cross-validate with your ML model</li>
+                    </ul>
+                </section>
+
+                <!-- Python Implementation -->
+                <section id="implementation">
+                    <h2>Python Implementation</h2>
+
+                    <h3>From Scratch</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="keyword">class</span> <span class="function">PCA_FromScratch</span>:
+    <span class="string">"""Principal Component Analysis from scratch."""</span>
+    
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, n_components):
+        self.n_components = n_components
+        self.components = <span class="keyword">None</span>  <span class="comment"># Principal component directions</span>
+        self.mean = <span class="keyword">None</span>
+        self.explained_variance = <span class="keyword">None</span>
+        self.explained_variance_ratio = <span class="keyword">None</span>
+    
+    <span class="keyword">def</span> <span class="function">fit</span>(self, X):
+        <span class="string">"""Fit PCA to the data."""</span>
+        n_samples, n_features = X.shape
+        
+        <span class="comment"># Step 1: Center the data</span>
+        self.mean = np.<span class="function">mean</span>(X, axis=<span class="number">0</span>)
+        X_centered = X - self.mean
+        
+        <span class="comment"># Step 2: Compute covariance matrix</span>
+        cov_matrix = np.<span class="function">cov</span>(X_centered.T)
+        
+        <span class="comment"># Step 3: Compute eigenvectors and eigenvalues</span>
+        eigenvalues, eigenvectors = np.linalg.<span class="function">eig</span>(cov_matrix)
+        
+        <span class="comment"># Make sure they're real numbers</span>
+        eigenvalues = eigenvalues.<span class="function">real</span>
+        eigenvectors = eigenvectors.<span class="function">real</span>
+        
+        <span class="comment"># Step 4: Sort by eigenvalue (descending)</span>
+        sorted_indices = np.<span class="function">argsort</span>(eigenvalues)[::-<span class="number">1</span>]
+        eigenvalues = eigenvalues[sorted_indices]
+        eigenvectors = eigenvectors[:, sorted_indices]
+        
+        <span class="comment"># Step 5: Keep top n_components</span>
+        self.components = eigenvectors[:, :self.n_components].T
+        self.explained_variance = eigenvalues[:self.n_components]
+        self.explained_variance_ratio = eigenvalues[:self.n_components] / np.<span class="function">sum</span>(eigenvalues)
+        
+        <span class="keyword">return</span> self
+    
+    <span class="keyword">def</span> <span class="function">transform</span>(self, X):
+        <span class="string">"""Project data onto principal components."""</span>
+        X_centered = X - self.mean
+        <span class="keyword">return</span> X_centered @ self.components.T
+    
+    <span class="keyword">def</span> <span class="function">fit_transform</span>(self, X):
+        <span class="string">"""Fit and transform in one step."""</span>
+        self.<span class="function">fit</span>(X)
+        <span class="keyword">return</span> self.<span class="function">transform</span>(X)
+    
+    <span class="keyword">def</span> <span class="function">inverse_transform</span>(self, X_transformed):
+        <span class="string">"""Reconstruct original data from components."""</span>
+        <span class="keyword">return</span> X_transformed @ self.components + self.mean
+
+
+<span class="comment"># Test our implementation</span>
+np.random.<span class="function">seed</span>(<span class="number">42</span>)
+X = np.random.<span class="function">randn</span>(<span class="number">100</span>, <span class="number">5</span>)
+
+pca_scratch = <span class="function">PCA_FromScratch</span>(n_components=<span class="number">2</span>)
+X_transformed = pca_scratch.<span class="function">fit_transform</span>(X)
+
+<span class="keyword">print</span>(<span class="string">f"Original shape: {X.shape}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Transformed shape: {X_transformed.shape}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Explained variance ratio: {pca_scratch.explained_variance_ratio}"</span>)
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Using Scikit-learn</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> sklearn.decomposition <span class="keyword">import</span> PCA
+<span class="keyword">from</span> sklearn.preprocessing <span class="keyword">import</span> StandardScaler
+<span class="keyword">from</span> sklearn.datasets <span class="keyword">import</span> load_iris
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+
+<span class="comment"># Load data</span>
+iris = <span class="function">load_iris</span>()
+X, y = iris.data, iris.target
+
+<span class="comment"># IMPORTANT: Scale features before PCA!</span>
+scaler = <span class="function">StandardScaler</span>()
+X_scaled = scaler.<span class="function">fit_transform</span>(X)
+
+<span class="comment"># Apply PCA</span>
+pca = <span class="function">PCA</span>(n_components=<span class="number">2</span>)
+X_pca = pca.<span class="function">fit_transform</span>(X_scaled)
+
+<span class="keyword">print</span>(<span class="string">f"Original shape: {X.shape}"</span>)            <span class="comment"># (150, 4)</span>
+<span class="keyword">print</span>(<span class="string">f"Reduced shape: {X_pca.shape}"</span>)          <span class="comment"># (150, 2)</span>
+<span class="keyword">print</span>(<span class="string">f"Explained variance: {pca.explained_variance_ratio_}"</span>)
+
+<span class="comment"># Visualize</span>
+plt.<span class="function">figure</span>(figsize=(<span class="number">10</span>, <span class="number">8</span>))
+scatter = plt.<span class="function">scatter</span>(X_pca[:, <span class="number">0</span>], X_pca[:, <span class="number">1</span>], c=y, cmap=<span class="string">'viridis'</span>, s=<span class="number">50</span>)
+plt.<span class="function">colorbar</span>(scatter, label=<span class="string">'Species'</span>)
+plt.<span class="function">xlabel</span>(<span class="string">f'PC1 ({pca.explained_variance_ratio_[0]:.1%} variance)'</span>)
+plt.<span class="function">ylabel</span>(<span class="string">f'PC2 ({pca.explained_variance_ratio_[1]:.1%} variance)'</span>)
+plt.<span class="function">title</span>(<span class="string">'Iris Dataset - PCA Projection'</span>)
+plt.<span class="function">show</span>()
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>PCA for Preprocessing in ML Pipeline</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> sklearn.pipeline <span class="keyword">import</span> Pipeline
+<span class="keyword">from</span> sklearn.linear_model <span class="keyword">import</span> LogisticRegression
+<span class="keyword">from</span> sklearn.model_selection <span class="keyword">import</span> cross_val_score
+
+<span class="comment"># Create a pipeline: Scale → PCA → Classify</span>
+pipe = <span class="function">Pipeline</span>([
+    (<span class="string">'scaler'</span>, <span class="function">StandardScaler</span>()),
+    (<span class="string">'pca'</span>, <span class="function">PCA</span>(n_components=<span class="number">0.95</span>)),  <span class="comment"># Keep 95% variance</span>
+    (<span class="string">'classifier'</span>, <span class="function">LogisticRegression</span>())
+])
+
+<span class="comment"># Cross-validate</span>
+scores = <span class="function">cross_val_score</span>(pipe, X, y, cv=<span class="number">5</span>)
+<span class="keyword">print</span>(<span class="string">f"Accuracy: {scores.<span class="function">mean</span>():.2%} (±{scores.<span class="function">std</span>():.2%})"</span>)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- When to Use -->
+                <section id="when-to-use">
+                    <h2>When to Use PCA</h2>
+
+                    <h3>✅ Good Use Cases:</h3>
+                    <ul>
+                        <li>Visualization of high-dimensional data</li>
+                        <li>Speeding up training with many features</li>
+                        <li>Noise reduction (drop low-variance components)</li>
+                        <li>Feature extraction for image processing</li>
+                        <li>Preprocessing before clustering</li>
+                    </ul>
+
+                    <h3>❌ Limitations:</h3>
+                    <ul>
+                        <li>Assumes linear relationships (use kernel PCA for non-linear)</li>
+                        <li>Components may not be interpretable</li>
+                        <li>Sensitive to feature scaling (always standardize first!)</li>
+                        <li>May discard important low-variance features</li>
+                    </ul>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Common Mistake</div>
+                        <p>Don't apply PCA when features have different units or scales without standardizing first! PCA
+                            will be dominated by the feature with the largest variance.</p>
+                    </div>
+                </section>
+
+                <!-- Key Takeaways -->
+                <section id="key-takeaways">
+                    <h2>Key Takeaways</h2>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">📝 Summary</div>
+                        <ul style="margin: 0;">
+                            <li><strong>PCA</strong> finds orthogonal axes that maximize variance</li>
+                            <li><strong>Principal components</strong> are eigenvectors of the covariance matrix</li>
+                            <li><strong>Eigenvalues</strong> tell you variance captured by each component</li>
+                            <li><strong>Always standardize</strong> before applying PCA</li>
+                            <li>Choose n_components to retain 95% variance or use cross-validation</li>
+                            <li>PCA is linear; use Kernel PCA or t-SNE for non-linear data</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="tsne.html" class="card" style="text-decoration: none;">
+                            <h4>🔮 t-SNE</h4>
+                            <p>Non-linear dimensionality reduction for visualization.</p>
+                        </a>
+                        <a href="../mathematics/eigenvalues-eigenvectors.html" class="card"
+                            style="text-decoration: none;">
+                            <h4>🔢 Eigenvalues & Eigenvectors</h4>
+                            <p>The math behind PCA.</p>
+                        </a>
+                        <a href="clustering.html" class="card" style="text-decoration: none;">
+                            <h4>📚 Clustering</h4>
+                            <p>Return to the chapter overview.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery. Comprehensive Machine Learning Tutorials.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

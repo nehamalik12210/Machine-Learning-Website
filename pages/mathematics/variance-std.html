@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Variance and Standard Deviation - Complete Guide | ML Mastery</title>
+    <meta name="description"
+        content="Master variance and standard deviation: understand data spread, formulas, population vs sample, and Python implementation.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#mathematics">Mathematics</a><span>/</span>
+                <a href="statistics.html">Statistics</a><span>/</span>
+                <span>Variance & Standard Deviation</span>
+            </div>
+            <h1 class="page-title">Variance and Standard Deviation</h1>
+            <p class="page-subtitle">Measuring how spread out your data is - essential for understanding data
+                variability</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <!-- Introduction -->
+                <section id="introduction">
+                    <h2>What Are Measures of Spread?</h2>
+
+                    <p>In the previous chapter, we learned about <a href="mean-median-mode.html">measures of central
+                            tendency</a> (mean, median, mode) which tell us where the "center" of our data is. But
+                        that's only half the story!</p>
+
+                    <p>Consider these two datasets:</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Example</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+Dataset A: [50, 50, 50, 50, 50]
+Dataset B: [10, 30, 50, 70, 90]
+
+Both have Mean = <span class="number">50</span>
+Both have Median = <span class="number">50</span>
+
+But they're VERY different!
+- Dataset A: All values are exactly 50 (no spread)
+- Dataset B: Values range from 10 to 90 (high spread)
+</pre>
+                        </div>
+                    </div>
+
+                    <p><strong>Measures of spread</strong> (also called measures of dispersion or variability) tell us
+                        how scattered or clustered our data points are around the center. The two most important
+                        measures are:</p>
+
+                    <ul>
+                        <li><strong>Variance</strong> — The average of squared deviations from the mean</li>
+                        <li><strong>Standard Deviation</strong> — The square root of variance (in original units)</li>
+                    </ul>
+
+                    <div class="info-box note">
+                        <div class="info-box-title">💡 Why Do We Care About Spread?</div>
+                        <p>In machine learning, understanding spread is crucial for:
+                        <ul style="margin: var(--space-2) 0 0 var(--space-4);">
+                            <li><strong>Feature scaling:</strong> Standardization uses standard deviation</li>
+                            <li><strong>Anomaly detection:</strong> Outliers are defined as X standard deviations from
+                                mean</li>
+                            <li><strong>Model evaluation:</strong> Variance in cross-validation tells us about stability
+                            </li>
+                            <li><strong>Bias-variance tradeoff:</strong> Variance is half of the famous tradeoff!</li>
+                        </ul>
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Deviation -->
+                <section id="deviation">
+                    <h2>Step 1: Understanding Deviation</h2>
+
+                    <p>Before we can calculate variance, we need to understand <strong>deviation</strong>. A deviation
+                        is simply how far a single data point is from the mean.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Deviation of a Single Point</div>
+                        Deviation = xᵢ - μ
+                    </div>
+
+                    <p>Where:</p>
+                    <ul>
+                        <li><strong>xᵢ</strong> — The individual data point</li>
+                        <li><strong>μ</strong> (mu) — The mean of the dataset</li>
+                    </ul>
+
+                    <h3>Example: Calculating Deviations</h3>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Calculation</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+Data: [2, 4, 4, 4, 5, 5, 7, 9]
+
+Step 1: Calculate the mean
+Mean = (2+4+4+4+5+5+7+9) / 8 = 40 / 8 = <span class="number">5</span>
+
+Step 2: Calculate deviation for each point
+| Value | Deviation (x - μ) |
+|-------|-------------------|
+|   2   |    2 - 5 = -3    |
+|   4   |    4 - 5 = -1    |
+|   4   |    4 - 5 = -1    |
+|   4   |    4 - 5 = -1    |
+|   5   |    5 - 5 =  0    |
+|   5   |    5 - 5 =  0    |
+|   7   |    7 - 5 = +2    |
+|   9   |    9 - 5 = +4    |
+
+Sum of deviations = -3 + (-1) + (-1) + (-1) + 0 + 0 + 2 + 4 = <span class="number">0</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ The Problem: Deviations Sum to Zero!</div>
+                        <p>Notice that the sum of all deviations is always zero! This is a mathematical property of the
+                            mean. Positive deviations cancel out negative deviations. This means we can't just add up
+                            deviations to measure spread.</p>
+                    </div>
+
+                    <p><strong>Solution:</strong> Square the deviations before averaging! Squaring makes all values
+                        positive and emphasizes larger deviations.</p>
+                </section>
+
+                <!-- Variance -->
+                <section id="variance">
+                    <h2>Step 2: Variance (σ²)</h2>
+
+                    <p><strong>Variance</strong> is the average of squared deviations from the mean. It tells us, on
+                        average, how much each data point differs from the mean (in squared units).</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Population Variance</div>
+                        σ² = (1/N) × Σᵢ₌₁ᴺ (xᵢ - μ)²
+                    </div>
+
+                    <p>Let's break this formula down:</p>
+                    <ol>
+                        <li><strong>(xᵢ - μ)</strong> — Calculate each deviation</li>
+                        <li><strong>(xᵢ - μ)²</strong> — Square each deviation</li>
+                        <li><strong>Σ(xᵢ - μ)²</strong> — Sum all squared deviations</li>
+                        <li><strong>(1/N) × Σ</strong> — Divide by the number of data points (average)</li>
+                    </ol>
+
+                    <h3>Complete Example</h3>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Step-by-Step Variance</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+Data: [2, 4, 4, 4, 5, 5, 7, 9]
+Mean (μ) = 5
+N = 8
+
+Step-by-step calculation:
+
+| Value (xᵢ) | Deviation (xᵢ-μ) | Squared (xᵢ-μ)² |
+|------------|-------------------|-----------------|
+|     2      |        -3         |        9        |
+|     4      |        -1         |        1        |
+|     4      |        -1         |        1        |
+|     4      |        -1         |        1        |
+|     5      |         0         |        0        |
+|     5      |         0         |        0        |
+|     7      |        +2         |        4        |
+|     9      |        +4         |       16        |
+|------------|-------------------|-----------------|
+| Sum        |         0         |       32        |
+
+Variance = Sum of Squared Deviations / N
+         = 32 / 8
+         = <span class="number">4</span>
+
+The variance is 4 (in squared units of the original data).
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Population vs Sample Variance</h3>
+
+                    <p>There are two versions of variance, depending on whether you have the entire population or just a
+                        sample:</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Population Variance (σ²)</div>
+                        σ² = (1/N) × Σ(xᵢ - μ)²
+                        <br><br>
+                        Use when you have data for the ENTIRE population.
+                    </div>
+
+                    <div class="formula">
+                        <div class="formula-name">Sample Variance (s²)</div>
+                        s² = (1/(n-1)) × Σ(xᵢ - x̄)²
+                        <br><br>
+                        Use when you have a SAMPLE from a larger population.
+                    </div>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">🤔 Why Divide by (n-1) for Samples?</div>
+                        <p>This is called <strong>Bessel's correction</strong>. When you calculate the mean from a
+                            sample, you're using the sample mean (x̄) instead of the true population mean (μ). Using x̄
+                            tends to underestimate the true spread because x̄ is "fitted" to the sample data.</p>
+                        <p>Dividing by (n-1) instead of n corrects this bias, giving us an <strong>unbiased
+                                estimate</strong> of the population variance.</p>
+                        <p><strong>Rule of thumb:</strong> In machine learning and data science, we almost always work
+                            with samples, so use (n-1).</p>
+                    </div>
+                </section>
+
+                <!-- Standard Deviation -->
+                <section id="std">
+                    <h2>Step 3: Standard Deviation (σ)</h2>
+
+                    <p>The problem with variance is that it's in <strong>squared units</strong>. If your data is in
+                        meters, variance is in meters². This makes interpretation difficult.</p>
+
+                    <p><strong>Standard deviation</strong> solves this by taking the square root of variance, bringing
+                        us back to the original units.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Standard Deviation</div>
+                        σ = √(σ²) = √[(1/N) × Σ(xᵢ - μ)²]
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Continuing Example</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+From our previous example:
+Variance (σ²) = 4
+
+Standard Deviation (σ) = √4 = <span class="number">2</span>
+
+Interpretation:
+"On average, data points deviate from the mean by about 2 units."
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Interpreting Standard Deviation</h3>
+
+                    <ul>
+                        <li><strong>Low standard deviation:</strong> Data points are clustered close to the mean</li>
+                        <li><strong>High standard deviation:</strong> Data points are spread out from the mean</li>
+                        <li><strong>σ = 0:</strong> All data points are identical (no spread at all)</li>
+                    </ul>
+
+                    <h3>The Empirical Rule (68-95-99.7 Rule)</h3>
+
+                    <p>For normally distributed data, the standard deviation has a beautiful interpretation:</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Empirical Rule</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+For a normal distribution:
+
+• <span class="number">68%</span> of data falls within 1 standard deviation of the mean (μ ± σ)
+• <span class="number">95%</span> of data falls within 2 standard deviations (μ ± 2σ)
+• <span class="number">99.7%</span> of data falls within 3 standard deviations (μ ± 3σ)
+
+Visual representation:
+
+                    68%
+              ◄────────────►
+        95%
+  ◄──────────────────────────►
+        99.7%
+◄────────────────────────────────►
+
+   |    |    |    |    |    |    |
+ -3σ  -2σ  -1σ   μ   +1σ  +2σ  +3σ
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">🎯 Practical Application: Outlier Detection</div>
+                        <p>A common rule for detecting outliers: any point more than 2 or 3 standard deviations from the
+                            mean is considered an outlier.</p>
+                        <p>Z-score = (x - μ) / σ. Points with |Z-score| > 2 or 3 are potential outliers.</p>
+                    </div>
+                </section>
+
+                <!-- Alternative Measures -->
+                <section id="alternatives">
+                    <h2>Other Measures of Spread</h2>
+
+                    <h3>Range</h3>
+                    <p>The simplest measure: difference between maximum and minimum values.</p>
+                    <div class="formula">
+                        <div class="formula-name">Range</div>
+                        Range = max(x) - min(x)
+                    </div>
+                    <p><strong>Pros:</strong> Easy to calculate and understand.<br>
+                        <strong>Cons:</strong> Very sensitive to outliers - one extreme value changes it drastically.
+                    </p>
+
+                    <h3>Interquartile Range (IQR)</h3>
+                    <p>The range of the middle 50% of data. Robust to outliers.</p>
+                    <div class="formula">
+                        <div class="formula-name">Interquartile Range</div>
+                        IQR = Q3 - Q1
+                    </div>
+                    <p>Where:</p>
+                    <ul>
+                        <li><strong>Q1 (25th percentile):</strong> Value below which 25% of data falls</li>
+                        <li><strong>Q3 (75th percentile):</strong> Value below which 75% of data falls</li>
+                    </ul>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">IQR Example</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+Data (sorted): [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+N = 12
+
+Q1 position = 0.25 × (12+1) = 3.25 → Q1 ≈ 3.25
+Q3 position = 0.75 × (12+1) = 9.75 → Q3 ≈ 9.75
+
+IQR = Q3 - Q1 = 9.75 - 3.25 = <span class="number">6.5</span>
+
+<span class="comment"># The middle 50% of data spans 6.5 units</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Mean Absolute Deviation (MAD)</h3>
+                    <p>Average of absolute deviations (instead of squared).</p>
+                    <div class="formula">
+                        <div class="formula-name">Mean Absolute Deviation</div>
+                        MAD = (1/n) × Σ|xᵢ - μ|
+                    </div>
+                    <p><strong>Pros:</strong> More robust to outliers than variance, easier to interpret.<br>
+                        <strong>Cons:</strong> Less mathematically convenient (absolute value isn't differentiable).
+                    </p>
+                </section>
+
+                <!-- Python Implementation -->
+                <section id="python">
+                    <h2>Python Implementation</h2>
+
+                    <h3>From Scratch</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> math
+
+<span class="keyword">def</span> <span class="function">variance</span>(data, population=<span class="keyword">True</span>):
+    <span class="string">"""
+    Calculate variance of a dataset.
+    
+    Parameters:
+    -----------
+    data : list
+        List of numerical values
+    population : bool
+        If True, calculates population variance (÷N)
+        If False, calculates sample variance (÷(n-1))
+    
+    Returns:
+    --------
+    float
+        The variance
+    
+    Example:
+    --------
+    >>> variance([2, 4, 4, 4, 5, 5, 7, 9])
+    4.0
+    >>> variance([2, 4, 4, 4, 5, 5, 7, 9], population=False)
+    4.571428571428571
+    """</span>
+    n = <span class="function">len</span>(data)
+    <span class="keyword">if</span> n == <span class="number">0</span>:
+        <span class="keyword">raise</span> <span class="function">ValueError</span>(<span class="string">"Cannot calculate variance of empty list"</span>)
+    <span class="keyword">if</span> n == <span class="number">1</span> <span class="keyword">and not</span> population:
+        <span class="keyword">raise</span> <span class="function">ValueError</span>(<span class="string">"Sample variance requires at least 2 data points"</span>)
+    
+    <span class="comment"># Calculate mean</span>
+    mean = <span class="function">sum</span>(data) / n
+    
+    <span class="comment"># Calculate sum of squared deviations</span>
+    squared_deviations = [(x - mean) ** <span class="number">2</span> <span class="keyword">for</span> x <span class="keyword">in</span> data]
+    sum_sq_dev = <span class="function">sum</span>(squared_deviations)
+    
+    <span class="comment"># Divide by N (population) or N-1 (sample)</span>
+    divisor = n <span class="keyword">if</span> population <span class="keyword">else</span> (n - <span class="number">1</span>)
+    
+    <span class="keyword">return</span> sum_sq_dev / divisor
+
+
+<span class="keyword">def</span> <span class="function">std_dev</span>(data, population=<span class="keyword">True</span>):
+    <span class="string">"""
+    Calculate standard deviation (square root of variance).
+    
+    Parameters:
+    -----------
+    data : list
+        List of numerical values
+    population : bool
+        If True, calculates population std dev
+        If False, calculates sample std dev
+    
+    Returns:
+    --------
+    float
+        The standard deviation
+    """</span>
+    <span class="keyword">return</span> math.<span class="function">sqrt</span>(<span class="function">variance</span>(data, population))
+
+
+<span class="keyword">def</span> <span class="function">iqr</span>(data):
+    <span class="string">"""
+    Calculate Interquartile Range.
+    
+    Parameters:
+    -----------
+    data : list
+        List of numerical values
+    
+    Returns:
+    --------
+    float
+        The IQR (Q3 - Q1)
+    """</span>
+    sorted_data = <span class="function">sorted</span>(data)
+    n = <span class="function">len</span>(sorted_data)
+    
+    <span class="comment"># Calculate Q1 (25th percentile)</span>
+    q1_idx = (n - <span class="number">1</span>) * <span class="number">0.25</span>
+    q1_lower = <span class="function">int</span>(q1_idx)
+    q1_frac = q1_idx - q1_lower
+    q1 = sorted_data[q1_lower] * (<span class="number">1</span> - q1_frac) + sorted_data[q1_lower + <span class="number">1</span>] * q1_frac
+    
+    <span class="comment"># Calculate Q3 (75th percentile)</span>
+    q3_idx = (n - <span class="number">1</span>) * <span class="number">0.75</span>
+    q3_lower = <span class="function">int</span>(q3_idx)
+    q3_frac = q3_idx - q3_lower
+    q3 = sorted_data[q3_lower] * (<span class="number">1</span> - q3_frac) + sorted_data[q3_lower + <span class="number">1</span>] * q3_frac
+    
+    <span class="keyword">return</span> q3 - q1
+
+
+<span class="comment"># === TEST THE FUNCTIONS ===</span>
+<span class="keyword">print</span>(<span class="string">"Testing Measures of Spread"</span>)
+<span class="keyword">print</span>(<span class="string">"=" * 40</span>)
+
+data = [<span class="number">2</span>, <span class="number">4</span>, <span class="number">4</span>, <span class="number">4</span>, <span class="number">5</span>, <span class="number">5</span>, <span class="number">7</span>, <span class="number">9</span>]
+
+<span class="keyword">print</span>(<span class="string">f"Data: {data}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Mean: {<span class="function">sum</span>(data)/<span class="function">len</span>(data)}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Population Variance: {<span class="function">variance</span>(data, population=<span class="keyword">True</span>):.4f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Sample Variance: {<span class="function">variance</span>(data, population=<span class="keyword">False</span>):.4f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Population Std Dev: {<span class="function">std_dev</span>(data, population=<span class="keyword">True</span>):.4f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Sample Std Dev: {<span class="function">std_dev</span>(data, population=<span class="keyword">False</span>):.4f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Range: {<span class="function">max</span>(data) - <span class="function">min</span>(data)}"</span>)
+<span class="keyword">print</span>(<span class="string">f"IQR: {<span class="function">iqr</span>(data):.4f}"</span>)
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Using NumPy</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+data = np.<span class="function">array</span>([<span class="number">2</span>, <span class="number">4</span>, <span class="number">4</span>, <span class="number">4</span>, <span class="number">5</span>, <span class="number">5</span>, <span class="number">7</span>, <span class="number">9</span>])
+
+<span class="comment"># NumPy functions</span>
+<span class="keyword">print</span>(<span class="string">"Using NumPy:"</span>)
+<span class="keyword">print</span>(<span class="string">f"Mean: {np.<span class="function">mean</span>(data)}"</span>)
+
+<span class="comment"># Population variance/std (ddof=0, default)</span>
+<span class="keyword">print</span>(<span class="string">f"Population Variance: {np.<span class="function">var</span>(data)}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Population Std Dev: {np.<span class="function">std</span>(data)}"</span>)
+
+<span class="comment"># Sample variance/std (ddof=1)</span>
+<span class="keyword">print</span>(<span class="string">f"Sample Variance: {np.<span class="function">var</span>(data, ddof=<span class="number">1</span>)}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Sample Std Dev: {np.<span class="function">std</span>(data, ddof=<span class="number">1</span>)}"</span>)
+
+<span class="comment"># Percentiles and IQR</span>
+q1 = np.<span class="function">percentile</span>(data, <span class="number">25</span>)
+q3 = np.<span class="function">percentile</span>(data, <span class="number">75</span>)
+<span class="keyword">print</span>(<span class="string">f"Q1: {q1}, Q3: {q3}, IQR: {q3 - q1}"</span>)
+
+<span class="comment"># Range</span>
+<span class="keyword">print</span>(<span class="string">f"Range: {np.<span class="function">ptp</span>(data)}"</span>)  <span class="comment"># ptp = peak to peak</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Important: ddof Parameter</div>
+                        <p>In NumPy, <code>ddof</code> stands for "Delta Degrees of Freedom":</p>
+                        <ul>
+                            <li><code>ddof=0</code> (default): Population variance/std (divides by N)</li>
+                            <li><code>ddof=1</code>: Sample variance/std (divides by N-1)</li>
+                        </ul>
+                        <p>In Pandas, the default is <code>ddof=1</code> (sample). Be careful about which you're using!
+                        </p>
+                    </div>
+                </section>
+
+                <!-- ML Applications -->
+                <section id="ml-applications">
+                    <h2>Applications in Machine Learning</h2>
+
+                    <h3>1. Feature Standardization (Z-Score Normalization)</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> sklearn.preprocessing <span class="keyword">import</span> StandardScaler
+<span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Raw features with different scales</span>
+X = np.<span class="function">array</span>([
+    [<span class="number">25</span>, <span class="number">50000</span>],   <span class="comment"># Age, Salary</span>
+    [<span class="number">30</span>, <span class="number">60000</span>],
+    [<span class="number">35</span>, <span class="number">75000</span>],
+    [<span class="number">40</span>, <span class="number">90000</span>]
+])
+
+<span class="comment"># Standardization: x_new = (x - mean) / std</span>
+scaler = <span class="function">StandardScaler</span>()
+X_scaled = scaler.<span class="function">fit_transform</span>(X)
+
+<span class="keyword">print</span>(<span class="string">"Original:"</span>)
+<span class="keyword">print</span>(X)
+<span class="keyword">print</span>(<span class="string">"\nStandardized (mean=0, std=1):"</span>)
+<span class="keyword">print</span>(X_scaled)
+<span class="keyword">print</span>(<span class="string">f"\nMeans: {X_scaled.<span class="function">mean</span>(axis=<span class="number">0</span>)}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Stds: {X_scaled.<span class="function">std</span>(axis=<span class="number">0</span>)}"</span>)
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>2. Outlier Detection Using Z-Scores</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="keyword">def</span> <span class="function">detect_outliers_zscore</span>(data, threshold=<span class="number">3</span>):
+    <span class="string">"""Detect outliers using Z-score method."""</span>
+    mean = np.<span class="function">mean</span>(data)
+    std = np.<span class="function">std</span>(data)
+    
+    z_scores = (data - mean) / std
+    outliers = np.<span class="function">abs</span>(z_scores) > threshold
+    
+    <span class="keyword">return</span> outliers, z_scores
+
+<span class="comment"># Example data with outliers</span>
+data = np.<span class="function">array</span>([<span class="number">10</span>, <span class="number">12</span>, <span class="number">11</span>, <span class="number">13</span>, <span class="number">12</span>, <span class="number">11</span>, <span class="number">100</span>, <span class="number">12</span>, <span class="number">11</span>, <span class="number">-50</span>])
+
+outliers, z_scores = <span class="function">detect_outliers_zscore</span>(data, threshold=<span class="number">2</span>)
+
+<span class="keyword">print</span>(<span class="string">"Data:"</span>, data)
+<span class="keyword">print</span>(<span class="string">"Z-scores:"</span>, np.<span class="function">round</span>(z_scores, <span class="number">2</span>))
+<span class="keyword">print</span>(<span class="string">"Outliers:"</span>, data[outliers])
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>3. Cross-Validation Variance</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> sklearn.model_selection <span class="keyword">import</span> cross_val_score
+<span class="keyword">from</span> sklearn.linear_model <span class="keyword">import</span> LogisticRegression
+<span class="keyword">from</span> sklearn.datasets <span class="keyword">import</span> make_classification
+
+<span class="comment"># Create sample data</span>
+X, y = <span class="function">make_classification</span>(n_samples=<span class="number">1000</span>, random_state=<span class="number">42</span>)
+
+<span class="comment"># Perform 5-fold cross-validation</span>
+model = <span class="function">LogisticRegression</span>()
+scores = <span class="function">cross_val_score</span>(model, X, y, cv=<span class="number">5</span>)
+
+<span class="keyword">print</span>(<span class="string">f"CV Scores: {scores}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Mean: {scores.<span class="function">mean</span>():.4f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Std: {scores.<span class="function">std</span>():.4f}"</span>)
+
+<span class="comment"># Low std = stable model across folds</span>
+<span class="comment"># High std = model performance varies (potential overfitting)</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Key Takeaways -->
+                <section id="key-takeaways">
+                    <h2>Key Takeaways</h2>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">📝 Summary</div>
+                        <ul style="margin: 0;">
+                            <li><strong>Variance (σ²):</strong> Average of squared deviations from mean</li>
+                            <li><strong>Standard Deviation (σ):</strong> Square root of variance (in original units)
+                            </li>
+                            <li><strong>Population vs Sample:</strong> Use (n-1) for samples (Bessel's correction)</li>
+                            <li><strong>68-95-99.7 Rule:</strong> For normal data, 68%/95%/99.7% within 1/2/3 std devs
+                            </li>
+                            <li><strong>IQR:</strong> Q3 - Q1, robust to outliers</li>
+                            <li><strong>In NumPy:</strong> Use <code>ddof=1</code> for sample variance</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="mean-median-mode.html" class="card" style="text-decoration: none;">
+                            <h4>📊 Mean, Median, Mode</h4>
+                            <p>Measures of central tendency - the other half of descriptive statistics.</p>
+                        </a>
+                        <a href="statistics.html" class="card" style="text-decoration: none;">
+                            <h4>📈 Statistics Overview</h4>
+                            <p>Return to the main statistics chapter.</p>
+                        </a>
+                        <a href="hypothesis-testing.html" class="card" style="text-decoration: none;">
+                            <h4>🔬 Hypothesis Testing</h4>
+                            <p>Using variance in statistical tests.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery. Comprehensive Machine Learning Tutorials.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

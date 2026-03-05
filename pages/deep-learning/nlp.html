@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NLP & Transformers | ML Mastery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#deep-learning">Deep Learning</a><span>/</span><span>NLP</span>
+            </div>
+            <h1 class="page-title">📝 Natural Language Processing</h1>
+            <p class="page-subtitle">Teaching machines to understand and generate human language</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content">
+
+                <!-- Sub-chapters Grid -->
+                <section id="topics">
+                    <h2>📚 Topics in This Chapter</h2>
+                    <p>Click on any topic to learn it in-depth:</p>
+
+                    <div class="cards-grid" style="margin-top: var(--space-6);">
+
+                        <a href="word-embeddings.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); font-size: 1.5rem;">
+                                📝</div>
+                            <h3 class="card-title">Word Embeddings</h3>
+                            <p class="card-description">Word2Vec, GloVe - represent words as dense vectors.</p>
+                        </a>
+
+                        <a href="rnn-lstm.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); font-size: 1.5rem;">
+                                🔄</div>
+                            <h3 class="card-title">RNN & LSTM</h3>
+                            <p class="card-description">Recurrent networks for sequential data processing.</p>
+                        </a>
+
+                        <a href="attention-mechanism.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); font-size: 1.5rem;">
+                                👁️</div>
+                            <h3 class="card-title">Attention Mechanism</h3>
+                            <p class="card-description">Self-attention, multi-head attention - the core of transformers.
+                            </p>
+                        </a>
+
+                        <a href="transformers.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); font-size: 1.5rem;">
+                                🤖</div>
+                            <h3 class="card-title">Transformers</h3>
+                            <p class="card-description">The architecture behind GPT, BERT, and modern LLMs.</p>
+                        </a>
+
+                    </div>
+                </section>
+
+                <section id="embeddings">
+                    <h2>Word Embeddings</h2>
+                    <p>Represent words as dense vectors that capture semantic meaning.</p>
+
+                    <h3>Word2Vec</h3>
+                    <ul>
+                        <li><strong>CBOW:</strong> Predict word from context</li>
+                        <li><strong>Skip-gram:</strong> Predict context from word</li>
+                        <li>Similar words have similar vectors!</li>
+                    </ul>
+
+                    <div class="formula">
+                        <div class="formula-name">Famous Relationship</div>
+                        king - man + woman ≈ queen
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn
+
+<span class="comment"># Embedding layer</span>
+vocab_size = <span class="number">10000</span>
+embed_dim = <span class="number">256</span>
+embedding = nn.<span class="function">Embedding</span>(vocab_size, embed_dim)
+
+<span class="comment"># Look up embeddings for token ids</span>
+token_ids = torch.<span class="function">tensor</span>([<span class="number">1</span>, <span class="number">42</span>, <span class="number">100</span>])
+vectors = <span class="function">embedding</span>(token_ids)  <span class="comment"># [3, 256]</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="rnn">
+                    <h2>Recurrent Neural Networks</h2>
+                    <p>Process sequences by maintaining hidden state across timesteps.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">RNN Cell</div>
+                        hₜ = tanh(Wₓₕxₜ + Wₕₕhₜ₋₁ + b)
+                    </div>
+
+                    <h3>LSTM (Long Short-Term Memory)</h3>
+                    <p>Solves vanishing gradient problem with gates:</p>
+                    <ul>
+                        <li><strong>Forget gate:</strong> What to discard from memory</li>
+                        <li><strong>Input gate:</strong> What new info to store</li>
+                        <li><strong>Output gate:</strong> What to output</li>
+                    </ul>
+
+                    <div class="info-box note">
+                        <div class="info-box-title">💡 Historical Note</div>
+                        <p>LSTMs dominated NLP before 2017. Now largely replaced by Transformers!</p>
+                    </div>
+                </section>
+
+                <section id="attention">
+                    <h2>Attention Mechanism</h2>
+                    <p>Allow models to focus on relevant parts of the input sequence.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Scaled Dot-Product Attention</div>
+                        Attention(Q, K, V) = softmax(QKᵀ/√dₖ)V
+                    </div>
+
+                    <ul>
+                        <li><strong>Query (Q):</strong> What we're looking for</li>
+                        <li><strong>Key (K):</strong> What we match against</li>
+                        <li><strong>Value (V):</strong> What we retrieve</li>
+                    </ul>
+                </section>
+
+                <section id="transformers">
+                    <h2>Transformers</h2>
+                    <p>The architecture behind GPT, BERT, and modern LLMs. "Attention Is All You Need" (2017).</p>
+
+                    <h3>Key Components</h3>
+                    <ul>
+                        <li><strong>Multi-Head Attention:</strong> Multiple attention heads in parallel</li>
+                        <li><strong>Positional Encoding:</strong> Inject position information</li>
+                        <li><strong>Feed-Forward Networks:</strong> Process each position</li>
+                        <li><strong>Layer Normalization:</strong> Stabilize training</li>
+                        <li><strong>Residual Connections:</strong> Enable deep networks</li>
+                    </ul>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn
+
+<span class="comment"># Transformer encoder layer</span>
+encoder_layer = nn.<span class="function">TransformerEncoderLayer</span>(
+    d_model=<span class="number">512</span>,
+    nhead=<span class="number">8</span>,
+    dim_feedforward=<span class="number">2048</span>
+)
+
+<span class="comment"># Stack multiple layers</span>
+encoder = nn.<span class="function">TransformerEncoder</span>(encoder_layer, num_layers=<span class="number">6</span>)
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Famous Models</h3>
+                    <ul>
+                        <li><strong>BERT:</strong> Encoder-only, bidirectional, great for understanding</li>
+                        <li><strong>GPT:</strong> Decoder-only, autoregressive, great for generation</li>
+                        <li><strong>T5:</strong> Encoder-decoder, text-to-text framework</li>
+                    </ul>
+                </section>
+
+                <section id="llms">
+                    <h2>Large Language Models</h2>
+                    <p>Scale transformers to billions of parameters for emergent capabilities.</p>
+
+                    <ul>
+                        <li><strong>Pre-training:</strong> Learn from massive text corpora</li>
+                        <li><strong>Fine-tuning:</strong> Adapt to specific tasks</li>
+                        <li><strong>RLHF:</strong> Reinforce learning from human feedback</li>
+                        <li><strong>Prompt Engineering:</strong> Guide behavior through instructions</li>
+                    </ul>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">🎯 Key Insight</div>
+                        <p>Transformers are "universal approximators" for sequences. They can learn any
+                            sequence-to-sequence function given enough data and parameters!</p>
+                    </div>
+                </section>
+
+                <div class="card" style="margin-top: var(--space-12); text-align: center;">
+                    <h3>Continue Learning</h3>
+                    <a href="computer-vision.html" class="btn btn-primary">Next: Computer Vision →</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

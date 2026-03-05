@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weight Initialization | ML Mastery</title>
+    <meta name="description"
+        content="Master weight initialization: Xavier, He, why zeros fail, vanishing/exploding gradients, and PyTorch implementation.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#deep-learning">Deep Learning</a><span>/</span>
+                <a href="neural-networks.html">Neural Networks</a><span>/</span>
+                <span>Weight Initialization</span>
+            </div>
+            <h1 class="page-title">🎚️ Weight Initialization</h1>
+            <p class="page-subtitle">The starting point that determines whether your network can learn</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <div class="info-box note">
+                    <div class="info-box-title">💡 Why Initialization Matters</div>
+                    <p>Poor weight initialization can completely prevent a neural network from learning. Too small →
+                        gradients vanish. Too large → gradients explode. All zeros → symmetry problem (all neurons
+                        identical). Proper initialization gives gradients a fighting chance to flow through deep
+                        networks.</p>
+                </div>
+
+                <!-- Section 1: The Problem -->
+                <section id="problem">
+                    <h2>The Problem with Bad Initialization</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">What Goes Wrong</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">1. All Zeros:</span>
+    If all weights = 0, then:
+    - Every neuron computes the same thing
+    - Gradients are identical for all neurons
+    - Neurons stay identical forever → only 1 effective neuron!
+    
+    <span class="keyword">Called "symmetry breaking problem"</span>
+
+<span class="function">2. Too Small (e.g., W ~ N(0, 0.001)):</span>
+    Each layer: output ≈ 0.001 × input
+    After 10 layers: output ≈ (0.001)^10 × input ≈ 0
+    
+    Activations shrink to zero → gradients vanish
+    <span class="keyword">Network stops learning!</span>
+
+<span class="function">3. Too Large (e.g., W ~ N(0, 10)):</span>
+    Each layer: output ≈ 10 × input
+    After 10 layers: output ≈ 10^10 × input → ∞
+    
+    Activations explode → gradients explode
+    <span class="keyword">NaN errors, training crashes!</span>
+
+<span class="function">The Goal:</span>
+    Keep activations and gradients in a "healthy" range
+    Neither too small nor too large as they flow through layers
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2: Mathematical Foundation -->
+                <section id="math">
+                    <h2>Mathematical Foundation</h2>
+
+                    <h3>Variance Analysis</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Why Scale by Fan-in</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">For a single layer:</span>
+    y = Σᵢ wᵢxᵢ  (weighted sum of n_in inputs)
+
+<span class="keyword">Assuming:</span>
+    - wᵢ ~ N(0, σw²), independent
+    - xᵢ has zero mean, variance σx²
+    - w and x are independent
+
+<span class="function">Variance of output:</span>
+    Var(y) = Var(Σᵢ wᵢxᵢ)
+           = Σᵢ Var(wᵢxᵢ)     (independence)
+           = Σᵢ Var(wᵢ)Var(xᵢ)  (product of independent vars)
+           = n_in × σw² × σx²
+
+<span class="keyword">To keep Var(y) = Var(x):</span>
+    n_in × σw² × σx² = σx²
+    σw² = 1/n_in
+    σw = 1/√n_in
+
+<span class="function">This is the core insight behind all initialization methods!</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 3: Initialization Methods -->
+                <section id="methods">
+                    <h2>Initialization Methods</h2>
+
+                    <h3>Xavier (Glorot) Initialization</h3>
+                    <div class="formula">
+                        <div class="formula-name">Xavier/Glorot (for tanh, sigmoid, linear)</div>
+                        <strong>Normal:</strong> W ~ N(0, 2/(n_in + n_out))
+                        <br><strong>Uniform:</strong> W ~ U(-√(6/(n_in + n_out)), √(6/(n_in + n_out)))
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Xavier Intuition</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Why 2/(n_in + n_out)?</span>
+    Xavier considers BOTH forward and backward passes:
+    - Forward: needs 1/n_in to preserve variance
+    - Backward: needs 1/n_out to preserve gradients
+    - Compromise: 2/(n_in + n_out)
+
+<span class="keyword">Best for:</span>
+    - Sigmoid activation (output range 0-1)
+    - Tanh activation (output range -1 to 1)
+    - Linear/no activation
+    
+<span class="keyword">NOT good for ReLU:</span>
+    ReLU kills ~50% of neurons (negative inputs → 0)
+    Need to compensate with larger variance
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>He (Kaiming) Initialization</h3>
+                    <div class="formula">
+                        <div class="formula-name">He/Kaiming (for ReLU variants)</div>
+                        <strong>Normal:</strong> W ~ N(0, 2/n_in)
+                        <br><strong>Uniform:</strong> W ~ U(-√(6/n_in), √(6/n_in))
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">He Intuition</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Why 2/n_in instead of 1/n_in?</span>
+    ReLU(x) = max(0, x)
+    
+    Half of inputs are zeroed out (negative half)
+    Remaining half still needs proper variance
+    Solution: Double the variance → 2/n_in
+    
+<span class="keyword">Best for:</span>
+    - ReLU
+    - Leaky ReLU (use mode='fan_in', nonlinearity='leaky_relu')
+    - PReLU
+    - ELU
+
+<span class="function">fan_in vs fan_out:</span>
+    fan_in (default): Preserves variance in forward pass
+    fan_out: Preserves variance in backward pass
+    
+    Usually fan_in is the right choice
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Quick Reference Table</h3>
+                    <table style="width: 100%; border-collapse: collapse; margin: var(--space-4) 0;">
+                        <tr style="background: var(--color-bg-tertiary);">
+                            <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Activation</th>
+                            <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Method</th>
+                            <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Variance</th>
+                        </tr>
+                        <tr>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Sigmoid, Tanh
+                            </td>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Xavier</td>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">2/(n_in +
+                                n_out)</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">ReLU, Leaky
+                                ReLU</td>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">He (Kaiming)
+                            </td>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">2/n_in</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">SELU</td>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">LeCun</td>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">1/n_in</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Linear (no
+                                activation)</td>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Xavier</td>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">2/(n_in +
+                                n_out)</td>
+                        </tr>
+                    </table>
+                </section>
+
+                <!-- Section 4: Python Implementation -->
+                <section id="python">
+                    <h2>Python Implementation</h2>
+
+                    <h3>NumPy from Scratch</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="keyword">def</span> <span class="function">xavier_init</span>(n_in, n_out):
+    <span class="string">"""Xavier/Glorot initialization for tanh/sigmoid"""</span>
+    std = np.<span class="function">sqrt</span>(<span class="number">2.0</span> / (n_in + n_out))
+    <span class="keyword">return</span> np.random.<span class="function">randn</span>(n_in, n_out) * std
+
+<span class="keyword">def</span> <span class="function">he_init</span>(n_in, n_out):
+    <span class="string">"""He/Kaiming initialization for ReLU"""</span>
+    std = np.<span class="function">sqrt</span>(<span class="number">2.0</span> / n_in)
+    <span class="keyword">return</span> np.random.<span class="function">randn</span>(n_in, n_out) * std
+
+<span class="keyword">def</span> <span class="function">lecun_init</span>(n_in, n_out):
+    <span class="string">"""LeCun initialization for SELU"""</span>
+    std = np.<span class="function">sqrt</span>(<span class="number">1.0</span> / n_in)
+    <span class="keyword">return</span> np.random.<span class="function">randn</span>(n_in, n_out) * std
+
+<span class="comment"># Example: Initialize a 3-layer MLP with ReLU</span>
+layers = [(<span class="number">784</span>, <span class="number">256</span>), (<span class="number">256</span>, <span class="number">128</span>), (<span class="number">128</span>, <span class="number">10</span>)]
+
+weights = []
+<span class="keyword">for</span> n_in, n_out <span class="keyword">in</span> layers:
+    W = <span class="function">he_init</span>(n_in, n_out)
+    b = np.<span class="function">zeros</span>((<span class="number">1</span>, n_out))  <span class="comment"># Biases usually zero</span>
+    weights.<span class="function">append</span>((W, b))
+    <span class="keyword">print</span>(<span class="string">f"Layer {n_in}→{n_out}: W std={W.std():.4f}, target={np.sqrt(2/n_in):.4f}"</span>)</pre>
+                        </div>
+                    </div>
+
+                    <h3>PyTorch Built-in Functions</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch
+<span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn
+
+<span class="comment"># Xavier initialization</span>
+layer = nn.<span class="function">Linear</span>(<span class="number">128</span>, <span class="number">64</span>)
+nn.init.<span class="function">xavier_uniform_</span>(layer.weight)  <span class="comment"># Uniform version</span>
+nn.init.<span class="function">xavier_normal_</span>(layer.weight)   <span class="comment"># Normal version</span>
+nn.init.<span class="function">zeros_</span>(layer.bias)
+
+<span class="comment"># He/Kaiming initialization</span>
+nn.init.<span class="function">kaiming_uniform_</span>(layer.weight, mode=<span class="string">'fan_in'</span>, nonlinearity=<span class="string">'relu'</span>)
+nn.init.<span class="function">kaiming_normal_</span>(layer.weight, mode=<span class="string">'fan_in'</span>, nonlinearity=<span class="string">'relu'</span>)
+
+<span class="comment"># For Leaky ReLU</span>
+nn.init.<span class="function">kaiming_normal_</span>(layer.weight, mode=<span class="string">'fan_in'</span>, 
+                         nonlinearity=<span class="string">'leaky_relu'</span>, a=<span class="number">0.01</span>)  <span class="comment"># a = negative slope</span>
+
+<span class="comment"># Other options</span>
+nn.init.<span class="function">orthogonal_</span>(layer.weight)      <span class="comment"># Orthogonal initialization</span>
+nn.init.<span class="function">sparse_</span>(layer.weight, sparsity=<span class="number">0.1</span>)  <span class="comment"># Sparse initialization</span></pre>
+                        </div>
+                    </div>
+
+                    <h3>Custom Initialization for Entire Model</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn
+
+<span class="keyword">def</span> <span class="function">init_weights</span>(module):
+    <span class="string">"""Apply proper initialization based on layer type"""</span>
+    <span class="keyword">if</span> <span class="function">isinstance</span>(module, nn.Linear):
+        <span class="comment"># He init for layers followed by ReLU</span>
+        nn.init.<span class="function">kaiming_normal_</span>(module.weight, mode=<span class="string">'fan_in'</span>, nonlinearity=<span class="string">'relu'</span>)
+        <span class="keyword">if</span> module.bias <span class="keyword">is not</span> <span class="keyword">None</span>:
+            nn.init.<span class="function">zeros_</span>(module.bias)
+    
+    <span class="keyword">elif</span> <span class="function">isinstance</span>(module, nn.Conv2d):
+        nn.init.<span class="function">kaiming_normal_</span>(module.weight, mode=<span class="string">'fan_out'</span>, nonlinearity=<span class="string">'relu'</span>)
+        <span class="keyword">if</span> module.bias <span class="keyword">is not</span> <span class="keyword">None</span>:
+            nn.init.<span class="function">zeros_</span>(module.bias)
+    
+    <span class="keyword">elif</span> <span class="function">isinstance</span>(module, nn.BatchNorm2d):
+        nn.init.<span class="function">ones_</span>(module.weight)
+        nn.init.<span class="function">zeros_</span>(module.bias)
+
+<span class="comment"># Apply to entire model</span>
+model = nn.<span class="function">Sequential</span>(
+    nn.<span class="function">Linear</span>(<span class="number">784</span>, <span class="number">256</span>),
+    nn.<span class="function">ReLU</span>(),
+    nn.<span class="function">Linear</span>(<span class="number">256</span>, <span class="number">128</span>),
+    nn.<span class="function">ReLU</span>(),
+    nn.<span class="function">Linear</span>(<span class="number">128</span>, <span class="number">10</span>)
+)
+
+model.<span class="function">apply</span>(init_weights)
+
+<span class="comment"># Verify initialization</span>
+<span class="keyword">for</span> name, param <span class="keyword">in</span> model.<span class="function">named_parameters</span>():
+    <span class="keyword">if</span> <span class="string">'weight'</span> <span class="keyword">in</span> name:
+        <span class="keyword">print</span>(<span class="string">f"{name}: mean={param.data.mean():.4f}, std={param.data.std():.4f}"</span>)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 5: Modern Alternatives -->
+                <section id="modern">
+                    <h2>Modern Alternatives</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Beyond Basic Initialization</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">1. Batch Normalization</span>
+    Normalizes activations at each layer
+    Makes training less sensitive to initialization
+    You can use simpler init with BatchNorm
+
+<span class="function">2. Skip Connections (ResNet)</span>
+    Gradients can skip layers via shortcuts
+    Reduces vanishing gradient problem
+    Standard He init works well
+
+<span class="function">3. Layer Normalization</span>
+    Alternative to BatchNorm for transformers
+    Also reduces initialization sensitivity
+
+<span class="function">4. Fixup Initialization</span>
+    For training very deep ResNets without BatchNorm
+    Scales residual branches to prevent gradient explosion
+
+<span class="keyword">Modern best practice:</span>
+    Use He init + BatchNorm + skip connections
+    → Very robust training across many layer depths
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 6: Common Pitfalls -->
+                <section id="pitfalls">
+                    <h2>Common Pitfalls</h2>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Watch Out For</div>
+                        <ul>
+                            <li><strong>Wrong init for activation:</strong> Using Xavier with ReLU or He with
+                                sigmoid</li>
+                            <li><strong>Initializing biases too large:</strong> Keep biases at zero initially</li>
+                            <li><strong>Forgetting to reinitialize:</strong> When reusing layers, weights keep old
+                                values</li>
+                            <li><strong>Random seed issues:</strong> Set seed for reproducibility</li>
+                            <li><strong>Pretrained models:</strong> Don't reinitialize pretrained weights!</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="activation-functions.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); font-size: 1.5rem;">
+                                ⚡</div>
+                            <h4>Activation Functions</h4>
+                            <p>ReLU, Sigmoid - which init for which.</p>
+                        </a>
+                        <a href="batch-normalization.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); font-size: 1.5rem;">
+                                📊</div>
+                            <h4>Batch Normalization</h4>
+                            <p>Reduces initialization sensitivity.</p>
+                        </a>
+                        <a href="backpropagation.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); font-size: 1.5rem;">
+                                🔄</div>
+                            <h4>Backpropagation</h4>
+                            <p>Why gradients vanish with bad init.</p>
+                        </a>
+                        <a href="mlp.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); font-size: 1.5rem;">
+                                🧬</div>
+                            <h4>MLP</h4>
+                            <p>Fully connected networks and initialization.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

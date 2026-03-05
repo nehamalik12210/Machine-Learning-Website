@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PyTorch Autograd | ML Mastery</title>
+    <meta name="description"
+        content="Master PyTorch autograd: automatic differentiation, computational graphs, backward(), and gradient computation.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#python">Python</a><span>/</span>
+                <a href="pytorch.html">PyTorch</a><span>/</span>
+                <span>Autograd</span>
+            </div>
+            <h1 class="page-title">⚡ PyTorch Autograd</h1>
+            <p class="page-subtitle">Automatic differentiation - the magic behind training neural networks</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <div class="info-box note">
+                    <div class="info-box-title">💡 What is Autograd?</div>
+                    <p>Autograd is PyTorch's automatic differentiation engine. It records operations on tensors to
+                        build a computational graph, then uses reverse-mode autodiff to compute gradients via
+                        backpropagation.</p>
+                </div>
+
+                <!-- requires_grad -->
+                <section id="requires-grad">
+                    <h2>Enabling Gradient Tracking</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch
+
+<span class="comment"># Enable gradient tracking</span>
+x = torch.<span class="function">tensor</span>([<span class="number">2.0</span>, <span class="number">3.0</span>], requires_grad=<span class="keyword">True</span>)
+<span class="keyword">print</span>(x.requires_grad)  <span class="comment"># True</span>
+
+<span class="comment"># Set requires_grad after creation</span>
+x = torch.<span class="function">randn</span>(<span class="number">3</span>, <span class="number">4</span>)
+x.requires_grad_(<span class="keyword">True</span>)  <span class="comment"># In-place modification</span>
+
+<span class="comment"># Most operations propagate requires_grad</span>
+y = x * <span class="number">2</span>
+<span class="keyword">print</span>(y.requires_grad)  <span class="comment"># True (inherited from x)</span>
+
+<span class="comment"># Check if tensor is a leaf</span>
+<span class="keyword">print</span>(x.is_leaf)  <span class="comment"># True - created by user</span>
+<span class="keyword">print</span>(y.is_leaf)  <span class="comment"># False - result of operation</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Computational Graph -->
+                <section id="graph">
+                    <h2>Computational Graph</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">How the Graph Works</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Forward Pass:</span>
+    PyTorch builds a graph of operations
+    
+    x (leaf) → [*2] → y → [+3] → z → [.sum()] → loss
+    
+    Each non-leaf tensor stores its grad_fn:
+    • y.grad_fn = MulBackward
+    • z.grad_fn = AddBackward
+    • loss.grad_fn = SumBackward
+
+<span class="function">Backward Pass:</span>
+    loss.backward() walks graph in reverse
+    Computes ∂loss/∂x using chain rule
+    Stores result in x.grad
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre>x = torch.<span class="function">tensor</span>([<span class="number">2.0</span>], requires_grad=<span class="keyword">True</span>)
+y = x * <span class="number">2</span>
+z = y + <span class="number">3</span>
+loss = z.<span class="function">sum</span>()
+
+<span class="keyword">print</span>(y.grad_fn)     <span class="comment"># &lt;MulBackward0&gt;</span>
+<span class="keyword">print</span>(z.grad_fn)     <span class="comment"># &lt;AddBackward0&gt;</span>
+<span class="keyword">print</span>(loss.grad_fn)  <span class="comment"># &lt;SumBackward0&gt;</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- backward() -->
+                <section id="backward">
+                    <h2>Computing Gradients with backward()</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Simple example: y = x²</span>
+x = torch.<span class="function">tensor</span>([<span class="number">2.0</span>], requires_grad=<span class="keyword">True</span>)
+y = x ** <span class="number">2</span>
+
+y.<span class="function">backward</span>()  <span class="comment"># Compute dy/dx</span>
+
+<span class="keyword">print</span>(x.grad)  <span class="comment"># tensor([4.]) because d(x²)/dx = 2x = 4</span>
+
+<span class="comment"># Multi-variable: z = x² + y³</span>
+x = torch.<span class="function">tensor</span>([<span class="number">2.0</span>], requires_grad=<span class="keyword">True</span>)
+y = torch.<span class="function">tensor</span>([<span class="number">3.0</span>], requires_grad=<span class="keyword">True</span>)
+z = x**<span class="number">2</span> + y**<span class="number">3</span>
+
+z.<span class="function">backward</span>()
+
+<span class="keyword">print</span>(x.grad)  <span class="comment"># tensor([4.])  - dz/dx = 2x = 4</span>
+<span class="keyword">print</span>(y.grad)  <span class="comment"># tensor([27.]) - dz/dy = 3y² = 27</span></pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Important: Gradients Accumulate!</div>
+                        <p>Calling <code>backward()</code> multiple times accumulates gradients. Always zero them
+                            before computing new gradients:</p>
+                        <pre
+                            style="background: var(--bg-tertiary); padding: 1rem; border-radius: 8px; margin-top: 0.5rem;"><code>x.grad.zero_()  # or optimizer.zero_grad()</code></pre>
+                    </div>
+                </section>
+
+                <!-- Gradient Accumulation -->
+                <section id="accumulation">
+                    <h2>Gradient Accumulation</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre>x = torch.<span class="function">tensor</span>([<span class="number">1.0</span>], requires_grad=<span class="keyword">True</span>)
+
+<span class="comment"># First backward</span>
+y1 = x * <span class="number">2</span>
+y1.<span class="function">backward</span>()
+<span class="keyword">print</span>(x.grad)  <span class="comment"># tensor([2.])</span>
+
+<span class="comment"># Second backward - gradients ACCUMULATE!</span>
+y2 = x * <span class="number">3</span>
+y2.<span class="function">backward</span>()
+<span class="keyword">print</span>(x.grad)  <span class="comment"># tensor([5.]) = 2 + 3</span>
+
+<span class="comment"># Reset gradients</span>
+x.grad.<span class="function">zero_</span>()
+y3 = x * <span class="number">4</span>
+y3.<span class="function">backward</span>()
+<span class="keyword">print</span>(x.grad)  <span class="comment"># tensor([4.]) - fresh gradient</span>
+
+<span class="comment"># In training loops, use optimizer</span>
+optimizer.<span class="function">zero_grad</span>()  <span class="comment"># Zeros all parameter gradients</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- no_grad -->
+                <section id="no-grad">
+                    <h2>Disabling Gradient Computation</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># torch.no_grad() context - for inference</span>
+model.<span class="function">eval</span>()  <span class="comment"># Set model to evaluation mode</span>
+
+<span class="keyword">with</span> torch.<span class="function">no_grad</span>():
+    <span class="comment"># Operations here don't track gradients</span>
+    predictions = <span class="function">model</span>(test_data)
+    <span class="comment"># Saves memory and computation!</span>
+
+<span class="comment"># detach() - remove from computational graph</span>
+x = torch.<span class="function">tensor</span>([<span class="number">2.0</span>], requires_grad=<span class="keyword">True</span>)
+y = x ** <span class="number">2</span>
+z = y.<span class="function">detach</span>()  <span class="comment"># z has same values but no gradient tracking</span>
+<span class="keyword">print</span>(z.requires_grad)  <span class="comment"># False</span>
+
+<span class="comment"># @torch.inference_mode() decorator - even faster than no_grad</span>
+<span class="decorator">@torch.inference_mode()</span>
+<span class="keyword">def</span> <span class="function">predict</span>(model, data):
+    <span class="keyword">return</span> <span class="function">model</span>(data)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Non-scalar backward -->
+                <section id="non-scalar">
+                    <h2>Non-Scalar Outputs</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># backward() only works on scalars by default</span>
+x = torch.<span class="function">tensor</span>([<span class="number">1.0</span>, <span class="number">2.0</span>, <span class="number">3.0</span>], requires_grad=<span class="keyword">True</span>)
+y = x ** <span class="number">2</span>
+
+<span class="comment"># y.backward() ← ERROR! y is not scalar</span>
+
+<span class="comment"># Solution 1: Reduce to scalar first</span>
+y.<span class="function">sum</span>().<span class="function">backward</span>()
+<span class="keyword">print</span>(x.grad)  <span class="comment"># tensor([2., 4., 6.])</span>
+
+<span class="comment"># Solution 2: Provide gradient argument</span>
+x.grad.<span class="function">zero_</span>()
+y = x ** <span class="number">2</span>
+y.<span class="function">backward</span>(torch.<span class="function">ones_like</span>(y))  <span class="comment"># gradient = [1, 1, 1]</span>
+<span class="keyword">print</span>(x.grad)  <span class="comment"># tensor([2., 4., 6.])</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="../deep-learning/backpropagation.html" class="card" style="text-decoration: none;">
+                            <h4>🔙 Backpropagation</h4>
+                            <p>The theory behind autograd.</p>
+                        </a>
+                        <a href="pytorch-training.html" class="card" style="text-decoration: none;">
+                            <h4>🔄 Training Loop</h4>
+                            <p>Using autograd in practice.</p>
+                        </a>
+                        <a href="../mathematics/chain-rule.html" class="card" style="text-decoration: none;">
+                            <h4>⛓️ Chain Rule</h4>
+                            <p>The math that makes it work.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

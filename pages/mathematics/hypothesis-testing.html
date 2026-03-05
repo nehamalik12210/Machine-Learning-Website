@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hypothesis Testing | ML Mastery</title>
+    <meta name="description"
+        content="Master hypothesis testing for ML: null/alternative hypotheses, p-values, significance, type I/II errors, t-tests, chi-square. With step-by-step examples.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#mathematics">Mathematics</a><span>/</span>
+                <a href="statistics.html">Statistics</a><span>/</span>
+                <span>Hypothesis Testing</span>
+            </div>
+            <h1 class="page-title">Hypothesis Testing</h1>
+            <p class="page-subtitle">Making decisions with statistical evidence</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <!-- Introduction -->
+                <section id="introduction">
+                    <h2>What is Hypothesis Testing?</h2>
+
+                    <p><strong>Hypothesis testing</strong> is a statistical method for making decisions about a
+                        population based on sample data. It answers questions like: "Is this difference real, or just
+                        due to random chance?"</p>
+
+                    <div class="info-box note">
+                        <div class="info-box-title">💡 Why It Matters for ML</div>
+                        <ul style="margin: 0;">
+                            <li>Is Model A significantly better than Model B?</li>
+                            <li>Is this feature actually correlated with the target?</li>
+                            <li>Did our A/B test show a real improvement?</li>
+                            <li>Is this coefficient in our regression model significant?</li>
+                        </ul>
+                    </div>
+
+                    <h3>The Core Idea</h3>
+                    <p>We start by assuming there's <strong>no effect</strong> (null hypothesis). Then we collect data
+                        and ask: "How likely would we see this data if there really was no effect?" If very unlikely, we
+                        reject the null hypothesis.</p>
+                </section>
+
+                <!-- Hypotheses -->
+                <section id="hypotheses">
+                    <h2>Null and Alternative Hypotheses</h2>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">The Two Hypotheses</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Null Hypothesis (H₀):</span>
+  "There is NO effect / NO difference"
+  The default assumption we're trying to disprove
+  
+  Examples:
+  - The coin is fair (p = 0.5)
+  - The new drug has no effect
+  - Model A and Model B have equal accuracy
+
+<span class="keyword">Alternative Hypothesis (H₁ or Hₐ):</span>
+  "There IS an effect / IS a difference"
+  What we're trying to show evidence for
+  
+  Examples:
+  - The coin is biased (p ≠ 0.5)
+  - The new drug has an effect
+  - Model A is better than Model B
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>One-Tailed vs Two-Tailed Tests</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Types of Tests</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Two-Tailed:</span> Is there ANY difference?
+  H₀: μ = μ₀
+  H₁: μ ≠ μ₀ (could be higher OR lower)
+  
+  Example: "Is the average height different from 170cm?"
+
+<span class="keyword">One-Tailed (Right):</span> Is it GREATER?
+  H₀: μ ≤ μ₀
+  H₁: μ > μ₀
+  
+  Example: "Is the new model accuracy greater than 90%?"
+
+<span class="keyword">One-Tailed (Left):</span> Is it LESS?
+  H₀: μ ≥ μ₀
+  H₁: μ < μ₀
+  
+  Example: "Is the error rate less than 5%?"
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- P-Values -->
+                <section id="p-value">
+                    <h2>P-Values</h2>
+
+                    <p>The <strong>p-value</strong> is the probability of seeing results at least as extreme as ours,
+                        <em>assuming the null hypothesis is true</em>.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Interpretation</div>
+                        p-value = P(data this extreme or more | H₀ is true)
+                        <br><br>
+                        Low p-value → Data is unlikely under H₀ → Evidence against H₀
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Coin Flip Example</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Question:</span> Is this coin biased?
+
+<span class="keyword">Experiment:</span> Flip 100 times, get 65 heads
+
+<span class="keyword">H₀:</span> Coin is fair (p = 0.5)
+<span class="keyword">H₁:</span> Coin is biased (p ≠ 0.5)
+
+<span class="keyword">If H₀ is true:</span>
+  Expected: 50 heads
+  We got: 65 heads
+  
+  P(getting 65+ or 35- heads | fair coin) = 0.0018
+  
+  p-value = 0.0018
+
+<span class="keyword">Interpretation:</span>
+  If the coin were fair, we'd only see results this extreme
+  0.18% of the time. That's very unlikely!
+  
+  → Strong evidence the coin is biased
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Significance Level (α)</h3>
+                    <p>We choose a <strong>significance level α</strong> (commonly 0.05) before the test:</p>
+                    <ul>
+                        <li>If <strong>p-value < α</strong>: Reject H₀ (result is "statistically significant")</li>
+                        <li>If <strong>p-value ≥ α</strong>: Fail to reject H₀ (not enough evidence)</li>
+                    </ul>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Common Misconceptions</div>
+                        <ul style="margin: 0;">
+                            <li>p-value is <strong>NOT</strong> "probability H₀ is true"</li>
+                            <li>Failing to reject H₀ ≠ proving H₀ is true</li>
+                            <li>Statistical significance ≠ practical significance</li>
+                            <li>p = 0.049 and p = 0.051 are essentially the same</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Type I and II Errors -->
+                <section id="errors">
+                    <h2>Type I and Type II Errors</h2>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">The Error Matrix</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+                          Reality
+                    H₀ True    H₀ False
+                  ┌──────────┬──────────┐
+    Reject H₀     │ Type I   │   ✓      │
+Decision          │ Error    │ Correct  │
+                  │ (α)      │ (Power)  │
+                  ├──────────┼──────────┤
+    Don't Reject  │   ✓      │ Type II  │
+                  │ Correct  │ Error    │
+                  │ (1-α)    │ (β)      │
+                  └──────────┴──────────┘
+
+<span class="keyword">Type I Error (False Positive):</span>
+  Rejecting H₀ when it's actually true
+  "Crying wolf" / "Finding effect that doesn't exist"
+  Probability = α (significance level)
+  
+  Example: Claiming a drug works when it doesn't
+
+<span class="keyword">Type II Error (False Negative):</span>
+  Failing to reject H₀ when it's actually false
+  "Missing a real effect"
+  Probability = β
+  
+  Example: Claiming a drug doesn't work when it does
+
+<span class="keyword">Power = 1 - β:</span>
+  Probability of correctly rejecting a false H₀
+  "Finding a real effect"
+  We want high power (typically 0.80+)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Common Tests -->
+                <section id="tests">
+                    <h2>Common Statistical Tests</h2>
+
+                    <h3>T-Test</h3>
+                    <p>Compare means when sample size is small or population variance is unknown.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> scipy <span class="keyword">import</span> stats
+<span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># One-sample t-test: Is mean different from μ₀?</span>
+data = [<span class="number">5.2</span>, <span class="number">5.8</span>, <span class="number">6.1</span>, <span class="number">5.9</span>, <span class="number">6.3</span>, <span class="number">5.5</span>, <span class="number">6.0</span>, <span class="number">5.7</span>]
+mu_0 = <span class="number">5.5</span>
+
+t_stat, p_value = stats.<span class="function">ttest_1samp</span>(data, mu_0)
+<span class="keyword">print</span>(<span class="string">f"t-statistic: {t_stat:.3f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"p-value: {p_value:.4f}"</span>)
+
+<span class="keyword">if</span> p_value < <span class="number">0.05</span>:
+    <span class="keyword">print</span>(<span class="string">"Reject H₀: Mean is significantly different from 5.5"</span>)
+<span class="keyword">else</span>:
+    <span class="keyword">print</span>(<span class="string">"Fail to reject H₀: No significant difference"</span>)
+
+
+<span class="comment"># Two-sample t-test: Are two groups different?</span>
+group_a = [<span class="number">85</span>, <span class="number">90</span>, <span class="number">88</span>, <span class="number">92</span>, <span class="number">87</span>]
+group_b = [<span class="number">78</span>, <span class="number">82</span>, <span class="number">80</span>, <span class="number">79</span>, <span class="number">83</span>]
+
+t_stat, p_value = stats.<span class="function">ttest_ind</span>(group_a, group_b)
+<span class="keyword">print</span>(<span class="string">f"\nTwo-sample t-test"</span>)
+<span class="keyword">print</span>(<span class="string">f"t-statistic: {t_stat:.3f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"p-value: {p_value:.4f}"</span>)
+
+
+<span class="comment"># Paired t-test: Before vs After on same subjects</span>
+before = [<span class="number">200</span>, <span class="number">180</span>, <span class="number">190</span>, <span class="number">210</span>, <span class="number">185</span>]
+after = [<span class="number">180</span>, <span class="number">165</span>, <span class="number">175</span>, <span class="number">190</span>, <span class="number">170</span>]
+
+t_stat, p_value = stats.<span class="function">ttest_rel</span>(before, after)
+<span class="keyword">print</span>(<span class="string">f"\nPaired t-test"</span>)
+<span class="keyword">print</span>(<span class="string">f"t-statistic: {t_stat:.3f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"p-value: {p_value:.4f}"</span>)
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Chi-Square Test</h3>
+                    <p>Test for independence or goodness of fit with categorical data.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Chi-square test of independence</span>
+<span class="comment"># Question: Is treatment related to outcome?</span>
+
+<span class="comment"># Contingency table</span>
+<span class="comment">#              Recovered   Not Recovered</span>
+<span class="comment"># Treatment        50           20</span>
+<span class="comment"># Placebo          30           40</span>
+
+observed = np.<span class="function">array</span>([[<span class="number">50</span>, <span class="number">20</span>], [<span class="number">30</span>, <span class="number">40</span>]])
+
+chi2, p_value, dof, expected = stats.<span class="function">chi2_contingency</span>(observed)
+
+<span class="keyword">print</span>(<span class="string">"Chi-Square Test of Independence"</span>)
+<span class="keyword">print</span>(<span class="string">f"Chi-square statistic: {chi2:.3f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"p-value: {p_value:.4f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Degrees of freedom: {dof}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Expected frequencies:\n{expected}"</span>)
+
+<span class="keyword">if</span> p_value < <span class="number">0.05</span>:
+    <span class="keyword">print</span>(<span class="string">"\n→ Treatment and outcome are NOT independent"</span>)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ML Application -->
+                <section id="ml-application">
+                    <h2>Hypothesis Testing in ML</h2>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> sklearn.model_selection <span class="keyword">import</span> cross_val_score
+<span class="keyword">from</span> sklearn.ensemble <span class="keyword">import</span> RandomForestClassifier, GradientBoostingClassifier
+<span class="keyword">from</span> sklearn.datasets <span class="keyword">import</span> load_breast_cancer
+<span class="keyword">from</span> scipy <span class="keyword">import</span> stats
+
+<span class="comment"># Load data</span>
+X, y = <span class="function">load_breast_cancer</span>(return_X_y=<span class="keyword">True</span>)
+
+<span class="comment"># Compare two models</span>
+rf_scores = <span class="function">cross_val_score</span>(
+    <span class="function">RandomForestClassifier</span>(random_state=<span class="number">42</span>), X, y, cv=<span class="number">10</span>
+)
+gb_scores = <span class="function">cross_val_score</span>(
+    <span class="function">GradientBoostingClassifier</span>(random_state=<span class="number">42</span>), X, y, cv=<span class="number">10</span>
+)
+
+<span class="keyword">print</span>(<span class="string">f"Random Forest: {rf_scores.mean():.4f} ± {rf_scores.std():.4f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Gradient Boosting: {gb_scores.mean():.4f} ± {gb_scores.std():.4f}"</span>)
+
+<span class="comment"># Paired t-test (same CV folds)</span>
+t_stat, p_value = stats.<span class="function">ttest_rel</span>(rf_scores, gb_scores)
+<span class="keyword">print</span>(<span class="string">f"\nPaired t-test:"</span>)
+<span class="keyword">print</span>(<span class="string">f"t-statistic: {t_stat:.3f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"p-value: {p_value:.4f}"</span>)
+
+<span class="keyword">if</span> p_value < <span class="number">0.05</span>:
+    winner = <span class="string">"Random Forest"</span> <span class="keyword">if</span> rf_scores.<span class="function">mean</span>() > gb_scores.<span class="function">mean</span>() <span class="keyword">else</span> <span class="string">"Gradient Boosting"</span>
+    <span class="keyword">print</span>(<span class="string">f"→ {winner} is significantly better"</span>)
+<span class="keyword">else</span>:
+    <span class="keyword">print</span>(<span class="string">"→ No significant difference between models"</span>)
+
+
+<span class="comment"># A/B Test Example</span>
+<span class="keyword">def</span> <span class="function">ab_test</span>(conversions_a, total_a, conversions_b, total_b, alpha=<span class="number">0.05</span>):
+    <span class="string">"""Two-proportion z-test for A/B testing."""</span>
+    p_a = conversions_a / total_a
+    p_b = conversions_b / total_b
+    p_pool = (conversions_a + conversions_b) / (total_a + total_b)
+    
+    se = np.<span class="function">sqrt</span>(p_pool * (<span class="number">1</span> - p_pool) * (<span class="number">1</span>/total_a + <span class="number">1</span>/total_b))
+    z = (p_b - p_a) / se
+    p_value = <span class="number">2</span> * (<span class="number">1</span> - stats.norm.<span class="function">cdf</span>(<span class="function">abs</span>(z)))
+    
+    <span class="keyword">print</span>(<span class="string">f"Version A: {p_a:.2%} ({conversions_a}/{total_a})"</span>)
+    <span class="keyword">print</span>(<span class="string">f"Version B: {p_b:.2%} ({conversions_b}/{total_b})"</span>)
+    <span class="keyword">print</span>(<span class="string">f"Lift: {(p_b - p_a) / p_a:.1%}"</span>)
+    <span class="keyword">print</span>(<span class="string">f"z-statistic: {z:.3f}"</span>)
+    <span class="keyword">print</span>(<span class="string">f"p-value: {p_value:.4f}"</span>)
+    
+    <span class="keyword">if</span> p_value < alpha:
+        <span class="keyword">print</span>(<span class="string">f"→ Result is statistically significant at α={alpha}"</span>)
+    <span class="keyword">else</span>:
+        <span class="keyword">print</span>(<span class="string">"→ No statistically significant difference"</span>)
+
+<span class="comment"># Example: Testing new website design</span>
+<span class="function">ab_test</span>(conversions_a=<span class="number">120</span>, total_a=<span class="number">1000</span>, 
+        conversions_b=<span class="number">145</span>, total_b=<span class="number">1000</span>)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Step by Step -->
+                <section id="step-by-step">
+                    <h2>Step-by-Step Process</h2>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Hypothesis Testing Workflow</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Step 1: State the hypotheses</span>
+  H₀: There is no difference (μ₁ = μ₂)
+  H₁: There is a difference (μ₁ ≠ μ₂)
+
+<span class="keyword">Step 2: Choose significance level (α)</span>
+  Typically α = 0.05 (5% chance of Type I error)
+
+<span class="keyword">Step 3: Collect data and compute test statistic</span>
+  t = (x̄₁ - x̄₂) / SE
+
+<span class="keyword">Step 4: Calculate p-value</span>
+  P(seeing this result or more extreme | H₀ true)
+
+<span class="keyword">Step 5: Make decision</span>
+  If p-value < α: Reject H₀ → significant
+  If p-value ≥ α: Fail to reject H₀ → not significant
+
+<span class="keyword">Step 6: Interpret in context</span>
+  Report effect size, confidence interval, practical significance
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Key Takeaways -->
+                <section id="key-takeaways">
+                    <h2>Key Takeaways</h2>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">📝 Summary</div>
+                        <ul style="margin: 0;">
+                            <li><strong>H₀</strong> = no effect; <strong>H₁</strong> = there is an effect</li>
+                            <li><strong>p-value</strong> = probability of data if H₀ is true</li>
+                            <li><strong>p < α</strong>: Reject H₀ (statistically significant)</li>
+                            <li><strong>Type I error</strong>: False positive (claiming effect when none)</li>
+                            <li><strong>Type II error</strong>: False negative (missing real effect)</li>
+                            <li>Always consider <strong>effect size</strong> and <strong>confidence intervals</strong>
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="confidence-intervals.html" class="card" style="text-decoration: none;">
+                            <h4>📊 Confidence Intervals</h4>
+                            <p>Estimating population parameters.</p>
+                        </a>
+                        <a href="mean-median-mode.html" class="card" style="text-decoration: none;">
+                            <h4>📈 Mean, Median, Mode</h4>
+                            <p>Measures of central tendency.</p>
+                        </a>
+                        <a href="statistics.html" class="card" style="text-decoration: none;">
+                            <h4>📚 Statistics</h4>
+                            <p>Return to the chapter overview.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery. Comprehensive Machine Learning Tutorials.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pandas for ML - Complete Guide | ML Mastery</title>
+    <meta name="description"
+        content="Master Pandas for machine learning: DataFrames, selection, filtering, groupby, merging, and preparing data for ML models with practical examples.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#python">Python</a><span>/</span>
+                <a href="pandas.html">Pandas</a><span>/</span>
+                <span>Pandas for ML</span>
+            </div>
+            <h1 class="page-title">Pandas for Machine Learning</h1>
+            <p class="page-subtitle">Data manipulation and preparation for ML workflows</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <!-- Introduction -->
+                <section id="introduction">
+                    <h2>What is Pandas?</h2>
+
+                    <p><strong>Pandas</strong> is the essential Python library for data manipulation. It provides the
+                        <strong>DataFrame</strong> - a 2D table structure that makes working with structured data
+                        intuitive and efficient.</p>
+
+                    <div class="info-box note">
+                        <div class="info-box-title">💡 Why Pandas for ML?</div>
+                        <ul style="margin: 0;">
+                            <li>Load data from CSV, Excel, SQL, JSON, and more</li>
+                            <li>Clean, transform, and explore your data</li>
+                            <li>Handle missing values</li>
+                            <li>Feature engineering and preprocessing</li>
+                            <li>Works seamlessly with scikit-learn and other ML libraries</li>
+                        </ul>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+<span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Create DataFrame from dictionary</span>
+data = {
+    <span class="string">'name'</span>: [<span class="string">'Alice'</span>, <span class="string">'Bob'</span>, <span class="string">'Charlie'</span>, <span class="string">'Diana'</span>],
+    <span class="string">'age'</span>: [<span class="number">25</span>, <span class="number">30</span>, <span class="number">35</span>, <span class="number">28</span>],
+    <span class="string">'salary'</span>: [<span class="number">50000</span>, <span class="number">60000</span>, <span class="number">75000</span>, <span class="number">55000</span>],
+    <span class="string">'department'</span>: [<span class="string">'Engineering'</span>, <span class="string">'Sales'</span>, <span class="string">'Engineering'</span>, <span class="string">'HR'</span>]
+}
+df = pd.<span class="function">DataFrame</span>(data)
+<span class="keyword">print</span>(df)
+
+<span class="comment">#       name  age  salary   department
+# 0    Alice   25   50000  Engineering
+# 1      Bob   30   60000        Sales
+# 2  Charlie   35   75000  Engineering
+# 3    Diana   28   55000           HR</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Loading Data -->
+                <section id="loading">
+                    <h2>Loading Data</h2>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># From CSV</span>
+df = pd.<span class="function">read_csv</span>(<span class="string">'data.csv'</span>)
+df = pd.<span class="function">read_csv</span>(<span class="string">'data.csv'</span>, index_col=<span class="number">0</span>)  <span class="comment"># First column as index</span>
+df = pd.<span class="function">read_csv</span>(<span class="string">'data.csv'</span>, na_values=[<span class="string">'NA'</span>, <span class="string">'?'</span>, <span class="string">''</span>])  <span class="comment"># Custom NA</span>
+
+<span class="comment"># From Excel</span>
+df = pd.<span class="function">read_excel</span>(<span class="string">'data.xlsx'</span>, sheet_name=<span class="string">'Sheet1'</span>)
+
+<span class="comment"># From SQL</span>
+<span class="keyword">import</span> sqlite3
+conn = sqlite3.<span class="function">connect</span>(<span class="string">'database.db'</span>)
+df = pd.<span class="function">read_sql</span>(<span class="string">'SELECT * FROM table'</span>, conn)
+
+<span class="comment"># From URL</span>
+url = <span class="string">'https://example.com/data.csv'</span>
+df = pd.<span class="function">read_csv</span>(url)
+
+<span class="comment"># First look at data</span>
+<span class="keyword">print</span>(df.<span class="function">head</span>())        <span class="comment"># First 5 rows</span>
+<span class="keyword">print</span>(df.<span class="function">shape</span>)         <span class="comment"># (rows, columns)</span>
+<span class="keyword">print</span>(df.<span class="function">info</span>())        <span class="comment"># Column types, missing values</span>
+<span class="keyword">print</span>(df.<span class="function">describe</span>())    <span class="comment"># Statistics for numeric columns</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Selection -->
+                <section id="selection">
+                    <h2>Selecting Data</h2>
+
+                    <h3>Column Selection</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Single column (returns Series)</span>
+df[<span class="string">'age'</span>]
+
+<span class="comment"># Multiple columns (returns DataFrame)</span>
+df[[<span class="string">'name'</span>, <span class="string">'salary'</span>]]
+
+<span class="comment"># All numeric columns</span>
+df.<span class="function">select_dtypes</span>(include=[<span class="string">'int64'</span>, <span class="string">'float64'</span>])
+
+<span class="comment"># All object (string) columns</span>
+df.<span class="function">select_dtypes</span>(include=[<span class="string">'object'</span>])
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Row Selection with loc and iloc</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># loc: Label-based selection</span>
+df.<span class="function">loc</span>[<span class="number">0</span>]                       <span class="comment"># Row with index 0</span>
+df.<span class="function">loc</span>[<span class="number">0</span>:<span class="number">2</span>]                     <span class="comment"># Rows 0, 1, 2 (inclusive!)</span>
+df.<span class="function">loc</span>[<span class="number">0</span>, <span class="string">'name'</span>]               <span class="comment"># Single cell</span>
+df.<span class="function">loc</span>[[<span class="number">0</span>, <span class="number">2</span>], [<span class="string">'name'</span>, <span class="string">'age'</span>]] <span class="comment"># Specific rows and columns</span>
+
+<span class="comment"># iloc: Integer position-based selection</span>
+df.<span class="function">iloc</span>[<span class="number">0</span>]                      <span class="comment"># First row</span>
+df.<span class="function">iloc</span>[<span class="number">0</span>:<span class="number">2</span>]                    <span class="comment"># First 2 rows (exclusive!)</span>
+df.<span class="function">iloc</span>[<span class="number">0</span>, <span class="number">1</span>]                   <span class="comment"># Row 0, column 1</span>
+df.<span class="function">iloc</span>[:, <span class="number">0</span>:<span class="number">3</span>]                <span class="comment"># All rows, first 3 columns</span>
+
+<span class="comment"># Remember:
+# loc = uses labels (inclusive end)
+# iloc = uses positions (exclusive end, like Python slicing)</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Boolean Filtering</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Single condition</span>
+df[df[<span class="string">'age'</span>] > <span class="number">30</span>]
+
+<span class="comment"># Multiple conditions (use & for AND, | for OR)</span>
+df[(df[<span class="string">'age'</span>] > <span class="number">25</span>) & (df[<span class="string">'salary'</span>] > <span class="number">55000</span>)]
+
+<span class="comment"># isin() for multiple values</span>
+df[df[<span class="string">'department'</span>].<span class="function">isin</span>([<span class="string">'Engineering'</span>, <span class="string">'Sales'</span>])]
+
+<span class="comment"># String methods</span>
+df[df[<span class="string">'name'</span>].str.<span class="function">startswith</span>(<span class="string">'A'</span>)]
+df[df[<span class="string">'name'</span>].str.<span class="function">contains</span>(<span class="string">'li'</span>)]
+
+<span class="comment"># Query method (cleaner syntax)</span>
+df.<span class="function">query</span>(<span class="string">'age > 25 and salary > 55000'</span>)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Missing Data -->
+                <section id="missing">
+                    <h2>Handling Missing Data</h2>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Create data with missing values</span>
+df = pd.<span class="function">DataFrame</span>({
+    <span class="string">'A'</span>: [<span class="number">1</span>, <span class="number">2</span>, np.nan, <span class="number">4</span>],
+    <span class="string">'B'</span>: [<span class="number">5</span>, np.nan, np.nan, <span class="number">8</span>],
+    <span class="string">'C'</span>: [<span class="string">'x'</span>, <span class="string">'y'</span>, <span class="string">'z'</span>, np.nan]
+})
+
+<span class="comment"># Detect missing values</span>
+df.<span class="function">isna</span>()                      <span class="comment"># Boolean mask</span>
+df.<span class="function">isna</span>().<span class="function">sum</span>()                 <span class="comment"># Count per column</span>
+df.<span class="function">isna</span>().<span class="function">sum</span>().<span class="function">sum</span>()           <span class="comment"># Total count</span>
+
+<span class="comment"># Drop missing values</span>
+df.<span class="function">dropna</span>()                     <span class="comment"># Drop rows with ANY missing</span>
+df.<span class="function">dropna</span>(how=<span class="string">'all'</span>)            <span class="comment"># Drop rows where ALL are missing</span>
+df.<span class="function">dropna</span>(subset=[<span class="string">'A'</span>, <span class="string">'B'</span>])     <span class="comment"># Only consider these columns</span>
+df.<span class="function">dropna</span>(thresh=<span class="number">2</span>)              <span class="comment"># Keep rows with at least 2 non-null</span>
+
+<span class="comment"># Fill missing values</span>
+df.<span class="function">fillna</span>(<span class="number">0</span>)                             <span class="comment"># Fill with constant</span>
+df[<span class="string">'A'</span>].<span class="function">fillna</span>(df[<span class="string">'A'</span>].<span class="function">mean</span>())            <span class="comment"># Fill with mean</span>
+df.<span class="function">fillna</span>(method=<span class="string">'ffill'</span>)               <span class="comment"># Forward fill</span>
+df.<span class="function">fillna</span>(method=<span class="string">'bfill'</span>)               <span class="comment"># Backward fill</span>
+df.<span class="function">fillna</span>({<span class="string">'A'</span>: <span class="number">0</span>, <span class="string">'B'</span>: <span class="number">99</span>})            <span class="comment"># Different value per column</span>
+
+<span class="comment"># Interpolate (good for time series)</span>
+df[<span class="string">'A'</span>].<span class="function">interpolate</span>()
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">🎯 ML Best Practice</div>
+                        <p>For machine learning, consider:<br>
+                            - <strong>Simple cases:</strong> Fill with mean/median (numeric) or mode (categorical)<br>
+                            - <strong>Better:</strong> Use scikit-learn's <code>SimpleImputer</code> in a pipeline<br>
+                            - <strong>Advanced:</strong> Use KNN imputation or model-based imputation</p>
+                    </div>
+                </section>
+
+                <!-- Feature Engineering -->
+                <section id="feature-engineering">
+                    <h2>Feature Engineering</h2>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Create new columns</span>
+df[<span class="string">'salary_per_year'</span>] = df[<span class="string">'salary'</span>] * <span class="number">12</span>
+df[<span class="string">'age_group'</span>] = pd.<span class="function">cut</span>(df[<span class="string">'age'</span>], bins=[<span class="number">0</span>, <span class="number">25</span>, <span class="number">35</span>, <span class="number">100</span>], labels=[<span class="string">'Young'</span>, <span class="string">'Mid'</span>, <span class="string">'Senior'</span>])
+
+<span class="comment"># Apply custom function</span>
+df[<span class="string">'name_length'</span>] = df[<span class="string">'name'</span>].<span class="function">apply</span>(<span class="keyword">lambda</span> x: <span class="function">len</span>(x))
+
+<span class="comment"># Apply function to multiple columns</span>
+df[[<span class="string">'age'</span>, <span class="string">'salary'</span>]].<span class="function">apply</span>(<span class="keyword">lambda</span> x: x.<span class="function">max</span>() - x.<span class="function">min</span>())
+
+<span class="comment"># One-hot encoding (for categorical variables)</span>
+df_encoded = pd.<span class="function">get_dummies</span>(df, columns=[<span class="string">'department'</span>])
+
+<span class="comment"># Or with drop_first to avoid multicollinearity</span>
+df_encoded = pd.<span class="function">get_dummies</span>(df, columns=[<span class="string">'department'</span>], drop_first=<span class="keyword">True</span>)
+
+<span class="comment"># Label encoding (ordinal)</span>
+df[<span class="string">'dept_code'</span>] = df[<span class="string">'department'</span>].<span class="function">astype</span>(<span class="string">'category'</span>).cat.codes
+
+<span class="comment"># Datetime features</span>
+df[<span class="string">'date'</span>] = pd.<span class="function">to_datetime</span>(df[<span class="string">'date'</span>])
+df[<span class="string">'year'</span>] = df[<span class="string">'date'</span>].dt.year
+df[<span class="string">'month'</span>] = df[<span class="string">'date'</span>].dt.month
+df[<span class="string">'day_of_week'</span>] = df[<span class="string">'date'</span>].dt.dayofweek
+df[<span class="string">'is_weekend'</span>] = df[<span class="string">'date'</span>].dt.dayofweek >= <span class="number">5</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- GroupBy -->
+                <section id="groupby">
+                    <h2>GroupBy Operations</h2>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Basic groupby</span>
+df.<span class="function">groupby</span>(<span class="string">'department'</span>)[<span class="string">'salary'</span>].<span class="function">mean</span>()
+
+<span class="comment"># Multiple aggregations</span>
+df.<span class="function">groupby</span>(<span class="string">'department'</span>).<span class="function">agg</span>({
+    <span class="string">'salary'</span>: [<span class="string">'mean'</span>, <span class="string">'std'</span>, <span class="string">'count'</span>],
+    <span class="string">'age'</span>: [<span class="string">'min'</span>, <span class="string">'max'</span>]
+})
+
+<span class="comment"># Custom aggregation</span>
+df.<span class="function">groupby</span>(<span class="string">'department'</span>).<span class="function">agg</span>(
+    avg_salary=(<span class="string">'salary'</span>, <span class="string">'mean'</span>),
+    total_employees=(<span class="string">'name'</span>, <span class="string">'count'</span>),
+    salary_range=(<span class="string">'salary'</span>, <span class="keyword">lambda</span> x: x.<span class="function">max</span>() - x.<span class="function">min</span>())
+)
+
+<span class="comment"># Group by multiple columns</span>
+df.<span class="function">groupby</span>([<span class="string">'department'</span>, <span class="string">'age_group'</span>])[<span class="string">'salary'</span>].<span class="function">mean</span>()
+
+<span class="comment"># Transform (returns same size as original)</span>
+df[<span class="string">'dept_avg_salary'</span>] = df.<span class="function">groupby</span>(<span class="string">'department'</span>)[<span class="string">'salary'</span>].<span class="function">transform</span>(<span class="string">'mean'</span>)
+df[<span class="string">'salary_vs_avg'</span>] = df[<span class="string">'salary'</span>] - df[<span class="string">'dept_avg_salary'</span>]
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Merging -->
+                <section id="merging">
+                    <h2>Merging DataFrames</h2>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Sample data</span>
+employees = pd.<span class="function">DataFrame</span>({
+    <span class="string">'emp_id'</span>: [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>],
+    <span class="string">'name'</span>: [<span class="string">'Alice'</span>, <span class="string">'Bob'</span>, <span class="string">'Charlie'</span>],
+    <span class="string">'dept_id'</span>: [<span class="number">101</span>, <span class="number">102</span>, <span class="number">101</span>]
+})
+
+departments = pd.<span class="function">DataFrame</span>({
+    <span class="string">'dept_id'</span>: [<span class="number">101</span>, <span class="number">102</span>, <span class="number">103</span>],
+    <span class="string">'dept_name'</span>: [<span class="string">'Engineering'</span>, <span class="string">'Sales'</span>, <span class="string">'HR'</span>]
+})
+
+<span class="comment"># Inner join (only matching rows)</span>
+pd.<span class="function">merge</span>(employees, departments, on=<span class="string">'dept_id'</span>)
+
+<span class="comment"># Left join (all from left, matching from right)</span>
+pd.<span class="function">merge</span>(employees, departments, on=<span class="string">'dept_id'</span>, how=<span class="string">'left'</span>)
+
+<span class="comment"># Right join</span>
+pd.<span class="function">merge</span>(employees, departments, on=<span class="string">'dept_id'</span>, how=<span class="string">'right'</span>)
+
+<span class="comment"># Outer join (all rows from both)</span>
+pd.<span class="function">merge</span>(employees, departments, on=<span class="string">'dept_id'</span>, how=<span class="string">'outer'</span>)
+
+<span class="comment"># Different column names</span>
+pd.<span class="function">merge</span>(employees, departments, left_on=<span class="string">'dept_id'</span>, right_on=<span class="string">'id'</span>)
+
+<span class="comment"># Concatenate (stack vertically or horizontally)</span>
+pd.<span class="function">concat</span>([df1, df2])                 <span class="comment"># Stack vertically</span>
+pd.<span class="function">concat</span>([df1, df2], axis=<span class="number">1</span>)          <span class="comment"># Stack horizontally</span>
+pd.<span class="function">concat</span>([df1, df2], ignore_index=<span class="keyword">True</span>)  <span class="comment"># Reset index</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ML Preparation -->
+                <section id="ml-prep">
+                    <h2>Preparing Data for ML</h2>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> sklearn.model_selection <span class="keyword">import</span> train_test_split
+<span class="keyword">from</span> sklearn.preprocessing <span class="keyword">import</span> StandardScaler, LabelEncoder
+<span class="keyword">from</span> sklearn.ensemble <span class="keyword">import</span> RandomForestClassifier
+
+<span class="comment"># Load data</span>
+df = pd.<span class="function">read_csv</span>(<span class="string">'titanic.csv'</span>)
+
+<span class="comment"># Quick EDA</span>
+<span class="keyword">print</span>(df.<span class="function">info</span>())
+<span class="keyword">print</span>(df.<span class="function">describe</span>())
+<span class="keyword">print</span>(df.<span class="function">isna</span>().<span class="function">sum</span>())
+
+<span class="comment"># Handle missing values</span>
+df[<span class="string">'age'</span>].<span class="function">fillna</span>(df[<span class="string">'age'</span>].<span class="function">median</span>(), inplace=<span class="keyword">True</span>)
+df[<span class="string">'embarked'</span>].<span class="function">fillna</span>(df[<span class="string">'embarked'</span>].<span class="function">mode</span>()[<span class="number">0</span>], inplace=<span class="keyword">True</span>)
+df.<span class="function">drop</span>(columns=[<span class="string">'cabin'</span>], inplace=<span class="keyword">True</span>)  <span class="comment"># Too many missing</span>
+
+<span class="comment"># Feature engineering</span>
+df[<span class="string">'family_size'</span>] = df[<span class="string">'sibsp'</span>] + df[<span class="string">'parch'</span>] + <span class="number">1</span>
+df[<span class="string">'is_alone'</span>] = (df[<span class="string">'family_size'</span>] == <span class="number">1</span>).<span class="function">astype</span>(<span class="function">int</span>)
+
+<span class="comment"># Encode categorical variables</span>
+df = pd.<span class="function">get_dummies</span>(df, columns=[<span class="string">'sex'</span>, <span class="string">'embarked'</span>], drop_first=<span class="keyword">True</span>)
+
+<span class="comment"># Select features and target</span>
+feature_cols = [<span class="string">'pclass'</span>, <span class="string">'age'</span>, <span class="string">'fare'</span>, <span class="string">'family_size'</span>, <span class="string">'is_alone'</span>, 
+                <span class="string">'sex_male'</span>, <span class="string">'embarked_Q'</span>, <span class="string">'embarked_S'</span>]
+X = df[feature_cols]
+y = df[<span class="string">'survived'</span>]
+
+<span class="comment"># Train/test split</span>
+X_train, X_test, y_train, y_test = <span class="function">train_test_split</span>(
+    X, y, test_size=<span class="number">0.2</span>, random_state=<span class="number">42</span>, stratify=y
+)
+
+<span class="comment"># Scale features (fit on train, transform both)</span>
+scaler = <span class="function">StandardScaler</span>()
+X_train_scaled = scaler.<span class="function">fit_transform</span>(X_train)
+X_test_scaled = scaler.<span class="function">transform</span>(X_test)
+
+<span class="comment"># Convert back to DataFrame (for feature importance later)</span>
+X_train_df = pd.<span class="function">DataFrame</span>(X_train_scaled, columns=feature_cols)
+
+<span class="comment"># Train model</span>
+model = <span class="function">RandomForestClassifier</span>(n_estimators=<span class="number">100</span>, random_state=<span class="number">42</span>)
+model.<span class="function">fit</span>(X_train_scaled, y_train)
+
+<span class="comment"># Feature importance</span>
+importance = pd.<span class="function">DataFrame</span>({
+    <span class="string">'feature'</span>: feature_cols,
+    <span class="string">'importance'</span>: model.feature_importances_
+}).<span class="function">sort_values</span>(<span class="string">'importance'</span>, ascending=<span class="keyword">False</span>)
+<span class="keyword">print</span>(importance)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Cheat Sheet -->
+                <section id="cheatsheet">
+                    <h2>Quick Reference</h2>
+
+                    <table style="width: 100%; border-collapse: collapse; margin: var(--space-6) 0; font-size: 0.9em;">
+                        <thead>
+                            <tr style="background: var(--color-bg-tertiary);">
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Operation
+                                </th>
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Code</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Read CSV
+                                </td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    <code>pd.read_csv('file.csv')</code></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">First n rows
+                                </td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    <code>df.head(n)</code></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Column types
+                                </td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    <code>df.dtypes</code></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Statistics
+                                </td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    <code>df.describe()</code></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Missing
+                                    values</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    <code>df.isna().sum()</code></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Filter rows
+                                </td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    <code>df[df['col'] > 5]</code></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Sort</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    <code>df.sort_values('col')</code></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Group +
+                                    aggregate</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    <code>df.groupby('col')['val'].mean()</code></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">One-hot
+                                    encode</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    <code>pd.get_dummies(df, columns=['col'])</code></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">To numpy
+                                </td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    <code>df.values</code> or <code>df.to_numpy()</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Key Takeaways -->
+                <section id="key-takeaways">
+                    <h2>Key Takeaways</h2>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">📝 Summary</div>
+                        <ul style="margin: 0;">
+                            <li><strong>DataFrame</strong> is a 2D table - the core data structure</li>
+                            <li><strong>loc</strong> for label-based, <strong>iloc</strong> for position-based selection
+                            </li>
+                            <li><strong>Handle missing data</strong> before ML (dropna, fillna, impute)</li>
+                            <li><strong>One-hot encode</strong> categorical variables for most ML models</li>
+                            <li><strong>GroupBy</strong> for aggregations and feature engineering</li>
+                            <li><strong>Always fit</strong> scalers on train data only, then transform test</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="numpy-arrays.html" class="card" style="text-decoration: none;">
+                            <h4>🔢 NumPy Arrays</h4>
+                            <p>Pandas is built on NumPy.</p>
+                        </a>
+                        <a href="../machine-learning/linear-regression.html" class="card"
+                            style="text-decoration: none;">
+                            <h4>📈 Linear Regression</h4>
+                            <p>Use your prepared data.</p>
+                        </a>
+                        <a href="pandas.html" class="card" style="text-decoration: none;">
+                            <h4>📚 Pandas</h4>
+                            <p>Return to the chapter overview.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery. Comprehensive Machine Learning Tutorials.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

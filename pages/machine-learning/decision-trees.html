@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decision Trees - Complete Guide | ML Mastery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#machine-learning">Machine Learning</a><span>/</span>
+                <a href="classification.html">Classification</a><span>/</span>
+                <span>Decision Trees</span>
+            </div>
+            <h1 class="page-title">🌳 Decision Trees - Complete Guide</h1>
+            <p class="page-subtitle">Master the intuitive algorithm that makes decisions like a flowchart</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="sidebar-layout">
+                <aside class="sidebar">
+                    <nav class="sidebar-nav">
+                        <h3>On This Page</h3>
+                        <ul>
+                            <li><a href="#introduction">Introduction</a></li>
+                            <li><a href="#how-it-works">How It Works</a></li>
+                            <li><a href="#terminology">Key Terminology</a></li>
+                            <li><a href="#splitting-criteria">Splitting Criteria</a></li>
+                            <li><a href="#gini-impurity">Gini Impurity</a></li>
+                            <li><a href="#information-gain">Information Gain</a></li>
+                            <li><a href="#building-tree">Building the Tree</a></li>
+                            <li><a href="#pruning">Pruning</a></li>
+                            <li><a href="#regression-trees">Regression Trees</a></li>
+                            <li><a href="#implementation">Python Implementation</a></li>
+                            <li><a href="#pros-cons">Pros & Cons</a></li>
+                            <li><a href="#hyperparameters">Hyperparameters</a></li>
+                        </ul>
+                        <h3>Related Topics</h3>
+                        <ul>
+                            <li><a href="random-forests.html">Random Forests</a></li>
+                            <li><a href="gradient-boosting.html">Gradient Boosting</a></li>
+                            <li><a href="logistic-regression.html">Logistic Regression</a></li>
+                        </ul>
+                    </nav>
+                </aside>
+
+                <div class="content">
+                    <!-- Introduction -->
+                    <section id="introduction">
+                        <h2>What is a Decision Tree?</h2>
+
+                        <p>A <strong>Decision Tree</strong> is a supervised machine learning algorithm that makes
+                            predictions by learning a series of <strong>if-then-else</strong> decision rules from the
+                            training data. It's like a flowchart where each internal node represents a "question" about
+                            a feature, each branch represents the answer, and each leaf node represents a prediction.
+                        </p>
+
+                        <div class="info-box note">
+                            <div class="info-box-title">💡 Why Decision Trees?</div>
+                            <p>Decision Trees are one of the most <strong>interpretable</strong> machine learning
+                                models. You can literally draw the logic and explain to anyone why a specific prediction
+                                was made!</p>
+                        </div>
+
+                        <h3>Visual Example</h3>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">Decision Tree: Should I Play Tennis?</span>
+                            </div>
+                            <div class="code-content">
+                                <pre>
+                    [Outlook?]
+                   /    |    \
+              Sunny  Overcast  Rain
+                /       |        \
+         [Humidity?]   <b>YES</b>    [Windy?]
+           /    \              /     \
+        High   Normal     Strong   Weak
+         |       |          |        |
+        <b>NO</b>      <b>YES</b>        <b>NO</b>      <b>YES</b>
+</pre>
+                            </div>
+                        </div>
+
+                        <h3>Types of Decision Trees</h3>
+                        <ul>
+                            <li><strong>Classification Trees:</strong> Predict categorical labels (Yes/No, Cat/Dog/Bird)
+                            </li>
+                            <li><strong>Regression Trees:</strong> Predict continuous values (price, temperature)</li>
+                        </ul>
+
+                        <h3>Real-World Applications</h3>
+                        <ul>
+                            <li><strong>Medical Diagnosis:</strong> Decide if patient has a disease based on symptoms
+                            </li>
+                            <li><strong>Loan Approval:</strong> Approve/reject loan applications</li>
+                            <li><strong>Customer Segmentation:</strong> Classify customers into groups</li>
+                            <li><strong>Fraud Detection:</strong> Identify suspicious transactions</li>
+                            <li><strong>Recommendation Systems:</strong> Suggest products based on user behavior</li>
+                        </ul>
+                    </section>
+
+                    <!-- How It Works -->
+                    <section id="how-it-works">
+                        <h2>How Decision Trees Work</h2>
+
+                        <p>Decision trees learn by recursively splitting the dataset into subsets based on feature
+                            values. At each step, the algorithm:</p>
+
+                        <ol>
+                            <li><strong>Examines all features</strong> and all possible split points</li>
+                            <li><strong>Selects the best split</strong> that maximally separates the target classes (or
+                                reduces variance for regression)</li>
+                            <li><strong>Creates child nodes</strong> based on the split</li>
+                            <li><strong>Repeats recursively</strong> until stopping criteria are met</li>
+                        </ol>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">Algorithm: Build Decision Tree</span>
+                            </div>
+                            <div class="code-content">
+                                <pre>
+<span class="keyword">function</span> <span class="function">BuildTree</span>(data, features):
+    <span class="comment"># Base cases (stopping conditions)</span>
+    <span class="keyword">if</span> all samples have same label:
+        <span class="keyword">return</span> <span class="function">LeafNode</span>(label)
+    <span class="keyword">if</span> no features left <span class="keyword">or</span> max_depth reached:
+        <span class="keyword">return</span> <span class="function">LeafNode</span>(most_common_label)
+    
+    <span class="comment"># Find best feature and threshold to split on</span>
+    best_feature, best_threshold = <span class="function">FindBestSplit</span>(data, features)
+    
+    <span class="comment"># Split data into left and right subsets</span>
+    left_data = data[data[best_feature] <= best_threshold]
+    right_data = data[data[best_feature] > best_threshold]
+    
+    <span class="comment"># Recursively build subtrees</span>
+    left_subtree = <span class="function">BuildTree</span>(left_data, features)
+    right_subtree = <span class="function">BuildTree</span>(right_data, features)
+    
+    <span class="keyword">return</span> <span class="function">DecisionNode</span>(best_feature, best_threshold, 
+                         left_subtree, right_subtree)
+</pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Key Terminology -->
+                    <section id="terminology">
+                        <h2>Key Terminology</h2>
+
+                        <table style="width: 100%; border-collapse: collapse; margin: var(--space-6) 0;">
+                            <thead>
+                                <tr style="background: var(--surface-2);">
+                                    <th
+                                        style="padding: var(--space-4); text-align: left; border: 1px solid var(--border);">
+                                        Term</th>
+                                    <th
+                                        style="padding: var(--space-4); text-align: left; border: 1px solid var(--border);">
+                                        Definition</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);"><strong>Root
+                                            Node</strong></td>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">The topmost
+                                        node; contains the entire dataset</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">
+                                        <strong>Internal Node</strong></td>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">A node that
+                                        splits; represents a test on a feature</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);"><strong>Leaf
+                                            Node</strong></td>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">A terminal
+                                        node; represents a class label or prediction</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">
+                                        <strong>Branch/Edge</strong></td>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">Connection
+                                        between nodes; represents an outcome of a test</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">
+                                        <strong>Depth</strong></td>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">Length of the
+                                        path from root to a node</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">
+                                        <strong>Splitting</strong></td>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">Dividing a
+                                        node into sub-nodes</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">
+                                        <strong>Pruning</strong></td>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">Removing
+                                        unnecessary branches to prevent overfitting</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+
+                    <!-- Splitting Criteria -->
+                    <section id="splitting-criteria">
+                        <h2>Splitting Criteria</h2>
+
+                        <p>The key question is: <strong>How do we decide which feature to split on?</strong></p>
+
+                        <p>We want splits that create "purer" child nodes — where samples belong to mostly one class. We
+                            measure this using:</p>
+
+                        <ul>
+                            <li><strong>Gini Impurity</strong> — used by CART algorithm (scikit-learn default)</li>
+                            <li><strong>Entropy / Information Gain</strong> — used by ID3, C4.5 algorithms</li>
+                            <li><strong>Variance Reduction</strong> — used for regression trees</li>
+                        </ul>
+
+                        <div class="info-box tip">
+                            <div class="info-box-title">🎯 Goal</div>
+                            <p>Choose splits that maximize class separation. A "pure" node contains only samples from
+                                one class. An "impure" node has mixed classes.</p>
+                        </div>
+                    </section>
+
+                    <!-- Gini Impurity -->
+                    <section id="gini-impurity">
+                        <h2>Gini Impurity</h2>
+
+                        <p><strong>Gini Impurity</strong> measures the probability of incorrectly classifying a randomly
+                            chosen sample if it was labeled randomly according to the class distribution in the node.
+                        </p>
+
+                        <div class="formula">
+                            <div class="formula-name">Gini Impurity</div>
+                            Gini(D) = 1 - Σᵢ₌₁ᶜ pᵢ²
+                        </div>
+
+                        <p>Where:</p>
+                        <ul>
+                            <li><strong>pᵢ</strong> = Proportion of samples belonging to class i</li>
+                            <li><strong>c</strong> = Number of classes</li>
+                        </ul>
+
+                        <h3>Properties</h3>
+                        <ul>
+                            <li><strong>Gini = 0:</strong> Perfect purity (all samples same class)</li>
+                            <li><strong>Gini = 0.5:</strong> Maximum impurity for binary classification (50-50 split)
+                            </li>
+                            <li><strong>Range:</strong> [0, 0.5] for binary, [0, 1 - 1/c] for c classes</li>
+                        </ul>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="keyword">def</span> <span class="function">gini_impurity</span>(y):
+    <span class="string">"""
+    Calculate Gini impurity of a node.
+    
+    Parameters:
+    -----------
+    y : array-like
+        Class labels in the node
+    
+    Returns:
+    --------
+    gini : float
+        Gini impurity (0 = pure, higher = impure)
+    """</span>
+    <span class="keyword">if</span> <span class="function">len</span>(y) == <span class="number">0</span>:
+        <span class="keyword">return</span> <span class="number">0</span>
+    
+    <span class="comment"># Count occurrences of each class</span>
+    _, counts = np.<span class="function">unique</span>(y, return_counts=<span class="keyword">True</span>)
+    
+    <span class="comment"># Calculate probabilities</span>
+    probabilities = counts / <span class="function">len</span>(y)
+    
+    <span class="comment"># Gini = 1 - Σpᵢ²</span>
+    gini = <span class="number">1</span> - np.<span class="function">sum</span>(probabilities ** <span class="number">2</span>)
+    
+    <span class="keyword">return</span> gini
+
+<span class="comment"># Examples</span>
+<span class="keyword">print</span>(<span class="string">"Pure node [A,A,A,A]:"</span>, <span class="function">gini_impurity</span>([<span class="string">'A'</span>,<span class="string">'A'</span>,<span class="string">'A'</span>,<span class="string">'A'</span>]))     <span class="comment"># 0.0</span>
+<span class="keyword">print</span>(<span class="string">"50-50 split [A,A,B,B]:"</span>, <span class="function">gini_impurity</span>([<span class="string">'A'</span>,<span class="string">'A'</span>,<span class="string">'B'</span>,<span class="string">'B'</span>]))  <span class="comment"># 0.5</span>
+<span class="keyword">print</span>(<span class="string">"75-25 split [A,A,A,B]:"</span>, <span class="function">gini_impurity</span>([<span class="string">'A'</span>,<span class="string">'A'</span>,<span class="string">'A'</span>,<span class="string">'B'</span>]))  <span class="comment"># 0.375</span>
+</pre>
+                            </div>
+                        </div>
+
+                        <h3>Weighted Gini for a Split</h3>
+                        <p>When evaluating a split, we compute the weighted average of child Gini values:</p>
+
+                        <div class="formula">
+                            <div class="formula-name">Weighted Gini</div>
+                            Gini_split = (nₗ/n) × Gini(Dₗ) + (nᵣ/n) × Gini(Dᵣ)
+                        </div>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">def</span> <span class="function">weighted_gini</span>(y_left, y_right):
+    <span class="string">"""Compute weighted Gini impurity after a split."""</span>
+    n = <span class="function">len</span>(y_left) + <span class="function">len</span>(y_right)
+    
+    gini_left = <span class="function">gini_impurity</span>(y_left)
+    gini_right = <span class="function">gini_impurity</span>(y_right)
+    
+    weighted = (<span class="function">len</span>(y_left) / n) * gini_left + (<span class="function">len</span>(y_right) / n) * gini_right
+    
+    <span class="keyword">return</span> weighted
+
+<span class="comment"># The best split is the one with LOWEST weighted Gini</span>
+</pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Information Gain -->
+                    <section id="information-gain">
+                        <h2>Entropy and Information Gain</h2>
+
+                        <p><strong>Entropy</strong> measures the disorder or uncertainty in a node. It's based on
+                            information theory.</p>
+
+                        <div class="formula">
+                            <div class="formula-name">Entropy</div>
+                            H(D) = -Σᵢ₌₁ᶜ pᵢ × log₂(pᵢ)
+                        </div>
+
+                        <p>Properties:</p>
+                        <ul>
+                            <li><strong>H = 0:</strong> Perfect purity (all same class)</li>
+                            <li><strong>H = 1:</strong> Maximum uncertainty for binary (50-50 split)</li>
+                        </ul>
+
+                        <p><strong>Information Gain</strong> is the reduction in entropy after a split:</p>
+
+                        <div class="formula">
+                            <div class="formula-name">Information Gain</div>
+                            IG(D, A) = H(D) - Σᵥ∈values(A) (|Dᵥ|/|D|) × H(Dᵥ)
+                        </div>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">def</span> <span class="function">entropy</span>(y):
+    <span class="string">"""Calculate entropy of a node."""</span>
+    <span class="keyword">if</span> <span class="function">len</span>(y) == <span class="number">0</span>:
+        <span class="keyword">return</span> <span class="number">0</span>
+    
+    _, counts = np.<span class="function">unique</span>(y, return_counts=<span class="keyword">True</span>)
+    probabilities = counts / <span class="function">len</span>(y)
+    
+    <span class="comment"># Avoid log(0)</span>
+    probabilities = probabilities[probabilities > <span class="number">0</span>]
+    
+    <span class="keyword">return</span> -np.<span class="function">sum</span>(probabilities * np.<span class="function">log2</span>(probabilities))
+
+<span class="keyword">def</span> <span class="function">information_gain</span>(y_parent, y_left, y_right):
+    <span class="string">"""Compute information gain from a split."""</span>
+    n = <span class="function">len</span>(y_parent)
+    
+    <span class="comment"># Parent entropy</span>
+    H_parent = <span class="function">entropy</span>(y_parent)
+    
+    <span class="comment"># Weighted child entropy</span>
+    H_children = (
+        (<span class="function">len</span>(y_left) / n) * <span class="function">entropy</span>(y_left) +
+        (<span class="function">len</span>(y_right) / n) * <span class="function">entropy</span>(y_right)
+    )
+    
+    <span class="comment"># Information gain</span>
+    <span class="keyword">return</span> H_parent - H_children
+
+<span class="comment"># The best split is the one with HIGHEST information gain</span>
+</pre>
+                            </div>
+                        </div>
+
+                        <h3>Gini vs Entropy</h3>
+                        <table style="width: 100%; border-collapse: collapse; margin: var(--space-6) 0;">
+                            <thead>
+                                <tr style="background: var(--surface-2);">
+                                    <th style="padding: var(--space-4); border: 1px solid var(--border);">Gini Impurity
+                                    </th>
+                                    <th style="padding: var(--space-4); border: 1px solid var(--border);">Entropy</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">Faster to
+                                        compute (no log)</td>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">Slightly
+                                        slower (requires log)</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">Used by CART
+                                        (scikit-learn)</td>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">Used by ID3,
+                                        C4.5</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">Range: [0,
+                                        0.5] for binary</td>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">Range: [0, 1]
+                                        for binary</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">Usually
+                                        produces similar results</td>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">Usually
+                                        produces similar results</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+
+                    <!-- Building the Tree -->
+                    <section id="building-tree">
+                        <h2>Building the Tree: Step by Step</h2>
+
+                        <p>Let's walk through building a decision tree with a concrete example:</p>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">Example Dataset: Will Customer Buy?</span>
+                            </div>
+                            <div class="code-content">
+                                <pre>
+| Age   | Income | Student | Credit | Buys_Computer |
+|-------|--------|---------|--------|---------------|
+| <30   | High   | No      | Fair   | No            |
+| <30   | High   | No      | Good   | No            |
+| 30-40 | High   | No      | Fair   | Yes           |
+| >40   | Medium | No      | Fair   | Yes           |
+| >40   | Low    | Yes     | Fair   | Yes           |
+| >40   | Low    | Yes     | Good   | No            |
+| 30-40 | Low    | Yes     | Good   | Yes           |
+| <30   | Medium | No      | Fair   | No            |
+| <30   | Low    | Yes     | Fair   | Yes           |
+| >40   | Medium | Yes     | Fair   | Yes           |
+</pre>
+                            </div>
+                        </div>
+
+                        <h3>Step 1: Calculate Parent Entropy/Gini</h3>
+                        <p>Total: 10 samples, 6 Yes, 4 No</p>
+                        <div class="formula">
+                            <div class="formula-name">Parent Gini</div>
+                            Gini = 1 - (0.6² + 0.4²) = 1 - 0.52 = 0.48
+                        </div>
+
+                        <h3>Step 2: Evaluate All Possible Splits</h3>
+                        <p>For each feature, calculate the weighted Gini of splitting on that feature. Choose the split
+                            with lowest weighted Gini.</p>
+
+                        <h3>Step 3: Create Child Nodes</h3>
+                        <p>Split the data based on the best feature and repeat recursively for each child.</p>
+
+                        <h3>Step 4: Stop When</h3>
+                        <ul>
+                            <li>All samples in a node belong to the same class</li>
+                            <li>Maximum depth is reached</li>
+                            <li>Minimum samples per node threshold</li>
+                            <li>No information gain from further splitting</li>
+                        </ul>
+                    </section>
+
+                    <!-- Pruning -->
+                    <section id="pruning">
+                        <h2>Pruning: Preventing Overfitting</h2>
+
+                        <div class="info-box warning">
+                            <div class="info-box-title">⚠️ The Overfitting Problem</div>
+                            <p>Fully grown decision trees tend to <strong>overfit</strong>. They memorize the training
+                                data perfectly but fail on new data. Pruning removes unnecessary branches.</p>
+                        </div>
+
+                        <h3>Pre-Pruning (Early Stopping)</h3>
+                        <p>Stop growing the tree before it becomes too complex:</p>
+                        <ul>
+                            <li><strong>max_depth:</strong> Limit tree depth</li>
+                            <li><strong>min_samples_split:</strong> Minimum samples required to split</li>
+                            <li><strong>min_samples_leaf:</strong> Minimum samples in a leaf</li>
+                            <li><strong>max_leaf_nodes:</strong> Maximum number of leaves</li>
+                            <li><strong>min_impurity_decrease:</strong> Minimum improvement required</li>
+                        </ul>
+
+                        <h3>Post-Pruning</h3>
+                        <p>Grow the full tree, then remove branches that don't help:</p>
+                        <ul>
+                            <li><strong>Cost-Complexity Pruning (ccp_alpha):</strong> Penalize complex trees</li>
+                            <li><strong>Reduced Error Pruning:</strong> Remove branches if it doesn't increase error on
+                                validation set</li>
+                        </ul>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">from</span> sklearn.tree <span class="keyword">import</span> DecisionTreeClassifier
+
+<span class="comment"># Pre-pruning with hyperparameters</span>
+tree_pruned = <span class="function">DecisionTreeClassifier</span>(
+    max_depth=<span class="number">5</span>,                <span class="comment"># Limit depth</span>
+    min_samples_split=<span class="number">10</span>,       <span class="comment"># Need 10+ samples to split</span>
+    min_samples_leaf=<span class="number">5</span>,         <span class="comment"># Leaves need 5+ samples</span>
+    max_leaf_nodes=<span class="number">20</span>,          <span class="comment"># Max 20 leaves</span>
+    random_state=<span class="number">42</span>
+)
+
+<span class="comment"># Post-pruning with cost-complexity</span>
+<span class="comment"># First, find the best alpha value</span>
+path = tree.<span class="function">cost_complexity_pruning_path</span>(X_train, y_train)
+ccp_alphas = path.ccp_alphas
+
+<span class="comment"># Try different alpha values and use cross-validation</span>
+<span class="keyword">for</span> alpha <span class="keyword">in</span> ccp_alphas:
+    tree = <span class="function">DecisionTreeClassifier</span>(ccp_alpha=alpha)
+    <span class="comment"># Evaluate with cross-validation...</span>
+</pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Regression Trees -->
+                    <section id="regression-trees">
+                        <h2>Regression Trees</h2>
+
+                        <p>For regression (predicting continuous values), the tree predicts the <strong>mean</strong> of
+                            target values in each leaf.</p>
+
+                        <h3>Splitting Criterion: Variance Reduction</h3>
+                        <p>Instead of Gini or Entropy, we minimize variance (MSE):</p>
+
+                        <div class="formula">
+                            <div class="formula-name">Variance (MSE)</div>
+                            Var(D) = (1/n) Σ(yᵢ - ȳ)²
+                        </div>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">from</span> sklearn.tree <span class="keyword">import</span> DecisionTreeRegressor
+
+<span class="comment"># Regression tree</span>
+reg_tree = <span class="function">DecisionTreeRegressor</span>(
+    max_depth=<span class="number">5</span>,
+    min_samples_leaf=<span class="number">10</span>,
+    random_state=<span class="number">42</span>
+)
+
+reg_tree.<span class="function">fit</span>(X_train, y_train)
+predictions = reg_tree.<span class="function">predict</span>(X_test)
+
+<span class="comment"># Each leaf predicts the mean of training samples in that leaf</span>
+</pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Implementation -->
+                    <section id="implementation">
+                        <h2>Python Implementation</h2>
+
+                        <h3>From Scratch (Simplified)</h3>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">from</span> collections <span class="keyword">import</span> Counter
+
+<span class="keyword">class</span> <span class="function">Node</span>:
+    <span class="string">"""A node in the decision tree."""</span>
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, feature=<span class="keyword">None</span>, threshold=<span class="keyword">None</span>, 
+                 left=<span class="keyword">None</span>, right=<span class="keyword">None</span>, *, value=<span class="keyword">None</span>):
+        self.feature = feature
+        self.threshold = threshold
+        self.left = left
+        self.right = right
+        self.value = value  <span class="comment"># For leaf nodes</span>
+    
+    <span class="keyword">def</span> <span class="function">is_leaf</span>(self):
+        <span class="keyword">return</span> self.value <span class="keyword">is not</span> <span class="keyword">None</span>
+
+<span class="keyword">class</span> <span class="function">DecisionTreeFromScratch</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, max_depth=<span class="number">10</span>, min_samples_split=<span class="number">2</span>):
+        self.max_depth = max_depth
+        self.min_samples_split = min_samples_split
+        self.root = <span class="keyword">None</span>
+    
+    <span class="keyword">def</span> <span class="function">fit</span>(self, X, y):
+        self.n_classes = <span class="function">len</span>(np.<span class="function">unique</span>(y))
+        self.root = self.<span class="function">_grow_tree</span>(X, y)
+        <span class="keyword">return</span> self
+    
+    <span class="keyword">def</span> <span class="function">_grow_tree</span>(self, X, y, depth=<span class="number">0</span>):
+        n_samples, n_features = X.shape
+        n_labels = <span class="function">len</span>(np.<span class="function">unique</span>(y))
+        
+        <span class="comment"># Stopping conditions</span>
+        <span class="keyword">if</span> (depth >= self.max_depth <span class="keyword">or</span> 
+            n_labels == <span class="number">1</span> <span class="keyword">or</span> 
+            n_samples < self.min_samples_split):
+            <span class="keyword">return</span> <span class="function">Node</span>(value=self.<span class="function">_most_common_label</span>(y))
+        
+        <span class="comment"># Find best split</span>
+        best_feature, best_thresh = self.<span class="function">_best_split</span>(X, y)
+        
+        <span class="keyword">if</span> best_feature <span class="keyword">is</span> <span class="keyword">None</span>:
+            <span class="keyword">return</span> <span class="function">Node</span>(value=self.<span class="function">_most_common_label</span>(y))
+        
+        <span class="comment"># Create child nodes</span>
+        left_idxs = X[:, best_feature] <= best_thresh
+        right_idxs = ~left_idxs
+        
+        left = self.<span class="function">_grow_tree</span>(X[left_idxs], y[left_idxs], depth + <span class="number">1</span>)
+        right = self.<span class="function">_grow_tree</span>(X[right_idxs], y[right_idxs], depth + <span class="number">1</span>)
+        
+        <span class="keyword">return</span> <span class="function">Node</span>(best_feature, best_thresh, left, right)
+    
+    <span class="keyword">def</span> <span class="function">_best_split</span>(self, X, y):
+        best_gain = -<span class="number">1</span>
+        best_feature, best_thresh = <span class="keyword">None</span>, <span class="keyword">None</span>
+        
+        <span class="keyword">for</span> feature <span class="keyword">in</span> <span class="function">range</span>(X.shape[<span class="number">1</span>]):
+            thresholds = np.<span class="function">unique</span>(X[:, feature])
+            
+            <span class="keyword">for</span> thresh <span class="keyword">in</span> thresholds:
+                gain = self.<span class="function">_information_gain</span>(y, X[:, feature], thresh)
+                
+                <span class="keyword">if</span> gain > best_gain:
+                    best_gain = gain
+                    best_feature = feature
+                    best_thresh = thresh
+        
+        <span class="keyword">return</span> best_feature, best_thresh
+    
+    <span class="keyword">def</span> <span class="function">_information_gain</span>(self, y, X_column, thresh):
+        <span class="comment"># Parent entropy</span>
+        parent_entropy = self.<span class="function">_entropy</span>(y)
+        
+        <span class="comment"># Split</span>
+        left_idxs = X_column <= thresh
+        right_idxs = ~left_idxs
+        
+        <span class="keyword">if</span> np.<span class="function">sum</span>(left_idxs) == <span class="number">0</span> <span class="keyword">or</span> np.<span class="function">sum</span>(right_idxs) == <span class="number">0</span>:
+            <span class="keyword">return</span> <span class="number">0</span>
+        
+        <span class="comment"># Weighted child entropy</span>
+        n = <span class="function">len</span>(y)
+        n_left, n_right = np.<span class="function">sum</span>(left_idxs), np.<span class="function">sum</span>(right_idxs)
+        e_left, e_right = self.<span class="function">_entropy</span>(y[left_idxs]), self.<span class="function">_entropy</span>(y[right_idxs])
+        child_entropy = (n_left / n) * e_left + (n_right / n) * e_right
+        
+        <span class="keyword">return</span> parent_entropy - child_entropy
+    
+    <span class="keyword">def</span> <span class="function">_entropy</span>(self, y):
+        hist = np.<span class="function">bincount</span>(y)
+        ps = hist / <span class="function">len</span>(y)
+        <span class="keyword">return</span> -np.<span class="function">sum</span>([p * np.<span class="function">log2</span>(p) <span class="keyword">for</span> p <span class="keyword">in</span> ps <span class="keyword">if</span> p > <span class="number">0</span>])
+    
+    <span class="keyword">def</span> <span class="function">_most_common_label</span>(self, y):
+        counter = <span class="function">Counter</span>(y)
+        <span class="keyword">return</span> counter.<span class="function">most_common</span>(<span class="number">1</span>)[<span class="number">0</span>][<span class="number">0</span>]
+    
+    <span class="keyword">def</span> <span class="function">predict</span>(self, X):
+        <span class="keyword">return</span> np.<span class="function">array</span>([self.<span class="function">_traverse_tree</span>(x, self.root) <span class="keyword">for</span> x <span class="keyword">in</span> X])
+    
+    <span class="keyword">def</span> <span class="function">_traverse_tree</span>(self, x, node):
+        <span class="keyword">if</span> node.<span class="function">is_leaf</span>():
+            <span class="keyword">return</span> node.value
+        
+        <span class="keyword">if</span> x[node.feature] <= node.threshold:
+            <span class="keyword">return</span> self.<span class="function">_traverse_tree</span>(x, node.left)
+        <span class="keyword">return</span> self.<span class="function">_traverse_tree</span>(x, node.right)
+</pre>
+                            </div>
+                        </div>
+
+                        <h3>Using Scikit-Learn</h3>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">from</span> sklearn.tree <span class="keyword">import</span> DecisionTreeClassifier, plot_tree
+<span class="keyword">from</span> sklearn.model_selection <span class="keyword">import</span> train_test_split
+<span class="keyword">from</span> sklearn.datasets <span class="keyword">import</span> load_iris
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+
+<span class="comment"># Load data</span>
+iris = <span class="function">load_iris</span>()
+X, y = iris.data, iris.target
+
+<span class="comment"># Split</span>
+X_train, X_test, y_train, y_test = <span class="function">train_test_split</span>(
+    X, y, test_size=<span class="number">0.2</span>, random_state=<span class="number">42</span>
+)
+
+<span class="comment"># Train</span>
+tree = <span class="function">DecisionTreeClassifier</span>(
+    max_depth=<span class="number">3</span>,
+    criterion=<span class="string">'gini'</span>,  <span class="comment"># or 'entropy'</span>
+    random_state=<span class="number">42</span>
+)
+tree.<span class="function">fit</span>(X_train, y_train)
+
+<span class="comment"># Evaluate</span>
+train_acc = tree.<span class="function">score</span>(X_train, y_train)
+test_acc = tree.<span class="function">score</span>(X_test, y_test)
+<span class="keyword">print</span>(<span class="string">f"Train accuracy: {train_acc:.4f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Test accuracy: {test_acc:.4f}"</span>)
+
+<span class="comment"># Visualize the tree</span>
+plt.<span class="function">figure</span>(figsize=(<span class="number">20</span>, <span class="number">10</span>))
+<span class="function">plot_tree</span>(tree, feature_names=iris.feature_names, 
+          class_names=iris.target_names, filled=<span class="keyword">True</span>)
+plt.<span class="function">show</span>()
+
+<span class="comment"># Feature importance</span>
+<span class="keyword">print</span>(<span class="string">"\nFeature Importances:"</span>)
+<span class="keyword">for</span> name, importance <span class="keyword">in</span> <span class="function">zip</span>(iris.feature_names, tree.feature_importances_):
+    <span class="keyword">print</span>(<span class="string">f"  {name}: {importance:.4f}"</span>)
+</pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Pros and Cons -->
+                    <section id="pros-cons">
+                        <h2>Pros and Cons</h2>
+
+                        <h3>✅ Advantages</h3>
+                        <ul>
+                            <li><strong>Interpretable:</strong> Easy to understand and visualize</li>
+                            <li><strong>No feature scaling:</strong> Works with raw features</li>
+                            <li><strong>Handles non-linear relationships:</strong> Captures complex patterns</li>
+                            <li><strong>Feature importance:</strong> Built-in feature ranking</li>
+                            <li><strong>Fast prediction:</strong> O(log n) for balanced trees</li>
+                            <li><strong>Handles missing values:</strong> (with some implementations)</li>
+                            <li><strong>No assumptions:</strong> Non-parametric, no distribution assumptions</li>
+                        </ul>
+
+                        <h3>❌ Disadvantages</h3>
+                        <ul>
+                            <li><strong>Overfitting:</strong> Prone to memorizing training data</li>
+                            <li><strong>Instability:</strong> Small data changes can create very different trees</li>
+                            <li><strong>Bias toward dominant classes:</strong> Imbalanced data issues</li>
+                            <li><strong>Cannot extrapolate:</strong> For regression, predictions are bounded by training
+                                data</li>
+                            <li><strong>Greedy algorithm:</strong> May not find globally optimal tree</li>
+                        </ul>
+
+                        <div class="info-box tip">
+                            <div class="info-box-title">🎯 Pro Tip</div>
+                            <p>The disadvantages are largely solved by <strong>ensemble methods</strong> like Random
+                                Forests and Gradient Boosting, which combine many trees!</p>
+                        </div>
+                    </section>
+
+                    <!-- Hyperparameters -->
+                    <section id="hyperparameters">
+                        <h2>Important Hyperparameters</h2>
+
+                        <table style="width: 100%; border-collapse: collapse; margin: var(--space-6) 0;">
+                            <thead>
+                                <tr style="background: var(--surface-2);">
+                                    <th style="padding: var(--space-4); border: 1px solid var(--border);">Parameter</th>
+                                    <th style="padding: var(--space-4); border: 1px solid var(--border);">Description
+                                    </th>
+                                    <th style="padding: var(--space-4); border: 1px solid var(--border);">Typical Values
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">
+                                        <code>max_depth</code></td>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">Maximum tree
+                                        depth</td>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">3-10 (None =
+                                        unlimited)</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">
+                                        <code>min_samples_split</code></td>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">Min samples to
+                                        split a node</td>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">2-20</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">
+                                        <code>min_samples_leaf</code></td>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">Min samples in
+                                        a leaf</td>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">1-10</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">
+                                        <code>criterion</code></td>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">Splitting
+                                        criterion</td>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">'gini' or
+                                        'entropy'</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">
+                                        <code>ccp_alpha</code></td>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">
+                                        Cost-complexity pruning</td>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">0.0-0.1</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+
+                    <!-- Navigation -->
+                    <div class="card" style="margin-top: var(--space-12); text-align: center;">
+                        <h3>Continue Learning</h3>
+                        <div style="display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap;">
+                            <a href="random-forests.html" class="btn btn-primary">Random Forests →</a>
+                            <a href="gradient-boosting.html" class="btn btn-secondary">Gradient Boosting →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

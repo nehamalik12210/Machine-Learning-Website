@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chain Rule | ML Mastery</title>
+    <meta name="description"
+        content="Master the chain rule: the foundation of backpropagation and neural network training.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#mathematics">Mathematics</a><span>/</span>
+                <a href="calculus.html">Calculus</a><span>/</span>
+                <span>Chain Rule</span>
+            </div>
+            <h1 class="page-title">🔗 Chain Rule</h1>
+            <p class="page-subtitle">The mathematical foundation of backpropagation - how neural networks learn</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <div class="info-box note">
+                    <div class="info-box-title">💡 The Most Important Rule in Deep Learning</div>
+                    <p>The chain rule allows us to compute derivatives of composite functions. In neural networks,
+                        every layer is a composition of functions. <strong>Backpropagation is literally just the chain
+                            rule applied repeatedly!</strong> Understanding this one concept unlocks all of deep
+                        learning.</p>
+                </div>
+
+                <!-- Section 1: Intuitive Understanding -->
+                <section id="intuition">
+                    <h2>Intuitive Understanding</h2>
+
+                    <h3>The Gear Analogy</h3>
+                    <p>Imagine three interconnected gears. When the first gear turns, it moves the second, which moves
+                        the third. The final speed depends on how each gear ratio multiplies:</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Gear Chain</div>
+                        Final Speed = (Gear 1→2 ratio) × (Gear 2→3 ratio) × Input Speed
+                        <br><br>
+                        Similarly: dy/dx = (dy/du) × (du/dx)
+                    </div>
+
+                    <h3>The Temperature Conversion Analogy</h3>
+                    <p>Suppose you want to know how Fahrenheit changes with respect to Kelvin:</p>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Chain of Conversions</span></div>
+                        <div class="code-content">
+                            <pre>
+Kelvin → Celsius → Fahrenheit
+
+K → C: C = K - 273.15      → dC/dK = 1
+C → F: F = 1.8C + 32       → dF/dC = 1.8
+
+<span class="keyword">Chain Rule:</span>
+dF/dK = dF/dC × dC/dK = 1.8 × 1 = <span class="number">1.8</span>
+
+For every 1K increase, F increases by 1.8°F
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2: Formal Definition -->
+                <section id="definition">
+                    <h2>Formal Definition</h2>
+
+                    <div class="formula">
+                        <div class="formula-name">Chain Rule - Single Variable</div>
+                        If y = f(g(x)), then:
+                        <br><br>
+                        <strong>dy/dx = f'(g(x)) × g'(x)</strong>
+                        <br><br>
+                        Or equivalently, if y = f(u) and u = g(x):
+                        <br>
+                        <strong>dy/dx = (dy/du) × (du/dx)</strong>
+                    </div>
+
+                    <h3>Multi-Variable Chain Rule</h3>
+                    <p>When the outer function depends on multiple intermediate variables:</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Multivariate Chain Rule</div>
+                        If z = f(u, v) where u = g(x) and v = h(x), then:
+                        <br><br>
+                        <strong>dz/dx = (∂f/∂u)(du/dx) + (∂f/∂v)(dv/dx)</strong>
+                    </div>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">🎯 Memory Trick</div>
+                        <p><strong>"Derivative of outside × derivative of inside"</strong><br>
+                            For f(g(x)): take the derivative of f as if g(x) were just a variable, then multiply by the
+                            derivative of g(x).</p>
+                    </div>
+                </section>
+
+                <!-- Section 3: Step-by-Step Examples -->
+                <section id="examples">
+                    <h2>Step-by-Step Examples</h2>
+
+                    <h3>Example 1: Simple Composition</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Find d/dx[sin(x²)]</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Identify:</span>
+   Outer function: f(u) = sin(u)  → f'(u) = cos(u)
+   Inner function: g(x) = x²      → g'(x) = 2x
+
+<span class="function">Apply Chain Rule:</span>
+   d/dx[sin(x²)] = f'(g(x)) × g'(x)
+                 = cos(x²) × 2x
+                 = <span class="number">2x cos(x²)</span>
+
+<span class="keyword">Common Mistake:</span> Forgetting the inner derivative!
+   ❌ d/dx[sin(x²)] ≠ cos(x²)  
+   ✅ d/dx[sin(x²)] = cos(x²) × 2x
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Example 2: Nested Composition</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Find d/dx[(2x+1)³]</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Identify:</span>
+   Outer: f(u) = u³    → f'(u) = 3u²
+   Inner: g(x) = 2x+1  → g'(x) = 2
+
+<span class="function">Apply Chain Rule:</span>
+   d/dx[(2x+1)³] = 3(2x+1)² × 2
+                 = <span class="number">6(2x+1)²</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Example 3: Triple Chain</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Find d/dx[e^(sin(x²))]</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Layer by Layer:</span>
+   y = e^u     where u = sin(v)    where v = x²
+   
+   dy/du = e^u
+   du/dv = cos(v)
+   dv/dx = 2x
+
+<span class="function">Chain them together:</span>
+   dy/dx = (dy/du) × (du/dv) × (dv/dx)
+         = e^(sin(x²)) × cos(x²) × 2x
+         = <span class="number">2x cos(x²) e^(sin(x²))</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Example 4: The Sigmoid Derivative</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Find d/dx[σ(x)] where σ(x) =
+                                1/(1+e^(-x))</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Rewrite:</span>
+   σ(x) = (1 + e^(-x))^(-1)
+
+<span class="function">Identify:</span>
+   Outer: f(u) = u^(-1)     → f'(u) = -u^(-2)
+   Inner: g(x) = 1 + e^(-x) → g'(x) = -e^(-x)
+
+<span class="function">Apply Chain Rule:</span>
+   dσ/dx = -(1 + e^(-x))^(-2) × (-e^(-x))
+         = e^(-x) / (1 + e^(-x))²
+
+<span class="function">Simplify (key insight!):</span>
+   = [1/(1+e^(-x))] × [e^(-x)/(1+e^(-x))]
+   = σ(x) × [e^(-x)/(1+e^(-x))]
+   = σ(x) × [(1+e^(-x)-1)/(1+e^(-x))]
+   = σ(x) × [1 - 1/(1+e^(-x))]
+   = <span class="number">σ(x) × (1 - σ(x))</span>
+
+<span class="keyword">This elegant result is why sigmoid was popular in early neural nets!</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 4: Neural Network Connection -->
+                <section id="neural-networks">
+                    <h2>The Neural Network Connection</h2>
+
+                    <h3>Why Chain Rule = Backpropagation</h3>
+                    <p>A neural network is just a chain of function compositions:</p>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Forward Pass</span></div>
+                        <div class="code-content">
+                            <pre>
+Input: x
+   ↓
+Layer 1: z₁ = W₁x + b₁  →  a₁ = σ(z₁)
+   ↓
+Layer 2: z₂ = W₂a₁ + b₂  →  a₂ = σ(z₂)
+   ↓
+Output: ŷ = a₂
+   ↓
+Loss: L = (y - ŷ)²
+
+<span class="keyword">The entire network is a composition:</span>
+L(σ(W₂ × σ(W₁ × x + b₁) + b₂), y)
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Backward Pass (Chain Rule)</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">To update W₁, we need ∂L/∂W₁:</span>
+
+∂L/∂W₁ = (∂L/∂ŷ) × (∂ŷ/∂z₂) × (∂z₂/∂a₁) × (∂a₁/∂z₁) × (∂z₁/∂W₁)
+
+<span class="keyword">Breaking it down:</span>
+   ∂L/∂ŷ  = -2(y - ŷ)           <span class="comment"># Loss gradient</span>
+   ∂ŷ/∂z₂ = σ'(z₂)              <span class="comment"># Activation gradient</span>
+   ∂z₂/∂a₁ = W₂                 <span class="comment"># Linear layer gradient</span>
+   ∂a₁/∂z₁ = σ'(z₁)             <span class="comment"># Activation gradient</span>
+   ∂z₁/∂W₁ = x                  <span class="comment"># Linear layer gradient</span>
+
+<span class="keyword">Multiply them all together!</span>
+This is exactly what PyTorch's .backward() computes.
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Vanishing Gradients Problem</div>
+                        <p>If each term in the chain is less than 1 (like sigmoid's max gradient of 0.25), the product
+                            shrinks exponentially with depth. After 10 layers: 0.25¹⁰ ≈ 0.000001. The gradient
+                            "vanishes" and early layers stop learning. This is why ReLU and skip connections were
+                            invented!</p>
+                    </div>
+                </section>
+
+                <!-- Section 5: Python Implementation -->
+                <section id="python">
+                    <h2>Python Implementation</h2>
+
+                    <h3>Manual Chain Rule Demonstration</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Function: f(x) = (x² + 1)³</span>
+<span class="comment"># Chain: x → u=x²+1 → y=u³</span>
+
+<span class="keyword">def</span> <span class="function">f</span>(x):
+    u = x**<span class="number">2</span> + <span class="number">1</span>
+    y = u**<span class="number">3</span>
+    <span class="keyword">return</span> y
+
+<span class="keyword">def</span> <span class="function">df_manual</span>(x):
+    <span class="string">"""Manual derivative using chain rule"""</span>
+    u = x**<span class="number">2</span> + <span class="number">1</span>
+    
+    <span class="comment"># Local gradients</span>
+    dy_du = <span class="number">3</span> * u**<span class="number">2</span>    <span class="comment"># d/du[u³] = 3u²</span>
+    du_dx = <span class="number">2</span> * x        <span class="comment"># d/dx[x² + 1] = 2x</span>
+    
+    <span class="comment"># Chain rule: multiply them</span>
+    dy_dx = dy_du * du_dx
+    <span class="keyword">return</span> dy_dx
+
+<span class="comment"># Test at x = 2</span>
+x = <span class="number">2.0</span>
+<span class="keyword">print</span>(<span class="string">f"f(2) = {f(x)}"</span>)  <span class="comment"># (4+1)³ = 125</span>
+<span class="keyword">print</span>(<span class="string">f"f'(2) manual = {df_manual(x)}"</span>)  <span class="comment"># 3(5)² × 4 = 300</span>
+
+<span class="comment"># Numerical verification</span>
+h = <span class="number">1e-7</span>
+numerical = (f(x+h) - f(x)) / h
+<span class="keyword">print</span>(<span class="string">f"f'(2) numerical = {numerical:.4f}"</span>)</pre>
+                        </div>
+                    </div>
+
+                    <h3>PyTorch Automatic Differentiation</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch
+
+<span class="comment"># PyTorch handles the chain rule automatically!</span>
+
+<span class="comment"># Example 1: Simple chain</span>
+x = torch.<span class="function">tensor</span>(<span class="number">2.0</span>, requires_grad=<span class="keyword">True</span>)
+u = x**<span class="number">2</span> + <span class="number">1</span>
+y = u**<span class="number">3</span>
+y.<span class="function">backward</span>()
+<span class="keyword">print</span>(<span class="string">f"dy/dx at x=2: {x.grad}"</span>)  <span class="comment"># 300.0</span>
+
+<span class="comment"># Example 2: Multi-layer neural network chain</span>
+x = torch.<span class="function">tensor</span>([[<span class="number">1.0</span>, <span class="number">2.0</span>]], requires_grad=<span class="keyword">True</span>)
+
+<span class="comment"># Simulate 2-layer network</span>
+W1 = torch.<span class="function">randn</span>(<span class="number">2</span>, <span class="number">3</span>, requires_grad=<span class="keyword">True</span>)
+W2 = torch.<span class="function">randn</span>(<span class="number">3</span>, <span class="number">1</span>, requires_grad=<span class="keyword">True</span>)
+
+<span class="comment"># Forward pass (chain of operations)</span>
+z1 = x @ W1           <span class="comment"># Linear</span>
+a1 = torch.<span class="function">relu</span>(z1)   <span class="comment"># Activation</span>
+z2 = a1 @ W2          <span class="comment"># Linear</span>
+loss = z2.<span class="function">sum</span>()       <span class="comment"># Scalar output</span>
+
+<span class="comment"># Backward pass (chain rule applied automatically)</span>
+loss.<span class="function">backward</span>()
+
+<span class="keyword">print</span>(<span class="string">f"∂Loss/∂W1 shape: {W1.grad.shape}"</span>)
+<span class="keyword">print</span>(<span class="string">f"∂Loss/∂W2 shape: {W2.grad.shape}"</span>)
+<span class="keyword">print</span>(<span class="string">f"∂Loss/∂x shape: {x.grad.shape}"</span>)</pre>
+                        </div>
+                    </div>
+
+                    <h3>Implementing Backpropagation from Scratch</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="keyword">class</span> <span class="function">SimpleNetwork</span>:
+    <span class="string">"""2-layer network with manual backprop to show chain rule"""</span>
+    
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, input_size, hidden_size, output_size):
+        <span class="comment"># Initialize weights</span>
+        self.W1 = np.random.<span class="function">randn</span>(input_size, hidden_size) * <span class="number">0.1</span>
+        self.W2 = np.random.<span class="function">randn</span>(hidden_size, output_size) * <span class="number">0.1</span>
+    
+    <span class="keyword">def</span> <span class="function">sigmoid</span>(self, x):
+        <span class="keyword">return</span> <span class="number">1</span> / (<span class="number">1</span> + np.<span class="function">exp</span>(-x))
+    
+    <span class="keyword">def</span> <span class="function">sigmoid_derivative</span>(self, x):
+        <span class="comment"># σ'(x) = σ(x)(1 - σ(x)) - chain rule result!</span>
+        s = self.<span class="function">sigmoid</span>(x)
+        <span class="keyword">return</span> s * (<span class="number">1</span> - s)
+    
+    <span class="keyword">def</span> <span class="function">forward</span>(self, x):
+        <span class="string">"""Forward pass - save intermediates for backprop"""</span>
+        self.x = x
+        self.z1 = x @ self.W1
+        self.a1 = self.<span class="function">sigmoid</span>(self.z1)
+        self.z2 = self.a1 @ self.W2
+        self.output = self.<span class="function">sigmoid</span>(self.z2)
+        <span class="keyword">return</span> self.output
+    
+    <span class="keyword">def</span> <span class="function">backward</span>(self, y_true, learning_rate=<span class="number">0.1</span>):
+        <span class="string">"""Backward pass - chain rule in action!"""</span>
+        m = y_true.shape[<span class="number">0</span>]
+        
+        <span class="comment"># ====== Chain Rule Step by Step ======</span>
+        
+        <span class="comment"># Step 1: ∂L/∂output</span>
+        dL_doutput = self.output - y_true  <span class="comment"># MSE derivative</span>
+        
+        <span class="comment"># Step 2: ∂L/∂z2 = ∂L/∂output × ∂output/∂z2 (chain rule!)</span>
+        dL_dz2 = dL_doutput * self.<span class="function">sigmoid_derivative</span>(self.z2)
+        
+        <span class="comment"># Step 3: ∂L/∂W2 = ∂L/∂z2 × ∂z2/∂W2 (chain rule!)</span>
+        dL_dW2 = self.a1.T @ dL_dz2 / m
+        
+        <span class="comment"># Step 4: ∂L/∂a1 = ∂L/∂z2 × ∂z2/∂a1 (chain rule!)</span>
+        dL_da1 = dL_dz2 @ self.W2.T
+        
+        <span class="comment"># Step 5: ∂L/∂z1 = ∂L/∂a1 × ∂a1/∂z1 (chain rule!)</span>
+        dL_dz1 = dL_da1 * self.<span class="function">sigmoid_derivative</span>(self.z1)
+        
+        <span class="comment"># Step 6: ∂L/∂W1 = ∂L/∂z1 × ∂z1/∂W1 (chain rule!)</span>
+        dL_dW1 = self.x.T @ dL_dz1 / m
+        
+        <span class="comment"># Update weights</span>
+        self.W1 -= learning_rate * dL_dW1
+        self.W2 -= learning_rate * dL_dW2
+
+<span class="comment"># Test the network</span>
+np.random.<span class="function">seed</span>(<span class="number">42</span>)
+net = <span class="function">SimpleNetwork</span>(<span class="number">2</span>, <span class="number">4</span>, <span class="number">1</span>)
+
+<span class="comment"># XOR problem</span>
+X = np.<span class="function">array</span>([[<span class="number">0</span>,<span class="number">0</span>], [<span class="number">0</span>,<span class="number">1</span>], [<span class="number">1</span>,<span class="number">0</span>], [<span class="number">1</span>,<span class="number">1</span>]])
+y = np.<span class="function">array</span>([[<span class="number">0</span>], [<span class="number">1</span>], [<span class="number">1</span>], [<span class="number">0</span>]])
+
+<span class="comment"># Train</span>
+<span class="keyword">for</span> epoch <span class="keyword">in</span> <span class="function">range</span>(<span class="number">10000</span>):
+    output = net.<span class="function">forward</span>(X)
+    net.<span class="function">backward</span>(y, learning_rate=<span class="number">1.0</span>)
+    <span class="keyword">if</span> epoch % <span class="number">2000</span> == <span class="number">0</span>:
+        loss = np.<span class="function">mean</span>((output - y)**<span class="number">2</span>)
+        <span class="keyword">print</span>(<span class="string">f"Epoch {epoch}, Loss: {loss:.4f}"</span>)
+
+<span class="keyword">print</span>(<span class="string">f"\nFinal predictions:\n{net.forward(X)}"</span>)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 6: Common Pitfalls -->
+                <section id="pitfalls">
+                    <h2>Common Pitfalls</h2>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Mistakes to Avoid</div>
+                        <ul>
+                            <li><strong>Forgetting the inner derivative:</strong>
+                                <br>❌ d/dx[sin(x²)] = cos(x²)
+                                <br>✅ d/dx[sin(x²)] = cos(x²) × 2x
+                            </li>
+                            <li><strong>Wrong order of operations:</strong>
+                                <br>Take derivative of outer FIRST, then multiply by derivative of inner
+                            </li>
+                            <li><strong>Not tracking all paths:</strong>
+                                <br>If a variable affects the output through multiple paths, you must sum all
+                                contributions
+                            </li>
+                            <li><strong>Confusing partial and total derivatives:</strong>
+                                <br>∂/∂x treats other variables as constant
+                                <br>d/dx follows all dependencies
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="derivatives.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); font-size: 1.5rem;">
+                                📈</div>
+                            <h4>Derivatives</h4>
+                            <p>Master the basics before chaining them together.</p>
+                        </a>
+                        <a href="partial-derivatives.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); font-size: 1.5rem;">
+                                📐</div>
+                            <h4>Partial Derivatives</h4>
+                            <p>Differentiate with respect to one variable at a time.</p>
+                        </a>
+                        <a href="../deep-learning/backpropagation.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); font-size: 1.5rem;">
+                                🔙</div>
+                            <h4>Backpropagation</h4>
+                            <p>Chain rule applied to neural networks - see it in action!</p>
+                        </a>
+                        <a href="../python/autograd.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); font-size: 1.5rem;">
+                                🔄</div>
+                            <h4>Autograd</h4>
+                            <p>PyTorch's automatic differentiation - chain rule under the hood.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

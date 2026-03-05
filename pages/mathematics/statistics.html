@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistics for Machine Learning | ML Mastery</title>
+    <meta name="description"
+        content="Complete statistics guide for machine learning: descriptive statistics, inferential statistics, hypothesis testing, and the bias-variance tradeoff.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#mathematics">Mathematics</a><span>/</span><span>Statistics</span>
+            </div>
+            <h1 class="page-title">📊 Statistics for Machine Learning</h1>
+            <p class="page-subtitle">Drawing insights and making decisions from data - the foundation of data science
+            </p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 1000px;">
+
+                <!-- Chapter Introduction -->
+                <section id="introduction">
+                    <h2>Why Statistics Matters for Machine Learning</h2>
+                    <p>Statistics is the science of collecting, analyzing, and interpreting data. In machine learning,
+                        statistical concepts help us:</p>
+                    <ul>
+                        <li><strong>Understand our data</strong> - Summarize datasets with meaningful numbers</li>
+                        <li><strong>Make decisions</strong> - Determine if our model improvements are real or just noise
+                        </li>
+                        <li><strong>Handle uncertainty</strong> - Quantify confidence in predictions</li>
+                        <li><strong>Avoid overfitting</strong> - Understand the bias-variance tradeoff</li>
+                    </ul>
+                    <p>This chapter covers all the statistics you need for machine learning, from basic descriptive
+                        statistics to advanced concepts like hypothesis testing and confidence intervals.</p>
+                </section>
+
+                <!-- Sub-chapters Grid -->
+                <section id="topics">
+                    <h2>📚 Topics in This Chapter</h2>
+                    <p>Click on any topic to learn it in-depth with theory, examples, and Python code:</p>
+
+                    <div class="cards-grid" style="margin-top: var(--space-6);">
+
+                        <!-- Measures of Central Tendency -->
+                        <a href="mean-median-mode.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%); font-size: 1.5rem;">
+                                📊</div>
+                            <h3 class="card-title">Mean, Median, Mode</h3>
+                            <p class="card-description">Measures of central tendency - understand the "typical" value in
+                                your data. Learn when to use each measure.</p>
+                            <div class="topic-tags">
+                                <span class="topic-tag">Arithmetic Mean</span>
+                                <span class="topic-tag">Weighted Mean</span>
+                                <span class="topic-tag">Outliers</span>
+                            </div>
+                        </a>
+
+                        <!-- Variance & Standard Deviation -->
+                        <a href="variance-std.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%); font-size: 1.5rem;">
+                                📈</div>
+                            <h3 class="card-title">Variance & Standard Deviation</h3>
+                            <p class="card-description">Measures of spread - how dispersed is your data? Understanding
+                                variability is key for ML.</p>
+                            <div class="topic-tags">
+                                <span class="topic-tag">Variance</span>
+                                <span class="topic-tag">Std Dev</span>
+                                <span class="topic-tag">IQR</span>
+                            </div>
+                        </a>
+
+                        <!-- Correlation -->
+                        <a href="correlation-regression.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%); font-size: 1.5rem;">
+                                🔗</div>
+                            <h3 class="card-title">Correlation & Covariance</h3>
+                            <p class="card-description">Measure relationships between variables. Pearson, Spearman, and
+                                why correlation ≠ causation.</p>
+                            <div class="topic-tags">
+                                <span class="topic-tag">Pearson r</span>
+                                <span class="topic-tag">Covariance</span>
+                                <span class="topic-tag">Scatter Plots</span>
+                            </div>
+                        </a>
+
+                        <!-- Probability Distributions -->
+                        <a href="distributions.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%); font-size: 1.5rem;">
+                                🎲</div>
+                            <h3 class="card-title">Probability Distributions</h3>
+                            <p class="card-description">Normal, binomial, Poisson, and other distributions. The
+                                mathematical models behind randomness.</p>
+                            <div class="topic-tags">
+                                <span class="topic-tag">Normal</span>
+                                <span class="topic-tag">Binomial</span>
+                                <span class="topic-tag">Poisson</span>
+                            </div>
+                        </a>
+
+                        <!-- Hypothesis Testing -->
+                        <a href="hypothesis-testing.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%); font-size: 1.5rem;">
+                                🔬</div>
+                            <h3 class="card-title">Hypothesis Testing</h3>
+                            <p class="card-description">Make data-driven decisions. Learn null hypothesis, p-values,
+                                t-tests, and statistical significance.</p>
+                            <div class="topic-tags">
+                                <span class="topic-tag">p-value</span>
+                                <span class="topic-tag">t-test</span>
+                                <span class="topic-tag">Chi-square</span>
+                            </div>
+                        </a>
+
+                        <!-- Confidence Intervals -->
+                        <a href="confidence-intervals.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%); font-size: 1.5rem;">
+                                📏</div>
+                            <h3 class="card-title">Confidence Intervals</h3>
+                            <p class="card-description">Quantify uncertainty in your estimates. What does "95%
+                                confidence" really mean?</p>
+                            <div class="topic-tags">
+                                <span class="topic-tag">Margin of Error</span>
+                                <span class="topic-tag">Sample Size</span>
+                                <span class="topic-tag">Z-scores</span>
+                            </div>
+                        </a>
+
+                        <!-- Bias-Variance Tradeoff -->
+                        <a href="bias-variance.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%); font-size: 1.5rem;">
+                                ⚖️</div>
+                            <h3 class="card-title">Bias-Variance Tradeoff</h3>
+                            <p class="card-description">The fundamental ML concept. Why simple models underfit and
+                                complex models overfit.</p>
+                            <div class="topic-tags">
+                                <span class="topic-tag">Underfitting</span>
+                                <span class="topic-tag">Overfitting</span>
+                                <span class="topic-tag">Model Complexity</span>
+                            </div>
+                        </a>
+
+                        <!-- Sampling Methods -->
+                        <a href="sampling.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%); font-size: 1.5rem;">
+                                🎯</div>
+                            <h3 class="card-title">Sampling Methods</h3>
+                            <p class="card-description">How to select representative samples. Random, stratified, and
+                                cross-validation techniques.</p>
+                            <div class="topic-tags">
+                                <span class="topic-tag">Random Sampling</span>
+                                <span class="topic-tag">Stratified</span>
+                                <span class="topic-tag">Bootstrap</span>
+                            </div>
+                        </a>
+
+                    </div>
+                </section>
+
+                <!-- Quick Reference -->
+                <section id="quick-reference" style="margin-top: var(--space-12);">
+                    <h2>📋 Quick Reference: Key Formulas</h2>
+
+                    <div class="formula">
+                        <div class="formula-name">Mean (Average)</div>
+                        x̄ = (1/n) × Σxᵢ
+                    </div>
+
+                    <div class="formula">
+                        <div class="formula-name">Variance</div>
+                        σ² = (1/n) × Σ(xᵢ - μ)²
+                    </div>
+
+                    <div class="formula">
+                        <div class="formula-name">Standard Deviation</div>
+                        σ = √variance
+                    </div>
+
+                    <div class="formula">
+                        <div class="formula-name">Pearson Correlation</div>
+                        r = Σ(xᵢ - x̄)(yᵢ - ȳ) / √[Σ(xᵢ - x̄)² × Σ(yᵢ - ȳ)²]
+                    </div>
+
+                    <div class="formula">
+                        <div class="formula-name">95% Confidence Interval</div>
+                        x̄ ± 1.96 × (σ / √n)
+                    </div>
+
+                    <div class="formula">
+                        <div class="formula-name">Error Decomposition</div>
+                        Total Error = Bias² + Variance + Irreducible Noise
+                    </div>
+                </section>
+
+                <!-- ML Applications -->
+                <section id="ml-applications" style="margin-top: var(--space-12);">
+                    <h2>🤖 How Statistics is Used in Machine Learning</h2>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">💡 Real Applications</div>
+                        <ul style="margin: 0;">
+                            <li><strong>Feature Engineering:</strong> Use mean, std to normalize features</li>
+                            <li><strong>A/B Testing:</strong> Hypothesis testing to evaluate model changes</li>
+                            <li><strong>Model Selection:</strong> Confidence intervals for comparing models</li>
+                            <li><strong>Anomaly Detection:</strong> Z-scores to identify outliers</li>
+                            <li><strong>Hyperparameter Tuning:</strong> Understand variance in cross-validation</li>
+                            <li><strong>Regularization:</strong> Bias-variance tradeoff guides L1/L2 choice</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Prerequisites -->
+                <section id="prerequisites" style="margin-top: var(--space-12);">
+                    <h2>📚 Prerequisites</h2>
+                    <p>Before diving into statistics, make sure you're comfortable with:</p>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-4); margin-top: var(--space-4);">
+                        <a href="linear-algebra.html" class="card"
+                            style="text-decoration: none; padding: var(--space-4);">
+                            <h4>📐 Linear Algebra</h4>
+                            <p style="font-size: var(--text-sm);">Vectors, matrices, and basic operations</p>
+                        </a>
+                        <a href="probability.html" class="card" style="text-decoration: none; padding: var(--space-4);">
+                            <h4>🎲 Probability</h4>
+                            <p style="font-size: var(--text-sm);">Basic probability, distributions, Bayes</p>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- Next Steps -->
+                <div class="card" style="margin-top: var(--space-12); text-align: center;">
+                    <h3>Ready to Start?</h3>
+                    <p style="margin-bottom: var(--space-6);">Begin with the fundamentals of descriptive statistics.</p>
+                    <a href="mean-median-mode.html" class="btn btn-primary">Start with Mean, Median, Mode →</a>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery. Comprehensive Machine Learning Tutorials.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

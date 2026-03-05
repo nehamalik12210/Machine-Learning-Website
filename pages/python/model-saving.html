@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Saving | ML Mastery</title>
+    <meta name="description"
+        content="Master PyTorch model saving: state_dict, full model, checkpoints, and best practices.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#python">Python</a><span>/</span>
+                <a href="pytorch-tensorflow.html">PyTorch</a><span>/</span>
+                <span>Model Saving</span>
+            </div>
+            <h1 class="page-title">Model Saving & Loading</h1>
+            <p class="page-subtitle">Persist your trained models</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <section id="statedict">
+                    <h2>Recommended: State Dict</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Save weights only (recommended)</span>
+torch.<span class="function">save</span>(model.<span class="function">state_dict</span>(), <span class="string">'model_weights.pth'</span>)
+
+<span class="comment"># Load</span>
+model = <span class="function">MyModel</span>()  <span class="comment"># Create model first</span>
+model.<span class="function">load_state_dict</span>(torch.<span class="function">load</span>(<span class="string">'model_weights.pth'</span>))
+model.<span class="function">eval</span>()       <span class="comment"># Set to evaluation mode</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="checkpoint">
+                    <h2>Checkpoints</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Save checkpoint for resuming training</span>
+torch.<span class="function">save</span>({
+    <span class="string">'epoch'</span>: epoch,
+    <span class="string">'model_state_dict'</span>: model.<span class="function">state_dict</span>(),
+    <span class="string">'optimizer_state_dict'</span>: optimizer.<span class="function">state_dict</span>(),
+    <span class="string">'loss'</span>: loss,
+}, <span class="string">'checkpoint.pth'</span>)
+
+<span class="comment"># Load checkpoint</span>
+checkpoint = torch.<span class="function">load</span>(<span class="string">'checkpoint.pth'</span>)
+model.<span class="function">load_state_dict</span>(checkpoint[<span class="string">'model_state_dict'</span>])
+optimizer.<span class="function">load_state_dict</span>(checkpoint[<span class="string">'optimizer_state_dict'</span>])
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="tips">
+                    <h2>Best Practices</h2>
+                    <ul>
+                        <li>✅ Use <code>.pth</code> or <code>.pt</code> extension</li>
+                        <li>✅ Always call <code>model.eval()</code> for inference</li>
+                        <li>✅ Save optimizer state to resume training</li>
+                        <li>❌ Avoid saving full model (pickle issues)</li>
+                    </ul>
+                </section>
+
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="training-loop.html" class="card" style="text-decoration: none;">
+                            <h4>🔁 Training Loop</h4>
+                            <p>Complete training workflow.</p>
+                        </a>
+                        <a href="../deep-learning/transfer-learning.html" class="card" style="text-decoration: none;">
+                            <h4>🔄 Transfer Learning</h4>
+                            <p>Loading pretrained models.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

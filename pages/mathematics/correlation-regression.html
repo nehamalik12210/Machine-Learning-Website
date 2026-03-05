@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Correlation & Covariance | ML Mastery</title>
+    <meta name="description"
+        content="Learn correlation and covariance: Pearson r, Spearman rank, and why correlation doesn't imply causation.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#mathematics">Mathematics</a><span>/</span>
+                <a href="statistics.html">Statistics</a><span>/</span>
+                <span>Correlation & Covariance</span>
+            </div>
+            <h1 class="page-title">🔗 Correlation & Covariance</h1>
+            <p class="page-subtitle">Measuring relationships between variables</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <div class="info-box note">
+                    <div class="info-box-title">💡 Why This Matters</div>
+                    <p>Correlation helps us understand how variables move together. In ML, we use it for feature
+                        selection (removing redundant features), understanding data relationships, and detecting
+                        multicollinearity in regression models.</p>
+                </div>
+
+                <!-- Covariance -->
+                <section id="covariance">
+                    <h2>Covariance</h2>
+
+                    <div class="formula">
+                        <div class="formula-name">Covariance Formula</div>
+                        Cov(X, Y) = (1/n) × Σ(xᵢ - x̄)(yᵢ - ȳ)
+                        <br><br>
+                        Positive: X and Y move together
+                        <br>Negative: X and Y move opposite
+                        <br>Zero: No linear relationship
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Understanding Covariance</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Problem with covariance:</span>
+    - Not standardized (depends on scale)
+    - Cov(height_cm, weight_kg) ≠ Cov(height_m, weight_kg)
+    - Hard to interpret magnitude
+
+<span class="keyword">Example:</span>
+    X = [1, 2, 3, 4, 5]
+    Y = [2, 4, 5, 4, 5]
+    
+    x̄ = 3, ȳ = 4
+    
+    Cov = [(1-3)(2-4) + (2-3)(4-4) + (3-3)(5-4) 
+           + (4-3)(4-4) + (5-3)(5-4)] / 5
+        = [(-2)(-2) + (-1)(0) + (0)(1) + (1)(0) + (2)(1)] / 5
+        = [4 + 0 + 0 + 0 + 2] / 5
+        = <span class="number">1.2</span> (positive relationship)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Pearson Correlation -->
+                <section id="pearson">
+                    <h2>Pearson Correlation Coefficient</h2>
+
+                    <div class="formula">
+                        <div class="formula-name">Pearson's r</div>
+                        r = Cov(X, Y) / (σₓ × σᵧ)
+                        <br><br>
+                        Range: [-1, 1]
+                        <br>r = 1: Perfect positive linear relationship
+                        <br>r = -1: Perfect negative linear relationship
+                        <br>r = 0: No linear relationship
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Interpreting r Values</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Strength interpretation:</span>
+    |r| = 0.0 - 0.2: Very weak
+    |r| = 0.2 - 0.4: Weak
+    |r| = 0.4 - 0.6: Moderate
+    |r| = 0.6 - 0.8: Strong
+    |r| = 0.8 - 1.0: Very strong
+
+<span class="keyword">Key points:</span>
+    - Only measures LINEAR relationships
+    - Sensitive to outliers
+    - Assumes both variables are continuous
+    - r² = coefficient of determination (variance explained)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Python Implementation -->
+                <section id="python">
+                    <h2>Python Implementation</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+
+<span class="comment"># Sample data</span>
+X = np.<span class="function">array</span>([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>])
+Y = np.<span class="function">array</span>([<span class="number">2</span>, <span class="number">4</span>, <span class="number">5</span>, <span class="number">4</span>, <span class="number">5</span>])
+
+<span class="comment"># Covariance (numpy)</span>
+cov_matrix = np.<span class="function">cov</span>(X, Y, ddof=<span class="number">0</span>)  <span class="comment"># population covariance</span>
+<span class="keyword">print</span>(<span class="string">f"Covariance: {cov_matrix[0,1]:.4f}"</span>)
+
+<span class="comment"># Pearson correlation (numpy)</span>
+corr_matrix = np.<span class="function">corrcoef</span>(X, Y)
+<span class="keyword">print</span>(<span class="string">f"Pearson r: {corr_matrix[0,1]:.4f}"</span>)
+
+<span class="comment"># Using pandas (for DataFrames)</span>
+df = pd.<span class="function">DataFrame</span>({<span class="string">'X'</span>: X, <span class="string">'Y'</span>: Y})
+<span class="keyword">print</span>(df.<span class="function">corr</span>())  <span class="comment"># correlation matrix</span>
+
+<span class="comment"># scipy for p-value</span>
+<span class="keyword">from</span> scipy <span class="keyword">import</span> stats
+r, p_value = stats.<span class="function">pearsonr</span>(X, Y)
+<span class="keyword">print</span>(<span class="string">f"r = {r:.4f}, p-value = {p_value:.4f}"</span>)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Spearman Rank Correlation -->
+                <section id="spearman">
+                    <h2>Spearman Rank Correlation</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">When to Use Spearman</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Spearman vs Pearson:</span>
+    Spearman = Pearson correlation of RANKS
+    
+<span class="keyword">Use Spearman when:</span>
+    - Relationship is monotonic but not linear
+    - Data has outliers
+    - Ordinal data (rankings)
+    - Non-normal distributions
+
+<span class="function">Python:</span>
+    rho, p = scipy.stats.spearmanr(X, Y)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Correlation ≠ Causation -->
+                <section id="causation">
+                    <h2>Correlation ≠ Causation</h2>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Critical Point</div>
+                        <p>Just because two variables are correlated does NOT mean one causes the other!</p>
+                        <ul>
+                            <li><strong>Ice cream sales</strong> correlate with <strong>drowning deaths</strong> (both
+                                caused by summer)</li>
+                            <li><strong>Shoe size</strong> correlates with <strong>reading ability</strong> in children
+                                (both caused by age)</li>
+                            <li>Always look for <strong>confounding variables</strong></li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="variance-std.html" class="card" style="text-decoration: none;">
+                            <h4>📈 Variance & Std Dev</h4>
+                            <p>Measures of spread in data.</p>
+                        </a>
+                        <a href="../machine-learning/linear-regression.html" class="card"
+                            style="text-decoration: none;">
+                            <h4>📊 Linear Regression</h4>
+                            <p>Predicting with correlation.</p>
+                        </a>
+                        <a href="../machine-learning/pca.html" class="card" style="text-decoration: none;">
+                            <h4>🔮 PCA</h4>
+                            <p>Uses covariance matrix.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

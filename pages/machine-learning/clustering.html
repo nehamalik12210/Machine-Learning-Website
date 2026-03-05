@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clustering | ML Mastery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#machine-learning">Machine Learning</a><span>/</span><span>Clustering</span>
+            </div>
+            <h1 class="page-title">🎯 Clustering & Dimensionality Reduction</h1>
+            <p class="page-subtitle">Unsupervised learning: finding structure in unlabeled data</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content">
+
+                <!-- Sub-chapters Grid -->
+                <section id="topics">
+                    <h2>📚 Topics in This Chapter</h2>
+                    <p>Click on any topic to learn it in-depth with theory, examples, and Python code:</p>
+
+                    <div class="cards-grid" style="margin-top: var(--space-6);">
+
+                        <a href="kmeans.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%); font-size: 1.5rem;">
+                                🎯</div>
+                            <h3 class="card-title">K-Means Clustering</h3>
+                            <p class="card-description">Partition data into K groups. Lloyd's algorithm and cluster
+                                centroids.</p>
+                        </a>
+
+                        <a href="kmeans-plus-plus.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%); font-size: 1.5rem;">
+                                ✨</div>
+                            <h3 class="card-title">K-Means++</h3>
+                            <p class="card-description">Smart centroid initialization for better convergence and
+                                results.</p>
+                        </a>
+
+                        <a href="dbscan.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%); font-size: 1.5rem;">
+                                🔵</div>
+                            <h3 class="card-title">DBSCAN</h3>
+                            <p class="card-description">Density-based clustering. Find arbitrary shaped clusters and
+                                outliers.</p>
+                        </a>
+
+                        <a href="elbow-method.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%); font-size: 1.5rem;">
+                                📐</div>
+                            <h3 class="card-title">Elbow Method</h3>
+                            <p class="card-description">Find optimal K by analyzing inertia vs cluster count.</p>
+                        </a>
+
+                        <a href="silhouette-score.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%); font-size: 1.5rem;">
+                                📊</div>
+                            <h3 class="card-title">Silhouette Score</h3>
+                            <p class="card-description">Measure cluster quality and separation. Validate your
+                                clustering.</p>
+                        </a>
+
+                        <a href="pca.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%); font-size: 1.5rem;">
+                                📉</div>
+                            <h3 class="card-title">PCA</h3>
+                            <p class="card-description">Principal Component Analysis. Reduce dimensions while preserving
+                                variance.</p>
+                        </a>
+
+                        <a href="tsne.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%); font-size: 1.5rem;">
+                                🗺️</div>
+                            <h3 class="card-title">t-SNE</h3>
+                            <p class="card-description">Non-linear dimensionality reduction for beautiful
+                                visualizations.</p>
+                        </a>
+
+                    </div>
+                </section>
+
+                <section id="kmeans">
+                    <h2>K-Means Clustering</h2>
+                    <p>Partition data into K clusters by minimizing within-cluster variance.</p>
+
+                    <h3>Algorithm Steps</h3>
+                    <ol>
+                        <li>Initialize K centroids randomly</li>
+                        <li>Assign each point to nearest centroid</li>
+                        <li>Update centroids as mean of assigned points</li>
+                        <li>Repeat until convergence</li>
+                    </ol>
+
+                    <div class="visualization">
+                        <canvas id="kmeans-viz" width="500" height="300"></canvas>
+                        <p class="visualization-caption">K-Means clustering finding groups in data</p>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> sklearn.cluster <span class="keyword">import</span> KMeans
+
+kmeans = <span class="function">KMeans</span>(n_clusters=<span class="number">3</span>, random_state=<span class="number">42</span>)
+labels = kmeans.<span class="function">fit_predict</span>(X)
+
+<span class="comment"># Cluster centers</span>
+centers = kmeans.cluster_centers_
+
+<span class="comment"># Elbow method to find optimal K</span>
+inertias = []
+<span class="keyword">for</span> k <span class="keyword">in</span> <span class="function">range</span>(<span class="number">1</span>, <span class="number">11</span>):
+    kmeans = <span class="function">KMeans</span>(n_clusters=k)
+    kmeans.<span class="function">fit</span>(X)
+    inertias.<span class="function">append</span>(kmeans.inertia_)
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Limitations</div>
+                        <p>Requires specifying K, assumes spherical clusters, sensitive to initialization and outliers.
+                        </p>
+                    </div>
+                </section>
+
+                <section id="dbscan">
+                    <h2>DBSCAN</h2>
+                    <p>Density-based clustering that can find arbitrarily shaped clusters.</p>
+                    <ul>
+                        <li><strong>ε (epsilon):</strong> Neighborhood radius</li>
+                        <li><strong>minPts:</strong> Minimum points for core point</li>
+                        <li>Automatically detects outliers as noise</li>
+                        <li>No need to specify number of clusters!</li>
+                    </ul>
+                </section>
+
+                <section id="pca">
+                    <h2>Principal Component Analysis (PCA)</h2>
+                    <p>Reduce dimensionality while preserving maximum variance.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">PCA Objective</div>
+                        Find directions (eigenvectors) of maximum variance
+                    </div>
+
+                    <h3>Steps</h3>
+                    <ol>
+                        <li>Center the data (subtract mean)</li>
+                        <li>Compute covariance matrix</li>
+                        <li>Find eigenvectors and eigenvalues</li>
+                        <li>Project data onto top-k eigenvectors</li>
+                    </ol>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> sklearn.decomposition <span class="keyword">import</span> PCA
+
+<span class="comment"># Reduce to 2 dimensions</span>
+pca = <span class="function">PCA</span>(n_components=<span class="number">2</span>)
+X_reduced = pca.<span class="function">fit_transform</span>(X)
+
+<span class="comment"># Variance explained</span>
+<span class="keyword">print</span>(pca.explained_variance_ratio_)
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">🎯 Applications</div>
+                        <p>Visualization, noise reduction, feature extraction, speeding up training, compression!</p>
+                    </div>
+                </section>
+
+                <section id="tsne">
+                    <h2>t-SNE</h2>
+                    <p>Non-linear dimensionality reduction for visualization. Preserves local structure.</p>
+                    <ul>
+                        <li>Great for visualizing high-dimensional data</li>
+                        <li>Not suitable for new data projection</li>
+                        <li>Perplexity parameter controls neighborhood size</li>
+                    </ul>
+                </section>
+
+                <div class="card" style="margin-top: var(--space-12); text-align: center;">
+                    <h3>Ready for Deep Learning!</h3>
+                    <p style="margin-bottom: var(--space-6);">You've mastered classical ML. Time for neural networks!
+                    </p>
+                    <a href="../deep-learning/neural-networks.html" class="btn btn-primary">Start Deep Learning →</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof MLVisualizations !== 'undefined') {
+                const kmeans = new MLVisualizations.KMeansViz('kmeans-viz');
+                let steps = 0;
+                const interval = setInterval(() => {
+                    kmeans.step();
+                    steps++;
+                    if (steps > 10) clearInterval(interval);
+                }, 1000);
+            }
+        });
+    </script>
+</body>
+
+</html>

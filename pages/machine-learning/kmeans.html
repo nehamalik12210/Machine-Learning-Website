@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-Means Clustering - Complete Guide | ML Mastery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#machine-learning">Machine Learning</a><span>/</span>
+                <a href="clustering.html">Clustering</a><span>/</span>
+                <span>K-Means</span>
+            </div>
+            <h1 class="page-title">🎯 K-Means Clustering - Complete Guide</h1>
+            <p class="page-subtitle">The most popular algorithm for partitioning data into groups</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="sidebar-layout">
+                <aside class="sidebar">
+                    <nav class="sidebar-nav">
+                        <h3>On This Page</h3>
+                        <ul>
+                            <li><a href="#introduction">Introduction</a></li>
+                            <li><a href="#algorithm">The Algorithm</a></li>
+                            <li><a href="#mathematics">Mathematical Foundation</a></li>
+                            <li><a href="#initialization">Centroid Initialization</a></li>
+                            <li><a href="#choosing-k">Choosing K</a></li>
+                            <li><a href="#implementation">Python Implementation</a></li>
+                            <li><a href="#limitations">Limitations</a></li>
+                            <li><a href="#variants">K-Means Variants</a></li>
+                            <li><a href="#applications">Applications</a></li>
+                        </ul>
+                        <h3>Related Topics</h3>
+                        <ul>
+                            <li><a href="dbscan.html">DBSCAN</a></li>
+                            <li><a href="hierarchical-clustering.html">Hierarchical Clustering</a></li>
+                            <li><a href="pca.html">PCA</a></li>
+                        </ul>
+                    </nav>
+                </aside>
+
+                <div class="content">
+                    <!-- Introduction -->
+                    <section id="introduction">
+                        <h2>What is K-Means Clustering?</h2>
+
+                        <p><strong>K-Means</strong> is an unsupervised machine learning algorithm that partitions data
+                            into <strong>K clusters</strong> where each data point belongs to the cluster with the
+                            nearest centroid (center point).</p>
+
+                        <div class="info-box note">
+                            <div class="info-box-title">💡 Unsupervised Learning</div>
+                            <p>K-Means is <strong>unsupervised</strong>: we don't have target labels. The algorithm
+                                discovers natural groupings in the data on its own!</p>
+                        </div>
+
+                        <h3>Key Concepts</h3>
+                        <ul>
+                            <li><strong>Cluster:</strong> A group of similar data points</li>
+                            <li><strong>Centroid:</strong> The center of a cluster (mean of all points in it)</li>
+                            <li><strong>K:</strong> Number of clusters (you choose this!)</li>
+                            <li><strong>Inertia:</strong> Sum of squared distances from points to their centroids</li>
+                        </ul>
+
+                        <h3>Real-World Applications</h3>
+                        <ul>
+                            <li><strong>Customer Segmentation:</strong> Group customers by purchasing behavior</li>
+                            <li><strong>Image Compression:</strong> Reduce colors by clustering similar pixels</li>
+                            <li><strong>Anomaly Detection:</strong> Points far from all centroids are anomalies</li>
+                            <li><strong>Document Clustering:</strong> Group similar documents/articles</li>
+                            <li><strong>Recommendation Systems:</strong> Find similar users or items</li>
+                        </ul>
+                    </section>
+
+                    <!-- Algorithm -->
+                    <section id="algorithm">
+                        <h2>The K-Means Algorithm</h2>
+
+                        <p>K-Means alternates between two steps until convergence:</p>
+
+                        <h3>Step-by-Step Process</h3>
+                        <ol>
+                            <li><strong>Initialize:</strong> Randomly place K centroids</li>
+                            <li><strong>Assign:</strong> Assign each point to the nearest centroid</li>
+                            <li><strong>Update:</strong> Recalculate centroids as the mean of assigned points</li>
+                            <li><strong>Repeat:</strong> Steps 2-3 until centroids stop moving</li>
+                        </ol>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">Algorithm: K-Means</span>
+                            </div>
+                            <div class="code-content">
+                                <pre>
+<span class="keyword">function</span> <span class="function">KMeans</span>(data, K, max_iterations):
+    <span class="comment"># Step 1: Initialize K centroids randomly</span>
+    centroids = <span class="function">random_sample</span>(data, K)
+    
+    <span class="keyword">for</span> iteration <span class="keyword">in</span> <span class="function">range</span>(max_iterations):
+        <span class="comment"># Step 2: Assign each point to nearest centroid</span>
+        assignments = []
+        <span class="keyword">for</span> point <span class="keyword">in</span> data:
+            distances = [<span class="function">distance</span>(point, c) <span class="keyword">for</span> c <span class="keyword">in</span> centroids]
+            nearest = <span class="function">argmin</span>(distances)
+            assignments.<span class="function">append</span>(nearest)
+        
+        <span class="comment"># Step 3: Update centroids</span>
+        new_centroids = []
+        <span class="keyword">for</span> k <span class="keyword">in</span> <span class="function">range</span>(K):
+            cluster_points = data[assignments == k]
+            new_centroid = <span class="function">mean</span>(cluster_points)
+            new_centroids.<span class="function">append</span>(new_centroid)
+        
+        <span class="comment"># Check for convergence</span>
+        <span class="keyword">if</span> new_centroids == centroids:
+            <span class="keyword">break</span>
+        
+        centroids = new_centroids
+    
+    <span class="keyword">return</span> centroids, assignments
+</pre>
+                            </div>
+                        </div>
+
+                        <div class="info-box tip">
+                            <div class="info-box-title">🎯 Convergence</div>
+                            <p>K-Means is guaranteed to converge, but it may converge to a local minimum, not the global
+                                optimum. That's why we often run it multiple times with different initializations.</p>
+                        </div>
+                    </section>
+
+                    <!-- Mathematics -->
+                    <section id="mathematics">
+                        <h2>Mathematical Foundation</h2>
+
+                        <h3>Objective Function</h3>
+                        <p>K-Means minimizes the <strong>Within-Cluster Sum of Squares (WCSS)</strong>, also called
+                            <strong>Inertia</strong>:</p>
+
+                        <div class="formula">
+                            <div class="formula-name">WCSS / Inertia</div>
+                            J = Σₖ₌₁ᴷ Σₓ∈Cₖ ||x - μₖ||²
+                        </div>
+
+                        <p>Where:</p>
+                        <ul>
+                            <li><strong>Cₖ</strong> = Set of points in cluster k</li>
+                            <li><strong>μₖ</strong> = Centroid of cluster k</li>
+                            <li><strong>||x - μₖ||²</strong> = Squared Euclidean distance from point to centroid</li>
+                        </ul>
+
+                        <h3>Why This Works</h3>
+                        <p>Minimizing WCSS creates "tight" clusters where points are close to their centroids, which is
+                            exactly what we want!</p>
+
+                        <h3>Assignment Step (Optimization)</h3>
+                        <p>For fixed centroids, assign each point to minimize distance:</p>
+                        <div class="formula">
+                            <div class="formula-name">Assignment</div>
+                            cⁱ = argminₖ ||xⁱ - μₖ||²
+                        </div>
+
+                        <h3>Update Step (Optimization)</h3>
+                        <p>For fixed assignments, update centroids to minimize WCSS:</p>
+                        <div class="formula">
+                            <div class="formula-name">Centroid Update</div>
+                            μₖ = (1/|Cₖ|) Σₓ∈Cₖ x
+                        </div>
+                        <p>This is just the mean of all points in the cluster.</p>
+                    </section>
+
+                    <!-- Initialization -->
+                    <section id="initialization">
+                        <h2>Centroid Initialization</h2>
+
+                        <div class="info-box warning">
+                            <div class="info-box-title">⚠️ Initialization Matters!</div>
+                            <p>Poor initialization can lead to bad clustering. Random initialization might place
+                                centroids poorly.</p>
+                        </div>
+
+                        <h3>1. Random Initialization</h3>
+                        <p>Randomly select K data points as initial centroids. Simple but unreliable.</p>
+
+                        <h3>2. K-Means++ (Recommended)</h3>
+                        <p>Smarter initialization that spreads centroids apart:</p>
+
+                        <ol>
+                            <li>Choose first centroid randomly from data points</li>
+                            <li>For each remaining point, compute distance² to nearest centroid</li>
+                            <li>Choose next centroid with probability proportional to distance²</li>
+                            <li>Repeat until K centroids chosen</li>
+                        </ol>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">def</span> <span class="function">kmeans_plusplus_init</span>(X, K):
+    <span class="string">"""Initialize centroids using K-Means++."""</span>
+    n_samples = X.shape[<span class="number">0</span>]
+    centroids = []
+    
+    <span class="comment"># First centroid: random</span>
+    idx = np.random.<span class="function">randint</span>(n_samples)
+    centroids.<span class="function">append</span>(X[idx])
+    
+    <span class="keyword">for</span> _ <span class="keyword">in</span> <span class="function">range</span>(<span class="number">1</span>, K):
+        <span class="comment"># Compute distance to nearest centroid for each point</span>
+        distances = np.<span class="function">array</span>([
+            <span class="function">min</span>([np.<span class="function">sum</span>((x - c) ** <span class="number">2</span>) <span class="keyword">for</span> c <span class="keyword">in</span> centroids])
+            <span class="keyword">for</span> x <span class="keyword">in</span> X
+        ])
+        
+        <span class="comment"># Choose next centroid with probability proportional to D²</span>
+        probabilities = distances / distances.<span class="function">sum</span>()
+        idx = np.random.<span class="function">choice</span>(n_samples, p=probabilities)
+        centroids.<span class="function">append</span>(X[idx])
+    
+    <span class="keyword">return</span> np.<span class="function">array</span>(centroids)
+</pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Choosing K -->
+                    <section id="choosing-k">
+                        <h2>Choosing the Number of Clusters (K)</h2>
+
+                        <p><strong>The million-dollar question:</strong> How do we choose K?</p>
+
+                        <h3>1. Elbow Method</h3>
+                        <p>Plot WCSS (inertia) against K. Look for an "elbow" where adding more clusters doesn't help
+                            much.</p>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">from</span> sklearn.cluster <span class="keyword">import</span> KMeans
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+
+<span class="comment"># Try different values of K</span>
+inertias = []
+K_range = <span class="function">range</span>(<span class="number">1</span>, <span class="number">11</span>)
+
+<span class="keyword">for</span> k <span class="keyword">in</span> K_range:
+    kmeans = <span class="function">KMeans</span>(n_clusters=k, random_state=<span class="number">42</span>, n_init=<span class="number">10</span>)
+    kmeans.<span class="function">fit</span>(X)
+    inertias.<span class="function">append</span>(kmeans.inertia_)
+
+<span class="comment"># Plot elbow curve</span>
+plt.<span class="function">figure</span>(figsize=(<span class="number">10</span>, <span class="number">6</span>))
+plt.<span class="function">plot</span>(K_range, inertias, <span class="string">'bo-'</span>)
+plt.<span class="function">xlabel</span>(<span class="string">'Number of Clusters (K)'</span>)
+plt.<span class="function">ylabel</span>(<span class="string">'Inertia (WCSS)'</span>)
+plt.<span class="function">title</span>(<span class="string">'Elbow Method'</span>)
+plt.<span class="function">show</span>()
+
+<span class="comment"># Look for the "elbow" in the curve</span>
+</pre>
+                            </div>
+                        </div>
+
+                        <h3>2. Silhouette Score</h3>
+                        <p>Measures how similar points are to their own cluster vs other clusters. Range: [-1, 1].
+                            Higher is better.</p>
+
+                        <div class="formula">
+                            <div class="formula-name">Silhouette Score</div>
+                            s(i) = (b(i) - a(i)) / max(a(i), b(i))
+                        </div>
+
+                        <p>Where:</p>
+                        <ul>
+                            <li><strong>a(i)</strong> = Average distance to points in same cluster</li>
+                            <li><strong>b(i)</strong> = Average distance to points in nearest other cluster</li>
+                        </ul>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">from</span> sklearn.metrics <span class="keyword">import</span> silhouette_score
+
+<span class="comment"># Compute silhouette score for different K</span>
+silhouette_scores = []
+<span class="keyword">for</span> k <span class="keyword">in</span> <span class="function">range</span>(<span class="number">2</span>, <span class="number">11</span>):  <span class="comment"># Need at least 2 clusters</span>
+    kmeans = <span class="function">KMeans</span>(n_clusters=k, random_state=<span class="number">42</span>)
+    labels = kmeans.<span class="function">fit_predict</span>(X)
+    score = <span class="function">silhouette_score</span>(X, labels)
+    silhouette_scores.<span class="function">append</span>(score)
+    <span class="keyword">print</span>(<span class="string">f"K={k}: Silhouette Score = {score:.4f}"</span>)
+
+<span class="comment"># Choose K with highest silhouette score</span>
+</pre>
+                            </div>
+                        </div>
+
+                        <h3>3. Domain Knowledge</h3>
+                        <p>Sometimes you know how many clusters you want based on the problem!</p>
+                    </section>
+
+                    <!-- Implementation -->
+                    <section id="implementation">
+                        <h2>Python Implementation</h2>
+
+                        <h3>From Scratch</h3>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="keyword">class</span> <span class="function">KMeansFromScratch</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, n_clusters=<span class="number">3</span>, max_iters=<span class="number">100</span>, tol=<span class="number">1e-4</span>):
+        self.n_clusters = n_clusters
+        self.max_iters = max_iters
+        self.tol = tol
+        self.centroids = <span class="keyword">None</span>
+        self.labels = <span class="keyword">None</span>
+    
+    <span class="keyword">def</span> <span class="function">fit</span>(self, X):
+        n_samples, n_features = X.shape
+        
+        <span class="comment"># K-Means++ initialization</span>
+        self.centroids = self.<span class="function">_init_centroids</span>(X)
+        
+        <span class="keyword">for</span> _ <span class="keyword">in</span> <span class="function">range</span>(self.max_iters):
+            old_centroids = self.centroids.<span class="function">copy</span>()
+            
+            <span class="comment"># Assignment step</span>
+            self.labels = self.<span class="function">_assign_clusters</span>(X)
+            
+            <span class="comment"># Update step</span>
+            self.centroids = self.<span class="function">_update_centroids</span>(X)
+            
+            <span class="comment"># Check convergence</span>
+            <span class="keyword">if</span> np.<span class="function">sum</span>((self.centroids - old_centroids) ** <span class="number">2</span>) < self.tol:
+                <span class="keyword">break</span>
+        
+        <span class="keyword">return</span> self
+    
+    <span class="keyword">def</span> <span class="function">_init_centroids</span>(self, X):
+        <span class="string">"""K-Means++ initialization"""</span>
+        centroids = [X[np.random.<span class="function">randint</span>(X.shape[<span class="number">0</span>])]]
+        
+        <span class="keyword">for</span> _ <span class="keyword">in</span> <span class="function">range</span>(<span class="number">1</span>, self.n_clusters):
+            distances = np.<span class="function">array</span>([
+                <span class="function">min</span>([np.<span class="function">sum</span>((x - c) ** <span class="number">2</span>) <span class="keyword">for</span> c <span class="keyword">in</span> centroids])
+                <span class="keyword">for</span> x <span class="keyword">in</span> X
+            ])
+            probs = distances / distances.<span class="function">sum</span>()
+            idx = np.random.<span class="function">choice</span>(X.shape[<span class="number">0</span>], p=probs)
+            centroids.<span class="function">append</span>(X[idx])
+        
+        <span class="keyword">return</span> np.<span class="function">array</span>(centroids)
+    
+    <span class="keyword">def</span> <span class="function">_assign_clusters</span>(self, X):
+        <span class="string">"""Assign each point to nearest centroid"""</span>
+        distances = np.<span class="function">sqrt</span>(((X[:, np.newaxis] - self.centroids) ** <span class="number">2</span>).<span class="function">sum</span>(axis=<span class="number">2</span>))
+        <span class="keyword">return</span> np.<span class="function">argmin</span>(distances, axis=<span class="number">1</span>)
+    
+    <span class="keyword">def</span> <span class="function">_update_centroids</span>(self, X):
+        <span class="string">"""Update centroids as mean of assigned points"""</span>
+        centroids = np.<span class="function">zeros</span>((self.n_clusters, X.shape[<span class="number">1</span>]))
+        <span class="keyword">for</span> k <span class="keyword">in</span> <span class="function">range</span>(self.n_clusters):
+            cluster_points = X[self.labels == k]
+            <span class="keyword">if</span> <span class="function">len</span>(cluster_points) > <span class="number">0</span>:
+                centroids[k] = cluster_points.<span class="function">mean</span>(axis=<span class="number">0</span>)
+            <span class="keyword">else</span>:
+                <span class="comment"># Empty cluster: reinitialize randomly</span>
+                centroids[k] = X[np.random.<span class="function">randint</span>(X.shape[<span class="number">0</span>])]
+        <span class="keyword">return</span> centroids
+    
+    <span class="keyword">def</span> <span class="function">predict</span>(self, X):
+        <span class="keyword">return</span> self.<span class="function">_assign_clusters</span>(X)
+    
+    <span class="keyword">def</span> <span class="function">inertia</span>(self, X):
+        <span class="string">"""Compute WCSS"""</span>
+        <span class="keyword">return</span> np.<span class="function">sum</span>([
+            np.<span class="function">sum</span>((X[self.labels == k] - self.centroids[k]) ** <span class="number">2</span>)
+            <span class="keyword">for</span> k <span class="keyword">in</span> <span class="function">range</span>(self.n_clusters)
+        ])
+</pre>
+                            </div>
+                        </div>
+
+                        <h3>Using Scikit-Learn</h3>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">from</span> sklearn.cluster <span class="keyword">import</span> KMeans
+<span class="keyword">from</span> sklearn.preprocessing <span class="keyword">import</span> StandardScaler
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+
+<span class="comment"># Generate sample data</span>
+<span class="keyword">from</span> sklearn.datasets <span class="keyword">import</span> make_blobs
+X, y_true = <span class="function">make_blobs</span>(n_samples=<span class="number">300</span>, centers=<span class="number">4</span>, random_state=<span class="number">42</span>)
+
+<span class="comment"># Scale features (important for K-Means!)</span>
+scaler = <span class="function">StandardScaler</span>()
+X_scaled = scaler.<span class="function">fit_transform</span>(X)
+
+<span class="comment"># Fit K-Means</span>
+kmeans = <span class="function">KMeans</span>(
+    n_clusters=<span class="number">4</span>,
+    init=<span class="string">'k-means++'</span>,  <span class="comment"># Smart initialization</span>
+    n_init=<span class="number">10</span>,           <span class="comment"># Run 10 times, keep best</span>
+    max_iter=<span class="number">300</span>,
+    random_state=<span class="number">42</span>
+)
+labels = kmeans.<span class="function">fit_predict</span>(X_scaled)
+
+<span class="comment"># Results</span>
+<span class="keyword">print</span>(<span class="string">f"Inertia: {kmeans.inertia_:.2f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Centroids shape: {kmeans.cluster_centers_.shape}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Iterations: {kmeans.n_iter_}"</span>)
+
+<span class="comment"># Visualize</span>
+plt.<span class="function">figure</span>(figsize=(<span class="number">10</span>, <span class="number">6</span>))
+plt.<span class="function">scatter</span>(X_scaled[:, <span class="number">0</span>], X_scaled[:, <span class="number">1</span>], c=labels, cmap=<span class="string">'viridis'</span>, alpha=<span class="number">0.7</span>)
+plt.<span class="function">scatter</span>(kmeans.cluster_centers_[:, <span class="number">0</span>], kmeans.cluster_centers_[:, <span class="number">1</span>], 
+            c=<span class="string">'red'</span>, marker=<span class="string">'X'</span>, s=<span class="number">200</span>, label=<span class="string">'Centroids'</span>)
+plt.<span class="function">legend</span>()
+plt.<span class="function">title</span>(<span class="string">'K-Means Clustering'</span>)
+plt.<span class="function">show</span>()
+</pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Limitations -->
+                    <section id="limitations">
+                        <h2>Limitations of K-Means</h2>
+
+                        <div class="info-box caution">
+                            <div class="info-box-title">🚨 K-Means Assumptions</div>
+                            <p>K-Means works best when clusters are spherical, equally sized, and well-separated. It
+                                struggles with other shapes!</p>
+                        </div>
+
+                        <h3>1. Spherical Clusters Only</h3>
+                        <p>K-Means uses Euclidean distance, so it finds roughly spherical clusters. Elongated or
+                            irregular shapes fail.</p>
+
+                        <h3>2. Sensitive to Outliers</h3>
+                        <p>Outliers pull centroids toward them, distorting clusters.</p>
+
+                        <h3>3. Must Specify K</h3>
+                        <p>You need to choose K beforehand. Wrong K gives poor results.</p>
+
+                        <h3>4. Local Minima</h3>
+                        <p>May converge to suboptimal solutions. Use multiple runs (n_init > 1).</p>
+
+                        <h3>5. Feature Scaling Required</h3>
+                        <p>Features with larger scales dominate the distance calculation. Always normalize!</p>
+
+                        <h3>6. Equal Cluster Size Assumption</h3>
+                        <p>Tends to create similarly-sized clusters, even when natural clusters vary in size.</p>
+                    </section>
+
+                    <!-- Variants -->
+                    <section id="variants">
+                        <h2>K-Means Variants</h2>
+
+                        <h3>K-Medoids (PAM)</h3>
+                        <p>Uses actual data points as centers instead of means. More robust to outliers.</p>
+
+                        <h3>Mini-Batch K-Means</h3>
+                        <p>Updates centroids using random subsets. Much faster for large datasets!</p>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">from</span> sklearn.cluster <span class="keyword">import</span> MiniBatchKMeans
+
+<span class="comment"># For large datasets</span>
+mb_kmeans = <span class="function">MiniBatchKMeans</span>(
+    n_clusters=<span class="number">4</span>,
+    batch_size=<span class="number">100</span>,
+    random_state=<span class="number">42</span>
+)
+labels = mb_kmeans.<span class="function">fit_predict</span>(X)
+</pre>
+                            </div>
+                        </div>
+
+                        <h3>K-Means with Different Distances</h3>
+                        <p>Can adapt K-Means for different distance metrics (Manhattan, cosine, etc.).</p>
+                    </section>
+
+                    <!-- Applications -->
+                    <section id="applications">
+                        <h2>Real-World Applications</h2>
+
+                        <h3>Customer Segmentation</h3>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+<span class="keyword">from</span> sklearn.cluster <span class="keyword">import</span> KMeans
+<span class="keyword">from</span> sklearn.preprocessing <span class="keyword">import</span> StandardScaler
+
+<span class="comment"># Customer data</span>
+customers = pd.<span class="function">DataFrame</span>({
+    <span class="string">'annual_income'</span>: [<span class="number">15</span>, <span class="number">16</span>, <span class="number">17</span>, <span class="number">70</span>, <span class="number">71</span>, <span class="number">72</span>, <span class="number">40</span>, <span class="number">41</span>, <span class="number">42</span>],
+    <span class="string">'spending_score'</span>: [<span class="number">39</span>, <span class="number">81</span>, <span class="number">6</span>, <span class="number">77</span>, <span class="number">40</span>, <span class="number">6</span>, <span class="number">49</span>, <span class="number">50</span>, <span class="number">51</span>]
+})
+
+<span class="comment"># Scale features</span>
+scaler = <span class="function">StandardScaler</span>()
+X = scaler.<span class="function">fit_transform</span>(customers)
+
+<span class="comment"># Cluster customers</span>
+kmeans = <span class="function">KMeans</span>(n_clusters=<span class="number">3</span>, random_state=<span class="number">42</span>)
+customers[<span class="string">'segment'</span>] = kmeans.<span class="function">fit_predict</span>(X)
+
+<span class="comment"># Analyze segments</span>
+<span class="keyword">print</span>(customers.<span class="function">groupby</span>(<span class="string">'segment'</span>).<span class="function">mean</span>())
+
+<span class="comment"># Segment 0: Low income, variable spending</span>
+<span class="comment"># Segment 1: High income customers</span>
+<span class="comment"># Segment 2: Medium income, medium spending</span>
+</pre>
+                            </div>
+                        </div>
+
+                        <h3>Image Color Quantization</h3>
+                        <p>Reduce the number of colors in an image by clustering similar colors:</p>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">from</span> sklearn.cluster <span class="keyword">import</span> KMeans
+<span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">from</span> PIL <span class="keyword">import</span> Image
+
+<span class="comment"># Load image and reshape to (n_pixels, 3) for RGB</span>
+image = np.<span class="function">array</span>(Image.<span class="function">open</span>(<span class="string">'photo.jpg'</span>))
+pixels = image.<span class="function">reshape</span>(-<span class="number">1</span>, <span class="number">3</span>)
+
+<span class="comment"># Cluster colors (reduce to K colors)</span>
+K = <span class="number">16</span>
+kmeans = <span class="function">KMeans</span>(n_clusters=K, random_state=<span class="number">42</span>)
+kmeans.<span class="function">fit</span>(pixels)
+
+<span class="comment"># Replace each pixel with its centroid color</span>
+new_colors = kmeans.cluster_centers_[kmeans.labels_]
+new_image = new_colors.<span class="function">reshape</span>(image.shape).<span class="function">astype</span>(np.uint8)
+
+<span class="comment"># Save compressed image</span>
+Image.<span class="function">fromarray</span>(new_image).<span class="function">save</span>(<span class="string">'compressed.jpg'</span>)
+</pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Navigation -->
+                    <div class="card" style="margin-top: var(--space-12); text-align: center;">
+                        <h3>Continue Learning</h3>
+                        <div style="display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap;">
+                            <a href="dbscan.html" class="btn btn-primary">DBSCAN →</a>
+                            <a href="pca.html" class="btn btn-secondary">PCA →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

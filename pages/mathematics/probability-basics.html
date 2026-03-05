@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Probability Basics | ML Mastery</title>
+    <meta name="description"
+        content="Master probability fundamentals: sample space, events, probability rules, conditional probability, and Bayes' theorem for ML.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#mathematics">Mathematics</a><span>/</span>
+                <a href="probability.html">Probability</a><span>/</span>
+                <span>Probability Basics</span>
+            </div>
+            <h1 class="page-title">🎲 Probability Basics</h1>
+            <p class="page-subtitle">The mathematical language of uncertainty - foundation of all ML</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <div class="info-box note">
+                    <div class="info-box-title">💡 Why Probability is Essential for ML</div>
+                    <p>Machine learning is fundamentally about making predictions under uncertainty. Every
+                        classification model outputs P(class|features), every language model computes
+                        P(next_word|context), and every Bayesian method uses probability to update beliefs. Probability
+                        is the language of ML.</p>
+                </div>
+
+                <!-- Section 1: Fundamentals -->
+                <section id="fundamentals">
+                    <h2>Fundamental Concepts</h2>
+
+                    <h3>Sample Space and Events</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Key Definitions</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Sample Space (Ω or S):</span>
+    The set of ALL possible outcomes of an experiment
+    
+    Coin flip:  Ω = {Heads, Tails}
+    Dice roll:  Ω = {1, 2, 3, 4, 5, 6}
+    ML model:   Ω = {cat, dog, bird, ...}
+
+<span class="function">Event (A, B, ...):</span>
+    A subset of the sample space (collection of outcomes)
+    
+    "Rolling even":     A = {2, 4, 6}
+    "Rolling ≥ 4":      B = {4, 5, 6}
+    "Model predicts cat": A = {cat}
+
+<span class="function">Probability P(A):</span>
+    A number between 0 and 1 representing likelihood
+    
+    P(A) = 0   → Impossible
+    P(A) = 1   → Certain
+    P(A) = 0.5 → 50% chance
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Frequentist vs Bayesian Interpretation</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Two Views of Probability</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Frequentist:</span>
+    Probability = long-run frequency
+    "If I flip this coin infinitely, 50% will be heads"
+    
+    P(A) = lim(n→∞) [count(A) / n]
+
+<span class="function">Bayesian:</span>
+    Probability = degree of belief
+    "I'm 70% confident this email is spam"
+    
+    P(A) = your belief, updated with evidence
+
+<span class="keyword">In ML:</span>
+    Frequentist: Maximum Likelihood Estimation (MLE)
+    Bayesian: Posterior distributions, priors, updating beliefs
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2: Probability Rules -->
+                <section id="rules">
+                    <h2>Probability Rules (Axioms)</h2>
+
+                    <div class="formula">
+                        <div class="formula-name">Kolmogorov Axioms</div>
+                        <strong>1. Non-negativity:</strong> P(A) ≥ 0 for all events A
+                        <br><strong>2. Normalization:</strong> P(Ω) = 1 (something must happen)
+                        <br><strong>3. Additivity:</strong> If A∩B = ∅, then P(A∪B) = P(A) + P(B)
+                    </div>
+
+                    <h3>Derived Rules</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Essential Rules</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Complement Rule:</span>
+    P(not A) = P(Aᶜ) = 1 - P(A)
+    
+    Example: P(not spam) = 1 - P(spam)
+
+<span class="function">Addition Rule (Union):</span>
+    P(A or B) = P(A∪B) = P(A) + P(B) - P(A∩B)
+    
+    Example: P(rain OR snow) = P(rain) + P(snow) - P(both)
+    
+    If mutually exclusive: P(A∪B) = P(A) + P(B)
+
+<span class="function">Multiplication Rule:</span>
+    P(A and B) = P(A∩B) = P(A) × P(B|A)
+    
+    If independent: P(A∩B) = P(A) × P(B)
+
+<span class="keyword">Example - Drawing Cards:</span>
+    P(Ace) = 4/52
+    P(Ace and King) = (4/52) × (4/51) = 16/2652
+    P(two Aces) = (4/52) × (3/51) = 12/2652
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 3: Conditional Probability -->
+                <section id="conditional">
+                    <h2>Conditional Probability</h2>
+                    <p>The probability of an event given that another event has occurred.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Conditional Probability</div>
+                        P(A|B) = P(A and B) / P(B)
+                        <br><br>
+                        Read as: "Probability of A given B"
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Understanding Conditional
+                                Probability</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Intuition:</span>
+    P(A|B) = "Restrict your attention to only outcomes where B happened.
+              Among those, what fraction also has A?"
+
+<span class="keyword">Example - Medical Test:</span>
+    Disease prevalence: P(Disease) = 0.01 (1%)
+    Test sensitivity: P(Positive|Disease) = 0.99 (99% detect rate)
+    Test specificity: P(Negative|No Disease) = 0.95 (5% false positive)
+    
+    If you test positive, what's P(Disease|Positive)?
+    → This is NOT 99%! (Common mistake)
+    → Need Bayes' theorem to find out...
+
+<span class="function">ML Context:</span>
+    Classification: P(spam|email_features)
+    Language Model: P(word|previous_words)
+    Object Detection: P(object_class|image_region)
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Common Confusion</div>
+                        <p>P(A|B) ≠ P(B|A) in general! P(Disease|Positive) ≠ P(Positive|Disease). This is called the
+                            "base rate fallacy" and is extremely common even among doctors and lawyers.</p>
+                    </div>
+                </section>
+
+                <!-- Section 4: Bayes' Theorem -->
+                <section id="bayes">
+                    <h2>Bayes' Theorem</h2>
+                    <p>The fundamental rule for updating beliefs with evidence.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Bayes' Theorem</div>
+                        P(A|B) = P(B|A) × P(A) / P(B)
+                        <br><br>
+                        Posterior = (Likelihood × Prior) / Evidence
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Bayes' Theorem Breakdown</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Components:</span>
+    P(A|B) = Posterior   - What we want (belief after seeing B)
+    P(B|A) = Likelihood  - How likely is B if A is true?
+    P(A)   = Prior       - Belief before seeing evidence
+    P(B)   = Evidence    - How likely is B overall?
+
+<span class="keyword">Medical Test Example:</span>
+    P(Disease) = 0.01
+    P(Positive|Disease) = 0.99
+    P(Positive|No Disease) = 0.05
+    
+    P(Positive) = P(+|D)P(D) + P(+|~D)P(~D)
+                = 0.99×0.01 + 0.05×0.99
+                = 0.0099 + 0.0495 = 0.0594
+    
+    P(Disease|Positive) = (0.99 × 0.01) / 0.0594
+                        = 0.0099 / 0.0594
+                        = <span class="number">0.167 = 16.7%</span>
+    
+    Even with a positive test, only 16.7% chance of disease!
+    (Most positives are false positives due to low base rate)
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">🎯 Bayes in ML</div>
+                        <p>
+                            • <strong>Naive Bayes Classifier:</strong> P(class|features) ∝ P(features|class) × P(class)
+                            <br>• <strong>Bayesian Neural Networks:</strong> Distributions over weights
+                            <br>• <strong>Spam Filters:</strong> P(spam|words) using word likelihoods
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Section 5: Independence -->
+                <section id="independence">
+                    <h2>Independence</h2>
+
+                    <div class="formula">
+                        <div class="formula-name">Independence Definition</div>
+                        A and B are independent if and only if:
+                        <br><br>
+                        P(A ∩ B) = P(A) × P(B)
+                        <br><br>
+                        Equivalently: P(A|B) = P(A) (B doesn't tell us anything about A)
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Independence Examples</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Independent Events:</span>
+    - Two separate coin flips
+    - Roll of die and flip of coin
+    - Features assumed independent in Naive Bayes
+    
+    P(Heads and Roll 6) = P(Heads) × P(Roll 6) = 0.5 × 1/6
+
+<span class="function">Dependent Events:</span>
+    - Drawing cards without replacement
+    - Weather today and tomorrow
+    - Features in most real ML problems!
+    
+    P(2nd Ace | 1st was Ace) = 3/51 ≠ 4/52
+
+<span class="keyword">Conditional Independence:</span>
+    A ⊥ B | C means: P(A∩B|C) = P(A|C) × P(B|C)
+    
+    "A and B are independent GIVEN C"
+    
+    Example: Given you have a cold, runny nose and sore throat
+             might be conditionally independent
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 6: Python Implementation -->
+                <section id="python">
+                    <h2>Python Implementation</h2>
+
+                    <h3>Basic Probability Simulation</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Set random seed for reproducibility</span>
+np.random.<span class="function">seed</span>(<span class="number">42</span>)
+
+<span class="comment"># Simulate coin flips (frequentist probability)</span>
+n_trials = <span class="number">100000</span>
+flips = np.random.<span class="function">choice</span>([<span class="string">'H'</span>, <span class="string">'T'</span>], size=n_trials)
+p_heads = (flips == <span class="string">'H'</span>).<span class="function">mean</span>()
+<span class="keyword">print</span>(<span class="string">f"P(Heads) ≈ {p_heads:.4f}"</span>)  <span class="comment"># ≈ 0.5</span>
+
+<span class="comment"># Simulate dice rolls</span>
+rolls = np.random.<span class="function">randint</span>(<span class="number">1</span>, <span class="number">7</span>, size=n_trials)
+p_even = (rolls % <span class="number">2</span> == <span class="number">0</span>).<span class="function">mean</span>()
+p_greater_4 = (rolls >= <span class="number">4</span>).<span class="function">mean</span>()
+<span class="keyword">print</span>(<span class="string">f"P(Even) ≈ {p_even:.4f}"</span>)  <span class="comment"># ≈ 0.5</span>
+<span class="keyword">print</span>(<span class="string">f"P(≥4) ≈ {p_greater_4:.4f}"</span>)  <span class="comment"># ≈ 0.5</span>
+
+<span class="comment"># Union: P(Even OR ≥4)</span>
+p_even_or_greater4 = ((rolls % <span class="number">2</span> == <span class="number">0</span>) | (rolls >= <span class="number">4</span>)).<span class="function">mean</span>()
+<span class="keyword">print</span>(<span class="string">f"P(Even OR ≥4) ≈ {p_even_or_greater4:.4f}"</span>)  <span class="comment"># ≈ 0.667</span>
+
+<span class="comment"># Verify addition rule: P(A∪B) = P(A) + P(B) - P(A∩B)</span>
+p_intersection = ((rolls % <span class="number">2</span> == <span class="number">0</span>) & (rolls >= <span class="number">4</span>)).<span class="function">mean</span>()
+calculated = p_even + p_greater_4 - p_intersection
+<span class="keyword">print</span>(<span class="string">f"Calculated: {calculated:.4f}"</span>)</pre>
+                        </div>
+                    </div>
+
+                    <h3>Conditional Probability</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Simulate 2 dice rolls</span>
+n = <span class="number">100000</span>
+die1 = np.random.<span class="function">randint</span>(<span class="number">1</span>, <span class="number">7</span>, n)
+die2 = np.random.<span class="function">randint</span>(<span class="number">1</span>, <span class="number">7</span>, n)
+total = die1 + die2
+
+<span class="comment"># P(sum=7)</span>
+p_sum7 = (total == <span class="number">7</span>).<span class="function">mean</span>()
+<span class="keyword">print</span>(<span class="string">f"P(sum=7) ≈ {p_sum7:.4f}"</span>)  <span class="comment"># ≈ 0.167 (6/36)</span>
+
+<span class="comment"># P(sum=7 | die1=3) - Conditional probability</span>
+mask_die1_is_3 = (die1 == <span class="number">3</span>)
+p_sum7_given_die1_3 = (total[mask_die1_is_3] == <span class="number">7</span>).<span class="function">mean</span>()
+<span class="keyword">print</span>(<span class="string">f"P(sum=7 | die1=3) ≈ {p_sum7_given_die1_3:.4f}"</span>)  <span class="comment"># ≈ 0.167 (1/6)</span>
+
+<span class="comment"># P(die1=3 | sum=7) - Different!</span>
+mask_sum_is_7 = (total == <span class="number">7</span>)
+p_die1_3_given_sum7 = (die1[mask_sum_is_7] == <span class="number">3</span>).<span class="function">mean</span>()
+<span class="keyword">print</span>(<span class="string">f"P(die1=3 | sum=7) ≈ {p_die1_3_given_sum7:.4f}"</span>)  <span class="comment"># ≈ 0.167 (1/6)</span>
+
+<span class="comment"># They happen to be equal in this case, but that's not always true!</span></pre>
+                        </div>
+                    </div>
+
+                    <h3>Bayes' Theorem - Medical Test</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Medical test simulation</span>
+n = <span class="number">1000000</span>
+
+<span class="comment"># Prior: 1% have the disease</span>
+p_disease = <span class="number">0.01</span>
+has_disease = np.random.<span class="function">random</span>(n) < p_disease
+
+<span class="comment"># Test characteristics</span>
+sensitivity = <span class="number">0.99</span>   <span class="comment"># P(positive | disease)</span>
+specificity = <span class="number">0.95</span>   <span class="comment"># P(negative | no disease)</span>
+
+<span class="comment"># Generate test results</span>
+test_positive = np.<span class="function">zeros</span>(n, dtype=<span class="keyword">bool</span>)
+test_positive[has_disease] = np.random.<span class="function">random</span>(has_disease.<span class="function">sum</span>()) < sensitivity
+test_positive[~has_disease] = np.random.<span class="function">random</span>((~has_disease).<span class="function">sum</span>()) < (<span class="number">1</span> - specificity)
+
+<span class="comment"># P(disease | positive) - This is what we want to know</span>
+positive_mask = test_positive
+p_disease_given_positive = has_disease[positive_mask].<span class="function">mean</span>()
+
+<span class="keyword">print</span>(<span class="string">"=== Medical Test Analysis ==="</span>)
+<span class="keyword">print</span>(<span class="string">f"Population: {n:,}"</span>)
+<span class="keyword">print</span>(<span class="string">f"True disease cases: {has_disease.sum():,}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Positive tests: {test_positive.sum():,}"</span>)
+<span class="keyword">print</span>(<span class="string">f"\nP(Disease|Positive) ≈ {p_disease_given_positive:.4f}"</span>)
+<span class="keyword">print</span>(<span class="string">"Even with 99% sensitivity, only ~17% of positives have disease!"</span>)
+
+<span class="comment"># Verify with Bayes' theorem formula</span>
+p_pos = sensitivity * p_disease + (<span class="number">1</span> - specificity) * (<span class="number">1</span> - p_disease)
+bayes_result = (sensitivity * p_disease) / p_pos
+<span class="keyword">print</span>(<span class="string">f"\nBayes formula: {bayes_result:.4f}"</span>)</pre>
+                        </div>
+                    </div>
+
+                    <h3>Naive Bayes Classifier (Simplified)</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">from</span> sklearn.naive_bayes <span class="keyword">import</span> GaussianNB
+<span class="keyword">from</span> sklearn.model_selection <span class="keyword">import</span> train_test_split
+
+<span class="comment"># Generate synthetic data</span>
+np.random.<span class="function">seed</span>(<span class="number">42</span>)
+n_samples = <span class="number">1000</span>
+
+<span class="comment"># Class 0: centered at (0, 0)</span>
+X0 = np.random.<span class="function">randn</span>(n_samples // <span class="number">2</span>, <span class="number">2</span>) + [<span class="number">0</span>, <span class="number">0</span>]
+<span class="comment"># Class 1: centered at (2, 2)</span>
+X1 = np.random.<span class="function">randn</span>(n_samples // <span class="number">2</span>, <span class="number">2</span>) + [<span class="number">2</span>, <span class="number">2</span>]
+
+X = np.<span class="function">vstack</span>([X0, X1])
+y = np.<span class="function">array</span>([<span class="number">0</span>] * (n_samples//<span class="number">2</span>) + [<span class="number">1</span>] * (n_samples//<span class="number">2</span>))
+
+<span class="comment"># Split data</span>
+X_train, X_test, y_train, y_test = <span class="function">train_test_split</span>(X, y, test_size=<span class="number">0.2</span>)
+
+<span class="comment"># Train Naive Bayes - uses Bayes' theorem!</span>
+<span class="comment"># P(class|features) ∝ P(features|class) × P(class)</span>
+nb = <span class="function">GaussianNB</span>()
+nb.<span class="function">fit</span>(X_train, y_train)
+
+<span class="comment"># Predictions are probabilities</span>
+probs = nb.<span class="function">predict_proba</span>(X_test[::<span class="number">5</span>])
+<span class="keyword">print</span>(<span class="string">"Sample predictions (P(class0), P(class1)):"</span>)
+<span class="keyword">print</span>(probs)
+
+<span class="comment"># Accuracy</span>
+accuracy = nb.<span class="function">score</span>(X_test, y_test)
+<span class="keyword">print</span>(<span class="string">f"\nAccuracy: {accuracy:.4f}"</span>)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 7: Common Pitfalls -->
+                <section id="pitfalls">
+                    <h2>Common Pitfalls</h2>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Watch Out For</div>
+                        <ul>
+                            <li><strong>Base rate neglect:</strong> Ignoring P(A) when computing P(A|B)</li>
+                            <li><strong>Confusing P(A|B) with P(B|A):</strong> These are NOT the same!</li>
+                            <li><strong>Assuming independence:</strong> Features are rarely truly independent</li>
+                            <li><strong>Prosecutor's fallacy:</strong> P(evidence|innocent) ≠ P(innocent|evidence)</li>
+                            <li><strong>Gambler's fallacy:</strong> Past independent events don't affect future ones
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="bayes-theorem.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); font-size: 1.5rem;">
+                                📊</div>
+                            <h4>Bayes' Theorem</h4>
+                            <p>Deep dive into Bayesian reasoning and inference.</p>
+                        </a>
+                        <a href="distributions.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); font-size: 1.5rem;">
+                                📈</div>
+                            <h4>Distributions</h4>
+                            <p>Gaussian, Bernoulli, and other probability distributions.</p>
+                        </a>
+                        <a href="conditional-probability.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); font-size: 1.5rem;">
+                                🔗</div>
+                            <h4>Conditional Probability</h4>
+                            <p>More on conditioning, chain rule, and independence.</p>
+                        </a>
+                        <a href="../machine-learning/naive-bayes.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); font-size: 1.5rem;">
+                                🤖</div>
+                            <h4>Naive Bayes Classifier</h4>
+                            <p>Probability in action for text classification.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

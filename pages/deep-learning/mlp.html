@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multilayer Perceptron (MLP) | ML Mastery</title>
+    <meta name="description"
+        content="Master MLPs: fully connected networks, hidden layers, universal approximation, architecture design, and PyTorch implementation.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#deep-learning">Deep Learning</a><span>/</span>
+                <a href="neural-networks.html">Neural Networks</a><span>/</span>
+                <span>MLP</span>
+            </div>
+            <h1 class="page-title">🧬 Multilayer Perceptron</h1>
+            <p class="page-subtitle">The foundational fully-connected neural network architecture</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <div class="info-box note">
+                    <div class="info-box-title">💡 Why MLPs Matter</div>
+                    <p>The Multilayer Perceptron is the foundational neural network architecture. While CNNs dominate
+                        images and Transformers dominate sequences, MLPs remain essential: they're the final
+                        classification layers in most networks, the basis for understanding deep learning, and recently
+                        have shown surprising power in "MLP-Mixer" architectures.</p>
+                </div>
+
+                <!-- Section 1: Architecture -->
+                <section id="architecture">
+                    <h2>Architecture Overview</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">MLP Structure</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">MLP = Stack of Fully Connected Layers</span>
+
+    Input Layer          Hidden Layers           Output Layer
+    (features)           (learned)               (predictions)
+    
+    ○ ───┐
+         ├──→ ○ ───┐
+    ○ ───┤         ├──→ ○ ───┐
+         ├──→ ○ ───┤         ├──→ ○ (class 1)
+    ○ ───┤         ├──→ ○ ───┤
+         ├──→ ○ ───┤         ├──→ ○ (class 2)
+    ○ ───┘         │         │
+                   └──→ ○ ───┘
+                   
+    [4 inputs]    [3 + 3 hidden]   [2 outputs]
+
+<span class="keyword">Fully Connected:</span>
+    Every neuron in layer l connects to EVERY neuron in layer l+1
+    Also called "Dense" layers
+
+<span class="function">Each connection has a learnable weight</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Layer Components</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">What Happens in Each Layer</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">For each layer l:</span>
+    
+    1. <span class="keyword">Linear Transformation</span>
+       z[l] = W[l] × a[l-1] + b[l]
+       
+       W = weight matrix (n[l-1] × n[l])
+       b = bias vector (n[l])
+       
+    2. <span class="keyword">Non-linear Activation</span>
+       a[l] = σ(z[l])
+       
+       σ = ReLU, Sigmoid, Tanh, etc.
+
+<span class="function">Parameter count for one layer:</span>
+    Weights: n[l-1] × n[l]
+    Biases: n[l]
+    Total: n[l-1] × n[l] + n[l]
+
+<span class="keyword">Example: 784 → 256 → 128 → 10</span>
+    Layer 1: 784×256 + 256 = 200,960
+    Layer 2: 256×128 + 128 = 32,896
+    Layer 3: 128×10 + 10   = 1,290
+    <span class="function">Total: 235,146 parameters</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2: Universal Approximation -->
+                <section id="universal">
+                    <h2>Universal Approximation Theorem</h2>
+
+                    <div class="formula">
+                        <div class="formula-name">Universal Approximation</div>
+                        An MLP with a single hidden layer containing a finite number of neurons can approximate any
+                        continuous function on a compact subset of ℝⁿ to arbitrary precision.
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">What This Means</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Theoretically:</span>
+    - One hidden layer is enough to learn ANY function
+    - Just need "enough" neurons
+    
+<span class="keyword">In Practice:</span>
+    - Shallow networks may need EXPONENTIALLY many neurons
+    - Deep networks learn hierarchical features
+    - Deeper is usually better (with same parameter count)
+
+<span class="function">Why deep networks work better:</span>
+    
+    Shallow: Must learn everything in one layer
+    
+    Deep: Learn hierarchy
+        Layer 1: edges, textures
+        Layer 2: parts (eyes, wheels)
+        Layer 3: objects (faces, cars)
+        Layer 4: concepts
+
+<span class="keyword">Rule of thumb:</span>
+    Start with 2-3 hidden layers
+    Make layers wider if underfitting
+    Make layers deeper for complex patterns
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">🎯 Key Insight</div>
+                        <p>The universal approximation theorem tells us MLPs CAN learn any function, but it doesn't
+                            guarantee they WILL learn it. Training (optimization), regularization, and architecture
+                            design all matter tremendously.</p>
+                    </div>
+                </section>
+
+                <!-- Section 3: Design Choices -->
+                <section id="design">
+                    <h2>Architecture Design Choices</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Key Design Decisions</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">1. Number of Hidden Layers (Depth)</span>
+    1-2 layers: Simple patterns (tabular data)
+    3-5 layers: Moderate complexity
+    5+ layers: Need residual connections, batch norm
+    
+<span class="function">2. Neurons per Layer (Width)</span>
+    Common patterns:
+    - Constant: [256, 256, 256]
+    - Decreasing: [512, 256, 128] (funnel)
+    - Increasing then decreasing: [256, 512, 256]
+    
+<span class="function">3. Activation Functions</span>
+    Hidden layers: ReLU (default), LeakyReLU, GELU
+    Output (classification): None (with CrossEntropyLoss)
+    Output (binary): Sigmoid
+    Output (regression): None (linear)
+
+<span class="function">4. Regularization</span>
+    Dropout: 0.1-0.5 between layers
+    Weight decay: 1e-4 to 1e-2
+    Batch normalization: after linear, before activation
+
+<span class="keyword">Common starting architecture:</span>
+    Input → [BatchNorm] → Dense → ReLU → Dropout →
+            [BatchNorm] → Dense → ReLU → Dropout →
+            Dense → Output
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 4: Python Implementation -->
+                <section id="python">
+                    <h2>Python Implementation</h2>
+
+                    <h3>NumPy from Scratch</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="keyword">class</span> <span class="function">MLP</span>:
+    <span class="string">"""Simple MLP from scratch"""</span>
+    
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, layer_sizes):
+        <span class="string">"""layer_sizes: list like [784, 256, 128, 10]"""</span>
+        self.weights = []
+        self.biases = []
+        
+        <span class="comment"># Initialize weights (Xavier initialization)</span>
+        <span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(<span class="function">len</span>(layer_sizes) - <span class="number">1</span>):
+            n_in, n_out = layer_sizes[i], layer_sizes[i+<span class="number">1</span>]
+            W = np.random.<span class="function">randn</span>(n_in, n_out) * np.<span class="function">sqrt</span>(<span class="number">2.0</span> / n_in)
+            b = np.<span class="function">zeros</span>((<span class="number">1</span>, n_out))
+            self.weights.<span class="function">append</span>(W)
+            self.biases.<span class="function">append</span>(b)
+    
+    <span class="keyword">def</span> <span class="function">relu</span>(self, z):
+        <span class="keyword">return</span> np.<span class="function">maximum</span>(<span class="number">0</span>, z)
+    
+    <span class="keyword">def</span> <span class="function">relu_derivative</span>(self, z):
+        <span class="keyword">return</span> (z > <span class="number">0</span>).<span class="function">astype</span>(<span class="keyword">float</span>)
+    
+    <span class="keyword">def</span> <span class="function">softmax</span>(self, z):
+        exp_z = np.<span class="function">exp</span>(z - np.<span class="function">max</span>(z, axis=<span class="number">1</span>, keepdims=<span class="keyword">True</span>))
+        <span class="keyword">return</span> exp_z / np.<span class="function">sum</span>(exp_z, axis=<span class="number">1</span>, keepdims=<span class="keyword">True</span>)
+    
+    <span class="keyword">def</span> <span class="function">forward</span>(self, X):
+        <span class="string">"""Forward pass, returns output and caches"""</span>
+        self.activations = [X]
+        self.z_values = []
+        
+        a = X
+        <span class="keyword">for</span> i, (W, b) <span class="keyword">in</span> <span class="function">enumerate</span>(<span class="function">zip</span>(self.weights, self.biases)):
+            z = a @ W + b
+            self.z_values.<span class="function">append</span>(z)
+            
+            <span class="keyword">if</span> i < <span class="function">len</span>(self.weights) - <span class="number">1</span>:
+                a = self.<span class="function">relu</span>(z)  <span class="comment"># Hidden layers</span>
+            <span class="keyword">else</span>:
+                a = self.<span class="function">softmax</span>(z)  <span class="comment"># Output layer</span>
+            
+            self.activations.<span class="function">append</span>(a)
+        
+        <span class="keyword">return</span> a
+    
+    <span class="keyword">def</span> <span class="function">predict</span>(self, X):
+        probs = self.<span class="function">forward</span>(X)
+        <span class="keyword">return</span> np.<span class="function">argmax</span>(probs, axis=<span class="number">1</span>)
+
+<span class="comment"># Example usage</span>
+mlp = <span class="function">MLP</span>([<span class="number">784</span>, <span class="number">256</span>, <span class="number">128</span>, <span class="number">10</span>])
+X = np.random.<span class="function">randn</span>(<span class="number">32</span>, <span class="number">784</span>)  <span class="comment"># Batch of 32 images</span>
+output = mlp.<span class="function">forward</span>(X)
+<span class="keyword">print</span>(<span class="string">"Output shape:"</span>, output.shape)  <span class="comment"># (32, 10)</span>
+<span class="keyword">print</span>(<span class="string">"Probabilities sum:"</span>, output.<span class="function">sum</span>(axis=<span class="number">1</span>))  <span class="comment"># All 1.0</span></pre>
+                        </div>
+                    </div>
+
+                    <h3>PyTorch Implementation</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch
+<span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn
+
+<span class="keyword">class</span> <span class="function">MLP</span>(nn.Module):
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, input_dim, hidden_dims, output_dim, dropout=<span class="number">0.2</span>):
+        <span class="function">super</span>().<span class="function">__init__</span>()
+        
+        layers = []
+        prev_dim = input_dim
+        
+        <span class="comment"># Hidden layers</span>
+        <span class="keyword">for</span> hidden_dim <span class="keyword">in</span> hidden_dims:
+            layers.<span class="function">extend</span>([
+                nn.<span class="function">Linear</span>(prev_dim, hidden_dim),
+                nn.<span class="function">BatchNorm1d</span>(hidden_dim),
+                nn.<span class="function">ReLU</span>(),
+                nn.<span class="function">Dropout</span>(dropout)
+            ])
+            prev_dim = hidden_dim
+        
+        <span class="comment"># Output layer</span>
+        layers.<span class="function">append</span>(nn.<span class="function">Linear</span>(prev_dim, output_dim))
+        
+        self.network = nn.<span class="function">Sequential</span>(*layers)
+    
+    <span class="keyword">def</span> <span class="function">forward</span>(self, x):
+        <span class="keyword">return</span> self.<span class="function">network</span>(x)
+
+<span class="comment"># Create model</span>
+model = <span class="function">MLP</span>(
+    input_dim=<span class="number">784</span>,
+    hidden_dims=[<span class="number">256</span>, <span class="number">128</span>],
+    output_dim=<span class="number">10</span>,
+    dropout=<span class="number">0.3</span>
+)
+
+<span class="keyword">print</span>(model)
+<span class="keyword">print</span>(<span class="string">f"Total parameters: {sum(p.numel() for p in model.parameters()):,}"</span>)</pre>
+                        </div>
+                    </div>
+
+                    <h3>Complete Training Example</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch
+<span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn
+<span class="keyword">from</span> torch.utils.data <span class="keyword">import</span> DataLoader, TensorDataset
+
+<span class="comment"># Generate synthetic data</span>
+X = torch.<span class="function">randn</span>(<span class="number">1000</span>, <span class="number">20</span>)
+y = (X[:, <span class="number">0</span>] + X[:, <span class="number">1</span>] > <span class="number">0</span>).<span class="function">long</span>()  <span class="comment"># Binary classification</span>
+
+<span class="comment"># DataLoader</span>
+dataset = <span class="function">TensorDataset</span>(X, y)
+loader = <span class="function">DataLoader</span>(dataset, batch_size=<span class="number">32</span>, shuffle=<span class="keyword">True</span>)
+
+<span class="comment"># Model, loss, optimizer</span>
+model = <span class="function">MLP</span>(<span class="number">20</span>, [<span class="number">64</span>, <span class="number">32</span>], <span class="number">2</span>)
+criterion = nn.<span class="function">CrossEntropyLoss</span>()
+optimizer = torch.optim.<span class="function">Adam</span>(model.<span class="function">parameters</span>(), lr=<span class="number">0.001</span>)
+
+<span class="comment"># Training loop</span>
+<span class="keyword">for</span> epoch <span class="keyword">in</span> <span class="function">range</span>(<span class="number">10</span>):
+    total_loss = <span class="number">0</span>
+    <span class="keyword">for</span> batch_X, batch_y <span class="keyword">in</span> loader:
+        optimizer.<span class="function">zero_grad</span>()
+        outputs = model(batch_X)
+        loss = <span class="function">criterion</span>(outputs, batch_y)
+        loss.<span class="function">backward</span>()
+        optimizer.<span class="function">step</span>()
+        total_loss += loss.<span class="function">item</span>()
+    
+    <span class="keyword">print</span>(<span class="string">f"Epoch {epoch+1}, Loss: {total_loss/len(loader):.4f}"</span>)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 5: When to Use MLPs -->
+                <section id="when-to-use">
+                    <h2>When to Use MLPs</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Use Cases</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">MLPs are great for:</span>
+    ✓ Tabular data (structured features)
+    ✓ Feature vectors (embeddings as input)
+    ✓ Classification heads on top of CNNs/Transformers
+    ✓ Simple regression tasks
+    ✓ Reinforcement learning policy/value networks
+
+<span class="keyword">Consider alternatives for:</span>
+    ✗ Images → Use CNNs
+    ✗ Sequences → Use Transformers or RNNs
+    ✗ Graphs → Use GNNs
+    ✗ Very high-dimensional sparse data → Use embeddings first
+
+<span class="function">Modern developments:</span>
+    MLP-Mixer: MLPs for images (patch-based)
+    ResMLP: Residual connections in MLPs
+    gMLP: Gating in MLPs for NLP
+    → MLPs are making a comeback!
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 6: Common Pitfalls -->
+                <section id="pitfalls">
+                    <h2>Common Pitfalls</h2>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Watch Out For</div>
+                        <ul>
+                            <li><strong>Too many parameters:</strong> Easy to overfit with wide/deep MLPs</li>
+                            <li><strong>Vanishing gradients:</strong> With many layers, use BatchNorm or skip
+                                connections</li>
+                            <li><strong>Dead ReLU:</strong> Neurons stuck at 0; use LeakyReLU or careful initialization
+                            </li>
+                            <li><strong>No regularization:</strong> Always use dropout and/or weight decay</li>
+                            <li><strong>Wrong output activation:</strong> Don't use softmax if loss already includes
+                                it</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="perceptron.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); font-size: 1.5rem;">
+                                🔵</div>
+                            <h4>Perceptron</h4>
+                            <p>The single neuron that started it all.</p>
+                        </a>
+                        <a href="forward-propagation.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); font-size: 1.5rem;">
+                                ➡️</div>
+                            <h4>Forward Propagation</h4>
+                            <p>How data flows through the network.</p>
+                        </a>
+                        <a href="backpropagation.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); font-size: 1.5rem;">
+                                🔄</div>
+                            <h4>Backpropagation</h4>
+                            <p>How MLPs learn from errors.</p>
+                        </a>
+                        <a href="weight-initialization.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); font-size: 1.5rem;">
+                                🎚️</div>
+                            <h4>Weight Initialization</h4>
+                            <p>Starting values that enable learning.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TensorFlow | ML Mastery</title>
+    <meta name="description"
+        content="Master TensorFlow: tensors, Keras, model training, tf.data pipelines, and deployment.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#python">Python</a><span>/</span>
+                <span>TensorFlow</span>
+            </div>
+            <h1 class="page-title">🧠 TensorFlow</h1>
+            <p class="page-subtitle">Google's end-to-end machine learning platform</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 1000px;">
+
+                <section id="introduction">
+                    <h2>Why TensorFlow?</h2>
+                    <p>TensorFlow is Google's production-ready deep learning framework, powering YouTube, Gmail, and
+                        Google Search. With Keras integration, it offers both simplicity and scalability from
+                        prototyping to deployment.</p>
+
+                    <div class="info-box note">
+                        <div class="info-box-title">💡 Key Features</div>
+                        <ul style="margin: 0;">
+                            <li><strong>Keras Integration:</strong> High-level API for fast prototyping</li>
+                            <li><strong>Production Ready:</strong> TensorFlow Serving, TFLite, TF.js</li>
+                            <li><strong>Eager Execution:</strong> Debug like normal Python</li>
+                            <li><strong>@tf.function:</strong> Graph compilation for performance</li>
+                            <li><strong>Ecosystem:</strong> TensorBoard, TFX, TensorFlow Hub</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Sub-chapters Grid -->
+                <section id="topics">
+                    <h2>📚 Topics in This Chapter</h2>
+                    <p>Click on any topic to learn it in-depth with theory and code examples:</p>
+
+                    <div class="cards-grid" style="margin-top: var(--space-6);">
+
+                        <a href="tf-tensors.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ff6f00 0%, #ff8f00 100%); font-size: 1.5rem;">
+                                🔢</div>
+                            <h3 class="card-title">Tensors</h3>
+                            <p class="card-description">Constants, variables, tensor operations, and eager execution.
+                            </p>
+                            <div class="topic-tags">
+                                <span class="topic-tag">tf.constant</span>
+                                <span class="topic-tag">tf.Variable</span>
+                                <span class="topic-tag">Operations</span>
+                            </div>
+                        </a>
+
+                        <a href="tf-keras.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ff6f00 0%, #ff8f00 100%); font-size: 1.5rem;">
+                                🏗️</div>
+                            <h3 class="card-title">Keras API</h3>
+                            <p class="card-description">Sequential, Functional, and Subclassing APIs for model
+                                building.</p>
+                            <div class="topic-tags">
+                                <span class="topic-tag">Sequential</span>
+                                <span class="topic-tag">Functional</span>
+                                <span class="topic-tag">Layers</span>
+                            </div>
+                        </a>
+
+                        <a href="tf-training.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ff6f00 0%, #ff8f00 100%); font-size: 1.5rem;">
+                                🔄</div>
+                            <h3 class="card-title">Training</h3>
+                            <p class="card-description">model.fit(), custom training loops with GradientTape, and
+                                callbacks.</p>
+                            <div class="topic-tags">
+                                <span class="topic-tag">compile/fit</span>
+                                <span class="topic-tag">GradientTape</span>
+                                <span class="topic-tag">Callbacks</span>
+                            </div>
+                        </a>
+
+                        <a href="tf-data.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ff6f00 0%, #ff8f00 100%); font-size: 1.5rem;">
+                                📦</div>
+                            <h3 class="card-title">tf.data Pipeline</h3>
+                            <p class="card-description">Build efficient input pipelines with tf.data.Dataset.</p>
+                            <div class="topic-tags">
+                                <span class="topic-tag">Dataset</span>
+                                <span class="topic-tag">map/batch</span>
+                                <span class="topic-tag">prefetch</span>
+                            </div>
+                        </a>
+
+                        <a href="tf-serving.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ff6f00 0%, #ff8f00 100%); font-size: 1.5rem;">
+                                🚀</div>
+                            <h3 class="card-title">Saving & Deployment</h3>
+                            <p class="card-description">SavedModel, TensorFlow Serving, TFLite, and ONNX export.</p>
+                            <div class="topic-tags">
+                                <span class="topic-tag">SavedModel</span>
+                                <span class="topic-tag">TFLite</span>
+                                <span class="topic-tag">Serving</span>
+                            </div>
+                        </a>
+
+                    </div>
+                </section>
+
+                <!-- Quick Start -->
+                <section id="quickstart" style="margin-top: var(--space-12);">
+                    <h2>🚀 Quick Start</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> tensorflow <span class="keyword">as</span> tf
+<span class="keyword">from</span> tensorflow <span class="keyword">import</span> keras
+<span class="keyword">from</span> tensorflow.keras <span class="keyword">import</span> layers
+
+<span class="comment"># Check GPU</span>
+<span class="keyword">print</span>(<span class="string">f"GPUs: {len(tf.config.list_physical_devices('GPU'))}"</span>)
+
+<span class="comment"># Simple model with Keras</span>
+model = keras.<span class="function">Sequential</span>([
+    layers.<span class="function">Dense</span>(<span class="number">128</span>, activation=<span class="string">'relu'</span>, input_shape=(<span class="number">784</span>,)),
+    layers.<span class="function">Dropout</span>(<span class="number">0.2</span>),
+    layers.<span class="function">Dense</span>(<span class="number">10</span>, activation=<span class="string">'softmax'</span>)
+])
+
+<span class="comment"># Compile</span>
+model.<span class="function">compile</span>(
+    optimizer=<span class="string">'adam'</span>,
+    loss=<span class="string">'sparse_categorical_crossentropy'</span>,
+    metrics=[<span class="string">'accuracy'</span>]
+)
+
+<span class="comment"># Train</span>
+model.<span class="function">fit</span>(x_train, y_train, epochs=<span class="number">10</span>, validation_split=<span class="number">0.2</span>)
+
+<span class="comment"># Evaluate</span>
+model.<span class="function">evaluate</span>(x_test, y_test)
+
+<span class="comment"># Predict</span>
+predictions = model.<span class="function">predict</span>(x_new)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Next Steps -->
+                <div class="card" style="margin-top: var(--space-12); text-align: center;">
+                    <h3>Ready to Start?</h3>
+                    <p style="margin-bottom: var(--space-6);">Begin with TensorFlow tensors - the foundation of the
+                        framework.</p>
+                    <a href="tf-tensors.html" class="btn btn-primary">Start with Tensors →</a>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

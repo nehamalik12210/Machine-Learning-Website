@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backpropagation - Complete Guide | ML Mastery</title>
+    <meta name="description"
+        content="Deep dive into backpropagation: the algorithm that trains neural networks. Step-by-step math, chain rule, and Python implementation.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#deep-learning">Deep Learning</a><span>/</span>
+                <a href="neural-networks.html">Neural Networks</a><span>/</span>
+                <span>Backpropagation</span>
+            </div>
+            <h1 class="page-title">Backpropagation</h1>
+            <p class="page-subtitle">The ingenious algorithm that makes neural networks learn</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <!-- Introduction -->
+                <section id="introduction">
+                    <h2>What is Backpropagation?</h2>
+
+                    <p><strong>Backpropagation</strong> (backward propagation of errors) is the algorithm that trains
+                        neural networks. It calculates how much each weight contributed to the error and adjusts them
+                        accordingly.</p>
+
+                    <p>The name says it all: we propagate the error <em>backward</em> from the output layer through the
+                        hidden layers to compute gradients.</p>
+
+                    <div class="info-box note">
+                        <div class="info-box-title">💡 The Big Picture</div>
+                        <ol style="margin: 0;">
+                            <li><strong>Forward pass:</strong> Input flows through network → get prediction</li>
+                            <li><strong>Compute loss:</strong> Compare prediction to true label</li>
+                            <li><strong>Backward pass:</strong> Compute gradient of loss w.r.t. each weight</li>
+                            <li><strong>Update weights:</strong> Gradient descent step</li>
+                        </ol>
+                    </div>
+
+                    <h3>Why is it Revolutionary?</h3>
+                    <p>Before backpropagation was popularized in 1986 (by Rumelhart, Hinton, and Williams), we didn't
+                        have an efficient way to train multi-layer networks. Computing gradients for thousands of
+                        weights seemed impossible. Backpropagation uses the <strong>chain rule</strong> to do it
+                        efficiently in a single backward pass.</p>
+                </section>
+
+                <!-- Prerequisites -->
+                <section id="prerequisites">
+                    <h2>Prerequisites: The Chain Rule</h2>
+
+                    <p>Backpropagation is fundamentally an application of the <strong>chain rule</strong> from calculus.
+                        If you have nested functions, the chain rule tells you how to differentiate them.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Chain Rule</div>
+                        If y = f(g(x)), then: dy/dx = (dy/dg) × (dg/dx)
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Example</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Example:</span> y = (3x + 2)²
+
+Let g = 3x + 2 (inner function)
+Let y = g² (outer function)
+
+<span class="keyword">Chain rule:</span>
+dy/dx = (dy/dg) × (dg/dx)
+      = 2g × 3
+      = 2(3x + 2) × 3
+      = <span class="number">6(3x + 2)</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <p>In a neural network, the loss is a deeply nested function of the weights. The chain rule lets us
+                        compute how the loss changes with respect to any weight, no matter how deep.</p>
+                </section>
+
+                <!-- Simple Example -->
+                <section id="simple-example">
+                    <h2>A Step-by-Step Example</h2>
+
+                    <p>Let's work through backpropagation in a tiny network to build intuition.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Network Architecture</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+        x ──(w₁)──► z₁ ──[σ]──► a₁ ──(w₂)──► z₂ ──[σ]──► ŷ
+                              
+       Input     Hidden       Activation   Output    Output
+       (1 node)  (1 node)                  (1 node)
+
+Where:
+  x  = input
+  w₁ = weight to hidden
+  z₁ = w₁ × x        (pre-activation of hidden)
+  a₁ = σ(z₁)         (hidden activation, using sigmoid)
+  w₂ = weight to output
+  z₂ = w₂ × a₁       (pre-activation of output)
+  ŷ  = σ(z₂)         (output/prediction)
+  L  = (y - ŷ)² / 2  (MSE loss)
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Goal: Find ∂L/∂w₁ and ∂L/∂w₂</h3>
+
+                    <h4>Forward Pass (Given Values)</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Forward Calculation</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Given:</span>
+  x = 1, y = 1 (true label)
+  w₁ = 0.5, w₂ = 0.5
+
+<span class="keyword">Forward pass:</span>
+  z₁ = w₁ × x = 0.5 × 1 = <span class="number">0.5</span>
+  a₁ = σ(z₁) = σ(0.5) = <span class="number">0.622</span>
+  z₂ = w₂ × a₁ = 0.5 × 0.622 = <span class="number">0.311</span>
+  ŷ  = σ(z₂) = σ(0.311) = <span class="number">0.577</span>
+
+<span class="keyword">Loss:</span>
+  L = (y - ŷ)² / 2 = (1 - 0.577)² / 2 = <span class="number">0.089</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <h4>Backward Pass: Compute ∂L/∂w₂</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Chain Rule for w₂</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Path from L to w₂:</span>
+  L → ŷ → z₂ → w₂
+
+<span class="keyword">Apply chain rule:</span>
+  ∂L/∂w₂ = (∂L/∂ŷ) × (∂ŷ/∂z₂) × (∂z₂/∂w₂)
+
+<span class="keyword">Calculate each part:</span>
+  ∂L/∂ŷ = -(y - ŷ) = -(1 - 0.577) = <span class="number">-0.423</span>
+  ∂ŷ/∂z₂ = σ'(z₂) = ŷ(1-ŷ) = 0.577 × 0.423 = <span class="number">0.244</span>
+  ∂z₂/∂w₂ = a₁ = <span class="number">0.622</span>
+
+<span class="keyword">Multiply:</span>
+  ∂L/∂w₂ = (-0.423) × (0.244) × (0.622) = <span class="number">-0.064</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <h4>Backward Pass: Compute ∂L/∂w₁</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Chain Rule for w₁ (Deeper)</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Path from L to w₁:</span>
+  L → ŷ → z₂ → a₁ → z₁ → w₁
+
+<span class="keyword">Apply chain rule:</span>
+  ∂L/∂w₁ = (∂L/∂ŷ) × (∂ŷ/∂z₂) × (∂z₂/∂a₁) × (∂a₁/∂z₁) × (∂z₁/∂w₁)
+
+<span class="keyword">We already have:</span>
+  ∂L/∂ŷ = -0.423
+  ∂ŷ/∂z₂ = 0.244
+  
+<span class="keyword">New terms:</span>
+  ∂z₂/∂a₁ = w₂ = <span class="number">0.5</span>
+  ∂a₁/∂z₁ = σ'(z₁) = a₁(1-a₁) = 0.622 × 0.378 = <span class="number">0.235</span>
+  ∂z₁/∂w₁ = x = <span class="number">1</span>
+
+<span class="keyword">Multiply:</span>
+  ∂L/∂w₁ = (-0.423) × (0.244) × (0.5) × (0.235) × (1) = <span class="number">-0.012</span>
+
+<span class="comment">Notice: the gradient for w₁ is smaller because the signal
+travels through more layers (this is the vanishing gradient!)</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <h4>Update Weights</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Gradient Descent Step</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Learning rate:</span> η = 0.5
+
+w₂_new = w₂ - η × ∂L/∂w₂
+       = 0.5 - 0.5 × (-0.064)
+       = 0.5 + 0.032 = <span class="number">0.532</span>
+
+w₁_new = w₁ - η × ∂L/∂w₁
+       = 0.5 - 0.5 × (-0.012)
+       = 0.5 + 0.006 = <span class="number">0.506</span>
+
+<span class="comment">Both weights increased because our prediction (0.577) 
+was less than the target (1), so we need bigger outputs.</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- General Algorithm -->
+                <section id="algorithm">
+                    <h2>The General Backpropagation Algorithm</h2>
+
+                    <p>For a network with L layers:</p>
+
+                    <h3>Notation</h3>
+                    <ul>
+                        <li><strong>W<sup>[l]</sup></strong> — Weight matrix for layer l</li>
+                        <li><strong>b<sup>[l]</sup></strong> — Bias vector for layer l</li>
+                        <li><strong>z<sup>[l]</sup></strong> — Pre-activation (W<sup>[l]</sup>a<sup>[l-1]</sup> +
+                            b<sup>[l]</sup>)</li>
+                        <li><strong>a<sup>[l]</sup></strong> — Activation (g(z<sup>[l]</sup>))</li>
+                        <li><strong>dz<sup>[l]</sup></strong> — ∂L/∂z<sup>[l]</sup></li>
+                    </ul>
+
+                    <h3>Algorithm Steps</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Backpropagation Algorithm</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">1. Forward Pass</span>
+   For l = 1 to L:
+     z[l] = W[l] @ a[l-1] + b[l]
+     a[l] = g[l](z[l])  # activation function
+
+<span class="keyword">2. Compute Output Error</span>
+   dz[L] = ∂L/∂a[L] ⊙ g'[L](z[L])
+
+<span class="keyword">3. Backward Pass</span>
+   For l = L-1 down to 1:
+     dz[l] = (W[l+1].T @ dz[l+1]) ⊙ g'[l](z[l])
+
+<span class="keyword">4. Compute Gradients</span>
+   For l = 1 to L:
+     dW[l] = dz[l] @ a[l-1].T
+     db[l] = sum(dz[l], axis=1)
+
+<span class="keyword">5. Update Weights</span>
+   For l = 1 to L:
+     W[l] = W[l] - η × dW[l]
+     b[l] = b[l] - η × db[l]
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="formula">
+                        <div class="formula-name">Key Equations</div>
+                        <div style="display: flex; flex-wrap: wrap; gap: var(--space-4);">
+                            <div>
+                                dz<sup>[L]</sup> = ∂L/∂a<sup>[L]</sup> ⊙ g'(z<sup>[L]</sup>)
+                                <br><br>
+                                dz<sup>[l]</sup> = (W<sup>[l+1]</sup>)<sup>T</sup> dz<sup>[l+1]</sup> ⊙
+                                g'(z<sup>[l]</sup>)
+                            </div>
+                            <div>
+                                dW<sup>[l]</sup> = dz<sup>[l]</sup> (a<sup>[l-1]</sup>)<sup>T</sup>
+                                <br><br>
+                                db<sup>[l]</sup> = dz<sup>[l]</sup>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Python Implementation -->
+                <section id="implementation">
+                    <h2>Python Implementation</h2>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="keyword">class</span> <span class="function">NeuralNetwork</span>:
+    <span class="string">"""
+    Simple neural network with backpropagation.
+    Architecture: Input → Hidden (ReLU) → Output (Sigmoid)
+    """</span>
+    
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, input_size, hidden_size, output_size):
+        <span class="comment"># Xavier initialization</span>
+        self.W1 = np.random.<span class="function">randn</span>(hidden_size, input_size) * np.<span class="function">sqrt</span>(<span class="number">2.0</span>/input_size)
+        self.b1 = np.<span class="function">zeros</span>((hidden_size, <span class="number">1</span>))
+        self.W2 = np.random.<span class="function">randn</span>(output_size, hidden_size) * np.<span class="function">sqrt</span>(<span class="number">2.0</span>/hidden_size)
+        self.b2 = np.<span class="function">zeros</span>((output_size, <span class="number">1</span>))
+    
+    <span class="keyword">def</span> <span class="function">relu</span>(self, z):
+        <span class="keyword">return</span> np.<span class="function">maximum</span>(<span class="number">0</span>, z)
+    
+    <span class="keyword">def</span> <span class="function">relu_derivative</span>(self, z):
+        <span class="keyword">return</span> (z > <span class="number">0</span>).<span class="function">astype</span>(<span class="function">float</span>)
+    
+    <span class="keyword">def</span> <span class="function">sigmoid</span>(self, z):
+        <span class="keyword">return</span> <span class="number">1</span> / (<span class="number">1</span> + np.<span class="function">exp</span>(-np.<span class="function">clip</span>(z, -<span class="number">500</span>, <span class="number">500</span>)))
+    
+    <span class="keyword">def</span> <span class="function">forward</span>(self, X):
+        <span class="string">"""Forward pass - compute predictions."""</span>
+        <span class="comment"># Store values for backprop</span>
+        self.X = X
+        
+        <span class="comment"># Hidden layer</span>
+        self.z1 = self.W1 @ X + self.b1
+        self.a1 = self.<span class="function">relu</span>(self.z1)
+        
+        <span class="comment"># Output layer</span>
+        self.z2 = self.W2 @ self.a1 + self.b2
+        self.a2 = self.<span class="function">sigmoid</span>(self.z2)
+        
+        <span class="keyword">return</span> self.a2
+    
+    <span class="keyword">def</span> <span class="function">backward</span>(self, y, learning_rate=<span class="number">0.01</span>):
+        <span class="string">"""Backward pass - compute gradients and update weights."""</span>
+        m = y.shape[<span class="number">1</span>]  <span class="comment"># batch size</span>
+        
+        <span class="comment"># === OUTPUT LAYER ===</span>
+        <span class="comment"># For BCE loss with sigmoid: dz2 = a2 - y</span>
+        dz2 = self.a2 - y  <span class="comment"># (output_size, m)</span>
+        
+        <span class="comment"># Gradient of weights and biases</span>
+        dW2 = (<span class="number">1</span>/m) * dz2 @ self.a1.T
+        db2 = (<span class="number">1</span>/m) * np.<span class="function">sum</span>(dz2, axis=<span class="number">1</span>, keepdims=<span class="keyword">True</span>)
+        
+        <span class="comment"># === HIDDEN LAYER ===</span>
+        <span class="comment"># Backpropagate error</span>
+        da1 = self.W2.T @ dz2
+        dz1 = da1 * self.<span class="function">relu_derivative</span>(self.z1)
+        
+        <span class="comment"># Gradient of weights and biases</span>
+        dW1 = (<span class="number">1</span>/m) * dz1 @ self.X.T
+        db1 = (<span class="number">1</span>/m) * np.<span class="function">sum</span>(dz1, axis=<span class="number">1</span>, keepdims=<span class="keyword">True</span>)
+        
+        <span class="comment"># === UPDATE WEIGHTS (Gradient Descent) ===</span>
+        self.W2 -= learning_rate * dW2
+        self.b2 -= learning_rate * db2
+        self.W1 -= learning_rate * dW1
+        self.b1 -= learning_rate * db1
+        
+        <span class="keyword">return</span> dW1, dW2
+    
+    <span class="keyword">def</span> <span class="function">compute_loss</span>(self, y):
+        <span class="string">"""Binary cross-entropy loss."""</span>
+        m = y.shape[<span class="number">1</span>]
+        <span class="comment"># Clip to prevent log(0)</span>
+        a2_clipped = np.<span class="function">clip</span>(self.a2, <span class="number">1e-7</span>, <span class="number">1</span> - <span class="number">1e-7</span>)
+        loss = -(<span class="number">1</span>/m) * np.<span class="function">sum</span>(y * np.<span class="function">log</span>(a2_clipped) + (<span class="number">1</span>-y) * np.<span class="function">log</span>(<span class="number">1</span>-a2_clipped))
+        <span class="keyword">return</span> loss
+    
+    <span class="keyword">def</span> <span class="function">train</span>(self, X, y, epochs=<span class="number">1000</span>, learning_rate=<span class="number">0.1</span>, print_every=<span class="number">100</span>):
+        <span class="string">"""Full training loop."""</span>
+        <span class="keyword">for</span> epoch <span class="keyword">in</span> <span class="function">range</span>(epochs):
+            <span class="comment"># Forward pass</span>
+            predictions = self.<span class="function">forward</span>(X)
+            
+            <span class="comment"># Compute loss</span>
+            loss = self.<span class="function">compute_loss</span>(y)
+            
+            <span class="comment"># Backward pass</span>
+            self.<span class="function">backward</span>(y, learning_rate)
+            
+            <span class="keyword">if</span> epoch % print_every == <span class="number">0</span>:
+                accuracy = np.<span class="function">mean</span>((predictions > <span class="number">0.5</span>) == y.astype(<span class="function">bool</span>))
+                <span class="keyword">print</span>(<span class="string">f"Epoch {epoch}: Loss = {loss:.4f}, Accuracy = {accuracy:.2%}"</span>)
+
+
+<span class="comment"># === TEST ON XOR PROBLEM ===</span>
+<span class="comment"># XOR is not linearly separable - perfect test for backprop!</span>
+
+np.random.<span class="function">seed</span>(<span class="number">42</span>)
+
+<span class="comment"># XOR data (each column is one sample)</span>
+X = np.<span class="function">array</span>([[<span class="number">0</span>, <span class="number">0</span>, <span class="number">1</span>, <span class="number">1</span>],
+              [<span class="number">0</span>, <span class="number">1</span>, <span class="number">0</span>, <span class="number">1</span>]])
+y = np.<span class="function">array</span>([[<span class="number">0</span>, <span class="number">1</span>, <span class="number">1</span>, <span class="number">0</span>]])  <span class="comment"># XOR output</span>
+
+<span class="comment"># Create and train network</span>
+nn = <span class="function">NeuralNetwork</span>(input_size=<span class="number">2</span>, hidden_size=<span class="number">4</span>, output_size=<span class="number">1</span>)
+nn.<span class="function">train</span>(X, y, epochs=<span class="number">5000</span>, learning_rate=<span class="number">0.5</span>, print_every=<span class="number">500</span>)
+
+<span class="comment"># Test</span>
+predictions = nn.<span class="function">forward</span>(X)
+<span class="keyword">print</span>(<span class="string">"\nFinal predictions:"</span>)
+<span class="keyword">print</span>(np.<span class="function">round</span>(predictions, <span class="number">3</span>))
+<span class="keyword">print</span>(<span class="string">"Expected: [0, 1, 1, 0]"</span>)
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Expected Output</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+Epoch 0: Loss = 0.7631, Accuracy = 50.00%
+Epoch 500: Loss = 0.6214, Accuracy = 75.00%
+Epoch 1000: Loss = 0.2134, Accuracy = 100.00%
+Epoch 1500: Loss = 0.0543, Accuracy = 100.00%
+...
+Epoch 4500: Loss = 0.0089, Accuracy = 100.00%
+
+Final predictions:
+[[0.012 0.987 0.988 0.009]]
+Expected: [0, 1, 1, 0]
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Computational Graph -->
+                <section id="computation-graph">
+                    <h2>Computation Graphs</h2>
+
+                    <p>Modern frameworks like PyTorch and TensorFlow use <strong>computation graphs</strong> to
+                        automatically compute gradients. Every operation is recorded, making backprop automatic!</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch
+
+<span class="comment"># Create tensors with gradient tracking</span>
+x = torch.<span class="function">tensor</span>([<span class="number">2.0</span>], requires_grad=<span class="keyword">True</span>)
+w = torch.<span class="function">tensor</span>([<span class="number">3.0</span>], requires_grad=<span class="keyword">True</span>)
+b = torch.<span class="function">tensor</span>([<span class="number">1.0</span>], requires_grad=<span class="keyword">True</span>)
+
+<span class="comment"># Forward pass - PyTorch builds computation graph</span>
+y = w * x + b  <span class="comment"># y = 3*2 + 1 = 7</span>
+loss = y ** <span class="number">2</span>   <span class="comment"># loss = 49</span>
+
+<span class="comment"># Backward pass - automatic differentiation!</span>
+loss.<span class="function">backward</span>()
+
+<span class="comment"># Gradients computed automatically</span>
+<span class="keyword">print</span>(<span class="string">f"∂loss/∂w = {w.grad.item()}"</span>)  <span class="comment"># 2*y*x = 2*7*2 = 28</span>
+<span class="keyword">print</span>(<span class="string">f"∂loss/∂x = {x.grad.item()}"</span>)  <span class="comment"># 2*y*w = 2*7*3 = 42</span>
+<span class="keyword">print</span>(<span class="string">f"∂loss/∂b = {b.grad.item()}"</span>)  <span class="comment"># 2*y = 14</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Common Issues -->
+                <section id="issues">
+                    <h2>Common Issues in Backpropagation</h2>
+
+                    <h3>1. Vanishing Gradients</h3>
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ The Problem</div>
+                        <p>In deep networks with sigmoid/tanh, gradients can become tiny (< 1e-10) in early layers.
+                                These layers stop learning!</p>
+                                <p><strong>Solutions:</strong> ReLU activation, skip connections (ResNets), batch
+                                    normalization, careful initialization.</p>
+                    </div>
+
+                    <h3>2. Exploding Gradients</h3>
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ The Problem</div>
+                        <p>Gradients grow exponentially, causing weights to become NaN. Common in RNNs.</p>
+                        <p><strong>Solutions:</strong> Gradient clipping, careful initialization, LSTM/GRU, batch
+                            normalization.</p>
+                    </div>
+
+                    <h3>3. Dead ReLU Neurons</h3>
+                    <p>If a ReLU neuron's input is always negative, its gradient is always 0, and it never learns.</p>
+                    <p><strong>Solution:</strong> Leaky ReLU, careful initialization, lower learning rates.</p>
+                </section>
+
+                <!-- Key Takeaways -->
+                <section id="key-takeaways">
+                    <h2>Key Takeaways</h2>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">📝 Summary</div>
+                        <ul style="margin: 0;">
+                            <li><strong>Backprop</strong> uses the chain rule to efficiently compute gradients</li>
+                            <li><strong>Forward pass:</strong> Compute and store activations</li>
+                            <li><strong>Backward pass:</strong> Propagate error from output to input</li>
+                            <li>Gradients flow through the network, getting multiplied at each layer</li>
+                            <li>Modern frameworks (PyTorch/TensorFlow) do backprop automatically</li>
+                            <li>Watch out for vanishing/exploding gradients in deep networks</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="activation-functions.html" class="card" style="text-decoration: none;">
+                            <h4>⚡ Activation Functions</h4>
+                            <p>How activations affect gradient flow.</p>
+                        </a>
+                        <a href="../machine-learning/gradient-descent.html" class="card" style="text-decoration: none;">
+                            <h4>📉 Gradient Descent</h4>
+                            <p>The optimizer that uses these gradients.</p>
+                        </a>
+                        <a href="neural-networks.html" class="card" style="text-decoration: none;">
+                            <h4>📚 Neural Networks</h4>
+                            <p>Return to the main chapter.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery. Comprehensive Machine Learning Tutorials.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

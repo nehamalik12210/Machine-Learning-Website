@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Singular Value Decomposition (SVD) | ML Mastery</title>
+    <meta name="description"
+        content="Master Singular Value Decomposition: matrix factorization, truncated SVD, and applications in recommendation systems, NLP, and image compression.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#mathematics">Mathematics</a><span>/</span>
+                <a href="linear-algebra.html">Linear Algebra</a><span>/</span>
+                <span>SVD</span>
+            </div>
+            <h1 class="page-title">🔢 Singular Value Decomposition</h1>
+            <p class="page-subtitle">The Swiss army knife of linear algebra - decompose ANY matrix</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <div class="info-box note">
+                    <div class="info-box-title">💡 Why SVD is Essential</div>
+                    <p>SVD is arguably the most important matrix decomposition. Unlike eigendecomposition (which only
+                        works on square matrices), SVD works on <strong>any matrix</strong>. It powers recommendation
+                        engines (Netflix), image compression, topic modeling (LSA), pseudoinverse calculations, and
+                        low-rank approximations.</p>
+                </div>
+
+                <!-- Section 1: Intuitive Understanding -->
+                <section id="intuition">
+                    <h2>Intuitive Understanding</h2>
+
+                    <h3>The Three Transformations</h3>
+                    <p>Any matrix transformation can be broken down into three simple steps:</p>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">SVD as Three Steps</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">A = U × Σ × Vᵀ</span>
+
+When you multiply a vector by A, you're actually doing:
+   1. <span class="keyword">Vᵀ:</span> Rotate (align with special directions)
+   2. <span class="keyword">Σ:</span>  Scale (stretch/compress along each direction)
+   3. <span class="keyword">U:</span>  Rotate again (to final orientation)
+
+<span class="function">Analogy:</span>
+    Imagine stretching a pizza dough:
+    1. Vᵀ - Rotate to grab it properly
+    2. Σ  - Stretch in each direction
+    3. U  - Rotate to final position
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">🎯 Key Insight</div>
+                        <p>The singular values (diagonal of Σ) tell you <strong>how much</strong> the matrix stretches
+                            space in each direction. Large singular values = important directions. Small singular
+                            values = directions you can ignore (for compression/denoising).</p>
+                    </div>
+                </section>
+
+                <!-- Section 2: Formal Definition -->
+                <section id="definition">
+                    <h2>Formal Definition</h2>
+
+                    <div class="formula">
+                        <div class="formula-name">Singular Value Decomposition</div>
+                        For any m×n matrix A:
+                        <br><br>
+                        <strong>A = UΣVᵀ</strong>
+                        <br><br>
+                        U: m×m orthogonal matrix (left singular vectors)
+                        <br>Σ: m×n diagonal matrix (singular values σ₁ ≥ σ₂ ≥ ... ≥ 0)
+                        <br>V: n×n orthogonal matrix (right singular vectors)
+                    </div>
+
+                    <h3>Properties</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">SVD Properties</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Orthogonality:</span>
+    UᵀU = I  (columns of U are orthonormal)
+    VᵀV = I  (columns of V are orthonormal)
+    
+<span class="function">Singular Values:</span>
+    σᵢ ≥ 0 for all i (always non-negative)
+    Sorted: σ₁ ≥ σ₂ ≥ ... ≥ σᵣ > 0  (r = rank of matrix)
+
+<span class="function">Connection to Eigenvalues:</span>
+    σᵢ² = eigenvalues of AᵀA (and AAᵀ)
+    V = eigenvectors of AᵀA
+    U = eigenvectors of AAᵀ
+
+<span class="function">Rank:</span>
+    rank(A) = number of non-zero singular values
+    
+<span class="function">Frobenius Norm:</span>
+    ||A||_F = √(Σᵢ σᵢ²)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 3: Truncated SVD -->
+                <section id="truncated-svd">
+                    <h2>Truncated (Low-Rank) SVD</h2>
+                    <p>The power of SVD comes from approximating matrices by keeping only the largest singular values:
+                    </p>
+
+                    <div class="formula">
+                        <div class="formula-name">Best Rank-k Approximation</div>
+                        A_k = U_k × Σ_k × V_k^T
+                        <br><br>
+                        (Keep only top k singular values and corresponding vectors)
+                        <br><br>
+                        This is the BEST rank-k approximation of A in Frobenius norm!
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Truncated SVD Intuition</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Original matrix A (1000×1000):</span>
+    Full SVD: U(1000×1000) × Σ(1000×1000) × Vᵀ(1000×1000)
+    Storage: 1,000,000 values
+
+<span class="function">Truncated to k=50:</span>
+    A ≈ U(1000×50) × Σ(50×50) × Vᵀ(50×1000)
+    Storage: 1000×50 + 50 + 50×1000 = 100,050 values
+    <span class="keyword">Compression ratio: 10x!</span>
+
+<span class="function">Information preserved:</span>
+    Energy_k = Σᵢ₌₁ᵏ σᵢ² / Σᵢ₌₁ʳ σᵢ²
+    
+    If top 50 singular values capture 95% of energy,
+    you keep 95% of the "information" with 10x compression!
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 4: ML Applications -->
+                <section id="ml-applications">
+                    <h2>Machine Learning Applications</h2>
+
+                    <h3>1. Recommendation Systems</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Matrix Factorization</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">User-Item Rating Matrix R:</span>
+    Rows = Users
+    Columns = Items (movies, products)
+    Values = Ratings (with many missing)
+
+<span class="function">SVD Factorization:</span>
+    R ≈ U × Σ × Vᵀ
+    
+    U = user preferences in latent space
+    V = item characteristics in latent space
+    Σ = importance of each latent factor
+
+<span class="keyword">Prediction:</span>
+    Missing rating = row of U × Σ × column of Vᵀ
+    
+<span class="function">Example:</span>
+    User likes Action movies (high in latent factor 1)
+    Movie is Action-heavy (high in latent factor 1)
+    → Predicted rating = high!
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>2. Latent Semantic Analysis (LSA)</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Document-Term Matrix</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">TF-IDF Matrix:</span>
+    Rows = Documents
+    Columns = Words
+    Values = TF-IDF scores
+
+<span class="function">SVD reveals:</span>
+    U = document-topic relationships
+    V = word-topic relationships
+    Σ = topic importance
+
+<span class="keyword">Benefits:</span>
+    - Handles synonymy: "car" and "automobile" map to same topic
+    - Handles polysemy: "bank" (river/money) splits into multiple topics
+    - Dimensionality reduction: k topics << thousands of words
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>3. Image Compression</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Compress Images</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Grayscale Image as Matrix:</span>
+    512×512 pixels = 262,144 values
+
+<span class="function">SVD Compression:</span>
+    Keep top 50 singular values:
+    Storage = 512×50 + 50 + 512×50 = 51,250 values
+    <span class="keyword">~5x compression with minimal visual loss!</span>
+
+<span class="function">Color Images:</span>
+    Apply SVD to each RGB channel separately
+    Or convert to YCbCr and compress Y more aggressively
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>4. Pseudoinverse</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Solving Ax = b</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Moore-Penrose Pseudoinverse:</span>
+    A⁺ = V × Σ⁺ × Uᵀ
+    
+    where Σ⁺ = diag(1/σ₁, 1/σ₂, ..., 0, 0, ...)
+    (invert non-zero singular values, keep zeros as zero)
+
+<span class="keyword">Least Squares Solution:</span>
+    x = A⁺b
+    
+    Works even when A is not square or not invertible!
+    Gives minimum norm solution if multiple exist.
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 5: Python Implementation -->
+                <section id="python">
+                    <h2>Python Implementation</h2>
+
+                    <h3>Basic SVD</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Create a matrix</span>
+A = np.<span class="function">array</span>([
+    [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>],
+    [<span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>],
+    [<span class="number">7</span>, <span class="number">8</span>, <span class="number">9</span>],
+    [<span class="number">10</span>, <span class="number">11</span>, <span class="number">12</span>]
+])
+
+<span class="comment"># Full SVD</span>
+U, s, Vt = np.linalg.<span class="function">svd</span>(A, full_matrices=<span class="keyword">True</span>)
+
+<span class="keyword">print</span>(<span class="string">"A shape:"</span>, A.shape)
+<span class="keyword">print</span>(<span class="string">"U shape:"</span>, U.shape)      <span class="comment"># (4, 4)</span>
+<span class="keyword">print</span>(<span class="string">"s shape:"</span>, s.shape)      <span class="comment"># (3,) - just the diagonal</span>
+<span class="keyword">print</span>(<span class="string">"Vt shape:"</span>, Vt.shape)    <span class="comment"># (3, 3)</span>
+
+<span class="keyword">print</span>(<span class="string">"\nSingular values:"</span>, s)
+
+<span class="comment"># Reconstruct A</span>
+<span class="comment"># Need to create the full Σ matrix</span>
+Sigma = np.<span class="function">zeros</span>((U.shape[<span class="number">0</span>], Vt.shape[<span class="number">0</span>]))
+np.<span class="function">fill_diagonal</span>(Sigma, s)
+
+A_reconstructed = U @ Sigma @ Vt
+<span class="keyword">print</span>(<span class="string">"\nReconstruction error:"</span>, np.linalg.<span class="function">norm</span>(A - A_reconstructed))</pre>
+                        </div>
+                    </div>
+
+                    <h3>Truncated SVD for Dimensionality Reduction</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">from</span> sklearn.decomposition <span class="keyword">import</span> TruncatedSVD
+
+<span class="comment"># Generate sample data</span>
+np.random.<span class="function">seed</span>(<span class="number">42</span>)
+X = np.random.<span class="function">randn</span>(<span class="number">100</span>, <span class="number">50</span>)
+
+<span class="comment"># Manual truncated SVD</span>
+k = <span class="number">10</span>  <span class="comment"># Keep top 10 components</span>
+U, s, Vt = np.linalg.<span class="function">svd</span>(X, full_matrices=<span class="keyword">False</span>)
+X_approx = U[:, :k] @ np.<span class="function">diag</span>(s[:k]) @ Vt[:k, :]
+
+<span class="keyword">print</span>(<span class="string">"Original shape:"</span>, X.shape)
+<span class="keyword">print</span>(<span class="string">"Approximation error:"</span>, np.linalg.<span class="function">norm</span>(X - X_approx) / np.linalg.<span class="function">norm</span>(X))
+
+<span class="comment"># Variance explained</span>
+total_variance = np.<span class="function">sum</span>(s**<span class="number">2</span>)
+variance_explained = np.<span class="function">cumsum</span>(s**<span class="number">2</span>) / total_variance
+<span class="keyword">print</span>(<span class="string">f"\nTop {k} components explain {variance_explained[k-1]*100:.1f}% of variance"</span>)
+
+<span class="comment"># Using sklearn (more efficient for sparse matrices)</span>
+svd = <span class="function">TruncatedSVD</span>(n_components=k)
+X_reduced = svd.<span class="function">fit_transform</span>(X)
+<span class="keyword">print</span>(<span class="string">f"Sklearn explained variance: {svd.explained_variance_ratio_.sum()*100:.1f}%"</span>)</pre>
+                        </div>
+                    </div>
+
+                    <h3>Image Compression Example</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+
+<span class="comment"># Create a sample grayscale image (or load one)</span>
+np.random.<span class="function">seed</span>(<span class="number">42</span>)
+<span class="comment"># Simulate an image with structure</span>
+x = np.<span class="function">linspace</span>(<span class="number">0</span>, <span class="number">4</span>*np.pi, <span class="number">256</span>)
+X, Y = np.<span class="function">meshgrid</span>(x, x)
+image = np.<span class="function">sin</span>(X) * np.<span class="function">cos</span>(Y) + np.random.<span class="function">randn</span>(<span class="number">256</span>, <span class="number">256</span>) * <span class="number">0.1</span>
+
+<span class="comment"># SVD of image</span>
+U, s, Vt = np.linalg.<span class="function">svd</span>(image, full_matrices=<span class="keyword">False</span>)
+
+<span class="comment"># Compress with different k values</span>
+ks = [<span class="number">5</span>, <span class="number">20</span>, <span class="number">50</span>, <span class="number">100</span>]
+
+plt.<span class="function">figure</span>(figsize=(<span class="number">15</span>, <span class="number">4</span>))
+plt.<span class="function">subplot</span>(<span class="number">1</span>, <span class="number">5</span>, <span class="number">1</span>)
+plt.<span class="function">imshow</span>(image, cmap=<span class="string">'gray'</span>)
+plt.<span class="function">title</span>(<span class="string">'Original'</span>)
+plt.<span class="function">axis</span>(<span class="string">'off'</span>)
+
+<span class="keyword">for</span> i, k <span class="keyword">in</span> <span class="function">enumerate</span>(ks):
+    <span class="comment"># Reconstruct with k singular values</span>
+    img_k = U[:, :k] @ np.<span class="function">diag</span>(s[:k]) @ Vt[:k, :]
+    compression = (<span class="number">256</span>*k + k + k*<span class="number">256</span>) / (<span class="number">256</span>*<span class="number">256</span>) * <span class="number">100</span>
+    
+    plt.<span class="function">subplot</span>(<span class="number">1</span>, <span class="number">5</span>, i+<span class="number">2</span>)
+    plt.<span class="function">imshow</span>(img_k, cmap=<span class="string">'gray'</span>)
+    plt.<span class="function">title</span>(<span class="string">f'k={k}\n{compression:.1f}% size'</span>)
+    plt.<span class="function">axis</span>(<span class="string">'off'</span>)
+
+plt.<span class="function">tight_layout</span>()
+plt.<span class="function">show</span>()</pre>
+                        </div>
+                    </div>
+
+                    <h3>Recommendation System Sketch</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># User-Item rating matrix (0 = unknown)</span>
+ratings = np.<span class="function">array</span>([
+    [<span class="number">5</span>, <span class="number">3</span>, <span class="number">0</span>, <span class="number">1</span>],
+    [<span class="number">4</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">1</span>],
+    [<span class="number">1</span>, <span class="number">1</span>, <span class="number">0</span>, <span class="number">5</span>],
+    [<span class="number">1</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">4</span>],
+    [<span class="number">0</span>, <span class="number">1</span>, <span class="number">5</span>, <span class="number">4</span>],
+], dtype=<span class="keyword">float</span>)
+
+<span class="comment"># Simple SVD-based prediction (ignoring missing values issue)</span>
+<span class="comment"># In practice, use matrix completion algorithms</span>
+
+<span class="comment"># For demonstration, fill zeros with row means</span>
+filled = ratings.<span class="function">copy</span>()
+<span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(filled.shape[<span class="number">0</span>]):
+    mask = filled[i] > <span class="number">0</span>
+    filled[i][~mask] = filled[i][mask].<span class="function">mean</span>()
+
+<span class="comment"># SVD</span>
+U, s, Vt = np.linalg.<span class="function">svd</span>(filled, full_matrices=<span class="keyword">False</span>)
+
+<span class="comment"># Low-rank approximation with k=2</span>
+k = <span class="number">2</span>
+predictions = U[:, :k] @ np.<span class="function">diag</span>(s[:k]) @ Vt[:k, :]
+
+<span class="keyword">print</span>(<span class="string">"Original ratings (0 = unknown):\n"</span>, ratings)
+<span class="keyword">print</span>(<span class="string">"\nPredicted ratings:\n"</span>, np.<span class="function">round</span>(predictions, <span class="number">1</span>))
+<span class="keyword">print</span>(<span class="string">"\nPrediction for User 0, Item 2:"</span>, <span class="function">round</span>(predictions[<span class="number">0</span>, <span class="number">2</span>], <span class="number">1</span>))</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 6: SVD vs PCA -->
+                <section id="svd-vs-pca">
+                    <h2>SVD vs PCA</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Comparison</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">PCA (eigendecomposition of covariance):</span>
+    1. Center data: X̃ = X - mean
+    2. Covariance: Σ = X̃ᵀX̃ / (n-1)
+    3. Eigendecompose Σ: Σ = VΛVᵀ
+    4. Project: X̃V
+
+<span class="function">SVD of centered data:</span>
+    1. Center data: X̃ = X - mean
+    2. SVD: X̃ = UΣVᵀ
+    3. Principal components = V (same!)
+    4. Project: X̃V = UΣ
+
+<span class="keyword">Key insight:</span>
+    PCA eigenvalues λᵢ = σᵢ² / (n-1)
+
+<span class="function">When to use which:</span>
+    - PCA: When you want variance interpretation
+    - SVD: When data is sparse (TruncatedSVD)
+    - SVD: When computing covariance is expensive
+    - SVD: For non-centered data analysis
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 7: Common Pitfalls -->
+                <section id="pitfalls">
+                    <h2>Common Pitfalls</h2>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Watch Out For</div>
+                        <ul>
+                            <li><strong>Centering:</strong> For PCA-like use, center data first. For other applications
+                                (recommendations), don't center.</li>
+                            <li><strong>Scaling:</strong> If features have different scales, consider normalizing.</li>
+                            <li><strong>Missing values:</strong> SVD doesn't handle missing values directly. Use matrix
+                                completion algorithms.</li>
+                            <li><strong>Computational cost:</strong> Full SVD is O(min(mn², m²n)). Use truncated
+                                versions for large matrices.</li>
+                            <li><strong>Vᵀ not V:</strong> NumPy returns Vᵀ (transposed), not V. Don't forget to
+                                transpose back if needed.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="../machine-learning/pca.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); font-size: 1.5rem;">
+                                📉</div>
+                            <h4>PCA</h4>
+                            <p>Dimensionality reduction using eigendecomposition of covariance.</p>
+                        </a>
+                        <a href="eigenvalues.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); font-size: 1.5rem;">
+                                ⚡</div>
+                            <h4>Eigenvalues</h4>
+                            <p>Singular values are square roots of eigenvalues of AᵀA.</p>
+                        </a>
+                        <a href="matrices.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); font-size: 1.5rem;">
+                                📊</div>
+                            <h4>Matrices</h4>
+                            <p>Matrix fundamentals - operations and properties.</p>
+                        </a>
+                        <a href="../machine-learning/tsne.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); font-size: 1.5rem;">
+                                🎯</div>
+                            <h4>t-SNE</h4>
+                            <p>Non-linear dimensionality reduction for visualization.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

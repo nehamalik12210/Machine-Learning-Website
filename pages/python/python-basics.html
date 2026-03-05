@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Basics | ML Mastery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#python">Python</a><span>/</span><span>Python Basics</span>
+            </div>
+            <h1 class="page-title">🐍 Python Fundamentals</h1>
+            <p class="page-subtitle">Essential Python skills for machine learning</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content">
+
+                <!-- Sub-chapters Grid -->
+                <section id="topics">
+                    <h2>📚 Topics in This Chapter</h2>
+                    <p>Click on any topic to learn it in-depth with theory, examples, and code:</p>
+
+                    <div class="cards-grid" style="margin-top: var(--space-6);">
+
+                        <a href="variables-datatypes.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); font-size: 1.5rem;">
+                                📦</div>
+                            <h3 class="card-title">Variables & Data Types</h3>
+                            <p class="card-description">int, float, str, bool - store and manipulate data in Python.</p>
+                        </a>
+
+                        <a href="lists-tuples-sets.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); font-size: 1.5rem;">
+                                📋</div>
+                            <h3 class="card-title">Lists, Tuples & Sets</h3>
+                            <p class="card-description">Ordered and unordered collections. Indexing, slicing, methods.
+                            </p>
+                        </a>
+
+                        <a href="dictionaries.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); font-size: 1.5rem;">
+                                🔑</div>
+                            <h3 class="card-title">Dictionaries</h3>
+                            <p class="card-description">Key-value pairs for flexible data storage and fast lookup.</p>
+                        </a>
+
+                        <a href="functions.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); font-size: 1.5rem;">
+                                🔧</div>
+                            <h3 class="card-title">Functions</h3>
+                            <p class="card-description">def, arguments, return. Lambda functions and *args, **kwargs.
+                            </p>
+                        </a>
+
+                        <a href="classes-oop.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); font-size: 1.5rem;">
+                                🏗️</div>
+                            <h3 class="card-title">Classes & OOP</h3>
+                            <p class="card-description">Object-oriented programming. __init__, inheritance, special
+                                methods.</p>
+                        </a>
+
+                    </div>
+                </section>
+
+                <section id="basics">
+                    <h2>Variables & Data Types</h2>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Numbers</span>
+x = <span class="number">10</span>        <span class="comment"># int</span>
+y = <span class="number">3.14</span>      <span class="comment"># float</span>
+z = <span class="number">1</span> + <span class="number">2j</span>    <span class="comment"># complex</span>
+
+<span class="comment"># Strings</span>
+name = <span class="string">"ML Mastery"</span>
+multiline = <span class="string">"""
+Multiple
+lines
+"""</span>
+
+<span class="comment"># Boolean</span>
+is_active = <span class="keyword">True</span>
+
+<span class="comment"># None</span>
+result = <span class="keyword">None</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="collections">
+                    <h2>Data Structures</h2>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Lists - mutable, ordered</span>
+numbers = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>]
+numbers.<span class="function">append</span>(<span class="number">6</span>)
+numbers[<span class="number">0</span>]  <span class="comment"># 1</span>
+
+<span class="comment"># Tuples - immutable</span>
+point = (<span class="number">3</span>, <span class="number">4</span>)
+
+<span class="comment"># Dictionaries - key-value pairs</span>
+model = {<span class="string">"name"</span>: <span class="string">"ResNet"</span>, <span class="string">"layers"</span>: <span class="number">50</span>}
+model[<span class="string">"name"</span>]  <span class="comment"># "ResNet"</span>
+
+<span class="comment"># Sets - unique values</span>
+unique = {<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">3</span>}  <span class="comment"># {1, 2, 3}</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="control">
+                    <h2>Control Flow</h2>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Conditionals</span>
+<span class="keyword">if</span> accuracy > <span class="number">0.9</span>:
+    <span class="keyword">print</span>(<span class="string">"Great model!"</span>)
+<span class="keyword">elif</span> accuracy > <span class="number">0.7</span>:
+    <span class="keyword">print</span>(<span class="string">"Decent"</span>)
+<span class="keyword">else</span>:
+    <span class="keyword">print</span>(<span class="string">"Needs work"</span>)
+
+<span class="comment"># For loops</span>
+<span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(<span class="number">10</span>):
+    <span class="keyword">print</span>(i)
+
+<span class="keyword">for</span> item <span class="keyword">in</span> data:
+    <span class="function">process</span>(item)
+
+<span class="comment"># While loops</span>
+<span class="keyword">while</span> loss > <span class="number">0.01</span>:
+    <span class="function">train_step</span>()
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="functions">
+                    <h2>Functions</h2>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">def</span> <span class="function">relu</span>(x):
+    <span class="string">"""ReLU activation function"""</span>
+    <span class="keyword">return</span> <span class="function">max</span>(<span class="number">0</span>, x)
+
+<span class="comment"># Default arguments</span>
+<span class="keyword">def</span> <span class="function">train</span>(epochs=<span class="number">10</span>, lr=<span class="number">0.001</span>):
+    <span class="keyword">pass</span>
+
+<span class="comment"># *args and **kwargs</span>
+<span class="keyword">def</span> <span class="function">flexible</span>(*args, **kwargs):
+    <span class="keyword">print</span>(args, kwargs)
+
+<span class="comment"># Lambda functions</span>
+square = <span class="keyword">lambda</span> x: x ** <span class="number">2</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="comprehensions">
+                    <h2>Comprehensions</h2>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># List comprehension</span>
+squares = [x**<span class="number">2</span> <span class="keyword">for</span> x <span class="keyword">in</span> <span class="function">range</span>(<span class="number">10</span>)]
+
+<span class="comment"># With condition</span>
+evens = [x <span class="keyword">for</span> x <span class="keyword">in</span> <span class="function">range</span>(<span class="number">20</span>) <span class="keyword">if</span> x % <span class="number">2</span> == <span class="number">0</span>]
+
+<span class="comment"># Dict comprehension</span>
+square_dict = {x: x**<span class="number">2</span> <span class="keyword">for</span> x <span class="keyword">in</span> <span class="function">range</span>(<span class="number">5</span>)}
+
+<span class="comment"># Generator expression (memory efficient)</span>
+gen = (x**<span class="number">2</span> <span class="keyword">for</span> x <span class="keyword">in</span> <span class="function">range</span>(<span class="number">1000000</span>))
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="oop">
+                    <h2>Object-Oriented Programming</h2>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">class</span> <span class="function">NeuralNetwork</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, layers):
+        self.layers = layers
+        self.weights = []
+    
+    <span class="keyword">def</span> <span class="function">forward</span>(self, x):
+        <span class="keyword">for</span> layer <span class="keyword">in</span> self.layers:
+            x = layer(x)
+        <span class="keyword">return</span> x
+    
+    <span class="keyword">def</span> <span class="function">__repr__</span>(self):
+        <span class="keyword">return</span> <span class="string">f"NN({len(self.layers)} layers)"</span>
+
+<span class="comment"># Inheritance</span>
+<span class="keyword">class</span> <span class="function">CNN</span>(NeuralNetwork):
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, layers, kernel_size):
+        <span class="function">super</span>().<span class="function">__init__</span>(layers)
+        self.kernel_size = kernel_size
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="files">
+                    <h2>File I/O</h2>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Read file</span>
+<span class="keyword">with</span> <span class="function">open</span>(<span class="string">"data.txt"</span>, <span class="string">"r"</span>) <span class="keyword">as</span> f:
+    content = f.<span class="function">read</span>()
+
+<span class="comment"># Write file</span>
+<span class="keyword">with</span> <span class="function">open</span>(<span class="string">"output.txt"</span>, <span class="string">"w"</span>) <span class="keyword">as</span> f:
+    f.<span class="function">write</span>(<span class="string">"Results..."</span>)
+
+<span class="comment"># JSON</span>
+<span class="keyword">import</span> json
+data = json.<span class="function">load</span>(<span class="function">open</span>(<span class="string">"config.json"</span>))
+json.<span class="function">dump</span>(data, <span class="function">open</span>(<span class="string">"out.json"</span>, <span class="string">"w"</span>))
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="card" style="margin-top: var(--space-12); text-align: center;">
+                    <h3>Continue Learning</h3>
+                    <a href="numpy.html" class="btn btn-primary">Next: NumPy →</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

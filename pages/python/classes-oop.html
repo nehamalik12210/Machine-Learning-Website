@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Classes & OOP | ML Mastery</title>
+    <meta name="description"
+        content="Master Python classes: __init__, methods, inheritance, and PyTorch nn.Module pattern.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#python">Python</a><span>/</span>
+                <a href="python-basics.html">Python Basics</a><span>/</span>
+                <span>Classes & OOP</span>
+            </div>
+            <h1 class="page-title">Classes & OOP</h1>
+            <p class="page-subtitle">Object-oriented Python for ML</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <section id="basics">
+                    <h2>Basic Class</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">class</span> <span class="function">Model</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, hidden_size):
+        self.hidden_size = hidden_size
+        self.weights = <span class="keyword">None</span>
+    
+    <span class="keyword">def</span> <span class="function">forward</span>(self, x):
+        <span class="keyword">return</span> x @ self.weights
+
+model = <span class="function">Model</span>(<span class="number">128</span>)
+<span class="keyword">print</span>(model.hidden_size)  <span class="comment"># 128</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="inheritance">
+                    <h2>Inheritance</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">class</span> <span class="function">Animal</span>:
+    <span class="keyword">def</span> <span class="function">speak</span>(self):
+        <span class="keyword">pass</span>
+
+<span class="keyword">class</span> <span class="function">Dog</span>(Animal):
+    <span class="keyword">def</span> <span class="function">speak</span>(self):
+        <span class="keyword">return</span> <span class="string">"Woof!"</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="pytorch">
+                    <h2>PyTorch Pattern</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn
+
+<span class="keyword">class</span> <span class="function">MyModel</span>(nn.Module):
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, input_size, hidden_size):
+        <span class="function">super</span>().<span class="function">__init__</span>()
+        self.fc1 = nn.<span class="function">Linear</span>(input_size, hidden_size)
+        self.fc2 = nn.<span class="function">Linear</span>(hidden_size, <span class="number">1</span>)
+    
+    <span class="keyword">def</span> <span class="function">forward</span>(self, x):
+        x = nn.functional.<span class="function">relu</span>(self.<span class="function">fc1</span>(x))
+        <span class="keyword">return</span> self.<span class="function">fc2</span>(x)
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">💡 This pattern is everywhere in deep learning!</div>
+                        <p>All PyTorch models inherit from nn.Module and implement __init__ and forward.</p>
+                    </div>
+                </section>
+
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="functions.html" class="card" style="text-decoration: none;">
+                            <h4>🔧 Functions</h4>
+                            <p>Python functions.</p>
+                        </a>
+                        <a href="../deep-learning/mlp.html" class="card" style="text-decoration: none;">
+                            <h4>🧠 MLP</h4>
+                            <p>Neural network class.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

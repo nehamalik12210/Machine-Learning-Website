@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bayes' Theorem | ML Mastery</title>
+    <meta name="description"
+        content="Master Bayes' Theorem: prior, likelihood, posterior, intuition with examples, medical testing, Naive Bayes classifier, and Python implementation.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#mathematics">Mathematics</a><span>/</span>
+                <a href="probability.html">Probability</a><span>/</span>
+                <span>Bayes' Theorem</span>
+            </div>
+            <h1 class="page-title">Bayes' Theorem</h1>
+            <p class="page-subtitle">Updating beliefs with new evidence</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <!-- Introduction -->
+                <section id="introduction">
+                    <h2>What is Bayes' Theorem?</h2>
+
+                    <p><strong>Bayes' Theorem</strong> tells us how to update our beliefs when we get new evidence. It's
+                        the mathematical foundation for how to reason under uncertainty.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Bayes' Theorem</div>
+                        P(A|B) = P(B|A) × P(A) / P(B)
+                        <br><br>
+                        <strong>Posterior</strong> = <strong>Likelihood</strong> × <strong>Prior</strong> /
+                        <strong>Evidence</strong>
+                    </div>
+
+                    <h3>The Terms</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Breaking Down Bayes</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">P(A|B) - Posterior:</span>
+  Probability of A given we observed B
+  "What we want to know"
+  
+<span class="function">P(B|A) - Likelihood:</span>
+  Probability of observing B if A is true
+  "How well B explains A"
+
+<span class="function">P(A) - Prior:</span>
+  Probability of A before seeing evidence
+  "Our initial belief"
+
+<span class="function">P(B) - Evidence:</span>
+  Total probability of observing B
+  Normalizing constant
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box note">
+                        <div class="info-box-title">💡 The Intuition</div>
+                        <p>Start with a prior belief → observe evidence → update to posterior belief</p>
+                        <p>Bayes' Theorem tells us exactly how much to update!</p>
+                    </div>
+                </section>
+
+                <!-- Classic Example -->
+                <section id="medical-test">
+                    <h2>Classic Example: Medical Testing</h2>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Medical Test Problem</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Given:</span>
+  • 1% of population has a disease (P(Disease) = 0.01)
+  • Test is 95% accurate for sick people (P(+|Disease) = 0.95)
+  • Test is 90% accurate for healthy people (P(-|Healthy) = 0.90)
+    → False positive rate: P(+|Healthy) = 0.10
+
+<span class="keyword">Question:</span>
+  You test positive. What's P(Disease|+)?
+
+<span class="keyword">Intuition guess:</span> "Test is 95% accurate, so ~95%?"
+<span class="keyword">Reality:</span> Much lower! Let's calculate...
+
+<span class="keyword">Step 1: Apply Bayes' Theorem</span>
+  P(Disease|+) = P(+|Disease) × P(Disease) / P(+)
+
+<span class="keyword">Step 2: Calculate P(+) - Total probability of positive</span>
+  P(+) = P(+|Disease)×P(Disease) + P(+|Healthy)×P(Healthy)
+  P(+) = 0.95 × 0.01 + 0.10 × 0.99
+  P(+) = 0.0095 + 0.099
+  P(+) = 0.1085
+
+<span class="keyword">Step 3: Apply Bayes</span>
+  P(Disease|+) = 0.95 × 0.01 / 0.1085
+  P(Disease|+) = 0.0095 / 0.1085
+  P(Disease|+) = <span class="number">0.0875 ≈ 8.8%</span>
+
+<span class="function">Even with a positive test, only 8.8% chance of disease!</span>
+
+<span class="keyword">Why so low?</span>
+  The disease is rare (1%). Most positive tests are 
+  false positives from the 99% healthy population.
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Visual: The Population View</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">10,000 People</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+  10,000 people
+     ├── 100 have disease (1%)
+     │    └── 95 test positive (true positives)
+     │    └── 5 test negative (false negatives)
+     │
+     └── 9,900 are healthy (99%)
+          └── 990 test positive (false positives!)
+          └── 8,910 test negative (true negatives)
+
+  Total positive tests: 95 + 990 = 1,085
+  Of those, truly sick: 95
+  
+  P(Disease|+) = 95 / 1,085 ≈ 8.8% ✓
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ML Application -->
+                <section id="ml">
+                    <h2>ML Applications</h2>
+
+                    <h3>Naive Bayes Classifier</h3>
+                    <p>Uses Bayes' Theorem for classification, assuming features are independent.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Naive Bayes Classification</div>
+                        P(class|features) ∝ P(class) × ∏ᵢ P(featureᵢ|class)
+                        <br><br>
+                        Predict the class with highest posterior probability
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Spam Classification Example</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Email:</span> "Free money now!"
+
+<span class="keyword">Calculate P(Spam|"Free money now!"):</span>
+
+  P(Spam) = 0.3 (prior: 30% of emails are spam)
+  
+  P("free"|Spam) = 0.8
+  P("money"|Spam) = 0.7
+  P("now"|Spam) = 0.6
+  
+  P(Spam|email) ∝ 0.3 × 0.8 × 0.7 × 0.6 = 0.1008
+
+<span class="keyword">Calculate P(Not Spam|"Free money now!"):</span>
+
+  P(Not Spam) = 0.7
+  
+  P("free"|Not Spam) = 0.1
+  P("money"|Not Spam) = 0.2
+  P("now"|Not Spam) = 0.3
+  
+  P(Not Spam|email) ∝ 0.7 × 0.1 × 0.2 × 0.3 = 0.0042
+
+<span class="function">Normalize:</span>
+  P(Spam|email) = 0.1008 / (0.1008 + 0.0042) = 96%
+  
+→ Classify as <span class="number">SPAM</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Python -->
+                <section id="python">
+                    <h2>Python Implementation</h2>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># ========================================</span>
+<span class="comment"># Bayes' Theorem Calculator</span>
+<span class="comment"># ========================================</span>
+
+<span class="keyword">def</span> <span class="function">bayes_theorem</span>(prior, likelihood, false_positive_rate):
+    <span class="string">"""
+    Calculate posterior probability using Bayes' Theorem.
+    
+    Args:
+        prior: P(A) - prior probability
+        likelihood: P(B|A) - probability of evidence given hypothesis
+        false_positive_rate: P(B|not A) - probability of evidence if false
+    
+    Returns:
+        posterior: P(A|B)
+    """</span>
+    <span class="comment"># P(B) = P(B|A)P(A) + P(B|not A)P(not A)</span>
+    evidence = likelihood * prior + false_positive_rate * (<span class="number">1</span> - prior)
+    
+    <span class="comment"># P(A|B) = P(B|A) * P(A) / P(B)</span>
+    posterior = (likelihood * prior) / evidence
+    
+    <span class="keyword">return</span> posterior
+
+
+<span class="comment"># Medical test example</span>
+result = <span class="function">bayes_theorem</span>(
+    prior=<span class="number">0.01</span>,              <span class="comment"># 1% have disease</span>
+    likelihood=<span class="number">0.95</span>,         <span class="comment"># 95% test sensitivity</span>
+    false_positive_rate=<span class="number">0.10</span>  <span class="comment"># 10% false positive rate</span>
+)
+<span class="keyword">print</span>(<span class="string">f"P(Disease|Positive Test) = {result:.2%}"</span>)  <span class="comment"># 8.76%</span>
+
+
+<span class="comment"># ========================================</span>
+<span class="comment"># Naive Bayes from scratch</span>
+<span class="comment"># ========================================</span>
+
+<span class="keyword">class</span> <span class="function">NaiveBayes</span>:
+    <span class="keyword">def</span> <span class="function">fit</span>(self, X, y):
+        self.classes = np.<span class="function">unique</span>(y)
+        self.priors = {}
+        self.means = {}
+        self.vars = {}
+        
+        <span class="keyword">for</span> c <span class="keyword">in</span> self.classes:
+            X_c = X[y == c]
+            self.priors[c] = <span class="function">len</span>(X_c) / <span class="function">len</span>(X)
+            self.means[c] = X_c.<span class="function">mean</span>(axis=<span class="number">0</span>)
+            self.vars[c] = X_c.<span class="function">var</span>(axis=<span class="number">0</span>)
+    
+    <span class="keyword">def</span> <span class="function">_gaussian_likelihood</span>(self, x, mean, var):
+        <span class="comment"># P(x|class) assuming Gaussian distribution</span>
+        eps = <span class="number">1e-6</span>
+        coef = <span class="number">1</span> / np.<span class="function">sqrt</span>(<span class="number">2</span> * np.pi * var + eps)
+        exponent = np.<span class="function">exp</span>(-(x - mean)**<span class="number">2</span> / (<span class="number">2</span> * var + eps))
+        <span class="keyword">return</span> coef * exponent
+    
+    <span class="keyword">def</span> <span class="function">predict</span>(self, X):
+        predictions = []
+        <span class="keyword">for</span> x <span class="keyword">in</span> X:
+            posteriors = []
+            <span class="keyword">for</span> c <span class="keyword">in</span> self.classes:
+                prior = np.<span class="function">log</span>(self.priors[c])
+                likelihood = np.<span class="function">sum</span>(np.<span class="function">log</span>(
+                    self.<span class="function">_gaussian_likelihood</span>(x, self.means[c], self.vars[c])
+                ))
+                posteriors.<span class="function">append</span>(prior + likelihood)
+            predictions.<span class="function">append</span>(self.classes[np.<span class="function">argmax</span>(posteriors)])
+        <span class="keyword">return</span> np.<span class="function">array</span>(predictions)
+
+
+<span class="comment"># ========================================</span>
+<span class="comment"># Using scikit-learn</span>
+<span class="comment"># ========================================</span>
+
+<span class="keyword">from</span> sklearn.naive_bayes <span class="keyword">import</span> GaussianNB, MultinomialNB
+<span class="keyword">from</span> sklearn.datasets <span class="keyword">import</span> load_iris
+<span class="keyword">from</span> sklearn.model_selection <span class="keyword">import</span> train_test_split
+
+<span class="comment"># Load data</span>
+X, y = <span class="function">load_iris</span>(return_X_y=<span class="keyword">True</span>)
+X_train, X_test, y_train, y_test = <span class="function">train_test_split</span>(X, y, test_size=<span class="number">0.2</span>)
+
+<span class="comment"># Gaussian Naive Bayes (for continuous features)</span>
+gnb = <span class="function">GaussianNB</span>()
+gnb.<span class="function">fit</span>(X_train, y_train)
+accuracy = gnb.<span class="function">score</span>(X_test, y_test)
+<span class="keyword">print</span>(<span class="string">f"Gaussian NB Accuracy: {accuracy:.2%}"</span>)
+
+<span class="comment"># Look at class priors</span>
+<span class="keyword">print</span>(<span class="string">f"Class priors: {gnb.class_prior_}"</span>)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Prior Selection -->
+                <section id="priors">
+                    <h2>Choosing Priors</h2>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Types of Priors</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Uninformative (flat) prior:</span>
+  All outcomes equally likely
+  P(θ) = constant
+  "Let the data speak"
+
+<span class="function">Informative prior:</span>
+  Based on domain knowledge
+  E.g., "Most emails are not spam"
+  Can improve predictions when data is limited
+
+<span class="function">Conjugate prior:</span>
+  Prior and posterior have same form
+  Makes math tractable
+  E.g., Beta prior + Binomial likelihood → Beta posterior
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Key Takeaways -->
+                <section id="key-takeaways">
+                    <h2>Key Takeaways</h2>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">📝 Summary</div>
+                        <ul style="margin: 0;">
+                            <li><strong>Posterior ∝ Likelihood × Prior</strong></li>
+                            <li>Base rates (priors) matter! Don't ignore them</li>
+                            <li><strong>Naive Bayes</strong> assumes feature independence</li>
+                            <li>Works surprisingly well for text classification</li>
+                            <li>Fast to train, good baseline model</li>
+                            <li>Bayesian thinking: update beliefs with evidence</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="hypothesis-testing.html" class="card" style="text-decoration: none;">
+                            <h4>📊 Hypothesis Testing</h4>
+                            <p>Frequentist approach to inference.</p>
+                        </a>
+                        <a href="../machine-learning/classification.html" class="card" style="text-decoration: none;">
+                            <h4>🎯 Classification</h4>
+                            <p>Other classification algorithms.</p>
+                        </a>
+                        <a href="probability.html" class="card" style="text-decoration: none;">
+                            <h4>📚 Probability</h4>
+                            <p>Return to the chapter overview.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery. Comprehensive Machine Learning Tutorials.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

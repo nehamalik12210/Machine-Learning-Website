@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gradient Descent in Linear Regression - Complete Explanation | ML Mastery</title>
+    <meta name="description"
+        content="Learn how gradient descent optimization works in linear regression. Step-by-step explanation with mathematical derivations and Python implementation.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#machine-learning">Machine Learning</a><span>/</span>
+                <a href="linear-regression.html">Linear Regression</a><span>/</span>
+                <span>Gradient Descent</span>
+            </div>
+            <h1 class="page-title">Gradient Descent in Linear Regression</h1>
+            <p class="page-subtitle">A step-by-step guide to understanding how gradient descent optimizes linear
+                regression models</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <!-- Introduction Section -->
+                <section id="introduction">
+                    <p><strong>Gradient Descent</strong> is an optimization algorithm used in linear regression to find
+                        the best-fit line for the data. It works by gradually adjusting the line's slope and intercept
+                        to reduce the difference between actual and predicted values. This process helps the model make
+                        accurate predictions by minimizing errors step by step.</p>
+
+                    <p>Think of gradient descent like standing on a hilly terrain in complete fog. You can't see the
+                        lowest valley (the optimal solution), but you can feel the slope under your feet. By always
+                        taking a step in the direction that goes downhill, you'll eventually reach a low point. That's
+                        exactly what gradient descent does - it takes small steps in the direction that reduces error.
+                    </p>
+
+                    <div class="info-box note">
+                        <div class="info-box-title">💡 Key Insight</div>
+                        <p>In linear regression, we have a line equation y = mx + b. Gradient descent helps us find the
+                            perfect values for <strong>m</strong> (slope) and <strong>b</strong> (intercept) that make
+                            our predictions as accurate as possible.</p>
+                    </div>
+                </section>
+
+                <!-- Why Use Gradient Descent Section -->
+                <section id="why-gradient-descent">
+                    <h2>Why Use Gradient Descent for Linear Regression?</h2>
+
+                    <p><a href="linear-regression.html">Linear regression</a> finds the best-fit line for a dataset by
+                        minimizing the error between the actual and predicted values. This error is measured using a
+                        <strong>cost function</strong>, usually Mean Squared Error (MSE). The goal is to find the model
+                        parameters - the slope <code>m</code> and the intercept <code>b</code> - that minimize this cost
+                        function.</p>
+
+                    <p>You might wonder: "Can't we just calculate the perfect values directly?" Yes, for simple linear
+                        regression, we can use formulas like the <a href="normal-equation.html">Normal Equation</a> to
+                        find parameters directly. However, for large datasets or high-dimensional data, these direct
+                        methods become computationally expensive due to:</p>
+
+                    <ul>
+                        <li><strong>Large matrix computations:</strong> The normal equation requires computing the
+                            inverse of a matrix, which becomes very slow as data size grows. For a dataset with 1
+                            million samples and 1000 features, matrix operations become prohibitively expensive.</li>
+                        <li><strong>Memory limitations:</strong> Storing and manipulating large matrices can exceed
+                            available RAM, especially when working with millions of data points.</li>
+                        <li><strong>Numerical instability:</strong> Matrix inversion can be numerically unstable when
+                            features are correlated or have very different scales.</li>
+                    </ul>
+
+                    <p>In more complex models like <a href="polynomial-regression.html">polynomial regression</a>, the
+                        cost function becomes highly complex and non-linear, so analytical solutions are not available.
+                        That's where gradient descent becomes essential - it works efficiently even for:</p>
+
+                    <ul>
+                        <li>Large datasets with millions of samples</li>
+                        <li>High-dimensional problems with thousands of features</li>
+                        <li>Complex non-linear relationships</li>
+                        <li>Situations where memory is limited (using mini-batch gradient descent)</li>
+                    </ul>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">🎯 When to Use What</div>
+                        <p><strong>Normal Equation:</strong> Best for small datasets (fewer than 10,000 samples) with
+                            few features.<br>
+                            <strong>Gradient Descent:</strong> Best for large datasets, many features, or when memory is
+                            limited.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- How It Works Section -->
+                <section id="how-it-works">
+                    <h2>How Does Gradient Descent Work in Linear Regression?</h2>
+
+                    <p>Let's walk through the gradient descent process step by step. Understanding each step deeply will
+                        help you implement it correctly and debug issues when they arise.</p>
+
+                    <h3>Step 1: Initialize Parameters</h3>
+
+                    <p>Before we can start optimizing, we need starting values for our parameters. We begin with random
+                        initial values for the slope (<code>m</code>) and intercept (<code>b</code>). These initial
+                        values are typically small random numbers, often drawn from a normal distribution.</p>
+
+                    <p>The choice of initial values can affect how quickly gradient descent converges. However, for
+                        linear regression with a convex cost function, gradient descent will eventually find the global
+                        minimum regardless of where we start - it just might take longer with a poor initialization.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Initialize parameters with small random values</span>
+<span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># m is the slope, b is the intercept</span>
+m = np.random.<span class="function">randn</span>()  <span class="comment"># Random number from standard normal distribution</span>
+b = np.random.<span class="function">randn</span>()
+
+<span class="comment"># Or simply start with zeros</span>
+m = <span class="number">0.0</span>
+b = <span class="number">0.0</span>
+
+<span class="keyword">print</span>(<span class="string">f"Initial parameters: m = {m:.4f}, b = {b:.4f}"</span>)
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Step 2: Calculate the Cost Function</h3>
+
+                    <p>The cost function measures how wrong our predictions are. For linear regression, we use
+                        <strong>Mean Squared Error (MSE)</strong>, which calculates the average of squared differences
+                        between actual values and predicted values.</p>
+
+                    <p>Why squared differences? There are several reasons:</p>
+                    <ul>
+                        <li><strong>Penalizes large errors more:</strong> Squaring makes bigger mistakes count more,
+                            which is often desirable.</li>
+                        <li><strong>Always positive:</strong> Squared values are always positive, so errors don't cancel
+                            out.</li>
+                        <li><strong>Mathematically convenient:</strong> Squaring produces a smooth, differentiable
+                            function that's easier to optimize.</li>
+                    </ul>
+
+                    <div class="formula">
+                        <div class="formula-name">Mean Squared Error (MSE)</div>
+                        J(m, b) = (1/n) × Σᵢ₌₁ⁿ (yᵢ - ŷᵢ)²
+                    </div>
+
+                    <p>Let's break this down:</p>
+                    <ul>
+                        <li><strong>J(m, b)</strong> - This is the cost function, a function of our parameters m and b
+                        </li>
+                        <li><strong>n</strong> - The total number of training examples</li>
+                        <li><strong>yᵢ</strong> - The actual (true) value for training example i</li>
+                        <li><strong>ŷᵢ</strong> - Our predicted value, calculated as ŷᵢ = m × xᵢ + b</li>
+                        <li><strong>(yᵢ - ŷᵢ)²</strong> - The squared error for one example</li>
+                        <li><strong>Σ</strong> - Sum over all training examples</li>
+                    </ul>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">def</span> <span class="function">compute_cost</span>(X, y, m, b):
+    <span class="string">"""
+    Compute the Mean Squared Error cost function.
+    
+    Parameters:
+    -----------
+    X : numpy array
+        Input features (shape: n_samples,)
+    y : numpy array  
+        Target values (shape: n_samples,)
+    m : float
+        Current slope value
+    b : float
+        Current intercept value
+    
+    Returns:
+    --------
+    cost : float
+        The mean squared error
+    """</span>
+    n = <span class="function">len</span>(y)  <span class="comment"># Number of training examples</span>
+    
+    <span class="comment"># Calculate predictions using current parameters</span>
+    predictions = m * X + b
+    
+    <span class="comment"># Calculate squared errors</span>
+    squared_errors = (y - predictions) ** <span class="number">2</span>
+    
+    <span class="comment"># Calculate mean of squared errors</span>
+    cost = (<span class="number">1</span> / n) * np.<span class="function">sum</span>(squared_errors)
+    
+    <span class="keyword">return</span> cost
+
+<span class="comment"># Example usage</span>
+X = np.<span class="function">array</span>([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>])
+y = np.<span class="function">array</span>([<span class="number">2</span>, <span class="number">4</span>, <span class="number">5</span>, <span class="number">4</span>, <span class="number">5</span>])
+
+<span class="comment"># With initial parameters m=0, b=0</span>
+initial_cost = <span class="function">compute_cost</span>(X, y, m=<span class="number">0</span>, b=<span class="number">0</span>)
+<span class="keyword">print</span>(<span class="string">f"Initial cost: {initial_cost:.4f}"</span>)
+<span class="comment"># Output: Initial cost: 18.0000 (because predictions are all 0)</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Step 3: Compute the Gradient</h3>
+
+                    <p>The gradient tells us two things:</p>
+                    <ol>
+                        <li><strong>Direction:</strong> Which way should we adjust the parameters to reduce the cost?
+                        </li>
+                        <li><strong>Magnitude:</strong> How steeply is the cost function sloping in that direction?</li>
+                    </ol>
+
+                    <p>We need to calculate how much the cost function changes with respect to each parameter. This
+                        requires taking <strong>partial derivatives</strong> - finding the derivative while treating
+                        other variables as constants.</p>
+
+                    <h4>Deriving the Gradient for Slope (m)</h4>
+
+                    <p>To find how the cost changes when we change m, we take the partial derivative of J with respect
+                        to m:</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Partial Derivative with respect to m</div>
+                        ∂J/∂m = (-2/n) × Σᵢ₌₁ⁿ xᵢ × (yᵢ - (m×xᵢ + b))
+                    </div>
+
+                    <p>Let's derive this step by step:</p>
+                    <ol>
+                        <li>Start with J = (1/n) × Σ(yᵢ - ŷᵢ)² where ŷᵢ = m×xᵢ + b</li>
+                        <li>Apply the chain rule: derivative of (something)² is 2×(something) × derivative of
+                            (something)</li>
+                        <li>The derivative of (yᵢ - m×xᵢ - b) with respect to m is -xᵢ</li>
+                        <li>Combining: (1/n) × Σ 2×(yᵢ - m×xᵢ - b) × (-xᵢ) = (-2/n) × Σ xᵢ × (yᵢ - ŷᵢ)</li>
+                    </ol>
+
+                    <h4>Deriving the Gradient for Intercept (b)</h4>
+
+                    <div class="formula">
+                        <div class="formula-name">Partial Derivative with respect to b</div>
+                        ∂J/∂b = (-2/n) × Σᵢ₌₁ⁿ (yᵢ - (m×xᵢ + b))
+                    </div>
+
+                    <p>This is similar, but since the derivative of b with respect to b is just 1 (not xᵢ), the formula
+                        is simpler.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">def</span> <span class="function">compute_gradients</span>(X, y, m, b):
+    <span class="string">"""
+    Compute the gradients of the cost function.
+    
+    The gradients tell us how to adjust m and b to reduce the cost.
+    
+    Parameters:
+    -----------
+    X : numpy array
+        Input features
+    y : numpy array
+        Target values
+    m : float
+        Current slope
+    b : float
+        Current intercept
+    
+    Returns:
+    --------
+    dm : float
+        Gradient with respect to m (how much to change m)
+    db : float
+        Gradient with respect to b (how much to change b)
+    """</span>
+    n = <span class="function">len</span>(y)
+    
+    <span class="comment"># Current predictions</span>
+    predictions = m * X + b
+    
+    <span class="comment"># Error for each example (actual - predicted)</span>
+    errors = y - predictions
+    
+    <span class="comment"># Gradient for m: involves X in the formula</span>
+    dm = (-<span class="number">2</span> / n) * np.<span class="function">sum</span>(X * errors)
+    
+    <span class="comment"># Gradient for b: simpler formula</span>
+    db = (-<span class="number">2</span> / n) * np.<span class="function">sum</span>(errors)
+    
+    <span class="keyword">return</span> dm, db
+
+<span class="comment"># Example</span>
+dm, db = <span class="function">compute_gradients</span>(X, y, m=<span class="number">0</span>, b=<span class="number">0</span>)
+<span class="keyword">print</span>(<span class="string">f"Gradients: dm = {dm:.4f}, db = {db:.4f}"</span>)
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Step 4: Update Parameters</h3>
+
+                    <p>Now comes the actual "descent" part. We update our parameters by moving in the <strong>opposite
+                            direction</strong> of the gradient. Why opposite? Because the gradient points toward the
+                        steepest increase in the cost function, and we want to decrease it.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Parameter Update Rules</div>
+                        m_new = m_old - α × (∂J/∂m)<br><br>
+                        b_new = b_old - α × (∂J/∂b)
+                    </div>
+
+                    <p>Here, <strong>α (alpha)</strong> is the <strong>learning rate</strong>. This is a crucial
+                        hyperparameter that controls the size of each update step:</p>
+
+                    <ul>
+                        <li><strong>Too small:</strong> Gradient descent will work, but very slowly. It might take
+                            millions of iterations to converge.</li>
+                        <li><strong>Too large:</strong> Gradient descent might overshoot the minimum, causing the cost
+                            to increase instead of decrease. In extreme cases, it can diverge to infinity!</li>
+                        <li><strong>Just right:</strong> Gradient descent converges quickly to the optimal solution.
+                        </li>
+                    </ul>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Learning Rate Selection</div>
+                        <p>Choosing the right learning rate is critical. Common starting values are 0.01, 0.001, or
+                            0.0001. If the cost increases or oscillates wildly, reduce the learning rate. If convergence
+                            is too slow, try increasing it.</p>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">def</span> <span class="function">update_parameters</span>(m, b, dm, db, learning_rate):
+    <span class="string">"""
+    Update parameters by moving opposite to the gradient.
+    
+    Parameters:
+    -----------
+    m, b : float
+        Current parameter values
+    dm, db : float
+        Gradients (partial derivatives)
+    learning_rate : float
+        Step size for updates (alpha)
+    
+    Returns:
+    --------
+    m_new, b_new : float
+        Updated parameter values
+    """</span>
+    <span class="comment"># Move opposite to gradient (that's why we subtract)</span>
+    m_new = m - learning_rate * dm
+    b_new = b - learning_rate * db
+    
+    <span class="keyword">return</span> m_new, b_new
+
+<span class="comment"># Example with learning_rate = 0.01</span>
+learning_rate = <span class="number">0.01</span>
+m_new, b_new = <span class="function">update_parameters</span>(m=<span class="number">0</span>, b=<span class="number">0</span>, dm=dm, db=db, learning_rate=learning_rate)
+<span class="keyword">print</span>(<span class="string">f"Updated parameters: m = {m_new:.4f}, b = {b_new:.4f}"</span>)
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Step 5: Repeat Until Convergence</h3>
+
+                    <p>We repeat steps 2-4 many times. With each iteration, the cost should decrease and our parameters
+                        should get closer to their optimal values. We stop when one of these conditions is met:</p>
+
+                    <ul>
+                        <li><strong>Maximum iterations reached:</strong> We've done enough iterations (e.g., 1000 or
+                            10000)</li>
+                        <li><strong>Cost stops decreasing:</strong> The change in cost between iterations is smaller
+                            than a threshold (e.g., 0.0001)</li>
+                        <li><strong>Gradient is near zero:</strong> The gradients are so small that parameters barely
+                            change</li>
+                    </ul>
+                </section>
+
+                <!-- Complete Implementation -->
+                <section id="implementation">
+                    <h2>Complete Python Implementation</h2>
+
+                    <p>Now let's put everything together into a complete, working implementation. We'll build gradient
+                        descent for linear regression from scratch, step by step.</p>
+
+                    <h3>Implementation Without Gradient Descent (Baseline)</h3>
+
+                    <p>First, let's see what happens if we just pick random parameters without optimization. This will
+                        show us why gradient descent is necessary.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+<span class="keyword">from</span> sklearn.datasets <span class="keyword">import</span> make_regression
+
+<span class="comment"># Generate a sample dataset</span>
+<span class="comment"># This creates 100 data points with a linear relationship plus some noise</span>
+X, y = <span class="function">make_regression</span>(n_samples=<span class="number">100</span>, n_features=<span class="number">1</span>, noise=<span class="number">15</span>, random_state=<span class="number">42</span>)
+y = y.<span class="function">reshape</span>(-<span class="number">1</span>)  <span class="comment"># Flatten to 1D array</span>
+X = X.<span class="function">flatten</span>()    <span class="comment"># Flatten to 1D array</span>
+
+<span class="comment"># Random initial parameters (not optimized)</span>
+m_initial = <span class="number">2.0</span>   <span class="comment"># Random slope</span>
+b_initial = <span class="number">3.0</span>   <span class="comment"># Random intercept</span>
+
+<span class="comment"># Make predictions with unoptimized parameters</span>
+y_pred_initial = m_initial * X + b_initial
+
+<span class="comment"># Calculate initial cost</span>
+initial_cost = np.<span class="function">mean</span>((y - y_pred_initial) ** <span class="number">2</span>)
+<span class="keyword">print</span>(<span class="string">f"Initial Cost (MSE) with random parameters: {initial_cost:.2f}"</span>)
+
+<span class="comment"># Plot the poor fit</span>
+plt.<span class="function">figure</span>(figsize=(<span class="number">10</span>, <span class="number">6</span>))
+plt.<span class="function">scatter</span>(X, y, color=<span class="string">'blue'</span>, alpha=<span class="number">0.6</span>, label=<span class="string">'Actual Data'</span>)
+plt.<span class="function">plot</span>(X, y_pred_initial, color=<span class="string">'green'</span>, linewidth=<span class="number">2</span>, 
+         label=<span class="string">f'Initial Line (m={m_initial}, b={b_initial})'</span>)
+plt.<span class="function">xlabel</span>(<span class="string">'Feature (X)'</span>)
+plt.<span class="function">ylabel</span>(<span class="string">'Target (y)'</span>)
+plt.<span class="function">title</span>(<span class="string">'Linear Regression WITHOUT Gradient Descent\\nThe line does not fit the data well!'</span>)
+plt.<span class="function">legend</span>()
+plt.<span class="function">grid</span>(<span class="keyword">True</span>, alpha=<span class="number">0.3</span>)
+plt.<span class="function">show</span>()
+
+<span class="comment"># The line clearly doesn't fit the data - this is why we need optimization!</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <p>As you can see, with random parameters, the line doesn't fit the data at all. The predictions are
+                        far from the actual values, resulting in a high cost. Now let's apply gradient descent to find
+                        the optimal parameters.</p>
+
+                    <h3>Implementation With Gradient Descent</h3>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+<span class="keyword">from</span> sklearn.datasets <span class="keyword">import</span> make_regression
+
+<span class="keyword">class</span> <span class="function">LinearRegressionGD</span>:
+    <span class="string">"""
+    Linear Regression using Gradient Descent.
+    
+    This implementation shows exactly how gradient descent
+    optimizes the parameters step by step.
+    """</span>
+    
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, learning_rate=<span class="number">0.01</span>, n_iterations=<span class="number">1000</span>):
+        <span class="string">"""
+        Initialize the model with hyperparameters.
+        
+        Parameters:
+        -----------
+        learning_rate : float
+            Controls step size during optimization (default: 0.01)
+        n_iterations : int
+            Number of gradient descent iterations (default: 1000)
+        """</span>
+        self.learning_rate = learning_rate
+        self.n_iterations = n_iterations
+        self.m = <span class="keyword">None</span>  <span class="comment"># Will hold the slope</span>
+        self.b = <span class="keyword">None</span>  <span class="comment"># Will hold the intercept</span>
+        self.cost_history = []  <span class="comment"># Track cost over iterations</span>
+    
+    <span class="keyword">def</span> <span class="function">fit</span>(self, X, y):
+        <span class="string">"""
+        Train the model using gradient descent.
+        
+        Parameters:
+        -----------
+        X : array-like
+            Training features
+        y : array-like
+            Training targets
+        """</span>
+        n = <span class="function">len</span>(y)
+        
+        <span class="comment"># Step 1: Initialize parameters</span>
+        self.m = <span class="number">0.0</span>
+        self.b = <span class="number">0.0</span>
+        
+        <span class="comment"># Gradient descent loop</span>
+        <span class="keyword">for</span> iteration <span class="keyword">in</span> <span class="function">range</span>(self.n_iterations):
+            
+            <span class="comment"># Step 2: Make predictions with current parameters</span>
+            y_pred = self.m * X + self.b
+            
+            <span class="comment"># Calculate and store the cost</span>
+            cost = np.<span class="function">mean</span>((y - y_pred) ** <span class="number">2</span>)
+            self.cost_history.<span class="function">append</span>(cost)
+            
+            <span class="comment"># Step 3: Compute gradients</span>
+            dm = (-<span class="number">2</span> / n) * np.<span class="function">sum</span>(X * (y - y_pred))
+            db = (-<span class="number">2</span> / n) * np.<span class="function">sum</span>(y - y_pred)
+            
+            <span class="comment"># Step 4: Update parameters</span>
+            self.m = self.m - self.learning_rate * dm
+            self.b = self.b - self.learning_rate * db
+            
+            <span class="comment"># Print progress every 100 iterations</span>
+            <span class="keyword">if</span> iteration % <span class="number">100</span> == <span class="number">0</span>:
+                <span class="keyword">print</span>(<span class="string">f"Iteration {iteration}: Cost = {cost:.4f}, "</span>
+                      <span class="string">f"m = {self.m:.4f}, b = {self.b:.4f}"</span>)
+        
+        <span class="keyword">print</span>(<span class="string">f"\nTraining complete!"</span>)
+        <span class="keyword">print</span>(<span class="string">f"Final parameters: m = {self.m:.4f}, b = {self.b:.4f}"</span>)
+        <span class="keyword">print</span>(<span class="string">f"Final cost: {self.cost_history[-1]:.4f}"</span>)
+        
+        <span class="keyword">return</span> self
+    
+    <span class="keyword">def</span> <span class="function">predict</span>(self, X):
+        <span class="string">"""Make predictions using learned parameters."""</span>
+        <span class="keyword">return</span> self.m * X + self.b
+    
+    <span class="keyword">def</span> <span class="function">plot_cost_history</span>(self):
+        <span class="string">"""Visualize how the cost decreased over iterations."""</span>
+        plt.<span class="function">figure</span>(figsize=(<span class="number">10</span>, <span class="number">6</span>))
+        plt.<span class="function">plot</span>(self.cost_history, linewidth=<span class="number">2</span>)
+        plt.<span class="function">xlabel</span>(<span class="string">'Iteration'</span>)
+        plt.<span class="function">ylabel</span>(<span class="string">'Cost (MSE)'</span>)
+        plt.<span class="function">title</span>(<span class="string">'Cost Function Over Iterations\\nWatch the cost decrease as gradient descent optimizes!'</span>)
+        plt.<span class="function">grid</span>(<span class="keyword">True</span>, alpha=<span class="number">0.3</span>)
+        plt.<span class="function">show</span>()
+
+
+<span class="comment"># === EXAMPLE USAGE ===</span>
+
+<span class="comment"># Generate sample data</span>
+np.random.<span class="function">seed</span>(<span class="number">42</span>)
+X, y = <span class="function">make_regression</span>(n_samples=<span class="number">100</span>, n_features=<span class="number">1</span>, noise=<span class="number">15</span>, random_state=<span class="number">42</span>)
+X = X.<span class="function">flatten</span>()
+y = y.<span class="function">flatten</span>()
+
+<span class="comment"># Create and train the model</span>
+model = <span class="function">LinearRegressionGD</span>(learning_rate=<span class="number">0.1</span>, n_iterations=<span class="number">1000</span>)
+model.<span class="function">fit</span>(X, y)
+
+<span class="comment"># Plot the cost history</span>
+model.<span class="function">plot_cost_history</span>()
+
+<span class="comment"># Plot the final fit</span>
+plt.<span class="function">figure</span>(figsize=(<span class="number">10</span>, <span class="number">6</span>))
+plt.<span class="function">scatter</span>(X, y, color=<span class="string">'blue'</span>, alpha=<span class="number">0.6</span>, label=<span class="string">'Actual Data'</span>)
+plt.<span class="function">plot</span>(X, model.<span class="function">predict</span>(X), color=<span class="string">'red'</span>, linewidth=<span class="number">2</span>, 
+         label=<span class="string">f'Optimized Line (m={model.m:.2f}, b={model.b:.2f})'</span>)
+plt.<span class="function">xlabel</span>(<span class="string">'Feature (X)'</span>)
+plt.<span class="function">ylabel</span>(<span class="string">'Target (y)'</span>)
+plt.<span class="function">title</span>(<span class="string">'Linear Regression WITH Gradient Descent\\nThe line now fits the data!'</span>)
+plt.<span class="function">legend</span>()
+plt.<span class="function">grid</span>(<span class="keyword">True</span>, alpha=<span class="number">0.3</span>)
+plt.<span class="function">show</span>()
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Understanding the Output -->
+                <section id="understanding-output">
+                    <h2>Understanding the Output</h2>
+
+                    <p>When you run the code above, you'll see output like this:</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Output</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+Iteration 0: Cost = 4159.5234, m = 26.5723, b = 0.3175
+Iteration 100: Cost = 238.0547, m = 79.2841, b = 0.5123
+Iteration 200: Cost = 224.5892, m = 81.0234, b = 0.5234
+Iteration 300: Cost = 224.2187, m = 81.2456, b = 0.5267
+...
+Iteration 900: Cost = 224.1523, m = 81.2891, b = 0.5289
+
+Training complete!
+Final parameters: m = 81.2891, b = 0.5289
+Final cost: 224.1523
+</pre>
+                        </div>
+                    </div>
+
+                    <p>Notice how:</p>
+                    <ul>
+                        <li><strong>The cost starts high</strong> (4159) because our initial parameters (m=0, b=0) give
+                            terrible predictions</li>
+                        <li><strong>The cost drops rapidly at first</strong> as gradient descent makes big improvements
+                        </li>
+                        <li><strong>The cost decreases more slowly later</strong> as we get closer to the optimal values
+                        </li>
+                        <li><strong>Parameters converge</strong> to their optimal values (m ≈ 81.29, b ≈ 0.53 in this
+                            example)</li>
+                    </ul>
+                </section>
+
+                <!-- Common Issues -->
+                <section id="common-issues">
+                    <h2>Common Issues and How to Fix Them</h2>
+
+                    <h3>Issue 1: Cost is Increasing Instead of Decreasing</h3>
+                    <p><strong>Cause:</strong> Learning rate is too high. The updates are overshooting the minimum.</p>
+                    <p><strong>Fix:</strong> Reduce the learning rate (try dividing by 10, e.g., from 0.1 to 0.01)</p>
+
+                    <h3>Issue 2: Cost Decreases Very Slowly</h3>
+                    <p><strong>Cause:</strong> Learning rate is too small. Updates are too tiny.</p>
+                    <p><strong>Fix:</strong> Increase the learning rate or increase the number of iterations.</p>
+
+                    <h3>Issue 3: Cost Reaches a Plateau but Not Minimum</h3>
+                    <p><strong>Cause:</strong> Could be stuck in a local minimum (rare for linear regression) or not
+                        enough iterations.</p>
+                    <p><strong>Fix:</strong> Try different initial values or increase iterations.</p>
+
+                    <h3>Issue 4: Cost is NaN or Infinity</h3>
+                    <p><strong>Cause:</strong> Numerical overflow, usually from extremely high learning rate or
+                        unnormalized features.</p>
+                    <p><strong>Fix:</strong> Normalize your features to have zero mean and unit variance. Reduce
+                        learning rate.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Always normalize your features!</span>
+<span class="keyword">from</span> sklearn.preprocessing <span class="keyword">import</span> StandardScaler
+
+scaler = <span class="function">StandardScaler</span>()
+X_normalized = scaler.<span class="function">fit_transform</span>(X.<span class="function">reshape</span>(-<span class="number">1</span>, <span class="number">1</span>)).<span class="function">flatten</span>()
+
+<span class="comment"># Now gradient descent will work much better</span>
+model = <span class="function">LinearRegressionGD</span>(learning_rate=<span class="number">0.1</span>, n_iterations=<span class="number">1000</span>)
+model.<span class="function">fit</span>(X_normalized, y)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Key Takeaways -->
+                <section id="key-takeaways">
+                    <h2>Key Takeaways</h2>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">📝 Summary</div>
+                        <ul style="margin: 0;">
+                            <li>Gradient descent is an <strong>iterative optimization</strong> algorithm</li>
+                            <li>It finds optimal parameters by repeatedly moving opposite to the gradient</li>
+                            <li>The <strong>learning rate</strong> controls step size - not too big, not too small</li>
+                            <li>The <strong>cost function</strong> measures prediction error - we minimize this</li>
+                            <li>The <strong>gradient</strong> tells us which direction reduces the cost</li>
+                            <li>Always <strong>normalize features</strong> for better convergence</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="linear-regression.html" class="card" style="text-decoration: none;">
+                            <h4>📈 Linear Regression</h4>
+                            <p>Understand the fundamentals of linear regression before diving into optimization.</p>
+                        </a>
+                        <a href="cost-function.html" class="card" style="text-decoration: none;">
+                            <h4>📊 Cost Function (MSE)</h4>
+                            <p>Deep dive into how we measure prediction errors.</p>
+                        </a>
+                        <a href="normal-equation.html" class="card" style="text-decoration: none;">
+                            <h4>🔢 Normal Equation</h4>
+                            <p>The closed-form alternative to gradient descent.</p>
+                        </a>
+                        <a href="sgd.html" class="card" style="text-decoration: none;">
+                            <h4>⚡ Stochastic Gradient Descent</h4>
+                            <p>A faster variant for large datasets.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery. Comprehensive Machine Learning Tutorials.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

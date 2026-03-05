@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pandas GroupBy | ML Mastery</title>
+    <meta name="description"
+        content="Master Pandas GroupBy: split-apply-combine, aggregation, transformation, and multi-level grouping.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#python">Python</a><span>/</span>
+                <a href="pandas.html">Pandas</a><span>/</span>
+                <span>GroupBy</span>
+            </div>
+            <h1 class="page-title">Pandas GroupBy</h1>
+            <p class="page-subtitle">Split-Apply-Combine for data analysis</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <section id="basics">
+                    <h2>GroupBy Basics</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+
+df = pd.<span class="function">DataFrame</span>({
+    <span class="string">'category'</span>: [<span class="string">'A'</span>, <span class="string">'B'</span>, <span class="string">'A'</span>, <span class="string">'B'</span>, <span class="string">'A'</span>],
+    <span class="string">'value'</span>: [<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>, <span class="number">40</span>, <span class="number">50</span>],
+    <span class="string">'count'</span>: [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>]
+})
+
+<span class="comment"># Basic groupby</span>
+grouped = df.<span class="function">groupby</span>(<span class="string">'category'</span>)
+
+<span class="comment"># Aggregation</span>
+grouped.<span class="function">sum</span>()          <span class="comment"># sum per group</span>
+grouped.<span class="function">mean</span>()         <span class="comment"># mean per group</span>
+grouped.<span class="function">count</span>()        <span class="comment"># count per group</span>
+grouped.<span class="function">size</span>()         <span class="comment"># size of each group</span>
+
+<span class="comment"># Single column aggregation</span>
+df.<span class="function">groupby</span>(<span class="string">'category'</span>)[<span class="string">'value'</span>].<span class="function">mean</span>()</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="multiple">
+                    <h2>Multiple Aggregations</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Multiple functions with agg()</span>
+df.<span class="function">groupby</span>(<span class="string">'category'</span>).<span class="function">agg</span>({
+    <span class="string">'value'</span>: [<span class="string">'sum'</span>, <span class="string">'mean'</span>, <span class="string">'max'</span>],
+    <span class="string">'count'</span>: <span class="string">'sum'</span>
+})
+
+<span class="comment"># Named aggregations (cleaner columns)</span>
+df.<span class="function">groupby</span>(<span class="string">'category'</span>).<span class="function">agg</span>(
+    total_value=(<span class="string">'value'</span>, <span class="string">'sum'</span>),
+    avg_value=(<span class="string">'value'</span>, <span class="string">'mean'</span>),
+    total_count=(<span class="string">'count'</span>, <span class="string">'sum'</span>)
+)
+
+<span class="comment"># Custom aggregation function</span>
+df.<span class="function">groupby</span>(<span class="string">'category'</span>)[<span class="string">'value'</span>].<span class="function">agg</span>(
+    <span class="keyword">lambda</span> x: x.<span class="function">max</span>() - x.<span class="function">min</span>()
+)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="transform">
+                    <h2>Transform & Filter</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Transform: returns same-sized result</span>
+<span class="comment"># Normalize values within each group</span>
+df[<span class="string">'normalized'</span>] = df.<span class="function">groupby</span>(<span class="string">'category'</span>)[<span class="string">'value'</span>].<span class="function">transform</span>(
+    <span class="keyword">lambda</span> x: (x - x.<span class="function">mean</span>()) / x.<span class="function">std</span>()
+)
+
+<span class="comment"># Add group mean as column</span>
+df[<span class="string">'group_mean'</span>] = df.<span class="function">groupby</span>(<span class="string">'category'</span>)[<span class="string">'value'</span>].<span class="function">transform</span>(<span class="string">'mean'</span>)
+
+<span class="comment"># Filter: keep only groups meeting condition</span>
+df.<span class="function">groupby</span>(<span class="string">'category'</span>).<span class="function">filter</span>(
+    <span class="keyword">lambda</span> x: x[<span class="string">'value'</span>].<span class="function">sum</span>() > <span class="number">50</span>
+)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="multilevel">
+                    <h2>Multi-Level Grouping</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Group by multiple columns</span>
+df.<span class="function">groupby</span>([<span class="string">'category'</span>, <span class="string">'subcategory'</span>]).<span class="function">mean</span>()
+
+<span class="comment"># Reset index for flat DataFrame</span>
+df.<span class="function">groupby</span>(<span class="string">'category'</span>).<span class="function">sum</span>().<span class="function">reset_index</span>()
+
+<span class="comment"># Iterate over groups</span>
+<span class="keyword">for</span> name, group <span class="keyword">in</span> df.<span class="function">groupby</span>(<span class="string">'category'</span>):
+    <span class="keyword">print</span>(<span class="string">f"Group: {name}"</span>)
+    <span class="keyword">print</span>(group)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="pandas-selection.html" class="card" style="text-decoration: none;">
+                            <h4>🔍 Selection</h4>
+                            <p>Filtering and indexing.</p>
+                        </a>
+                        <a href="pandas-merging.html" class="card" style="text-decoration: none;">
+                            <h4>🔗 Merging</h4>
+                            <p>Combining DataFrames.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

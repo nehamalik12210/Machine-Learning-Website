@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CNN Layers | ML Mastery</title>
+    <meta name="description"
+        content="Master CNN building blocks: convolutional, pooling, and fully connected layers for deep learning.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#deep-learning">Deep Learning</a><span>/</span>
+                <a href="computer-vision.html">Computer Vision</a><span>/</span>
+                <span>CNN Layers</span>
+            </div>
+            <h1 class="page-title">CNN Layers</h1>
+            <p class="page-subtitle">Building blocks of convolutional networks</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <section id="conv-layers">
+                    <h2>Convolutional Layers</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn
+
+<span class="comment"># Standard Conv2d</span>
+nn.<span class="function">Conv2d</span>(in_channels=<span class="number">3</span>, out_channels=<span class="number">64</span>, kernel_size=<span class="number">3</span>, 
+         stride=<span class="number">1</span>, padding=<span class="number">1</span>)
+
+<span class="comment"># Depthwise separable (efficient)</span>
+nn.<span class="function">Conv2d</span>(<span class="number">32</span>, <span class="number">32</span>, <span class="number">3</span>, groups=<span class="number">32</span>)  <span class="comment"># depthwise</span>
+nn.<span class="function">Conv2d</span>(<span class="number">32</span>, <span class="number">64</span>, <span class="number">1</span>)             <span class="comment"># pointwise</span>
+
+<span class="comment"># Dilated convolution</span>
+nn.<span class="function">Conv2d</span>(<span class="number">64</span>, <span class="number">64</span>, <span class="number">3</span>, dilation=<span class="number">2</span>)  <span class="comment"># larger receptive field</span>
+
+<span class="comment"># 1x1 convolution (channel mixing)</span>
+nn.<span class="function">Conv2d</span>(<span class="number">256</span>, <span class="number">64</span>, kernel_size=<span class="number">1</span>)  <span class="comment"># reduce channels</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="pooling">
+                    <h2>Pooling Layers</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Max Pooling - keeps strongest activations</span>
+nn.<span class="function">MaxPool2d</span>(kernel_size=<span class="number">2</span>, stride=<span class="number">2</span>)  <span class="comment"># halves spatial dims</span>
+
+<span class="comment"># Average Pooling</span>
+nn.<span class="function">AvgPool2d</span>(kernel_size=<span class="number">2</span>, stride=<span class="number">2</span>)
+
+<span class="comment"># Global Average Pooling (before classifier)</span>
+nn.<span class="function">AdaptiveAvgPool2d</span>((<span class="number">1</span>, <span class="number">1</span>))  <span class="comment"># any input → 1×1</span>
+
+<span class="comment"># Example: 7×7×512 → 1×1×512 → flatten → 512</span>
+
+<span class="comment"># Why pooling?</span>
+<span class="comment"># 1. Reduces spatial dimensions</span>
+<span class="comment"># 2. Provides translation invariance</span>
+<span class="comment"># 3. Reduces computation</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="other-layers">
+                    <h2>Other Essential Layers</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Batch Normalization (after conv, before activation)</span>
+nn.<span class="function">BatchNorm2d</span>(num_features=<span class="number">64</span>)
+
+<span class="comment"># Activation</span>
+nn.<span class="function">ReLU</span>(inplace=<span class="keyword">True</span>)
+
+<span class="comment"># Dropout (regularization)</span>
+nn.<span class="function">Dropout2d</span>(p=<span class="number">0.5</span>)
+
+<span class="comment"># Flatten (before FC layers)</span>
+nn.<span class="function">Flatten</span>()
+
+<span class="comment"># Full pattern:</span>
+<span class="comment"># Conv → BatchNorm → ReLU → Pool</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="example">
+                    <h2>Complete CNN Block</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">class</span> <span class="function">ConvBlock</span>(nn.Module):
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, in_ch, out_ch):
+        <span class="function">super</span>().<span class="function">__init__</span>()
+        self.conv = nn.<span class="function">Conv2d</span>(in_ch, out_ch, <span class="number">3</span>, padding=<span class="number">1</span>)
+        self.bn = nn.<span class="function">BatchNorm2d</span>(out_ch)
+        self.relu = nn.<span class="function">ReLU</span>(inplace=<span class="keyword">True</span>)
+        self.pool = nn.<span class="function">MaxPool2d</span>(<span class="number">2</span>)
+    
+    <span class="keyword">def</span> <span class="function">forward</span>(self, x):
+        x = self.conv(x)
+        x = self.bn(x)
+        x = self.relu(x)
+        x = self.pool(x)
+        <span class="keyword">return</span> x
+
+<span class="comment"># Usage: [3,224,224] → [64,112,112]</span>
+block = <span class="function">ConvBlock</span>(<span class="number">3</span>, <span class="number">64</span>)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="convolution.html" class="card" style="text-decoration: none;">
+                            <h4>🔲 Convolution</h4>
+                            <p>The core operation.</p>
+                        </a>
+                        <a href="cnn-architectures.html" class="card" style="text-decoration: none;">
+                            <h4>🏗️ CNN Architectures</h4>
+                            <p>Famous CNN designs.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

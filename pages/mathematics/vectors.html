@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vectors | ML Mastery</title>
+    <meta name="description"
+        content="Master vectors for ML: vector operations, dot product, magnitude, unit vectors, and Python implementation with NumPy.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#mathematics">Mathematics</a><span>/</span>
+                <a href="linear-algebra.html">Linear Algebra</a><span>/</span>
+                <span>Vectors</span>
+            </div>
+            <h1 class="page-title">➡️ Vectors</h1>
+            <p class="page-subtitle">The fundamental building blocks of all machine learning</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <div class="info-box note">
+                    <div class="info-box-title">💡 Why Vectors are Essential</div>
+                    <p>In machine learning, <strong>everything is a vector</strong>. Each data point, each word
+                        embedding, each neural network weight, each gradient - all vectors. Understanding vectors means
+                        understanding how ML algorithms see and manipulate data.</p>
+                </div>
+
+                <!-- Section 1: What is a Vector -->
+                <section id="introduction">
+                    <h2>What is a Vector?</h2>
+                    <p>A <strong>vector</strong> is an ordered collection of numbers. Geometrically, it represents both
+                        a <em>direction</em> and a <em>magnitude</em> (length). In ML, we typically work with vectors as
+                        ordered lists of features or parameters.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Vector Notation</div>
+                        <strong>Column vector:</strong> v = [v₁, v₂, ..., vₙ]ᵀ ∈ ℝⁿ
+                        <br><br>
+                        <strong>Example:</strong> v = [3, 4, 5]ᵀ is a 3-dimensional vector
+                    </div>
+
+                    <h3>Geometric Interpretation</h3>
+                    <ul>
+                        <li><strong>2D:</strong> An arrow from origin (0,0) to point (x, y)</li>
+                        <li><strong>3D:</strong> An arrow in 3D space</li>
+                        <li><strong>nD:</strong> A point in n-dimensional feature space</li>
+                    </ul>
+
+                    <h3>ML Context</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Examples in ML</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Data Point:</span>
+   A house: [1500 sqft, 3 bedrooms, 2 baths, 1990 year] → 4D vector
+   
+<span class="function">Image:</span>
+   28×28 grayscale image → 784D vector (flattened)
+   
+<span class="function">Word Embedding:</span>
+   "king" → [0.5, -0.2, 0.7, ..., 0.1] (300D vector in Word2Vec)
+   
+<span class="function">Neural Network:</span>
+   Weights of a layer: [w₁, w₂, ..., wₙ]
+   Gradients: [∂L/∂w₁, ∂L/∂w₂, ..., ∂L/∂wₙ]
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2: Basic Operations -->
+                <section id="operations">
+                    <h2>Vector Operations</h2>
+
+                    <h3>Addition and Subtraction</h3>
+                    <p>Vectors of the same dimension can be added/subtracted element-wise:</p>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Addition/Subtraction</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Vector Addition:</span>
+   a + b = [a₁+b₁, a₂+b₂, ..., aₙ+bₙ]
+   
+   Example: [1, 2, 3] + [4, 5, 6] = [5, 7, 9]
+   
+   <span class="comment">Geometric: Place vectors head-to-tail, result goes from start to end</span>
+
+<span class="function">Vector Subtraction:</span>
+   a - b = [a₁-b₁, a₂-b₂, ..., aₙ-bₙ]
+   
+   Example: [5, 7, 9] - [1, 2, 3] = [4, 5, 6]
+   
+   <span class="comment">Geometric: Vector pointing from b to a</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Scalar Multiplication</h3>
+                    <p>Multiplying a vector by a scalar scales its magnitude:</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Scalar Multiplication</div>
+                        c × v = [c×v₁, c×v₂, ..., c×vₙ]
+                        <br><br>
+                        c > 1: stretches the vector<br>
+                        0 < c < 1: shrinks the vector<br>
+                            c < 0: reverses direction </div>
+                </section>
+
+                <!-- Section 3: Magnitude and Unit Vectors -->
+                <section id="magnitude">
+                    <h2>Magnitude (Norm) and Unit Vectors</h2>
+
+                    <h3>Vector Magnitude</h3>
+                    <p>The magnitude (or norm) is the "length" of a vector:</p>
+
+                    <div class="formula">
+                        <div class="formula-name">L2 Norm (Euclidean)</div>
+                        ||v||₂ = √(v₁² + v₂² + ... + vₙ²)
+                        <br><br>
+                        Example: ||[3, 4]|| = √(9 + 16) = √25 = 5
+                    </div>
+
+                    <h3>Different Types of Norms</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Common Norms in ML</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">L1 Norm (Manhattan):</span>
+   ||v||₁ = |v₁| + |v₂| + ... + |vₙ|
+   <span class="comment">Used in: Lasso regularization, sparse models</span>
+
+<span class="function">L2 Norm (Euclidean):</span>
+   ||v||₂ = √(v₁² + v₂² + ... + vₙ²)
+   <span class="comment">Used in: Ridge regularization, distance calculations</span>
+
+<span class="function">L∞ Norm (Max):</span>
+   ||v||∞ = max(|v₁|, |v₂|, ..., |vₙ|)
+   <span class="comment">Used in: Adversarial attacks, robustness</span>
+
+<span class="function">Lp Norm (General):</span>
+   ||v||ₚ = (|v₁|ᵖ + |v₂|ᵖ + ... + |vₙ|ᵖ)^(1/p)
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Unit Vectors</h3>
+                    <p>A unit vector has magnitude 1 and points in the same direction as the original:</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Unit Vector (Normalization)</div>
+                        û = v / ||v||
+                        <br><br>
+                        Example: v = [3, 4] → û = [3/5, 4/5] = [0.6, 0.8]
+                    </div>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">🎯 Why Normalize?</div>
+                        <p>Normalization is crucial in ML:<br>
+                            • <strong>Feature scaling:</strong> Put all features on same scale<br>
+                            • <strong>Gradient updates:</strong> Prevent some weights from dominating<br>
+                            • <strong>Cosine similarity:</strong> Only care about direction, not magnitude</p>
+                    </div>
+                </section>
+
+                <!-- Section 4: Dot Product -->
+                <section id="dot-product">
+                    <h2>Dot Product (Inner Product)</h2>
+                    <p>The dot product is the most important vector operation in ML. It measures how "aligned" two
+                        vectors are.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Dot Product - Two Equivalent Definitions</div>
+                        <strong>Algebraic:</strong> a · b = a₁b₁ + a₂b₂ + ... + aₙbₙ
+                        <br><br>
+                        <strong>Geometric:</strong> a · b = ||a|| × ||b|| × cos(θ)
+                        <br><br>
+                        where θ is the angle between vectors
+                    </div>
+
+                    <h3>Properties and Interpretation</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Dot Product Properties</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Sign tells alignment:</span>
+   a · b > 0  → Angle < 90°  (pointing similar direction)
+   a · b = 0  → Angle = 90°  (perpendicular/orthogonal)
+   a · b < 0  → Angle > 90°  (pointing opposite directions)
+
+<span class="function">Special cases:</span>
+   v · v = ||v||²           (squared magnitude)
+   û · û = 1                (unit vectors have dot product 1 with themselves)
+   a · b = b · a            (commutative)
+   a · (b + c) = a·b + a·c  (distributive)
+
+<span class="keyword">Example:</span>
+   a = [1, 2, 3], b = [4, 5, 6]
+   a · b = 1×4 + 2×5 + 3×6 = 4 + 10 + 18 = <span class="number">32</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Why Dot Product Matters in ML</h3>
+                    <ul>
+                        <li><strong>Neural network layers:</strong> y = w · x + b (weighted sum of inputs)</li>
+                        <li><strong>Attention mechanisms:</strong> Query-Key similarity via dot product</li>
+                        <li><strong>Cosine similarity:</strong> Text similarity, recommendation systems</li>
+                        <li><strong>Projections:</strong> How much of vector a lies in direction of b</li>
+                    </ul>
+                </section>
+
+                <!-- Section 5: Cosine Similarity -->
+                <section id="cosine-similarity">
+                    <h2>Cosine Similarity</h2>
+                    <p>Cosine similarity measures the angle between vectors, ignoring their magnitudes. It's widely
+                        used for comparing documents, embeddings, and user preferences.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Cosine Similarity</div>
+                        cos(θ) = (a · b) / (||a|| × ||b||)
+                        <br><br>
+                        Range: -1 (opposite) to +1 (identical direction)
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Interpretation</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Cosine Similarity Values:</span>
+   cos(θ) = 1   → Vectors point same direction (most similar)
+   cos(θ) = 0   → Vectors are perpendicular (unrelated)
+   cos(θ) = -1  → Vectors point opposite directions (most dissimilar)
+
+<span class="keyword">Example: Word Embeddings</span>
+   similarity("king", "queen") ≈ 0.8   <span class="comment"># Very similar</span>
+   similarity("king", "apple") ≈ 0.1   <span class="comment"># Unrelated</span>
+   
+<span class="keyword">Example: Document Similarity</span>
+   doc1 = [0.5, 0.3, 0.8, ...]  <span class="comment"># TF-IDF vector</span>
+   doc2 = [0.4, 0.2, 0.9, ...]
+   similarity = cosine(doc1, doc2) → 0.95 (very similar content)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 6: Python Implementation -->
+                <section id="python">
+                    <h2>Python Implementation</h2>
+
+                    <h3>Basic Operations with NumPy</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Creating vectors</span>
+a = np.<span class="function">array</span>([<span class="number">3</span>, <span class="number">4</span>])
+b = np.<span class="function">array</span>([<span class="number">1</span>, <span class="number">2</span>])
+
+<span class="comment"># Basic operations</span>
+<span class="keyword">print</span>(<span class="string">"Addition:"</span>, a + b)           <span class="comment"># [4, 6]</span>
+<span class="keyword">print</span>(<span class="string">"Subtraction:"</span>, a - b)        <span class="comment"># [2, 2]</span>
+<span class="keyword">print</span>(<span class="string">"Scalar multiply:"</span>, <span class="number">2</span> * a)    <span class="comment"># [6, 8]</span>
+<span class="keyword">print</span>(<span class="string">"Element-wise:"</span>, a * b)       <span class="comment"># [3, 8] (NOT dot product!)</span>
+
+<span class="comment"># Dot product (3 ways)</span>
+dot1 = np.<span class="function">dot</span>(a, b)
+dot2 = a @ b                        <span class="comment"># Python 3.5+ operator</span>
+dot3 = np.<span class="function">sum</span>(a * b)
+<span class="keyword">print</span>(<span class="string">"Dot product:"</span>, dot1)          <span class="comment"># 11</span>
+
+<span class="comment"># Magnitude (L2 norm)</span>
+magnitude = np.linalg.<span class="function">norm</span>(a)
+<span class="keyword">print</span>(<span class="string">"Magnitude of a:"</span>, magnitude)  <span class="comment"># 5.0</span>
+
+<span class="comment"># Different norms</span>
+l1_norm = np.linalg.<span class="function">norm</span>(a, ord=<span class="number">1</span>)   <span class="comment"># L1: 7</span>
+l2_norm = np.linalg.<span class="function">norm</span>(a, ord=<span class="number">2</span>)   <span class="comment"># L2: 5.0</span>
+linf_norm = np.linalg.<span class="function">norm</span>(a, ord=np.inf)  <span class="comment"># L∞: 4</span>
+
+<span class="comment"># Unit vector</span>
+unit_a = a / np.linalg.<span class="function">norm</span>(a)
+<span class="keyword">print</span>(<span class="string">"Unit vector:"</span>, unit_a)        <span class="comment"># [0.6, 0.8]</span>
+<span class="keyword">print</span>(<span class="string">"Verify norm=1:"</span>, np.linalg.<span class="function">norm</span>(unit_a))  <span class="comment"># 1.0</span></pre>
+                        </div>
+                    </div>
+
+                    <h3>Cosine Similarity</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">from</span> sklearn.metrics.pairwise <span class="keyword">import</span> cosine_similarity
+
+<span class="comment"># Manual implementation</span>
+<span class="keyword">def</span> <span class="function">cosine_sim</span>(a, b):
+    <span class="keyword">return</span> np.<span class="function">dot</span>(a, b) / (np.linalg.<span class="function">norm</span>(a) * np.linalg.<span class="function">norm</span>(b))
+
+a = np.<span class="function">array</span>([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>])
+b = np.<span class="function">array</span>([<span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>])
+
+<span class="keyword">print</span>(<span class="string">"Cosine similarity:"</span>, <span class="function">cosine_sim</span>(a, b))  <span class="comment"># 0.974</span>
+
+<span class="comment"># Using sklearn (for batch operations)</span>
+docs = np.<span class="function">array</span>([
+    [<span class="number">1</span>, <span class="number">0</span>, <span class="number">1</span>],
+    [<span class="number">1</span>, <span class="number">1</span>, <span class="number">0</span>],
+    [<span class="number">0</span>, <span class="number">1</span>, <span class="number">1</span>]
+])
+similarities = <span class="function">cosine_similarity</span>(docs)
+<span class="keyword">print</span>(<span class="string">"Similarity matrix:\n"</span>, similarities)</pre>
+                        </div>
+                    </div>
+
+                    <h3>Real ML Example: Word Embeddings</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Simplified word embeddings (real ones are 100-300D)</span>
+embeddings = {
+    <span class="string">'king'</span>:   np.<span class="function">array</span>([<span class="number">0.9</span>, <span class="number">0.8</span>, <span class="number">-0.5</span>, <span class="number">0.2</span>]),
+    <span class="string">'queen'</span>:  np.<span class="function">array</span>([<span class="number">0.8</span>, <span class="number">0.9</span>, <span class="number">-0.4</span>, <span class="number">0.3</span>]),
+    <span class="string">'man'</span>:    np.<span class="function">array</span>([<span class="number">0.6</span>, <span class="number">0.3</span>, <span class="number">-0.2</span>, <span class="number">0.1</span>]),
+    <span class="string">'woman'</span>:  np.<span class="function">array</span>([<span class="number">0.5</span>, <span class="number">0.4</span>, <span class="number">-0.1</span>, <span class="number">0.2</span>]),
+    <span class="string">'apple'</span>:  np.<span class="function">array</span>([<span class="number">-0.3</span>, <span class="number">-0.2</span>, <span class="number">0.8</span>, <span class="number">0.7</span>]),
+}
+
+<span class="keyword">def</span> <span class="function">similarity</span>(word1, word2):
+    v1, v2 = embeddings[word1], embeddings[word2]
+    <span class="keyword">return</span> np.<span class="function">dot</span>(v1, v2) / (np.linalg.<span class="function">norm</span>(v1) * np.linalg.<span class="function">norm</span>(v2))
+
+<span class="keyword">print</span>(<span class="string">f"king-queen similarity: {similarity('king', 'queen'):.3f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"king-man similarity: {similarity('king', 'man'):.3f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"king-apple similarity: {similarity('king', 'apple'):.3f}"</span>)
+
+<span class="comment"># Famous analogy: king - man + woman ≈ queen</span>
+result = embeddings[<span class="string">'king'</span>] - embeddings[<span class="string">'man'</span>] + embeddings[<span class="string">'woman'</span>]
+<span class="keyword">print</span>(<span class="string">f"\nking - man + woman = {result}"</span>)
+<span class="keyword">print</span>(<span class="string">f"queen = {embeddings['queen']}"</span>)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 7: Common Pitfalls -->
+                <section id="pitfalls">
+                    <h2>Common Pitfalls</h2>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Watch Out For</div>
+                        <ul>
+                            <li><strong>Element-wise vs dot product:</strong> a * b ≠ np.dot(a, b)</li>
+                            <li><strong>Row vs column vectors:</strong> Be aware of shape (n,) vs (n, 1)</li>
+                            <li><strong>Dimension mismatch:</strong> Dot product requires same dimensions</li>
+                            <li><strong>Zero vector division:</strong> Can't normalize a zero vector</li>
+                            <li><strong>Forgetting to normalize:</strong> Many algorithms expect unit vectors</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="matrices.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); font-size: 1.5rem;">
+                                📊</div>
+                            <h4>Matrices</h4>
+                            <p>2D arrays - collections of vectors and linear transformations.</p>
+                        </a>
+                        <a href="linear-transformations.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); font-size: 1.5rem;">
+                                🔄</div>
+                            <h4>Linear Transformations</h4>
+                            <p>How matrices transform vectors - the essence of neural networks.</p>
+                        </a>
+                        <a href="eigenvalues.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); font-size: 1.5rem;">
+                                ⚡</div>
+                            <h4>Eigenvalues & Eigenvectors</h4>
+                            <p>Special vectors that don't change direction under transformation.</p>
+                        </a>
+                        <a href="../deep-learning/word-embeddings.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); font-size: 1.5rem;">
+                                📝</div>
+                            <h4>Word Embeddings</h4>
+                            <p>Representing words as vectors - vectors in action!</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

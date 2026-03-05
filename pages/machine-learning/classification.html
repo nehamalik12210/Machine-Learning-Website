@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classification | ML Mastery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#machine-learning">Machine
+                    Learning</a><span>/</span><span>Classification</span>
+            </div>
+            <h1 class="page-title">🏷️ Classification</h1>
+            <p class="page-subtitle">Predicting discrete categories from input features</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content">
+
+                <!-- Sub-chapters Grid -->
+                <section id="topics">
+                    <h2>📚 Topics in This Chapter</h2>
+                    <p>Click on any topic to learn it in-depth with theory, examples, and Python code:</p>
+
+                    <div class="cards-grid" style="margin-top: var(--space-6);">
+
+                        <a href="logistic-regression.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); font-size: 1.5rem;">
+                                🎯</div>
+                            <h3 class="card-title">Logistic Regression</h3>
+                            <p class="card-description">Binary classification with sigmoid. Cross-entropy loss and
+                                probability outputs.</p>
+                        </a>
+
+                        <a href="decision-trees.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); font-size: 1.5rem;">
+                                🌳</div>
+                            <h3 class="card-title">Decision Trees</h3>
+                            <p class="card-description">Split data with feature thresholds. Interpretable, no scaling
+                                needed.</p>
+                        </a>
+
+                        <a href="svm.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); font-size: 1.5rem;">
+                                🔲</div>
+                            <h3 class="card-title">Support Vector Machines</h3>
+                            <p class="card-description">Maximum margin classifier. Kernel trick for non-linear
+                                boundaries.</p>
+                        </a>
+
+                        <a href="classification-metrics.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); font-size: 1.5rem;">
+                                📊</div>
+                            <h3 class="card-title">Classification Metrics</h3>
+                            <p class="card-description">Accuracy, precision, recall, F1, AUC-ROC - evaluate classifiers.
+                            </p>
+                        </a>
+
+                        <a href="gini-impurity.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); font-size: 1.5rem;">
+                                📉</div>
+                            <h3 class="card-title">Gini Impurity</h3>
+                            <p class="card-description">Measure node purity for tree splits. Foundation of CART
+                                algorithm.</p>
+                        </a>
+
+                        <a href="information-gain.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); font-size: 1.5rem;">
+                                📈</div>
+                            <h3 class="card-title">Information Gain</h3>
+                            <p class="card-description">Entropy reduction for optimal splits. ID3 and C4.5 algorithms.
+                            </p>
+                        </a>
+
+                    </div>
+                </section>
+
+                <section id="logistic">
+                    <h2>Logistic Regression</h2>
+                    <p>Despite its name, this is a classification algorithm! Uses sigmoid to output probabilities.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Sigmoid Function</div>
+                        σ(z) = 1 / (1 + e⁻ᶻ)
+                    </div>
+
+                    <div class="formula">
+                        <div class="formula-name">Binary Cross-Entropy Loss</div>
+                        L = -[y·log(ŷ) + (1-y)·log(1-ŷ)]
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> sklearn.linear_model <span class="keyword">import</span> LogisticRegression
+
+model = <span class="function">LogisticRegression</span>()
+model.<span class="function">fit</span>(X_train, y_train)
+
+<span class="comment"># Predict classes</span>
+predictions = model.<span class="function">predict</span>(X_test)
+
+<span class="comment"># Predict probabilities</span>
+probabilities = model.<span class="function">predict_proba</span>(X_test)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="trees">
+                    <h2>Decision Trees</h2>
+                    <p>Split data based on feature thresholds to create a tree of decisions.</p>
+                    <ul>
+                        <li><strong>Gini Impurity:</strong> Measures node purity</li>
+                        <li><strong>Information Gain:</strong> Reduction in entropy after split</li>
+                        <li><strong>Pruning:</strong> Prevent overfitting by limiting depth</li>
+                    </ul>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">🎯 Advantages</div>
+                        <p>Interpretable, handles non-linear relationships, no feature scaling needed!</p>
+                    </div>
+                </section>
+
+                <section id="svm">
+                    <h2>Support Vector Machines</h2>
+                    <p>Find the hyperplane that maximizes margin between classes.</p>
+                    <ul>
+                        <li><strong>Kernel Trick:</strong> Handle non-linear boundaries</li>
+                        <li><strong>RBF Kernel:</strong> Most common for non-linear data</li>
+                        <li><strong>C parameter:</strong> Controls regularization</li>
+                    </ul>
+                </section>
+
+                <section id="ensemble">
+                    <h2>Ensemble Methods</h2>
+
+                    <h3>Random Forests</h3>
+                    <p>Many decision trees + voting = better predictions. Reduces variance through bagging.</p>
+
+                    <h3>Gradient Boosting</h3>
+                    <p>Sequentially train trees to correct previous errors. XGBoost, LightGBM are popular
+                        implementations.</p>
+                </section>
+
+                <section id="metrics">
+                    <h2>Classification Metrics</h2>
+                    <ul>
+                        <li><strong>Accuracy:</strong> (TP+TN)/(Total) - misleading for imbalanced data!</li>
+                        <li><strong>Precision:</strong> TP/(TP+FP) - "Of predicted positives, how many correct?"</li>
+                        <li><strong>Recall:</strong> TP/(TP+FN) - "Of actual positives, how many found?"</li>
+                        <li><strong>F1 Score:</strong> Harmonic mean of precision and recall</li>
+                        <li><strong>AUC-ROC:</strong> Area under receiver operating characteristic curve</li>
+                    </ul>
+                </section>
+
+                <div class="card" style="margin-top: var(--space-12); text-align: center;">
+                    <h3>Continue Learning</h3>
+                    <a href="clustering.html" class="btn btn-primary">Next: Clustering →</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

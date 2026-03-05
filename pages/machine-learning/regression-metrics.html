@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regression Metrics | ML Mastery</title>
+    <meta name="description" content="Master regression metrics: MSE, MAE, RMSE, R², and when to use each.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#machine-learning">Machine Learning</a><span>/</span>
+                <a href="regression.html">Regression</a><span>/</span>
+                <span>Regression Metrics</span>
+            </div>
+            <h1 class="page-title">Regression Metrics</h1>
+            <p class="page-subtitle">Evaluating continuous predictions</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <section id="metrics">
+                    <h2>Common Metrics</h2>
+                    <div class="formula">
+                        <div class="formula-name">Mean Squared Error (MSE)</div>
+                        MSE = (1/n) × Σ(yᵢ - ŷᵢ)²<br>Penalizes large errors more
+                    </div>
+                    <div class="formula">
+                        <div class="formula-name">Mean Absolute Error (MAE)</div>
+                        MAE = (1/n) × Σ|yᵢ - ŷᵢ|<br>Robust to outliers
+                    </div>
+                    <div class="formula">
+                        <div class="formula-name">R² Score</div>
+                        R² = 1 - (SS_res / SS_tot)<br>Variance explained (1 = perfect, 0 = baseline)
+                    </div>
+                </section>
+
+                <section id="python">
+                    <h2>Python Implementation</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> sklearn.metrics <span class="keyword">import</span> mean_squared_error, mean_absolute_error, r2_score
+<span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+y_true = np.<span class="function">array</span>([<span class="number">3</span>, <span class="number">5</span>, <span class="number">2.5</span>, <span class="number">7</span>])
+y_pred = np.<span class="function">array</span>([<span class="number">2.8</span>, <span class="number">5.1</span>, <span class="number">2.3</span>, <span class="number">7.2</span>])
+
+<span class="keyword">print</span>(<span class="string">f"MSE: {mean_squared_error(y_true, y_pred):.4f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"RMSE: {np.sqrt(mean_squared_error(y_true, y_pred)):.4f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"MAE: {mean_absolute_error(y_true, y_pred):.4f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"R²: {r2_score(y_true, y_pred):.4f}"</span>)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="choosing">
+                    <h2>When to Use Each</h2>
+                    <table style="width: 100%; border-collapse: collapse; margin: var(--space-4) 0;">
+                        <tr style="background: var(--color-bg-tertiary);">
+                            <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Metric</th>
+                            <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Use When</th>
+                        </tr>
+                        <tr>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">MSE/RMSE</td>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Large errors are
+                                particularly bad</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">MAE</td>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Outliers
+                                present, want robustness</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">R²</td>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Comparing
+                                models, interpretability</td>
+                        </tr>
+                    </table>
+                </section>
+
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="cost-function.html" class="card" style="text-decoration: none;">
+                            <h4>📉 Cost Function</h4>
+                            <p>Loss for training.</p>
+                        </a>
+                        <a href="classification-metrics.html" class="card" style="text-decoration: none;">
+                            <h4>✅ Classification Metrics</h4>
+                            <p>Metrics for discrete outputs.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Functions | ML Mastery</title>
+    <meta name="description" content="Master Python functions: def, args, kwargs, lambda, and ML patterns.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#python">Python</a><span>/</span>
+                <a href="python-basics.html">Python Basics</a><span>/</span>
+                <span>Functions</span>
+            </div>
+            <h1 class="page-title">Python Functions</h1>
+            <p class="page-subtitle">Reusable code blocks</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <section id="basics">
+                    <h2>Basic Function</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">def</span> <span class="function">add</span>(a, b):
+    <span class="string">"""Add two numbers."""</span>
+    <span class="keyword">return</span> a + b
+
+result = <span class="function">add</span>(<span class="number">3</span>, <span class="number">5</span>)  <span class="comment"># 8</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="args">
+                    <h2>Arguments</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Default arguments</span>
+<span class="keyword">def</span> <span class="function">train</span>(model, lr=<span class="number">0.001</span>, epochs=<span class="number">10</span>):
+    <span class="keyword">pass</span>
+
+<span class="comment"># *args - variable positional</span>
+<span class="keyword">def</span> <span class="function">sum_all</span>(*args):
+    <span class="keyword">return</span> <span class="function">sum</span>(args)
+
+<span class="comment"># **kwargs - variable keyword</span>
+<span class="keyword">def</span> <span class="function">create_model</span>(**kwargs):
+    <span class="keyword">print</span>(kwargs)  <span class="comment"># {'hidden_dim': 128, 'dropout': 0.5}</span>
+
+<span class="function">create_model</span>(hidden_dim=<span class="number">128</span>, dropout=<span class="number">0.5</span>)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="lambda">
+                    <h2>Lambda Functions</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Anonymous functions</span>
+square = <span class="keyword">lambda</span> x: x**<span class="number">2</span>
+<span class="keyword">print</span>(<span class="function">square</span>(<span class="number">5</span>))  <span class="comment"># 25</span>
+
+<span class="comment"># Common with map, filter, sort</span>
+nums = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>]
+squared = <span class="function">list</span>(<span class="function">map</span>(<span class="keyword">lambda</span> x: x**<span class="number">2</span>, nums))  <span class="comment"># [1, 4, 9]</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="classes-oop.html" class="card" style="text-decoration: none;">
+                            <h4>🏗️ Classes</h4>
+                            <p>Object-oriented Python.</p>
+                        </a>
+                        <a href="dictionaries.html" class="card" style="text-decoration: none;">
+                            <h4>📖 Dictionaries</h4>
+                            <p>**kwargs usage.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

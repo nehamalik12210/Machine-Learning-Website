@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linear Regression - Complete Guide | ML Mastery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#machine-learning">Machine Learning</a><span>/</span>
+                <a href="regression.html">Regression</a><span>/</span>
+                <span>Linear Regression</span>
+            </div>
+            <h1 class="page-title">📈 Linear Regression - Complete Guide</h1>
+            <p class="page-subtitle">Master the fundamental algorithm for predicting continuous values</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="sidebar-layout">
+                <aside class="sidebar">
+                    <nav class="sidebar-nav">
+                        <h3>On This Page</h3>
+                        <ul>
+                            <li><a href="#introduction">Introduction</a></li>
+                            <li><a href="#types">Types of Linear Regression</a></li>
+                            <li><a href="#assumptions">Assumptions</a></li>
+                            <li><a href="#mathematical-foundation">Mathematical Foundation</a></li>
+                            <li><a href="#cost-function">Cost Function (MSE)</a></li>
+                            <li><a href="#gradient-descent">Gradient Descent</a></li>
+                            <li><a href="#normal-equation">Normal Equation</a></li>
+                            <li><a href="#implementation">Python Implementation</a></li>
+                            <li><a href="#evaluation">Model Evaluation</a></li>
+                            <li><a href="#regularization">Regularization</a></li>
+                            <li><a href="#common-mistakes">Common Mistakes</a></li>
+                            <li><a href="#real-world">Real-World Applications</a></li>
+                        </ul>
+                        <h3>Related Topics</h3>
+                        <ul>
+                            <li><a href="polynomial-regression.html">Polynomial Regression</a></li>
+                            <li><a href="ridge-lasso.html">Ridge & Lasso</a></li>
+                            <li><a href="../mathematics/calculus.html">Calculus for ML</a></li>
+                        </ul>
+                    </nav>
+                </aside>
+
+                <div class="content">
+                    <!-- Introduction Section -->
+                    <section id="introduction">
+                        <h2>What is Linear Regression?</h2>
+
+                        <p><strong>Linear Regression</strong> is a supervised machine learning algorithm used to predict
+                            a <strong>continuous numerical value</strong> based on one or more input features. It
+                            establishes a linear relationship between the independent variable(s) (features) and the
+                            dependent variable (target).</p>
+
+                        <div class="info-box note">
+                            <div class="info-box-title">💡 Key Concept</div>
+                            <p>Linear Regression finds the "best-fit line" through your data points that minimizes the
+                                difference between predicted and actual values. This line can then be used to make
+                                predictions on new, unseen data.</p>
+                        </div>
+
+                        <h3>Why is Linear Regression Important?</h3>
+                        <ul>
+                            <li><strong>Foundation of ML:</strong> It's the gateway algorithm that introduces core ML
+                                concepts like cost functions, optimization, and model evaluation</li>
+                            <li><strong>Interpretability:</strong> The coefficients directly tell you how much each
+                                feature affects the prediction</li>
+                            <li><strong>Computational Efficiency:</strong> Fast to train even on large datasets</li>
+                            <li><strong>Baseline Model:</strong> Often used as a starting point before trying complex
+                                algorithms</li>
+                            <li><strong>Wide Applications:</strong> Used in finance, economics, healthcare, marketing,
+                                and more</li>
+                        </ul>
+
+                        <h3>Real-World Examples</h3>
+                        <ul>
+                            <li><strong>House Price Prediction:</strong> Predict price based on size, location, bedrooms
+                            </li>
+                            <li><strong>Salary Estimation:</strong> Predict salary based on years of experience,
+                                education</li>
+                            <li><strong>Sales Forecasting:</strong> Predict future sales based on advertising spend</li>
+                            <li><strong>Stock Price Analysis:</strong> Analyze trends in stock prices over time</li>
+                            <li><strong>Medical Diagnosis:</strong> Predict patient outcomes based on health metrics
+                            </li>
+                        </ul>
+                    </section>
+
+                    <!-- Types of Linear Regression -->
+                    <section id="types">
+                        <h2>Types of Linear Regression</h2>
+
+                        <h3>1. Simple Linear Regression</h3>
+                        <p>Uses <strong>one independent variable</strong> to predict the dependent variable. The
+                            relationship is represented by a straight line.</p>
+
+                        <div class="formula">
+                            <div class="formula-name">Simple Linear Regression Equation</div>
+                            y = β₀ + β₁x + ε
+                        </div>
+
+                        <p>Where:</p>
+                        <ul>
+                            <li><strong>y</strong> = Dependent variable (what we predict)</li>
+                            <li><strong>x</strong> = Independent variable (input feature)</li>
+                            <li><strong>β₀</strong> = Y-intercept (value of y when x = 0)</li>
+                            <li><strong>β₁</strong> = Slope (change in y for unit change in x)</li>
+                            <li><strong>ε</strong> = Error term (random noise)</li>
+                        </ul>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">Example: House Price vs Size</span>
+                            </div>
+                            <div class="code-content">
+                                <pre>
+<span class="comment"># If β₀ = 50000 and β₁ = 100</span>
+<span class="comment"># Price = 50000 + 100 × Size</span>
+
+<span class="comment"># For a 1500 sq ft house:</span>
+Price = 50000 + 100 × 1500
+Price = 50000 + 150000
+Price = $200,000
+</pre>
+                            </div>
+                        </div>
+
+                        <h3>2. Multiple Linear Regression</h3>
+                        <p>Uses <strong>two or more independent variables</strong> to predict the dependent variable.
+                            This is more realistic for real-world problems.</p>
+
+                        <div class="formula">
+                            <div class="formula-name">Multiple Linear Regression Equation</div>
+                            y = β₀ + β₁x₁ + β₂x₂ + β₃x₃ + ... + βₙxₙ + ε
+                        </div>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">Example: House Price with Multiple Features</span>
+                            </div>
+                            <div class="code-content">
+                                <pre>
+<span class="comment"># Price = β₀ + β₁(Size) + β₂(Bedrooms) + β₃(Age)</span>
+<span class="comment"># Price = 30000 + 80(Size) + 5000(Bedrooms) - 1000(Age)</span>
+
+<span class="comment"># For 1500 sq ft, 3 bedrooms, 10 years old:</span>
+Price = 30000 + 80×1500 + 5000×3 - 1000×10
+Price = 30000 + 120000 + 15000 - 10000
+Price = $155,000
+</pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Assumptions -->
+                    <section id="assumptions">
+                        <h2>Assumptions of Linear Regression</h2>
+
+                        <div class="info-box warning">
+                            <div class="info-box-title">⚠️ Important</div>
+                            <p>Linear Regression makes several assumptions about the data. Violating these assumptions
+                                can lead to unreliable predictions. Always check these before applying linear
+                                regression!</p>
+                        </div>
+
+                        <h3>1. Linearity</h3>
+                        <p>The relationship between independent and dependent variables must be <strong>linear</strong>.
+                            A straight line should be able to describe the relationship.</p>
+                        <p><strong>How to check:</strong> Create scatter plots of each feature vs target. Look for a
+                            linear pattern.</p>
+                        <p><strong>What to do if violated:</strong> Apply transformations (log, sqrt) or use polynomial
+                            regression.</p>
+
+                        <h3>2. Independence</h3>
+                        <p>Observations must be <strong>independent</strong> of each other. The value of one observation
+                            should not influence another.</p>
+                        <p><strong>Common violation:</strong> Time series data where consecutive values are correlated.
+                        </p>
+
+                        <h3>3. Homoscedasticity</h3>
+                        <p>The variance of residuals (errors) should be <strong>constant</strong> across all levels of
+                            the independent variable.</p>
+                        <p><strong>How to check:</strong> Plot residuals vs predicted values. Look for a random scatter
+                            (not a funnel shape).</p>
+
+                        <h3>4. Normality of Residuals</h3>
+                        <p>The residuals should be <strong>normally distributed</strong> (bell curve shape).</p>
+                        <p><strong>How to check:</strong> Create a histogram or Q-Q plot of residuals.</p>
+
+                        <h3>5. No Multicollinearity</h3>
+                        <p>Independent variables should not be <strong>highly correlated</strong> with each other.</p>
+                        <p><strong>How to check:</strong> Calculate Variance Inflation Factor (VIF). VIF > 5 indicates
+                            high multicollinearity.</p>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="comment"># Checking for Multicollinearity using VIF</span>
+<span class="keyword">from</span> statsmodels.stats.outliers_influence <span class="keyword">import</span> variance_inflation_factor
+<span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+
+<span class="keyword">def</span> <span class="function">calculate_vif</span>(X):
+    vif_data = pd.<span class="function">DataFrame</span>()
+    vif_data[<span class="string">"Feature"</span>] = X.columns
+    vif_data[<span class="string">"VIF"</span>] = [
+        <span class="function">variance_inflation_factor</span>(X.values, i)
+        <span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(X.shape[<span class="number">1</span>])
+    ]
+    <span class="keyword">return</span> vif_data
+
+<span class="comment"># VIF > 5 = moderate multicollinearity</span>
+<span class="comment"># VIF > 10 = severe multicollinearity</span>
+<span class="keyword">print</span>(<span class="function">calculate_vif</span>(X_train))
+</pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Mathematical Foundation -->
+                    <section id="mathematical-foundation">
+                        <h2>Mathematical Foundation</h2>
+
+                        <p>Understanding the math behind linear regression is crucial for interpreting results,
+                            debugging issues, and extending the algorithm.</p>
+
+                        <h3>The Hypothesis Function</h3>
+                        <p>In machine learning terminology, we represent the linear regression equation as a
+                            <strong>hypothesis function</strong>:</p>
+
+                        <div class="formula">
+                            <div class="formula-name">Hypothesis Function</div>
+                            h(x) = θ₀ + θ₁x₁ + θ₂x₂ + ... + θₙxₙ = θᵀx
+                        </div>
+
+                        <p>Where:</p>
+                        <ul>
+                            <li><strong>h(x)</strong> = Predicted value</li>
+                            <li><strong>θ</strong> = Vector of parameters (weights) [θ₀, θ₁, ..., θₙ]</li>
+                            <li><strong>x</strong> = Vector of features [1, x₁, x₂, ..., xₙ] (note: includes 1 for bias)
+                            </li>
+                            <li><strong>θᵀx</strong> = Dot product of theta and x</li>
+                        </ul>
+
+                        <h3>Matrix Notation</h3>
+                        <p>For computational efficiency, we use matrix notation to process all samples at once:</p>
+
+                        <div class="formula">
+                            <div class="formula-name">Matrix Form</div>
+                            ŷ = Xθ
+                        </div>
+
+                        <p>Where:</p>
+                        <ul>
+                            <li><strong>X</strong> = Design matrix of shape (m × n+1), where m = samples, n = features
+                            </li>
+                            <li><strong>θ</strong> = Parameter vector of shape (n+1 × 1)</li>
+                            <li><strong>ŷ</strong> = Prediction vector of shape (m × 1)</li>
+                        </ul>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Design matrix X (3 samples, 2 features + bias)</span>
+X = np.<span class="function">array</span>([
+    [<span class="number">1</span>, <span class="number">1500</span>, <span class="number">3</span>],  <span class="comment"># 1 for bias, 1500 sqft, 3 bedrooms</span>
+    [<span class="number">1</span>, <span class="number">2000</span>, <span class="number">4</span>],
+    [<span class="number">1</span>, <span class="number">1200</span>, <span class="number">2</span>]
+])
+
+<span class="comment"># Parameter vector theta</span>
+theta = np.<span class="function">array</span>([<span class="number">30000</span>, <span class="number">80</span>, <span class="number">5000</span>])  <span class="comment"># bias, size_coef, bedroom_coef</span>
+
+<span class="comment"># Predictions: ŷ = Xθ</span>
+predictions = X @ theta
+<span class="keyword">print</span>(predictions)  <span class="comment"># [165000, 210000, 136000]</span>
+</pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Cost Function -->
+                    <section id="cost-function">
+                        <h2>Cost Function (Mean Squared Error)</h2>
+
+                        <p>The <strong>cost function</strong> (also called loss function or objective function) measures
+                            how wrong our predictions are. We want to <strong>minimize</strong> this function.</p>
+
+                        <div class="formula">
+                            <div class="formula-name">Mean Squared Error (MSE)</div>
+                            J(θ) = (1/2m) Σᵢ₌₁ᵐ (h(xⁱ) - yⁱ)²
+                        </div>
+
+                        <p>Breaking it down:</p>
+                        <ul>
+                            <li><strong>h(xⁱ)</strong> = Predicted value for sample i</li>
+                            <li><strong>yⁱ</strong> = Actual value for sample i</li>
+                            <li><strong>(h(xⁱ) - yⁱ)²</strong> = Squared error for sample i</li>
+                            <li><strong>m</strong> = Number of training samples</li>
+                            <li><strong>1/2m</strong> = Average (the 1/2 makes derivative cleaner)</li>
+                        </ul>
+
+                        <div class="info-box tip">
+                            <div class="info-box-title">🎯 Why Square the Errors?</div>
+                            <ul>
+                                <li><strong>Eliminates negative values:</strong> Errors can be positive or negative;
+                                    squaring makes them all positive</li>
+                                <li><strong>Penalizes large errors more:</strong> A prediction off by 10 is 100× worse
+                                    than off by 1</li>
+                                <li><strong>Mathematically convenient:</strong> Squared functions are smooth and
+                                    differentiable</li>
+                            </ul>
+                        </div>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">def</span> <span class="function">compute_cost</span>(X, y, theta):
+    <span class="string">"""
+    Compute the Mean Squared Error cost function.
+    
+    Parameters:
+    -----------
+    X : numpy array of shape (m, n+1)
+        Design matrix with m samples and n features (+1 for bias)
+    y : numpy array of shape (m,)
+        Target values
+    theta : numpy array of shape (n+1,)
+        Model parameters
+    
+    Returns:
+    --------
+    cost : float
+        The MSE cost
+    """</span>
+    m = <span class="function">len</span>(y)
+    predictions = X @ theta          <span class="comment"># h(x) = Xθ</span>
+    errors = predictions - y         <span class="comment"># h(x) - y</span>
+    squared_errors = errors ** <span class="number">2</span>     <span class="comment"># (h(x) - y)²</span>
+    cost = (<span class="number">1</span> / (<span class="number">2</span> * m)) * np.<span class="function">sum</span>(squared_errors)
+    <span class="keyword">return</span> cost
+
+<span class="comment"># Example</span>
+X = np.<span class="function">array</span>([[<span class="number">1</span>, <span class="number">1</span>], [<span class="number">1</span>, <span class="number">2</span>], [<span class="number">1</span>, <span class="number">3</span>]])
+y = np.<span class="function">array</span>([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>])
+theta = np.<span class="function">array</span>([<span class="number">0</span>, <span class="number">1</span>])  <span class="comment"># Perfect parameters</span>
+
+cost = <span class="function">compute_cost</span>(X, y, theta)
+<span class="keyword">print</span>(<span class="string">f"Cost: {cost}"</span>)  <span class="comment"># 0.0 (perfect predictions)</span>
+</pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Gradient Descent -->
+                    <section id="gradient-descent">
+                        <h2>Gradient Descent Optimization</h2>
+
+                        <p><strong>Gradient Descent</strong> is an iterative optimization algorithm that finds the
+                            parameters θ that minimize the cost function. Think of it as walking downhill on the cost
+                            surface until you reach the lowest point.</p>
+
+                        <h3>The Algorithm</h3>
+                        <ol>
+                            <li>Start with random initial values for θ</li>
+                            <li>Calculate the gradient (slope) of the cost function at current θ</li>
+                            <li>Update θ in the opposite direction of the gradient</li>
+                            <li>Repeat until convergence (or max iterations)</li>
+                        </ol>
+
+                        <div class="formula">
+                            <div class="formula-name">Gradient Descent Update Rule</div>
+                            θⱼ := θⱼ - α × (∂J/∂θⱼ)
+                        </div>
+
+                        <p>Where:</p>
+                        <ul>
+                            <li><strong>α</strong> = Learning rate (step size, typically 0.01 to 0.1)</li>
+                            <li><strong>∂J/∂θⱼ</strong> = Partial derivative of cost with respect to θⱼ</li>
+                        </ul>
+
+                        <h3>Computing the Gradient</h3>
+                        <p>For MSE cost function, the partial derivative is:</p>
+
+                        <div class="formula">
+                            <div class="formula-name">Gradient of MSE</div>
+                            ∂J/∂θⱼ = (1/m) Σᵢ₌₁ᵐ (h(xⁱ) - yⁱ) × xⱼⁱ
+                        </div>
+
+                        <p>In vectorized form:</p>
+                        <div class="formula">
+                            <div class="formula-name">Vectorized Gradient</div>
+                            ∇J(θ) = (1/m) × Xᵀ(Xθ - y)
+                        </div>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">def</span> <span class="function">gradient_descent</span>(X, y, theta, alpha, num_iterations):
+    <span class="string">"""
+    Perform gradient descent to learn theta.
+    
+    Parameters:
+    -----------
+    X : numpy array of shape (m, n+1)
+        Design matrix
+    y : numpy array of shape (m,)
+        Target values
+    theta : numpy array of shape (n+1,)
+        Initial parameters
+    alpha : float
+        Learning rate
+    num_iterations : int
+        Number of iterations
+    
+    Returns:
+    --------
+    theta : numpy array
+        Optimized parameters
+    cost_history : list
+        Cost at each iteration
+    """</span>
+    m = <span class="function">len</span>(y)
+    cost_history = []
+    
+    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(num_iterations):
+        <span class="comment"># Compute predictions</span>
+        predictions = X @ theta
+        
+        <span class="comment"># Compute errors</span>
+        errors = predictions - y
+        
+        <span class="comment"># Compute gradient (vectorized)</span>
+        gradient = (<span class="number">1</span> / m) * (X.T @ errors)
+        
+        <span class="comment"># Update parameters</span>
+        theta = theta - alpha * gradient
+        
+        <span class="comment"># Track cost</span>
+        cost = <span class="function">compute_cost</span>(X, y, theta)
+        cost_history.<span class="function">append</span>(cost)
+        
+        <span class="keyword">if</span> i % <span class="number">100</span> == <span class="number">0</span>:
+            <span class="keyword">print</span>(<span class="string">f"Iteration {i}: Cost = {cost:.4f}"</span>)
+    
+    <span class="keyword">return</span> theta, cost_history
+
+<span class="comment"># Example usage</span>
+np.random.<span class="function">seed</span>(<span class="number">42</span>)
+X = np.<span class="function">column_stack</span>([np.<span class="function">ones</span>(<span class="number">100</span>), np.random.<span class="function">randn</span>(<span class="number">100</span>)])
+y = <span class="number">3</span> + <span class="number">2</span> * X[:, <span class="number">1</span>] + np.random.<span class="function">randn</span>(<span class="number">100</span>) * <span class="number">0.5</span>
+
+theta_init = np.<span class="function">zeros</span>(<span class="number">2</span>)
+theta_final, history = <span class="function">gradient_descent</span>(X, y, theta_init, alpha=<span class="number">0.1</span>, num_iterations=<span class="number">1000</span>)
+
+<span class="keyword">print</span>(<span class="string">f"\nLearned parameters: θ₀ = {theta_final[0]:.2f}, θ₁ = {theta_final[1]:.2f}"</span>)
+<span class="comment"># Expected: θ₀ ≈ 3, θ₁ ≈ 2</span>
+</pre>
+                            </div>
+                        </div>
+
+                        <h3>Choosing the Learning Rate</h3>
+
+                        <div class="info-box warning">
+                            <div class="info-box-title">⚠️ Learning Rate is Critical!</div>
+                            <ul>
+                                <li><strong>Too small:</strong> Training takes forever, may get stuck</li>
+                                <li><strong>Too large:</strong> May overshoot minimum, diverge (cost increases!)</li>
+                                <li><strong>Just right:</strong> Smooth convergence to minimum</li>
+                            </ul>
+                        </div>
+
+                        <p><strong>How to choose:</strong></p>
+                        <ol>
+                            <li>Start with α = 0.01</li>
+                            <li>Plot cost vs iterations</li>
+                            <li>If cost decreases smoothly → good</li>
+                            <li>If cost oscillates or increases → reduce α</li>
+                            <li>If cost decreases too slowly → increase α</li>
+                        </ol>
+                    </section>
+
+                    <!-- Normal Equation -->
+                    <section id="normal-equation">
+                        <h2>Normal Equation (Closed-Form Solution)</h2>
+
+                        <p>Instead of iteratively finding θ, we can solve for it directly using calculus. The
+                            <strong>Normal Equation</strong> gives the optimal θ in one step!</p>
+
+                        <div class="formula">
+                            <div class="formula-name">Normal Equation</div>
+                            θ = (XᵀX)⁻¹ Xᵀy
+                        </div>
+
+                        <h3>Derivation</h3>
+                        <p>We find θ by setting the gradient of J(θ) to zero and solving:</p>
+                        <ol>
+                            <li>∇J(θ) = (1/m) × Xᵀ(Xθ - y) = 0</li>
+                            <li>Xᵀ(Xθ - y) = 0</li>
+                            <li>XᵀXθ - Xᵀy = 0</li>
+                            <li>XᵀXθ = Xᵀy</li>
+                            <li>θ = (XᵀX)⁻¹Xᵀy</li>
+                        </ol>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">def</span> <span class="function">normal_equation</span>(X, y):
+    <span class="string">"""
+    Compute closed-form solution for linear regression.
+    
+    θ = (XᵀX)⁻¹ Xᵀy
+    """</span>
+    <span class="comment"># More numerically stable than direct inverse</span>
+    theta = np.linalg.<span class="function">pinv</span>(X.T @ X) @ X.T @ y
+    <span class="keyword">return</span> theta
+
+<span class="comment"># Or use numpy's least squares solver (recommended)</span>
+<span class="keyword">def</span> <span class="function">normal_equation_stable</span>(X, y):
+    <span class="string">"""Numerically stable version using lstsq."""</span>
+    theta, residuals, rank, s = np.linalg.<span class="function">lstsq</span>(X, y, rcond=<span class="keyword">None</span>)
+    <span class="keyword">return</span> theta
+
+<span class="comment"># Example</span>
+theta_normal = <span class="function">normal_equation</span>(X, y)
+<span class="keyword">print</span>(<span class="string">f"Normal Equation: θ = {theta_normal}"</span>)
+</pre>
+                            </div>
+                        </div>
+
+                        <h3>Gradient Descent vs Normal Equation</h3>
+
+                        <table style="width: 100%; border-collapse: collapse; margin: var(--space-6) 0;">
+                            <thead>
+                                <tr style="background: var(--surface-2);">
+                                    <th
+                                        style="padding: var(--space-4); text-align: left; border: 1px solid var(--border);">
+                                        Aspect</th>
+                                    <th
+                                        style="padding: var(--space-4); text-align: left; border: 1px solid var(--border);">
+                                        Gradient Descent</th>
+                                    <th
+                                        style="padding: var(--space-4); text-align: left; border: 1px solid var(--border);">
+                                        Normal Equation</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">Learning rate
+                                    </td>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">Need to choose
+                                        α</td>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">Not needed
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">Iterations
+                                    </td>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">Many
+                                        iterations needed</td>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">One
+                                        computation</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">Time
+                                        Complexity</td>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">O(kn²)</td>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">O(n³)</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">Large n
+                                        (features)</td>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">✅ Works well
+                                    </td>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">❌ Very slow (n
+                                        > 10,000)</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">Large m
+                                        (samples)</td>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">✅ Works well
+                                    </td>
+                                    <td style="padding: var(--space-4); border: 1px solid var(--border);">✅ Works well
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="info-box tip">
+                            <div class="info-box-title">🎯 When to Use Which?</div>
+                            <ul>
+                                <li><strong>n < 10,000 features:</strong> Use Normal Equation (simpler)</li>
+                                <li><strong>n > 10,000 features:</strong> Use Gradient Descent</li>
+                                <li><strong>Regularization needed:</strong> Gradient Descent (easier to implement)</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <!-- Implementation -->
+                    <section id="implementation">
+                        <h2>Complete Python Implementation</h2>
+
+                        <h3>From Scratch</h3>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+
+<span class="keyword">class</span> <span class="function">LinearRegressionFromScratch</span>:
+    <span class="string">"""
+    Linear Regression implementation from scratch.
+    
+    Supports both gradient descent and normal equation methods.
+    """</span>
+    
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, learning_rate=<span class="number">0.01</span>, n_iterations=<span class="number">1000</span>, 
+                 method=<span class="string">'gradient_descent'</span>):
+        self.learning_rate = learning_rate
+        self.n_iterations = n_iterations
+        self.method = method
+        self.theta = <span class="keyword">None</span>
+        self.cost_history = []
+    
+    <span class="keyword">def</span> <span class="function">fit</span>(self, X, y):
+        <span class="string">"""Train the model."""</span>
+        <span class="comment"># Add bias column</span>
+        X_b = np.<span class="function">column_stack</span>([np.<span class="function">ones</span>(<span class="function">len</span>(X)), X])
+        
+        <span class="keyword">if</span> self.method == <span class="string">'normal_equation'</span>:
+            self.theta = np.linalg.<span class="function">pinv</span>(X_b.T @ X_b) @ X_b.T @ y
+        <span class="keyword">else</span>:
+            <span class="comment"># Gradient descent</span>
+            self.theta = np.<span class="function">zeros</span>(X_b.shape[<span class="number">1</span>])
+            m = <span class="function">len</span>(y)
+            
+            <span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(self.n_iterations):
+                predictions = X_b @ self.theta
+                errors = predictions - y
+                gradient = (<span class="number">1</span> / m) * (X_b.T @ errors)
+                self.theta -= self.learning_rate * gradient
+                
+                cost = (<span class="number">1</span> / (<span class="number">2</span> * m)) * np.<span class="function">sum</span>(errors ** <span class="number">2</span>)
+                self.cost_history.<span class="function">append</span>(cost)
+        
+        <span class="keyword">return</span> self
+    
+    <span class="keyword">def</span> <span class="function">predict</span>(self, X):
+        <span class="string">"""Make predictions."""</span>
+        X_b = np.<span class="function">column_stack</span>([np.<span class="function">ones</span>(<span class="function">len</span>(X)), X])
+        <span class="keyword">return</span> X_b @ self.theta
+    
+    <span class="keyword">def</span> <span class="function">score</span>(self, X, y):
+        <span class="string">"""Calculate R² score."""</span>
+        predictions = self.<span class="function">predict</span>(X)
+        ss_res = np.<span class="function">sum</span>((y - predictions) ** <span class="number">2</span>)
+        ss_tot = np.<span class="function">sum</span>((y - np.<span class="function">mean</span>(y)) ** <span class="number">2</span>)
+        <span class="keyword">return</span> <span class="number">1</span> - (ss_res / ss_tot)
+
+<span class="comment"># Example Usage</span>
+np.random.<span class="function">seed</span>(<span class="number">42</span>)
+
+<span class="comment"># Generate sample data</span>
+X = <span class="number">2</span> * np.random.<span class="function">rand</span>(<span class="number">100</span>, <span class="number">1</span>)
+y = <span class="number">4</span> + <span class="number">3</span> * X[:, <span class="number">0</span>] + np.random.<span class="function">randn</span>(<span class="number">100</span>)
+
+<span class="comment"># Train model</span>
+model = <span class="function">LinearRegressionFromScratch</span>(learning_rate=<span class="number">0.1</span>, n_iterations=<span class="number">1000</span>)
+model.<span class="function">fit</span>(X, y)
+
+<span class="keyword">print</span>(<span class="string">f"Intercept (θ₀): {model.theta[0]:.4f}"</span>)  <span class="comment"># ≈ 4</span>
+<span class="keyword">print</span>(<span class="string">f"Slope (θ₁): {model.theta[1]:.4f}"</span>)       <span class="comment"># ≈ 3</span>
+<span class="keyword">print</span>(<span class="string">f"R² Score: {model.score(X, y):.4f}"</span>)
+</pre>
+                            </div>
+                        </div>
+
+                        <h3>Using Scikit-Learn</h3>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">from</span> sklearn.linear_model <span class="keyword">import</span> LinearRegression
+<span class="keyword">from</span> sklearn.model_selection <span class="keyword">import</span> train_test_split
+<span class="keyword">from</span> sklearn.metrics <span class="keyword">import</span> mean_squared_error, r2_score
+<span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+
+<span class="comment"># Load data</span>
+data = pd.<span class="function">read_csv</span>(<span class="string">'housing.csv'</span>)
+X = data[[<span class="string">'size'</span>, <span class="string">'bedrooms'</span>, <span class="string">'age'</span>]]
+y = data[<span class="string">'price'</span>]
+
+<span class="comment"># Split data</span>
+X_train, X_test, y_train, y_test = <span class="function">train_test_split</span>(
+    X, y, test_size=<span class="number">0.2</span>, random_state=<span class="number">42</span>
+)
+
+<span class="comment"># Train model</span>
+model = <span class="function">LinearRegression</span>()
+model.<span class="function">fit</span>(X_train, y_train)
+
+<span class="comment"># Print coefficients</span>
+<span class="keyword">print</span>(<span class="string">"Coefficients:"</span>)
+<span class="keyword">for</span> feature, coef <span class="keyword">in</span> <span class="function">zip</span>(X.columns, model.coef_):
+    <span class="keyword">print</span>(<span class="string">f"  {feature}: {coef:.2f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Intercept: {model.intercept_:.2f}"</span>)
+
+<span class="comment"># Make predictions</span>
+y_pred = model.<span class="function">predict</span>(X_test)
+
+<span class="comment"># Evaluate</span>
+mse = <span class="function">mean_squared_error</span>(y_test, y_pred)
+rmse = np.<span class="function">sqrt</span>(mse)
+r2 = <span class="function">r2_score</span>(y_test, y_pred)
+
+<span class="keyword">print</span>(<span class="string">f"\nModel Performance:"</span>)
+<span class="keyword">print</span>(<span class="string">f"  MSE: {mse:.2f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"  RMSE: {rmse:.2f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"  R² Score: {r2:.4f}"</span>)
+</pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Evaluation -->
+                    <section id="evaluation">
+                        <h2>Model Evaluation Metrics</h2>
+
+                        <h3>1. Mean Squared Error (MSE)</h3>
+                        <div class="formula">
+                            <div class="formula-name">MSE</div>
+                            MSE = (1/n) Σ(yᵢ - ŷᵢ)²
+                        </div>
+                        <p><strong>Interpretation:</strong> Average of squared differences. Lower is better. Units are
+                            squared.</p>
+
+                        <h3>2. Root Mean Squared Error (RMSE)</h3>
+                        <div class="formula">
+                            <div class="formula-name">RMSE</div>
+                            RMSE = √MSE
+                        </div>
+                        <p><strong>Interpretation:</strong> Same units as target variable. More interpretable than MSE.
+                        </p>
+
+                        <h3>3. Mean Absolute Error (MAE)</h3>
+                        <div class="formula">
+                            <div class="formula-name">MAE</div>
+                            MAE = (1/n) Σ|yᵢ - ŷᵢ|
+                        </div>
+                        <p><strong>Interpretation:</strong> Average absolute difference. Less sensitive to outliers than
+                            MSE.</p>
+
+                        <h3>4. R² Score (Coefficient of Determination)</h3>
+                        <div class="formula">
+                            <div class="formula-name">R² Score</div>
+                            R² = 1 - (SS_res / SS_tot) = 1 - (Σ(yᵢ - ŷᵢ)² / Σ(yᵢ - ȳ)²)
+                        </div>
+                        <p><strong>Interpretation:</strong></p>
+                        <ul>
+                            <li><strong>R² = 1:</strong> Perfect predictions</li>
+                            <li><strong>R² = 0:</strong> Model is no better than predicting the mean</li>
+                            <li><strong>R² < 0:</strong> Model is worse than predicting the mean (rare)</li>
+                            <li><strong>Rule of thumb:</strong> R² > 0.7 is generally considered good</li>
+                        </ul>
+
+                        <h3>5. Adjusted R²</h3>
+                        <p>R² always increases when adding features, even useless ones. Adjusted R² penalizes for adding
+                            features that don't improve the model.</p>
+                        <div class="formula">
+                            <div class="formula-name">Adjusted R²</div>
+                            R²_adj = 1 - (1 - R²) × (n - 1) / (n - p - 1)
+                        </div>
+                        <p>Where n = samples, p = number of features.</p>
+                    </section>
+
+                    <!-- Regularization -->
+                    <section id="regularization">
+                        <h2>Regularization</h2>
+
+                        <p>Regularization helps prevent <strong>overfitting</strong> by adding a penalty for large
+                            coefficients.</p>
+
+                        <h3>Ridge Regression (L2 Regularization)</h3>
+                        <div class="formula">
+                            <div class="formula-name">Ridge Cost Function</div>
+                            J(θ) = MSE + λ Σθⱼ²
+                        </div>
+                        <p><strong>Effect:</strong> Shrinks coefficients toward zero, but never exactly zero.</p>
+
+                        <h3>Lasso Regression (L1 Regularization)</h3>
+                        <div class="formula">
+                            <div class="formula-name">Lasso Cost Function</div>
+                            J(θ) = MSE + λ Σ|θⱼ|
+                        </div>
+                        <p><strong>Effect:</strong> Can shrink coefficients exactly to zero → automatic feature
+                            selection!</p>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">from</span> sklearn.linear_model <span class="keyword">import</span> Ridge, Lasso, ElasticNet
+
+<span class="comment"># Ridge Regression</span>
+ridge = <span class="function">Ridge</span>(alpha=<span class="number">1.0</span>)  <span class="comment"># alpha = λ</span>
+ridge.<span class="function">fit</span>(X_train, y_train)
+<span class="keyword">print</span>(<span class="string">"Ridge coefficients:"</span>, ridge.coef_)
+
+<span class="comment"># Lasso Regression</span>
+lasso = <span class="function">Lasso</span>(alpha=<span class="number">0.1</span>)
+lasso.<span class="function">fit</span>(X_train, y_train)
+<span class="keyword">print</span>(<span class="string">"Lasso coefficients:"</span>, lasso.coef_)
+<span class="comment"># Some may be exactly 0!</span>
+
+<span class="comment"># Elastic Net (combines L1 + L2)</span>
+elastic = <span class="function">ElasticNet</span>(alpha=<span class="number">0.1</span>, l1_ratio=<span class="number">0.5</span>)
+elastic.<span class="function">fit</span>(X_train, y_train)
+</pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Common Mistakes -->
+                    <section id="common-mistakes">
+                        <h2>Common Mistakes to Avoid</h2>
+
+                        <div class="info-box caution">
+                            <div class="info-box-title">🚨 Mistake 1: Not Scaling Features</div>
+                            <p>Features with different scales can cause gradient descent to converge slowly or not at
+                                all. Always standardize features!</p>
+                        </div>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">from</span> sklearn.preprocessing <span class="keyword">import</span> StandardScaler
+
+scaler = <span class="function">StandardScaler</span>()
+X_train_scaled = scaler.<span class="function">fit_transform</span>(X_train)
+X_test_scaled = scaler.<span class="function">transform</span>(X_test)  <span class="comment"># Don't fit on test!</span>
+</pre>
+                            </div>
+                        </div>
+
+                        <div class="info-box caution">
+                            <div class="info-box-title">🚨 Mistake 2: Data Leakage</div>
+                            <p>Never fit preprocessing (scaling, encoding) on test data. Fit only on training data, then
+                                transform test data.</p>
+                        </div>
+
+                        <div class="info-box caution">
+                            <div class="info-box-title">🚨 Mistake 3: Ignoring Outliers</div>
+                            <p>Linear regression is sensitive to outliers because MSE squares errors. Consider removing
+                                outliers or using robust regression.</p>
+                        </div>
+
+                        <div class="info-box caution">
+                            <div class="info-box-title">🚨 Mistake 4: Not Checking Assumptions</div>
+                            <p>Always check linearity, normality of residuals, and homoscedasticity. Violating
+                                assumptions leads to unreliable predictions.</p>
+                        </div>
+                    </section>
+
+                    <!-- Real-World Applications -->
+                    <section id="real-world">
+                        <h2>Real-World Applications</h2>
+
+                        <h3>Example: House Price Prediction</h3>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+<span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">from</span> sklearn.linear_model <span class="keyword">import</span> LinearRegression
+<span class="keyword">from</span> sklearn.model_selection <span class="keyword">import</span> train_test_split, cross_val_score
+<span class="keyword">from</span> sklearn.preprocessing <span class="keyword">import</span> StandardScaler
+<span class="keyword">from</span> sklearn.metrics <span class="keyword">import</span> mean_squared_error, r2_score
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+
+<span class="comment"># Sample housing data</span>
+np.random.<span class="function">seed</span>(<span class="number">42</span>)
+n_samples = <span class="number">500</span>
+
+data = pd.<span class="function">DataFrame</span>({
+    <span class="string">'size_sqft'</span>: np.random.<span class="function">randint</span>(<span class="number">800</span>, <span class="number">3500</span>, n_samples),
+    <span class="string">'bedrooms'</span>: np.random.<span class="function">randint</span>(<span class="number">1</span>, <span class="number">6</span>, n_samples),
+    <span class="string">'bathrooms'</span>: np.random.<span class="function">randint</span>(<span class="number">1</span>, <span class="number">4</span>, n_samples),
+    <span class="string">'age_years'</span>: np.random.<span class="function">randint</span>(<span class="number">0</span>, <span class="number">50</span>, n_samples),
+})
+
+<span class="comment"># Generate target with known relationship</span>
+data[<span class="string">'price'</span>] = (
+    <span class="number">50000</span> + 
+    <span class="number">100</span> * data[<span class="string">'size_sqft'</span>] + 
+    <span class="number">15000</span> * data[<span class="string">'bedrooms'</span>] + 
+    <span class="number">10000</span> * data[<span class="string">'bathrooms'</span>] - 
+    <span class="number">1000</span> * data[<span class="string">'age_years'</span>] + 
+    np.random.<span class="function">randn</span>(n_samples) * <span class="number">20000</span>  <span class="comment"># noise</span>
+)
+
+<span class="comment"># Prepare features and target</span>
+features = [<span class="string">'size_sqft'</span>, <span class="string">'bedrooms'</span>, <span class="string">'bathrooms'</span>, <span class="string">'age_years'</span>]
+X = data[features]
+y = data[<span class="string">'price'</span>]
+
+<span class="comment"># Split data</span>
+X_train, X_test, y_train, y_test = <span class="function">train_test_split</span>(
+    X, y, test_size=<span class="number">0.2</span>, random_state=<span class="number">42</span>
+)
+
+<span class="comment"># Scale features</span>
+scaler = <span class="function">StandardScaler</span>()
+X_train_scaled = scaler.<span class="function">fit_transform</span>(X_train)
+X_test_scaled = scaler.<span class="function">transform</span>(X_test)
+
+<span class="comment"># Train model</span>
+model = <span class="function">LinearRegression</span>()
+model.<span class="function">fit</span>(X_train_scaled, y_train)
+
+<span class="comment"># Cross-validation</span>
+cv_scores = <span class="function">cross_val_score</span>(model, X_train_scaled, y_train, cv=<span class="number">5</span>, scoring=<span class="string">'r2'</span>)
+<span class="keyword">print</span>(<span class="string">f"Cross-validation R² scores: {cv_scores}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Mean CV R²: {cv_scores.mean():.4f} (+/- {cv_scores.std() * 2:.4f})"</span>)
+
+<span class="comment"># Evaluate on test set</span>
+y_pred = model.<span class="function">predict</span>(X_test_scaled)
+<span class="keyword">print</span>(<span class="string">f"\nTest Set Performance:"</span>)
+<span class="keyword">print</span>(<span class="string">f"R² Score: {r2_score(y_test, y_pred):.4f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"RMSE: ${np.sqrt(mean_squared_error(y_test, y_pred)):,.2f}"</span>)
+
+<span class="comment"># Feature importance</span>
+<span class="keyword">print</span>(<span class="string">"\nFeature Coefficients:"</span>)
+<span class="keyword">for</span> feature, coef <span class="keyword">in</span> <span class="function">zip</span>(features, model.coef_):
+    <span class="keyword">print</span>(<span class="string">f"  {feature}: {coef:,.2f}"</span>)
+</pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Navigation -->
+                    <div class="card" style="margin-top: var(--space-12); text-align: center;">
+                        <h3>Continue Learning</h3>
+                        <div style="display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap;">
+                            <a href="polynomial-regression.html" class="btn btn-primary">Polynomial Regression →</a>
+                            <a href="ridge-lasso.html" class="btn btn-secondary">Ridge & Lasso →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery. Built for learners, by learners.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

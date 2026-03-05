@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Probability | ML Mastery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#mathematics">Mathematics</a><span>/</span>
+                <span>Probability</span>
+            </div>
+            <h1 class="page-title">🎲 Probability</h1>
+            <p class="page-subtitle">The mathematics of uncertainty powering ML predictions</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content">
+                <div class="info-box note">
+                    <div class="info-box-title">💡 Why Probability?</div>
+                    <p>ML models express confidence in predictions. Probability is the language of uncertainty!</p>
+                </div>
+
+                <!-- Sub-chapters Grid -->
+                <section id="topics">
+                    <h2>📚 Topics in This Chapter</h2>
+                    <p>Click on any topic to learn it in-depth with theory, examples, and Python code:</p>
+
+                    <div class="cards-grid" style="margin-top: var(--space-6);">
+
+                        <a href="probability-basics.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); font-size: 1.5rem;">
+                                🎲</div>
+                            <h3 class="card-title">Probability Basics</h3>
+                            <p class="card-description">Axioms, events, sample spaces. The foundation of probabilistic
+                                reasoning.</p>
+                        </a>
+
+                        <a href="conditional-probability.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); font-size: 1.5rem;">
+                                🔀</div>
+                            <h3 class="card-title">Conditional Probability</h3>
+                            <p class="card-description">P(A|B) - how evidence updates beliefs. Independence and chain
+                                rule.</p>
+                        </a>
+
+                        <a href="bayes-theorem.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); font-size: 1.5rem;">
+                                🔄</div>
+                            <h3 class="card-title">Bayes' Theorem</h3>
+                            <p class="card-description">Update prior beliefs with evidence. Powers Naive Bayes and
+                                Bayesian inference.</p>
+                        </a>
+
+                        <a href="distributions.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); font-size: 1.5rem;">
+                                📊</div>
+                            <h3 class="card-title">Probability Distributions</h3>
+                            <p class="card-description">Normal, binomial, Poisson. Model randomness in data and
+                                predictions.</p>
+                        </a>
+
+                    </div>
+                </section>
+
+                <section id="basics">
+                    <h2>Probability Basics</h2>
+                    <p>Probability measures likelihood of events, from 0 (impossible) to 1 (certain).</p>
+                    <div class="formula">
+                        <div class="formula-name">Probability Axioms</div>
+                        0 ≤ P(A) ≤ 1 &nbsp; | &nbsp; P(Ω) = 1 &nbsp; | &nbsp; P(A ∪ B) = P(A) + P(B) - P(A ∩ B)
+                    </div>
+                </section>
+
+                <section id="conditional">
+                    <h2>Conditional Probability</h2>
+                    <div class="formula">
+                        <div class="formula-name">Conditional Probability</div>
+                        P(A|B) = P(A ∩ B) / P(B)
+                    </div>
+                    <p>"Probability of A given B" - how knowing B changes our belief about A.</p>
+                </section>
+
+                <section id="bayes">
+                    <h2>Bayes' Theorem</h2>
+                    <div class="formula">
+                        <div class="formula-name">Bayes' Theorem</div>
+                        P(A|B) = P(B|A) · P(A) / P(B)
+                    </div>
+                    <ul>
+                        <li><strong>Posterior P(A|B):</strong> Updated belief after evidence</li>
+                        <li><strong>Likelihood P(B|A):</strong> Probability of evidence given hypothesis</li>
+                        <li><strong>Prior P(A):</strong> Initial belief</li>
+                    </ul>
+                    <div class="info-box tip">
+                        <div class="info-box-title">🎯 ML Application</div>
+                        <p>Naive Bayes classifiers use Bayes' theorem for classification. Bayesian neural networks use
+                            it to quantify uncertainty!</p>
+                    </div>
+                </section>
+
+                <section id="distributions">
+                    <h2>Probability Distributions</h2>
+                    <h3>Key Distributions</h3>
+                    <ul>
+                        <li><strong>Bernoulli:</strong> Binary outcome (coin flip)</li>
+                        <li><strong>Binomial:</strong> Count of successes in n trials</li>
+                        <li><strong>Gaussian/Normal:</strong> Bell curve - most important!</li>
+                        <li><strong>Poisson:</strong> Count of events in interval</li>
+                    </ul>
+                    <div class="formula">
+                        <div class="formula-name">Gaussian Distribution</div>
+                        p(x) = (1/√(2πσ²)) · exp(-(x-μ)²/(2σ²))
+                    </div>
+                </section>
+
+                <section id="expectation">
+                    <h2>Expectation & Variance</h2>
+                    <div class="formula">
+                        <div class="formula-name">Expected Value & Variance</div>
+                        E[X] = Σ x·P(x) &nbsp; | &nbsp; Var(X) = E[(X-μ)²]
+                    </div>
+                </section>
+
+                <div class="card" style="margin-top: var(--space-12); text-align: center;">
+                    <h3>Continue Learning</h3>
+                    <a href="statistics.html" class="btn btn-primary">Next: Statistics →</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

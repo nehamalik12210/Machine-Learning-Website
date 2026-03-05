@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sampling Methods | ML Mastery</title>
+    <meta name="description"
+        content="Learn sampling methods for ML: random sampling, stratified sampling, cross-validation, and bootstrap.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#mathematics">Mathematics</a><span>/</span>
+                <a href="statistics.html">Statistics</a><span>/</span>
+                <span>Sampling Methods</span>
+            </div>
+            <h1 class="page-title">🎯 Sampling Methods</h1>
+            <p class="page-subtitle">Selecting representative data for training and evaluation</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <div class="info-box note">
+                    <div class="info-box-title">💡 Why This Matters</div>
+                    <p>How you sample data affects everything: model training, validation, fairness. Poor sampling leads
+                        to biased models. Cross-validation and stratified sampling are essential ML techniques.</p>
+                </div>
+
+                <!-- Random Sampling -->
+                <section id="random">
+                    <h2>Random Sampling</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Simple Random Sampling</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Definition:</span>
+    Every sample has equal probability of being selected
+    No bias in selection process
+
+<span class="keyword">When to use:</span>
+    - Data is homogeneous
+    - Population is well-represented
+    - Basic train/test splits
+
+<span class="function">Limitation:</span>
+    May underrepresent minority classes in imbalanced data
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">from</span> sklearn.model_selection <span class="keyword">import</span> train_test_split
+
+<span class="comment"># Random sampling with numpy</span>
+data = np.<span class="function">arange</span>(<span class="number">100</span>)
+sample = np.random.<span class="function">choice</span>(data, size=<span class="number">20</span>, replace=<span class="keyword">False</span>)
+
+<span class="comment"># Train/test split (random)</span>
+X_train, X_test, y_train, y_test = <span class="function">train_test_split</span>(
+    X, y, test_size=<span class="number">0.2</span>, random_state=<span class="number">42</span>
+)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Stratified Sampling -->
+                <section id="stratified">
+                    <h2>Stratified Sampling</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Why Stratified?</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Problem with random sampling:</span>
+    Dataset: 95% class A, 5% class B
+    Random test split might have 0% class B!
+    
+<span class="keyword">Stratified sampling:</span>
+    Maintains class proportions in each split
+    Test set: 95% A, 5% B (same as original)
+
+<span class="function">Essential for:</span>
+    - Imbalanced classification
+    - Multi-class problems
+    - Any case where proportions matter
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> sklearn.model_selection <span class="keyword">import</span> train_test_split, StratifiedKFold
+
+<span class="comment"># Stratified train/test split</span>
+X_train, X_test, y_train, y_test = <span class="function">train_test_split</span>(
+    X, y, 
+    test_size=<span class="number">0.2</span>, 
+    stratify=y,  <span class="comment"># KEY: pass labels here</span>
+    random_state=<span class="number">42</span>
+)
+
+<span class="comment"># Verify proportions are preserved</span>
+<span class="keyword">print</span>(<span class="string">"Original:"</span>, np.<span class="function">bincount</span>(y) / <span class="function">len</span>(y))
+<span class="keyword">print</span>(<span class="string">"Train:"</span>, np.<span class="function">bincount</span>(y_train) / <span class="function">len</span>(y_train))
+<span class="keyword">print</span>(<span class="string">"Test:"</span>, np.<span class="function">bincount</span>(y_test) / <span class="function">len</span>(y_test))</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Cross-Validation -->
+                <section id="cross-validation">
+                    <h2>Cross-Validation</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">K-Fold Cross-Validation</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">K-Fold CV Process:</span>
+    1. Split data into K equal folds
+    2. Train on K-1 folds, validate on 1 fold
+    3. Repeat K times (each fold is validation once)
+    4. Average the K validation scores
+
+<span class="keyword">Benefits:</span>
+    - Uses all data for training AND validation
+    - More reliable performance estimate
+    - Standard: K = 5 or K = 10
+
+<span class="function">Stratified K-Fold:</span>
+    Same as K-Fold, but maintains class proportions
+    USE THIS for classification!
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> sklearn.model_selection <span class="keyword">import</span> cross_val_score, StratifiedKFold
+<span class="keyword">from</span> sklearn.ensemble <span class="keyword">import</span> RandomForestClassifier
+
+<span class="comment"># Simple cross-validation</span>
+model = <span class="function">RandomForestClassifier</span>()
+scores = <span class="function">cross_val_score</span>(model, X, y, cv=<span class="number">5</span>)
+<span class="keyword">print</span>(<span class="string">f"Accuracy: {scores.mean():.3f} ± {scores.std():.3f}"</span>)
+
+<span class="comment"># Stratified K-Fold (manual)</span>
+skf = <span class="function">StratifiedKFold</span>(n_splits=<span class="number">5</span>, shuffle=<span class="keyword">True</span>, random_state=<span class="number">42</span>)
+<span class="keyword">for</span> train_idx, val_idx <span class="keyword">in</span> skf.<span class="function">split</span>(X, y):
+    X_train, X_val = X[train_idx], X[val_idx]
+    y_train, y_val = y[train_idx], y[val_idx]
+    <span class="comment"># train and evaluate...</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Bootstrap -->
+                <section id="bootstrap">
+                    <h2>Bootstrap Sampling</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Bootstrap Method</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Bootstrap:</span>
+    Sample WITH REPLACEMENT from your data
+    Create many bootstrap samples of same size as original
+    
+<span class="keyword">Key property:</span>
+    ~63.2% of original samples appear in each bootstrap
+    ~36.8% are "out-of-bag" (OOB) samples
+
+<span class="function">Uses:</span>
+    - Estimating confidence intervals
+    - Random Forest (bootstrap aggregating = bagging)
+    - Uncertainty estimation
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">from</span> sklearn.utils <span class="keyword">import</span> resample
+
+<span class="comment"># Bootstrap sample</span>
+data = np.<span class="function">array</span>([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>])
+bootstrap = <span class="function">resample</span>(data, replace=<span class="keyword">True</span>, n_samples=<span class="function">len</span>(data))
+<span class="keyword">print</span>(bootstrap)  <span class="comment"># e.g., [3, 1, 3, 5, 2] - note the repeat!</span>
+
+<span class="comment"># Bootstrap confidence interval for mean</span>
+means = []
+<span class="keyword">for</span> _ <span class="keyword">in</span> <span class="function">range</span>(<span class="number">1000</span>):
+    boot = <span class="function">resample</span>(data)
+    means.<span class="function">append</span>(np.<span class="function">mean</span>(boot))
+    
+ci_lower = np.<span class="function">percentile</span>(means, <span class="number">2.5</span>)
+ci_upper = np.<span class="function">percentile</span>(means, <span class="number">97.5</span>)
+<span class="keyword">print</span>(<span class="string">f"95% CI: [{ci_lower:.2f}, {ci_upper:.2f}]"</span>)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Quick Reference -->
+                <section id="summary">
+                    <h2>Quick Reference</h2>
+                    <div class="info-box tip">
+                        <div class="info-box-title">🎯 When to Use What</div>
+                        <ul>
+                            <li><strong>Random:</strong> Balanced data, simple splits</li>
+                            <li><strong>Stratified:</strong> Imbalanced data, classification</li>
+                            <li><strong>K-Fold CV:</strong> Model evaluation, hyperparameter tuning</li>
+                            <li><strong>Bootstrap:</strong> Confidence intervals, ensemble methods</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="bias-variance.html" class="card" style="text-decoration: none;">
+                            <h4>⚖️ Bias-Variance</h4>
+                            <p>Why validation matters.</p>
+                        </a>
+                        <a href="hypothesis-testing.html" class="card" style="text-decoration: none;">
+                            <h4>🔬 Hypothesis Testing</h4>
+                            <p>Statistical significance.</p>
+                        </a>
+                        <a href="confidence-intervals.html" class="card" style="text-decoration: none;">
+                            <h4>📏 Confidence Intervals</h4>
+                            <p>Bootstrap applications.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

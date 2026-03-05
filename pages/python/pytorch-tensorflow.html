@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PyTorch & TensorFlow | ML Mastery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#python">Python</a><span>/</span><span>PyTorch & TensorFlow</span>
+            </div>
+            <h1 class="page-title">🔥 PyTorch & TensorFlow</h1>
+            <p class="page-subtitle">Deep learning frameworks for research and production</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content">
+                <div class="info-box note">
+                    <div class="info-box-title">💡 Which to Choose?</div>
+                    <p><strong>PyTorch:</strong> Dynamic graphs, intuitive, preferred for research.
+                        <strong>TensorFlow:</strong> Static graphs (eager mode available), production-ready, TensorFlow
+                        Serving. Both are excellent!
+                    </p>
+                </div>
+
+                <!-- Sub-chapters Grid -->
+                <section id="topics">
+                    <h2>📚 Topics in This Chapter</h2>
+                    <p>Click on any topic to learn it in-depth with theory, examples, and code:</p>
+
+                    <div class="cards-grid" style="margin-top: var(--space-6);">
+
+                        <a href="tensors.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); font-size: 1.5rem;">
+                                🔢</div>
+                            <h3 class="card-title">Tensors</h3>
+                            <p class="card-description">Multi-dimensional arrays with GPU acceleration. The fundamental
+                                data structure.</p>
+                        </a>
+
+                        <a href="autograd.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); font-size: 1.5rem;">
+                                ⚡</div>
+                            <h3 class="card-title">Automatic Differentiation</h3>
+                            <p class="card-description">Autograd and GradientTape. Compute gradients automatically.</p>
+                        </a>
+
+                        <a href="building-models.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); font-size: 1.5rem;">
+                                🏗️</div>
+                            <h3 class="card-title">Building Models</h3>
+                            <p class="card-description">nn.Module and Sequential API. Define custom architectures.</p>
+                        </a>
+
+                        <a href="dataloader.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); font-size: 1.5rem;">
+                                📦</div>
+                            <h3 class="card-title">DataLoader</h3>
+                            <p class="card-description">Efficient data loading and batching. Custom datasets.</p>
+                        </a>
+
+                        <a href="training-loop.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); font-size: 1.5rem;">
+                                🔄</div>
+                            <h3 class="card-title">Training Loop</h3>
+                            <p class="card-description">Forward, backward, update. The core training pattern.</p>
+                        </a>
+
+                        <a href="model-saving.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); font-size: 1.5rem;">
+                                💾</div>
+                            <h3 class="card-title">Model Saving</h3>
+                            <p class="card-description">Save and load checkpoints. state_dict and best practices.</p>
+                        </a>
+
+                    </div>
+                </section>
+
+                <section id="tensors">
+                    <h2>Tensors</h2>
+                    <p>Multi-dimensional arrays with GPU acceleration and automatic differentiation.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># PyTorch</span>
+<span class="keyword">import</span> torch
+
+x = torch.<span class="function">tensor</span>([[<span class="number">1</span>, <span class="number">2</span>], [<span class="number">3</span>, <span class="number">4</span>]], dtype=torch.float32)
+x = torch.<span class="function">zeros</span>(<span class="number">3</span>, <span class="number">4</span>)
+x = torch.<span class="function">randn</span>(<span class="number">3</span>, <span class="number">4</span>)        <span class="comment"># Random normal</span>
+
+<span class="comment"># GPU</span>
+x = x.<span class="function">to</span>(<span class="string">'cuda'</span>)            <span class="comment"># Move to GPU</span>
+x = x.<span class="function">to</span>(<span class="string">'cpu'</span>)             <span class="comment"># Move to CPU</span>
+
+<span class="comment"># TensorFlow</span>
+<span class="keyword">import</span> tensorflow <span class="keyword">as</span> tf
+
+x = tf.<span class="function">constant</span>([[<span class="number">1</span>, <span class="number">2</span>], [<span class="number">3</span>, <span class="number">4</span>]])
+x = tf.<span class="function">zeros</span>((<span class="number">3</span>, <span class="number">4</span>))
+x = tf.random.<span class="function">normal</span>((<span class="number">3</span>, <span class="number">4</span>))
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="autograd">
+                    <h2>Automatic Differentiation</h2>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># PyTorch Autograd</span>
+x = torch.<span class="function">tensor</span>([<span class="number">2.0</span>], requires_grad=<span class="keyword">True</span>)
+y = x ** <span class="number">2</span> + <span class="number">3</span> * x
+
+y.<span class="function">backward</span>()               <span class="comment"># Compute gradients</span>
+<span class="keyword">print</span>(x.grad)              <span class="comment"># dy/dx = 2x + 3 = 7</span>
+
+<span class="comment"># TensorFlow GradientTape</span>
+x = tf.<span class="function">Variable</span>(<span class="number">2.0</span>)
+<span class="keyword">with</span> tf.<span class="function">GradientTape</span>() <span class="keyword">as</span> tape:
+    y = x ** <span class="number">2</span> + <span class="number">3</span> * x
+
+grad = tape.<span class="function">gradient</span>(y, x)  <span class="comment"># 7.0</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="models">
+                    <h2>Building Models</h2>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># PyTorch Model</span>
+<span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn
+
+<span class="keyword">class</span> <span class="function">MLP</span>(nn.Module):
+    <span class="keyword">def</span> <span class="function">__init__</span>(self):
+        <span class="function">super</span>().<span class="function">__init__</span>()
+        self.fc1 = nn.<span class="function">Linear</span>(<span class="number">784</span>, <span class="number">256</span>)
+        self.fc2 = nn.<span class="function">Linear</span>(<span class="number">256</span>, <span class="number">10</span>)
+        self.relu = nn.<span class="function">ReLU</span>()
+    
+    <span class="keyword">def</span> <span class="function">forward</span>(self, x):
+        x = self.<span class="function">relu</span>(self.<span class="function">fc1</span>(x))
+        <span class="keyword">return</span> self.<span class="function">fc2</span>(x)
+
+<span class="comment"># TensorFlow/Keras Model</span>
+model = tf.keras.<span class="function">Sequential</span>([
+    tf.keras.layers.<span class="function">Dense</span>(<span class="number">256</span>, activation=<span class="string">'relu'</span>),
+    tf.keras.layers.<span class="function">Dense</span>(<span class="number">10</span>)
+])
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="training">
+                    <h2>Training Loop</h2>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># PyTorch Training</span>
+model = <span class="function">MLP</span>()
+optimizer = torch.optim.<span class="function">Adam</span>(model.parameters(), lr=<span class="number">0.001</span>)
+criterion = nn.<span class="function">CrossEntropyLoss</span>()
+
+<span class="keyword">for</span> epoch <span class="keyword">in</span> <span class="function">range</span>(epochs):
+    <span class="keyword">for</span> batch_x, batch_y <span class="keyword">in</span> dataloader:
+        optimizer.<span class="function">zero_grad</span>()
+        output = <span class="function">model</span>(batch_x)
+        loss = <span class="function">criterion</span>(output, batch_y)
+        loss.<span class="function">backward</span>()
+        optimizer.<span class="function">step</span>()
+    <span class="keyword">print</span>(<span class="string">f"Epoch {epoch}: Loss = {loss.item():.4f}"</span>)
+
+<span class="comment"># TensorFlow/Keras Training</span>
+model.<span class="function">compile</span>(optimizer=<span class="string">'adam'</span>,
+              loss=<span class="string">'sparse_categorical_crossentropy'</span>,
+              metrics=[<span class="string">'accuracy'</span>])
+
+model.<span class="function">fit</span>(X_train, y_train, epochs=<span class="number">10</span>, validation_split=<span class="number">0.2</span>)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="dataloading">
+                    <h2>Data Loading</h2>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># PyTorch Dataset & DataLoader</span>
+<span class="keyword">from</span> torch.utils.data <span class="keyword">import</span> Dataset, DataLoader
+
+<span class="keyword">class</span> <span class="function">CustomDataset</span>(Dataset):
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, X, y):
+        self.X = torch.<span class="function">tensor</span>(X, dtype=torch.float32)
+        self.y = torch.<span class="function">tensor</span>(y)
+    
+    <span class="keyword">def</span> <span class="function">__len__</span>(self):
+        <span class="keyword">return</span> <span class="function">len</span>(self.X)
+    
+    <span class="keyword">def</span> <span class="function">__getitem__</span>(self, idx):
+        <span class="keyword">return</span> self.X[idx], self.y[idx]
+
+dataset = <span class="function">CustomDataset</span>(X, y)
+loader = <span class="function">DataLoader</span>(dataset, batch_size=<span class="number">32</span>, shuffle=<span class="keyword">True</span>)
+
+<span class="comment"># TensorFlow tf.data</span>
+dataset = tf.data.Dataset.<span class="function">from_tensor_slices</span>((X, y))
+dataset = dataset.<span class="function">shuffle</span>(<span class="number">1000</span>).<span class="function">batch</span>(<span class="number">32</span>)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="saving">
+                    <h2>Saving & Loading Models</h2>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># PyTorch</span>
+torch.<span class="function">save</span>(model.state_dict(), <span class="string">'model.pth'</span>)
+model.<span class="function">load_state_dict</span>(torch.<span class="function">load</span>(<span class="string">'model.pth'</span>))
+
+<span class="comment"># TensorFlow</span>
+model.<span class="function">save</span>(<span class="string">'model.keras'</span>)
+model = tf.keras.models.<span class="function">load_model</span>(<span class="string">'model.keras'</span>)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="tips">
+                    <h2>Best Practices</h2>
+                    <ul>
+                        <li><strong>Use GPU:</strong> Check with <code>torch.cuda.is_available()</code></li>
+                        <li><strong>Mixed Precision:</strong> <code>torch.cuda.amp</code> for faster training</li>
+                        <li><strong>Gradient Accumulation:</strong> Simulate larger batch sizes</li>
+                        <li><strong>Learning Rate Schedulers:</strong> Decay LR during training</li>
+                        <li><strong>Early Stopping:</strong> Stop when validation loss stops improving</li>
+                        <li><strong>Model Checkpointing:</strong> Save best models during training</li>
+                    </ul>
+                </section>
+
+                <div class="card"
+                    style="margin-top: var(--space-12); text-align: center; background: var(--gradient-1);">
+                    <h3 style="color: white;">🎉 Congratulations!</h3>
+                    <p style="color: rgba(255,255,255,0.9); margin-bottom: var(--space-6);">You've completed the ML
+                        Mastery curriculum! Keep practicing and building projects.</p>
+                    <a href="../../index.html" class="btn" style="background: white; color: var(--accent-1);">Back to
+                        Home</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

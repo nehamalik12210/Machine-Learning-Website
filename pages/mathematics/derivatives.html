@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Derivatives | ML Mastery</title>
+    <meta name="description"
+        content="Master derivatives for ML: definition, rules, chain rule, and connection to gradient descent.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#mathematics">Mathematics</a><span>/</span>
+                <a href="calculus.html">Calculus</a><span>/</span>
+                <span>Derivatives</span>
+            </div>
+            <h1 class="page-title">📈 Derivatives</h1>
+            <p class="page-subtitle">Rate of change - the mathematical heart of all machine learning optimization</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <div class="info-box note">
+                    <div class="info-box-title">💡 Why Derivatives Matter in ML</div>
+                    <p>Every time a neural network learns, it uses derivatives to figure out how to adjust its
+                        weights. Gradient descent, backpropagation, and optimization algorithms all rely on
+                        derivatives. Master this concept, and you'll understand the engine behind all of machine
+                        learning!</p>
+                </div>
+
+                <!-- Section 1: Intuitive Understanding -->
+                <section id="intuition">
+                    <h2>Intuitive Understanding</h2>
+                    <p>Imagine you're hiking up a mountain. The <strong>derivative</strong> tells you how steep the
+                        slope is at your current position. Is it getting steeper or flatter? Are you going uphill or
+                        downhill?</p>
+
+                    <h3>The Slope Analogy</h3>
+                    <p>For a straight line, the slope is constant: rise over run. But for curved functions, the slope
+                        changes at every point. The derivative gives us the <em>instantaneous</em> slope - the slope at
+                        an infinitely small point.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Slope of a Line vs. Derivative</div>
+                        <strong>Line:</strong> slope = (y₂ - y₁) / (x₂ - x₁) = Δy / Δx
+                        <br><br>
+                        <strong>Curve:</strong> slope at point = lim[Δx→0] Δy / Δx = dy/dx
+                    </div>
+
+                    <h3>Real-World Examples</h3>
+                    <ul>
+                        <li><strong>Speed:</strong> The derivative of position with respect to time = velocity</li>
+                        <li><strong>Acceleration:</strong> The derivative of velocity = acceleration</li>
+                        <li><strong>ML Loss:</strong> The derivative of loss with respect to weights = gradient (tells
+                            us how to update weights!)</li>
+                    </ul>
+                </section>
+
+                <!-- Section 2: Formal Definition -->
+                <section id="definition">
+                    <h2>Formal Definition</h2>
+                    <p>The derivative of a function f(x) at a point x is defined as the limit of the difference quotient
+                        as the interval approaches zero:</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Limit Definition of Derivative</div>
+                        f'(x) = lim[h→0] (f(x+h) - f(x)) / h
+                    </div>
+
+                    <h3>Notation</h3>
+                    <p>There are several equivalent ways to write derivatives:</p>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Notation Styles</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Lagrange:</span>     f'(x), f''(x), f'''(x)
+<span class="function">Leibniz:</span>      df/dx, d²f/dx², d/dx[f(x)]
+<span class="function">Newton:</span>       ẏ (dot notation, for time derivatives)
+<span class="function">Euler:</span>        Df, D²f
+
+<span class="keyword">Most Common in ML:</span>
+  ∂L/∂w  (partial derivative of Loss with respect to weight)
+  ∇f     (gradient - vector of all partial derivatives)
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Geometric Interpretation</h3>
+                    <p>The derivative at a point equals the slope of the <strong>tangent line</strong> to the curve at
+                        that point. The tangent line is the best linear approximation to the function near that point.
+                    </p>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">🎯 Key Insight</div>
+                        <p>If f'(x) > 0, the function is <strong>increasing</strong> at x.<br>
+                            If f'(x) < 0, the function is <strong>decreasing</strong> at x.<br>
+                                If f'(x) = 0, we have a <strong>critical point</strong> (potential min/max).</p>
+                    </div>
+                </section>
+
+                <!-- Section 3: Essential Derivative Rules -->
+                <section id="rules">
+                    <h2>Essential Derivative Rules</h2>
+                    <p>These rules allow you to compute derivatives of complex functions without using the limit
+                        definition every time.</p>
+
+                    <h3>Basic Rules</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Fundamental Rules</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">1. Constant Rule:</span>
+   d/dx[c] = 0
+   <span class="comment">Example: d/dx[5] = 0</span>
+
+<span class="function">2. Power Rule:</span>
+   d/dx[xⁿ] = n × xⁿ⁻¹
+   <span class="comment">Example: d/dx[x³] = 3x²</span>
+   <span class="comment">Example: d/dx[x⁻¹] = -x⁻² = -1/x²</span>
+   <span class="comment">Example: d/dx[√x] = d/dx[x^0.5] = 0.5x^(-0.5) = 1/(2√x)</span>
+
+<span class="function">3. Constant Multiple Rule:</span>
+   d/dx[c × f(x)] = c × f'(x)
+   <span class="comment">Example: d/dx[3x²] = 3 × 2x = 6x</span>
+
+<span class="function">4. Sum/Difference Rule:</span>
+   d/dx[f(x) ± g(x)] = f'(x) ± g'(x)
+   <span class="comment">Example: d/dx[x² + 3x] = 2x + 3</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Product and Quotient Rules</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Combining Functions</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">5. Product Rule:</span>
+   d/dx[f(x) × g(x)] = f'(x)×g(x) + f(x)×g'(x)
+   
+   <span class="comment">Example: d/dx[x² × sin(x)]</span>
+   <span class="comment">= 2x×sin(x) + x²×cos(x)</span>
+
+<span class="function">6. Quotient Rule:</span>
+   d/dx[f(x)/g(x)] = [f'(x)×g(x) - f(x)×g'(x)] / [g(x)]²
+   
+   <span class="comment">Example: d/dx[x/(x+1)]</span>
+   <span class="comment">= [1×(x+1) - x×1] / (x+1)²</span>
+   <span class="comment">= 1/(x+1)²</span>
+
+<span class="keyword">Memory Trick for Product Rule:</span>
+   "First times derivative of second, plus second times derivative of first"
+   d(uv) = u'v + uv'
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Chain Rule (Most Important for ML!)</h3>
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Critical for Backpropagation</div>
+                        <p>The chain rule is the mathematical foundation of backpropagation - how neural networks
+                            learn. Master this rule!</p>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Chain Rule</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">7. Chain Rule:</span>
+   If y = f(g(x)), then dy/dx = f'(g(x)) × g'(x)
+   
+   Or in Leibniz notation:
+   dy/dx = (dy/du) × (du/dx)  where u = g(x)
+
+<span class="keyword">Example 1:</span> d/dx[(2x+1)³]
+   Let u = 2x+1, y = u³
+   dy/du = 3u² = 3(2x+1)²
+   du/dx = 2
+   dy/dx = 3(2x+1)² × 2 = <span class="number">6(2x+1)²</span>
+
+<span class="keyword">Example 2:</span> d/dx[e^(x²)]
+   Let u = x², y = eᵘ
+   dy/du = eᵘ = e^(x²)
+   du/dx = 2x
+   dy/dx = e^(x²) × 2x = <span class="number">2x × e^(x²)</span>
+
+<span class="keyword">Neural Network Connection:</span>
+   Loss → Output → Hidden → Weights
+   dL/dw = (dL/dOutput) × (dOutput/dHidden) × (dHidden/dw)
+   This IS backpropagation!
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 4: Common Functions -->
+                <section id="common-functions">
+                    <h2>Derivatives of Common Functions</h2>
+                    <p>These are the building blocks you'll use constantly in machine learning.</p>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Reference Table</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Exponential & Logarithmic:</span>
+   d/dx[eˣ] = eˣ                <span class="comment">(e ≈ 2.718, the unique function equal to its derivative!)</span>
+   d/dx[aˣ] = aˣ × ln(a)
+   d/dx[ln(x)] = 1/x
+   d/dx[log_a(x)] = 1/(x × ln(a))
+
+<span class="function">Trigonometric:</span>
+   d/dx[sin(x)] = cos(x)
+   d/dx[cos(x)] = -sin(x)
+   d/dx[tan(x)] = sec²(x) = 1/cos²(x)
+
+<span class="function">ML Activation Functions:</span>
+   d/dx[σ(x)] = σ(x)(1-σ(x))    <span class="comment">Sigmoid: σ(x) = 1/(1+e⁻ˣ)</span>
+   d/dx[tanh(x)] = 1-tanh²(x)   <span class="comment">Hyperbolic tangent</span>
+   d/dx[ReLU(x)] = {1 if x>0,   <span class="comment">Rectified Linear Unit</span>
+                    0 if x≤0}
+   d/dx[softplus(x)] = σ(x)     <span class="comment">softplus(x) = ln(1+eˣ)</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 5: ML Applications -->
+                <section id="ml-applications">
+                    <h2>Machine Learning Applications</h2>
+
+                    <h3>Example 1: Gradient Descent for Linear Regression</h3>
+                    <p>Find the weight w that minimizes Mean Squared Error loss.</p>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Derivation</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Setup:</span>
+   Prediction: ŷ = wx
+   True value: y
+   Loss: L = ½(y - ŷ)² = ½(y - wx)²
+
+<span class="keyword">Find dL/dw using Chain Rule:</span>
+   Let u = y - wx
+   L = ½u²
+   
+   dL/du = u = (y - wx)
+   du/dw = -x
+   
+   dL/dw = dL/du × du/dw
+         = (y - wx) × (-x)
+         = <span class="number">-x(y - wx)</span>
+         = <span class="number">x(wx - y)</span>
+         = <span class="number">x(ŷ - y)</span>
+
+<span class="keyword">Gradient Descent Update:</span>
+   w_new = w_old - learning_rate × dL/dw
+   w_new = w_old - α × x(ŷ - y)
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Example 2: Sigmoid Derivative for Logistic Regression</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Derivation</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Sigmoid function:</span>
+   σ(x) = 1/(1 + e⁻ˣ)
+
+<span class="keyword">Find dσ/dx:</span>
+   σ(x) = (1 + e⁻ˣ)⁻¹
+   
+   Using chain rule:
+   dσ/dx = -1 × (1 + e⁻ˣ)⁻² × (-e⁻ˣ)
+         = e⁻ˣ / (1 + e⁻ˣ)²
+   
+   <span class="comment">Simplify:</span>
+         = [1/(1+e⁻ˣ)] × [e⁻ˣ/(1+e⁻ˣ)]
+         = σ(x) × [1 - 1/(1+e⁻ˣ)]
+         = <span class="number">σ(x) × (1 - σ(x))</span>
+
+<span class="keyword">This elegant result is used in backpropagation!</span>
+   Maximum derivative occurs at x=0: σ(0)(1-σ(0)) = 0.5×0.5 = 0.25
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 6: Python Implementation -->
+                <section id="python">
+                    <h2>Python Implementation</h2>
+
+                    <h3>Numerical Derivatives</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+
+<span class="comment"># Method 1: Forward Difference</span>
+<span class="keyword">def</span> <span class="function">derivative_forward</span>(f, x, h=<span class="number">1e-7</span>):
+    <span class="string">"""Approximate derivative using forward difference."""</span>
+    <span class="keyword">return</span> (f(x + h) - f(x)) / h
+
+<span class="comment"># Method 2: Central Difference (More Accurate!)</span>
+<span class="keyword">def</span> <span class="function">derivative_central</span>(f, x, h=<span class="number">1e-5</span>):
+    <span class="string">"""Approximate derivative using central difference."""</span>
+    <span class="keyword">return</span> (f(x + h) - f(x - h)) / (<span class="number">2</span> * h)
+
+<span class="comment"># Test with f(x) = x²</span>
+f = <span class="keyword">lambda</span> x: x**<span class="number">2</span>
+x = <span class="number">3.0</span>
+
+<span class="keyword">print</span>(<span class="string">f"Forward difference: {derivative_forward(f, x):.6f}"</span>)  <span class="comment"># ≈ 6</span>
+<span class="keyword">print</span>(<span class="string">f"Central difference: {derivative_central(f, x):.6f}"</span>)   <span class="comment"># ≈ 6 (more accurate)</span>
+<span class="keyword">print</span>(<span class="string">f"Analytical: {2*x}"</span>)  <span class="comment"># Exactly 6</span>
+
+<span class="comment"># Visualize the tangent line</span>
+x_vals = np.<span class="function">linspace</span>(<span class="number">0</span>, <span class="number">5</span>, <span class="number">100</span>)
+y_vals = x_vals**<span class="number">2</span>
+
+<span class="comment"># Tangent line at x=3: y - f(3) = f'(3)(x - 3)</span>
+<span class="comment"># y = 9 + 6(x - 3) = 6x - 9</span>
+tangent = <span class="number">6</span> * x_vals - <span class="number">9</span>
+
+plt.<span class="function">figure</span>(figsize=(<span class="number">10</span>, <span class="number">6</span>))
+plt.<span class="function">plot</span>(x_vals, y_vals, <span class="string">'b-'</span>, linewidth=<span class="number">2</span>, label=<span class="string">'f(x) = x²'</span>)
+plt.<span class="function">plot</span>(x_vals, tangent, <span class="string">'r--'</span>, linewidth=<span class="number">2</span>, label=<span class="string">'Tangent at x=3'</span>)
+plt.<span class="function">scatter</span>([<span class="number">3</span>], [<span class="number">9</span>], color=<span class="string">'red'</span>, s=<span class="number">100</span>, zorder=<span class="number">5</span>)
+plt.<span class="function">legend</span>()
+plt.<span class="function">title</span>(<span class="string">'Derivative as Slope of Tangent Line'</span>)
+plt.<span class="function">xlabel</span>(<span class="string">'x'</span>)
+plt.<span class="function">ylabel</span>(<span class="string">'y'</span>)
+plt.<span class="function">grid</span>(<span class="keyword">True</span>, alpha=<span class="number">0.3</span>)
+plt.<span class="function">show</span>()</pre>
+                        </div>
+                    </div>
+
+                    <h3>Automatic Differentiation with PyTorch</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch
+
+<span class="comment"># PyTorch automatically computes gradients!</span>
+
+<span class="comment"># Example 1: Simple derivative</span>
+x = torch.<span class="function">tensor</span>(<span class="number">3.0</span>, requires_grad=<span class="keyword">True</span>)
+y = x**<span class="number">2</span>
+y.<span class="function">backward</span>()
+<span class="keyword">print</span>(<span class="string">f"d/dx[x²] at x=3: {x.grad}"</span>)  <span class="comment"># tensor(6.)</span>
+
+<span class="comment"># Example 2: Chain rule automatically applied</span>
+x = torch.<span class="function">tensor</span>(<span class="number">2.0</span>, requires_grad=<span class="keyword">True</span>)
+y = torch.<span class="function">sin</span>(x**<span class="number">2</span>)  <span class="comment"># y = sin(x²)</span>
+y.<span class="function">backward</span>()
+<span class="comment"># dy/dx = cos(x²) × 2x = 2x×cos(x²)</span>
+<span class="keyword">print</span>(<span class="string">f"d/dx[sin(x²)] at x=2: {x.grad:.4f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Analytical: {2*2*torch.cos(torch.tensor(4.0)):.4f}"</span>)
+
+<span class="comment"># Example 3: Gradient of loss function</span>
+<span class="comment"># This is exactly what happens during training!</span>
+w = torch.<span class="function">tensor</span>(<span class="number">1.0</span>, requires_grad=<span class="keyword">True</span>)
+x_data = torch.<span class="function">tensor</span>(<span class="number">2.0</span>)
+y_true = torch.<span class="function">tensor</span>(<span class="number">10.0</span>)
+
+y_pred = w * x_data  <span class="comment"># ŷ = wx</span>
+loss = (y_true - y_pred)**<span class="number">2</span>  <span class="comment"># L = (y - ŷ)²</span>
+
+loss.<span class="function">backward</span>()
+<span class="keyword">print</span>(<span class="string">f"\nLoss: {loss.item():.2f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"dL/dw: {w.grad:.2f}"</span>)  <span class="comment"># = 2(y - wx)(-x) = 2×8×(-2) = -32</span>
+
+<span class="comment"># Gradient descent step</span>
+learning_rate = <span class="number">0.01</span>
+<span class="keyword">with</span> torch.<span class="function">no_grad</span>():
+    w_new = w - learning_rate * w.grad
+<span class="keyword">print</span>(<span class="string">f"Updated w: {w_new:.4f}"</span>)  <span class="comment"># w moves toward better value</span></pre>
+                        </div>
+                    </div>
+
+                    <h3>Implementing Gradient Descent from Scratch</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+
+<span class="comment"># Find minimum of f(x) = x² - 4x + 4 = (x-2)² using gradient descent</span>
+<span class="comment"># Derivative: f'(x) = 2x - 4</span>
+
+<span class="keyword">def</span> <span class="function">f</span>(x):
+    <span class="keyword">return</span> x**<span class="number">2</span> - <span class="number">4</span>*x + <span class="number">4</span>
+
+<span class="keyword">def</span> <span class="function">df</span>(x):
+    <span class="keyword">return</span> <span class="number">2</span>*x - <span class="number">4</span>  <span class="comment"># derivative</span>
+
+<span class="comment"># Gradient descent</span>
+x = <span class="number">10.0</span>  <span class="comment"># Starting point</span>
+learning_rate = <span class="number">0.1</span>
+history = [x]
+
+<span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(<span class="number">20</span>):
+    gradient = <span class="function">df</span>(x)
+    x = x - learning_rate * gradient  <span class="comment"># Take step opposite to gradient</span>
+    history.<span class="function">append</span>(x)
+    <span class="keyword">print</span>(<span class="string">f"Step {i+1}: x = {x:.4f}, f(x) = {f(x):.4f}, gradient = {gradient:.4f}"</span>)
+
+<span class="keyword">print</span>(<span class="string">f"\nFinal x: {x:.4f} (True minimum at x=2)"</span>)
+
+<span class="comment"># Visualize the descent</span>
+x_vals = np.<span class="function">linspace</span>(<span class="number">-1</span>, <span class="number">11</span>, <span class="number">100</span>)
+plt.<span class="function">figure</span>(figsize=(<span class="number">12</span>, <span class="number">5</span>))
+
+plt.<span class="function">subplot</span>(<span class="number">1</span>, <span class="number">2</span>, <span class="number">1</span>)
+plt.<span class="function">plot</span>(x_vals, <span class="function">f</span>(x_vals), <span class="string">'b-'</span>, linewidth=<span class="number">2</span>)
+plt.<span class="function">scatter</span>(history, [<span class="function">f</span>(h) <span class="keyword">for</span> h <span class="keyword">in</span> history], c=<span class="function">range</span>(<span class="function">len</span>(history)), cmap=<span class="string">'Reds'</span>)
+plt.<span class="function">title</span>(<span class="string">'Gradient Descent Path'</span>)
+plt.<span class="function">xlabel</span>(<span class="string">'x'</span>)
+plt.<span class="function">ylabel</span>(<span class="string">'f(x)'</span>)
+
+plt.<span class="function">subplot</span>(<span class="number">1</span>, <span class="number">2</span>, <span class="number">2</span>)
+plt.<span class="function">plot</span>([<span class="function">f</span>(h) <span class="keyword">for</span> h <span class="keyword">in</span> history], <span class="string">'ro-'</span>)
+plt.<span class="function">title</span>(<span class="string">'Loss Over Iterations'</span>)
+plt.<span class="function">xlabel</span>(<span class="string">'Iteration'</span>)
+plt.<span class="function">ylabel</span>(<span class="string">'f(x)'</span>)
+
+plt.<span class="function">tight_layout</span>()
+plt.<span class="function">show</span>()</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 7: Common Pitfalls -->
+                <section id="pitfalls">
+                    <h2>Common Pitfalls</h2>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Mistakes to Avoid</div>
+                        <ul>
+                            <li><strong>Forgetting the chain rule:</strong> d/dx[sin(x²)] ≠ cos(x²). You must multiply
+                                by the inner derivative: cos(x²) × 2x</li>
+                            <li><strong>Confusing d/dx with constants:</strong> d/dx[x²] = 2x, but x² when x=3 is just
+                                9 (a number)</li>
+                            <li><strong>Numerical instability:</strong> Using h too small (like 1e-15) causes floating
+                                point errors. Use h ≈ 1e-5 to 1e-7</li>
+                            <li><strong>Not zeroing gradients:</strong> In PyTorch, gradients accumulate! Always call
+                                optimizer.zero_grad() before backward()</li>
+                        </ul>
+                    </div>
+
+                    <h3>Vanishing/Exploding Gradients</h3>
+                    <p>In deep networks, gradients can become extremely small (vanishing) or large (exploding) due to
+                        repeated chain rule multiplication:</p>
+                    <div class="formula">
+                        dL/dw₁ = (dL/dL_n) × (dL_n/dL_{n-1}) × ... × (dL_2/dw₁)
+                        <br><br>
+                        If each term < 1, the gradient vanishes. If each term> 1, it explodes.
+                    </div>
+                    <p>Solutions: Batch normalization, residual connections, careful weight initialization, ReLU
+                        activations.</p>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="partial-derivatives.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); font-size: 1.5rem;">
+                                📐</div>
+                            <h4>Partial Derivatives</h4>
+                            <p>Derivatives with multiple variables - essential for multivariate optimization.</p>
+                        </a>
+                        <a href="chain-rule.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); font-size: 1.5rem;">
+                                🔗</div>
+                            <h4>Chain Rule Deep Dive</h4>
+                            <p>Master the chain rule - the foundation of backpropagation.</p>
+                        </a>
+                        <a href="gradients.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); font-size: 1.5rem;">
+                                ∇</div>
+                            <h4>Gradients</h4>
+                            <p>Vector of all partial derivatives - the direction of steepest ascent.</p>
+                        </a>
+                        <a href="../machine-learning/gradient-descent.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); font-size: 1.5rem;">
+                                📉</div>
+                            <h4>Gradient Descent</h4>
+                            <p>Using derivatives to optimize - the core ML training algorithm.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

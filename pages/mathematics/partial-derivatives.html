@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partial Derivatives | ML Mastery</title>
+    <meta name="description"
+        content="Master partial derivatives: gradients, multi-variable calculus, Hessians, and their role in ML optimization.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#mathematics">Mathematics</a><span>/</span>
+                <a href="calculus.html">Calculus</a><span>/</span>
+                <span>Partial Derivatives</span>
+            </div>
+            <h1 class="page-title">∂ Partial Derivatives</h1>
+            <p class="page-subtitle">Derivatives with multiple variables - the foundation of gradient-based optimization
+            </p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <div class="info-box note">
+                    <div class="info-box-title">💡 Why Partial Derivatives Matter in ML</div>
+                    <p>Every neural network has millions of parameters. To train it, we need to know how the loss
+                        changes with respect to <em>each</em> parameter independently. Partial derivatives let us
+                        compute these individual sensitivities, which combine to form the gradient for optimization.
+                    </p>
+                </div>
+
+                <!-- Section 1: Intuitive Understanding -->
+                <section id="intuition">
+                    <h2>Intuitive Understanding</h2>
+
+                    <h3>The Mountain Analogy</h3>
+                    <p>Imagine you're standing on a mountain where your position is (x, y) and your elevation is f(x,
+                        y).</p>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Partial Derivatives as Slopes</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">∂f/∂x:</span>
+    "How steep is the slope if I walk purely EAST?"
+    Keep y fixed, measure rate of change in x direction
+
+<span class="function">∂f/∂y:</span>
+    "How steep is the slope if I walk purely NORTH?"
+    Keep x fixed, measure rate of change in y direction
+
+<span class="keyword">Key Insight:</span>
+    Regular derivative: one knob to turn
+    Partial derivative: many knobs, turn ONE at a time
+    
+<span class="function">ML Context:</span>
+    Loss L(w₁, w₂, ..., wₙ)
+    ∂L/∂wᵢ = "How does loss change if I tweak ONLY weight wᵢ?"
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2: Formal Definition -->
+                <section id="definition">
+                    <h2>Formal Definition</h2>
+
+                    <div class="formula">
+                        <div class="formula-name">Partial Derivative Definition</div>
+                        ∂f/∂x = lim(h→0) [f(x+h, y) - f(x, y)] / h
+                        <br><br>
+                        Hold all variables except x constant, take regular derivative with respect to x
+                    </div>
+
+                    <h3>Notation</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Common Notations</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Leibniz notation:</span>
+    ∂f/∂x, ∂f/∂y, ∂²f/∂x²
+
+<span class="function">Subscript notation:</span>
+    fₓ, f_y, f_xx
+
+<span class="function">Gradient notation:</span>
+    ∇f = [∂f/∂x₁, ∂f/∂x₂, ..., ∂f/∂xₙ]
+
+<span class="keyword">Note:</span>
+    ∂ is "curly d" - indicates partial derivative
+    d is "straight d" - indicates regular (total) derivative
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Step-by-Step Examples</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Computing Partial Derivatives</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Example 1:</span> f(x, y) = x² + xy + y²
+
+    ∂f/∂x = 2x + y      <span class="comment">(treat y as constant)</span>
+    ∂f/∂y = x + 2y      <span class="comment">(treat x as constant)</span>
+
+<span class="function">Example 2:</span> f(x, y) = sin(x) × eʸ
+
+    ∂f/∂x = cos(x) × eʸ <span class="comment">(eʸ is just a constant)</span>
+    ∂f/∂y = sin(x) × eʸ <span class="comment">(sin(x) is just a constant)</span>
+
+<span class="function">Example 3:</span> f(x, y, z) = x²y + yz³ + xz
+
+    ∂f/∂x = 2xy + z
+    ∂f/∂y = x² + z³
+    ∂f/∂z = 3yz² + x
+
+<span class="keyword">ML Loss Example:</span>
+    L(w, b) = (y - (wx + b))²
+
+    ∂L/∂w = 2(y - wx - b) × (-x) = -2x(y - wx - b)
+    ∂L/∂b = 2(y - wx - b) × (-1) = -2(y - wx - b)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 3: The Gradient -->
+                <section id="gradient">
+                    <h2>The Gradient Vector</h2>
+                    <p>The gradient collects all partial derivatives into a single vector.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Gradient Definition</div>
+                        ∇f(x) = [∂f/∂x₁, ∂f/∂x₂, ..., ∂f/∂xₙ]ᵀ
+                        <br><br>
+                        The gradient points in the direction of steepest INCREASE
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Gradient Properties</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Key Properties:</span>
+    1. ∇f points in direction of steepest ascent
+    2. -∇f points in direction of steepest descent (gradient descent!)
+    3. ||∇f|| = magnitude of steepest slope
+    4. ∇f = 0 at local minima, maxima, and saddle points
+
+<span class="keyword">Example:</span>
+    f(x, y) = x² + y²  (a bowl/paraboloid)
+    
+    ∇f = [2x, 2y]
+    
+    At (1, 1): ∇f = [2, 2] → steepest ascent is northeast
+    At (0, 0): ∇f = [0, 0] → minimum (gradient is zero)
+
+<span class="function">Gradient Descent Update:</span>
+    θ_new = θ_old - α × ∇L(θ_old)
+    
+    Move in OPPOSITE direction of gradient to minimize loss
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">🎯 The Core of Neural Network Training</div>
+                        <p>Backpropagation computes ∇L with respect to ALL parameters:
+                            <br>∇L = [∂L/∂w₁, ∂L/∂w₂, ..., ∂L/∂wₙ, ∂L/∂b₁, ...]
+                            <br>Then gradient descent updates: θ ← θ - α∇L
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Section 4: Higher-Order Partial Derivatives -->
+                <section id="higher-order">
+                    <h2>Higher-Order Partial Derivatives</h2>
+
+                    <div class="formula">
+                        <div class="formula-name">Second-Order Partial Derivatives</div>
+                        ∂²f/∂x² = ∂/∂x(∂f/∂x) - pure second partial
+                        <br><br>
+                        ∂²f/∂x∂y = ∂/∂x(∂f/∂y) - mixed partial
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Second Derivatives and Hessian</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Example:</span> f(x, y) = x³ + x²y + y²
+
+    First partials:
+        ∂f/∂x = 3x² + 2xy
+        ∂f/∂y = x² + 2y
+    
+    Second partials:
+        ∂²f/∂x² = 6x + 2y
+        ∂²f/∂y² = 2
+        ∂²f/∂x∂y = 2x
+        ∂²f/∂y∂x = 2x  <span class="comment">(equal if f is smooth!)</span>
+
+<span class="keyword">Hessian Matrix:</span>
+    H = | ∂²f/∂x²    ∂²f/∂x∂y |
+        | ∂²f/∂y∂x   ∂²f/∂y²  |
+
+<span class="function">ML Uses of Hessian:</span>
+    - Newton's method: θ_new = θ - H⁻¹∇f
+    - Analyzing curvature of loss landscape
+    - Determining if critical point is min/max/saddle
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 5: ML Applications -->
+                <section id="ml-applications">
+                    <h2>Machine Learning Applications</h2>
+
+                    <h3>1. Linear Regression Gradients</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Deriving Gradient Descent Updates</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Mean Squared Error:</span>
+    L(w, b) = (1/n) Σᵢ (yᵢ - (wxᵢ + b))²
+
+<span class="keyword">Partial Derivatives:</span>
+    ∂L/∂w = (1/n) Σᵢ 2(yᵢ - wxᵢ - b)(-xᵢ)
+          = -(2/n) Σᵢ xᵢ(yᵢ - wxᵢ - b)
+    
+    ∂L/∂b = (1/n) Σᵢ 2(yᵢ - wxᵢ - b)(-1)
+          = -(2/n) Σᵢ (yᵢ - wxᵢ - b)
+
+<span class="function">Gradient Descent Updates:</span>
+    w ← w - α × ∂L/∂w
+    b ← b - α × ∂L/∂b
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>2. Neural Network Layer</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Partials Through a Layer</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Forward pass:</span>
+    z = Wx + b
+    a = σ(z)  (activation)
+
+<span class="keyword">Backprop computes:</span>
+    ∂L/∂W = ∂L/∂a × ∂a/∂z × ∂z/∂W
+    ∂L/∂b = ∂L/∂a × ∂a/∂z × ∂z/∂b
+    ∂L/∂x = ∂L/∂a × ∂a/∂z × ∂z/∂x  (passed to previous layer)
+
+<span class="function">Key insight:</span>
+    Each ∂ is a partial derivative!
+    Chain rule connects them across layers
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 6: Python Implementation -->
+                <section id="python">
+                    <h2>Python Implementation</h2>
+
+                    <h3>Manual Computation</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Function: f(x, y) = x² + xy + y²</span>
+<span class="keyword">def</span> <span class="function">f</span>(x, y):
+    <span class="keyword">return</span> x**<span class="number">2</span> + x*y + y**<span class="number">2</span>
+
+<span class="comment"># Analytical partial derivatives</span>
+<span class="keyword">def</span> <span class="function">df_dx</span>(x, y):
+    <span class="keyword">return</span> <span class="number">2</span>*x + y
+
+<span class="keyword">def</span> <span class="function">df_dy</span>(x, y):
+    <span class="keyword">return</span> x + <span class="number">2</span>*y
+
+<span class="comment"># Numerical partial derivatives (for verification)</span>
+<span class="keyword">def</span> <span class="function">numerical_partial_x</span>(x, y, h=<span class="number">1e-5</span>):
+    <span class="keyword">return</span> (<span class="function">f</span>(x + h, y) - <span class="function">f</span>(x, y)) / h
+
+<span class="keyword">def</span> <span class="function">numerical_partial_y</span>(x, y, h=<span class="number">1e-5</span>):
+    <span class="keyword">return</span> (<span class="function">f</span>(x, y + h) - <span class="function">f</span>(x, y)) / h
+
+<span class="comment"># Test at point (3, 2)</span>
+x, y = <span class="number">3</span>, <span class="number">2</span>
+
+<span class="keyword">print</span>(<span class="string">"Analytical ∂f/∂x:"</span>, <span class="function">df_dx</span>(x, y))           <span class="comment"># 8</span>
+<span class="keyword">print</span>(<span class="string">"Numerical ∂f/∂x:"</span>, <span class="function">numerical_partial_x</span>(x, y))  <span class="comment"># ≈8</span>
+<span class="keyword">print</span>(<span class="string">"Analytical ∂f/∂y:"</span>, <span class="function">df_dy</span>(x, y))           <span class="comment"># 7</span>
+<span class="keyword">print</span>(<span class="string">"Numerical ∂f/∂y:"</span>, <span class="function">numerical_partial_y</span>(x, y))  <span class="comment"># ≈7</span>
+
+<span class="comment"># Gradient vector</span>
+gradient = np.<span class="function">array</span>([<span class="function">df_dx</span>(x, y), <span class="function">df_dy</span>(x, y)])
+<span class="keyword">print</span>(<span class="string">"Gradient ∇f:"</span>, gradient)  <span class="comment"># [8, 7]</span></pre>
+                        </div>
+                    </div>
+
+                    <h3>PyTorch Automatic Differentiation</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch
+
+<span class="comment"># Create tensors with gradient tracking</span>
+x = torch.<span class="function">tensor</span>(<span class="number">3.0</span>, requires_grad=<span class="keyword">True</span>)
+y = torch.<span class="function">tensor</span>(<span class="number">2.0</span>, requires_grad=<span class="keyword">True</span>)
+
+<span class="comment"># Compute function</span>
+f = x**<span class="number">2</span> + x*y + y**<span class="number">2</span>
+
+<span class="comment"># Compute ALL partial derivatives at once!</span>
+f.<span class="function">backward</span>()
+
+<span class="keyword">print</span>(<span class="string">"∂f/∂x ="</span>, x.grad.<span class="function">item</span>())  <span class="comment"># 8.0</span>
+<span class="keyword">print</span>(<span class="string">"∂f/∂y ="</span>, y.grad.<span class="function">item</span>())  <span class="comment"># 7.0</span></pre>
+                        </div>
+                    </div>
+
+                    <h3>Linear Regression Gradient Descent</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Generate data</span>
+np.random.<span class="function">seed</span>(<span class="number">42</span>)
+X = np.random.<span class="function">randn</span>(<span class="number">100</span>)
+y_true = <span class="number">2.5</span> * X + <span class="number">1.0</span> + np.random.<span class="function">randn</span>(<span class="number">100</span>) * <span class="number">0.3</span>
+
+<span class="comment"># Initialize parameters</span>
+w, b = <span class="number">0.0</span>, <span class="number">0.0</span>
+learning_rate = <span class="number">0.1</span>
+n = <span class="function">len</span>(X)
+
+<span class="comment"># Gradient descent</span>
+<span class="keyword">for</span> epoch <span class="keyword">in</span> <span class="function">range</span>(<span class="number">100</span>):
+    <span class="comment"># Predictions</span>
+    y_pred = w * X + b
+    
+    <span class="comment"># Loss (MSE)</span>
+    loss = np.<span class="function">mean</span>((y_true - y_pred)**<span class="number">2</span>)
+    
+    <span class="comment"># Partial derivatives</span>
+    dL_dw = (-<span class="number">2</span>/n) * np.<span class="function">sum</span>(X * (y_true - y_pred))
+    dL_db = (-<span class="number">2</span>/n) * np.<span class="function">sum</span>(y_true - y_pred)
+    
+    <span class="comment"># Gradient descent update</span>
+    w = w - learning_rate * dL_dw
+    b = b - learning_rate * dL_db
+    
+    <span class="keyword">if</span> epoch % <span class="number">20</span> == <span class="number">0</span>:
+        <span class="keyword">print</span>(<span class="string">f"Epoch {epoch}: loss={loss:.4f}, w={w:.4f}, b={b:.4f}"</span>)
+
+<span class="keyword">print</span>(<span class="string">f"\nFinal: w={w:.4f} (true: 2.5), b={b:.4f} (true: 1.0)"</span>)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 7: Common Pitfalls -->
+                <section id="pitfalls">
+                    <h2>Common Pitfalls</h2>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Watch Out For</div>
+                        <ul>
+                            <li><strong>Forgetting chain rule:</strong> When f depends on g which depends on x, use
+                                ∂f/∂x = (∂f/∂g)(∂g/∂x)</li>
+                            <li><strong>Confusing notation:</strong> ∂ vs d - use ∂ for partial, d for total
+                                derivatives</li>
+                            <li><strong>Not checking gradients:</strong> Always verify analytical gradients with
+                                numerical approximations</li>
+                            <li><strong>Dimension mismatch:</strong> ∂L/∂W should have same shape as W</li>
+                            <li><strong>Zero gradients:</strong> Can mean you're at optimum OR gradients aren't
+                                flowing (vanishing gradients)</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="derivatives.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); font-size: 1.5rem;">
+                                📐</div>
+                            <h4>Derivatives</h4>
+                            <p>Single-variable derivatives - the building block.</p>
+                        </a>
+                        <a href="gradients.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); font-size: 1.5rem;">
+                                🧭</div>
+                            <h4>Gradients</h4>
+                            <p>Gradient vectors and directional derivatives.</p>
+                        </a>
+                        <a href="chain-rule.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); font-size: 1.5rem;">
+                                🔗</div>
+                            <h4>Chain Rule</h4>
+                            <p>Connecting derivatives through compositions.</p>
+                        </a>
+                        <a href="../deep-learning/backpropagation.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); font-size: 1.5rem;">
+                                🔄</div>
+                            <h4>Backpropagation</h4>
+                            <p>Partial derivatives in neural networks.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

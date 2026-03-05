@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DBSCAN | ML Mastery</title>
+    <meta name="description"
+        content="Master DBSCAN clustering: density-based clustering, core/border/noise points, epsilon and minPts parameters.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#machine-learning">Machine Learning</a><span>/</span>
+                <a href="clustering.html">Clustering</a><span>/</span>
+                <span>DBSCAN</span>
+            </div>
+            <h1 class="page-title">DBSCAN</h1>
+            <p class="page-subtitle">Density-based clustering that finds outliers</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <section id="concept">
+                    <h2>Key Concepts</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Point Types</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Core Point:</span> Has ≥ minPts within ε radius
+<span class="function">Border Point:</span> Within ε of a core point, but < minPts neighbors
+<span class="function">Noise Point:</span> Neither core nor border → outlier!
+
+<span class="keyword">Parameters:</span>
+  ε (eps): Neighborhood radius
+  minPts: Minimum points to form a cluster
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="advantages">
+                    <h2>Advantages over K-Means</h2>
+                    <ul>
+                        <li>✅ No need to specify K</li>
+                        <li>✅ Finds clusters of arbitrary shape</li>
+                        <li>✅ Identifies outliers automatically</li>
+                        <li>✅ Robust to noise</li>
+                    </ul>
+                </section>
+
+                <section id="python">
+                    <h2>Python Implementation</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> sklearn.cluster <span class="keyword">import</span> DBSCAN
+<span class="keyword">from</span> sklearn.datasets <span class="keyword">import</span> make_moons
+<span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Generate non-convex data</span>
+X, _ = <span class="function">make_moons</span>(n_samples=<span class="number">300</span>, noise=<span class="number">0.1</span>)
+
+<span class="comment"># DBSCAN clustering</span>
+dbscan = <span class="function">DBSCAN</span>(eps=<span class="number">0.2</span>, min_samples=<span class="number">5</span>)
+labels = dbscan.<span class="function">fit_predict</span>(X)
+
+<span class="comment"># Identify outliers (label = -1)</span>
+n_clusters = <span class="function">len</span>(<span class="function">set</span>(labels)) - (<span class="number">1</span> <span class="keyword">if</span> -<span class="number">1</span> <span class="keyword">in</span> labels <span class="keyword">else</span> <span class="number">0</span>)
+n_noise = <span class="function">list</span>(labels).<span class="function">count</span>(-<span class="number">1</span>)
+
+<span class="keyword">print</span>(<span class="string">f"Clusters: {n_clusters}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Noise points: {n_noise}"</span>)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="params">
+                    <h2>Choosing Parameters</h2>
+                    <div class="info-box tip">
+                        <div class="info-box-title">💡 Tips</div>
+                        <ul>
+                            <li><strong>eps:</strong> Use k-distance graph (elbow method)</li>
+                            <li><strong>min_samples:</strong> Start with 2×dimensions or ≥3</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="kmeans-plus-plus.html" class="card" style="text-decoration: none;">
+                            <h4>🎯 K-Means</h4>
+                            <p>Centroid-based clustering.</p>
+                        </a>
+                        <a href="silhouette-score.html" class="card" style="text-decoration: none;">
+                            <h4>📊 Silhouette Score</h4>
+                            <p>Evaluate clusters.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

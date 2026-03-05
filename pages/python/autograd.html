@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autograd | ML Mastery</title>
+    <meta name="description"
+        content="Master PyTorch autograd: automatic differentiation, requires_grad, backward(), and computation graphs.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#python">Python</a><span>/</span>
+                <a href="pytorch-tensorflow.html">PyTorch</a><span>/</span>
+                <span>Autograd</span>
+            </div>
+            <h1 class="page-title">Autograd</h1>
+            <p class="page-subtitle">Automatic differentiation engine</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <section id="concept">
+                    <h2>How It Works</h2>
+                    <div class="info-box note">
+                        <div class="info-box-title">💡 Key Idea</div>
+                        <p>PyTorch tracks all operations on tensors with <code>requires_grad=True</code>, building a
+                            computation graph. Call <code>.backward()</code> to compute all gradients.</p>
+                    </div>
+                </section>
+
+                <section id="basics">
+                    <h2>Basic Usage</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch
+
+<span class="comment"># Create tensor that tracks gradients</span>
+x = torch.<span class="function">tensor</span>(<span class="number">3.0</span>, requires_grad=<span class="keyword">True</span>)
+y = x**<span class="number">2</span> + <span class="number">2</span>*x + <span class="number">1</span>
+
+<span class="comment"># Compute gradients</span>
+y.<span class="function">backward</span>()
+
+<span class="comment"># Access gradient: dy/dx = 2x + 2 = 8</span>
+<span class="keyword">print</span>(x.grad)  <span class="comment"># tensor(8.)</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="training">
+                    <h2>In Training</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn
+
+model = nn.<span class="function">Linear</span>(<span class="number">10</span>, <span class="number">1</span>)
+optimizer = torch.optim.<span class="function">SGD</span>(model.<span class="function">parameters</span>(), lr=<span class="number">0.01</span>)
+
+<span class="keyword">for</span> epoch <span class="keyword">in</span> <span class="function">range</span>(<span class="number">100</span>):
+    optimizer.<span class="function">zero_grad</span>()       <span class="comment"># Clear old gradients</span>
+    output = <span class="function">model</span>(x)
+    loss = (output - y)**<span class="number">2</span>
+    loss.<span class="function">backward</span>()             <span class="comment"># Compute gradients</span>
+    optimizer.<span class="function">step</span>()            <span class="comment"># Update weights</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="tips">
+                    <h2>Important Tips</h2>
+                    <ul>
+                        <li><code>optimizer.zero_grad()</code> - Always clear gradients before backward()</li>
+                        <li><code>with torch.no_grad():</code> - Disable tracking for inference</li>
+                        <li><code>.detach()</code> - Stop gradient flow at a tensor</li>
+                    </ul>
+                </section>
+
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="tensors.html" class="card" style="text-decoration: none;">
+                            <h4>📦 Tensors</h4>
+                            <p>PyTorch data structure.</p>
+                        </a>
+                        <a href="training-loop.html" class="card" style="text-decoration: none;">
+                            <h4>🔁 Training Loop</h4>
+                            <p>Complete training workflow.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

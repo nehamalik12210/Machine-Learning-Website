@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataFrames & Series | ML Mastery</title>
+    <meta name="description"
+        content="Master Pandas DataFrames and Series: creation, properties, and essential operations for data analysis.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#python">Python</a><span>/</span>
+                <a href="pandas.html">Pandas</a><span>/</span>
+                <span>DataFrames & Series</span>
+            </div>
+            <h1 class="page-title">DataFrames & Series</h1>
+            <p class="page-subtitle">Core Pandas data structures</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <section id="series">
+                    <h2>Pandas Series</h2>
+                    <p>A <strong>Series</strong> is a 1D labeled array, like a column in a spreadsheet.</p>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+
+<span class="comment"># Create from list</span>
+s = pd.<span class="function">Series</span>([<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>, <span class="number">40</span>])
+s = pd.<span class="function">Series</span>([<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>], index=[<span class="string">'a'</span>, <span class="string">'b'</span>, <span class="string">'c'</span>])
+
+<span class="comment"># Create from dict</span>
+s = pd.<span class="function">Series</span>({<span class="string">'apple'</span>: <span class="number">3</span>, <span class="string">'banana'</span>: <span class="number">5</span>, <span class="string">'cherry'</span>: <span class="number">2</span>})
+
+<span class="comment"># Access</span>
+s[<span class="string">'apple'</span>]      <span class="comment"># 3</span>
+s[<span class="number">0</span>]            <span class="comment"># 3 (positional)</span>
+s.<span class="function">values</span>        <span class="comment"># numpy array</span>
+s.<span class="function">index</span>         <span class="comment"># Index object</span>
+
+<span class="comment"># Operations</span>
+s * <span class="number">2</span>           <span class="comment"># element-wise</span>
+s.<span class="function">sum</span>()         <span class="comment"># 10</span>
+s.<span class="function">mean</span>()        <span class="comment"># 3.33</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="dataframe">
+                    <h2>Pandas DataFrame</h2>
+                    <p>A <strong>DataFrame</strong> is a 2D labeled table with columns of potentially different types.
+                    </p>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Create from dict</span>
+df = pd.<span class="function">DataFrame</span>({
+    <span class="string">'name'</span>: [<span class="string">'Alice'</span>, <span class="string">'Bob'</span>, <span class="string">'Charlie'</span>],
+    <span class="string">'age'</span>: [<span class="number">25</span>, <span class="number">30</span>, <span class="number">35</span>],
+    <span class="string">'salary'</span>: [<span class="number">50000</span>, <span class="number">60000</span>, <span class="number">70000</span>]
+})
+
+<span class="comment"># Create from list of dicts</span>
+df = pd.<span class="function">DataFrame</span>([
+    {<span class="string">'name'</span>: <span class="string">'Alice'</span>, <span class="string">'age'</span>: <span class="number">25</span>},
+    {<span class="string">'name'</span>: <span class="string">'Bob'</span>, <span class="string">'age'</span>: <span class="number">30</span>}
+])
+
+<span class="comment"># From NumPy array</span>
+<span class="keyword">import</span> numpy <span class="keyword">as</span> np
+df = pd.<span class="function">DataFrame</span>(np.<span class="function">random.randn</span>(<span class="number">3</span>, <span class="number">4</span>),
+                   columns=[<span class="string">'A'</span>, <span class="string">'B'</span>, <span class="string">'C'</span>, <span class="string">'D'</span>])
+
+<span class="comment"># Read from file</span>
+df = pd.<span class="function">read_csv</span>(<span class="string">'data.csv'</span>)
+df = pd.<span class="function">read_excel</span>(<span class="string">'data.xlsx'</span>)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="properties">
+                    <h2>DataFrame Properties</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Basic info</span>
+df.<span class="function">shape</span>        <span class="comment"># (rows, columns)</span>
+df.<span class="function">columns</span>      <span class="comment"># column names</span>
+df.<span class="function">index</span>        <span class="comment"># row index</span>
+df.<span class="function">dtypes</span>       <span class="comment"># data types per column</span>
+
+<span class="comment"># Quick look</span>
+df.<span class="function">head</span>(<span class="number">5</span>)      <span class="comment"># first 5 rows</span>
+df.<span class="function">tail</span>(<span class="number">5</span>)      <span class="comment"># last 5 rows</span>
+df.<span class="function">info</span>()       <span class="comment"># summary info</span>
+df.<span class="function">describe</span>()  <span class="comment"># statistical summary</span>
+
+<span class="comment"># Column access</span>
+df[<span class="string">'age'</span>]       <span class="comment"># returns Series</span>
+df[[<span class="string">'name'</span>, <span class="string">'age'</span>]]  <span class="comment"># returns DataFrame</span>
+df.<span class="function">age</span>          <span class="comment"># attribute access (avoid spaces)</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="pandas-selection.html" class="card" style="text-decoration: none;">
+                            <h4>🔍 Selection</h4>
+                            <p>loc, iloc, and boolean indexing.</p>
+                        </a>
+                        <a href="pandas-groupby.html" class="card" style="text-decoration: none;">
+                            <h4>📊 GroupBy</h4>
+                            <p>Aggregation and grouping.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

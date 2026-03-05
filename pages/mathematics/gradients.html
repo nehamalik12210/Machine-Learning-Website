@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gradients | ML Mastery</title>
+    <meta name="description"
+        content="Master gradients for ML: gradient vectors, directional derivatives, and the nabla operator for optimization.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#mathematics">Mathematics</a><span>/</span>
+                <a href="calculus.html">Calculus</a><span>/</span>
+                <span>Gradients</span>
+            </div>
+            <h1 class="page-title">Gradients</h1>
+            <p class="page-subtitle">The direction of steepest ascent</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <section id="introduction">
+                    <h2>What is a Gradient?</h2>
+                    <p>The <strong>gradient</strong> is a vector of all partial derivatives of a multi-variable
+                        function. It points in the direction of steepest increase and is fundamental to ML
+                        optimization.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Gradient Notation</div>
+                        ∇f(x, y, z) = [∂f/∂x, ∂f/∂y, ∂f/∂z]
+                        <br><br>For f(x, y) = x² + y²:
+                        <br>∇f = [2x, 2y]
+                    </div>
+                </section>
+
+                <section id="properties">
+                    <h2>Key Properties</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Properties</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Direction:</span> ∇f points toward steepest increase
+<span class="function">Magnitude:</span> ||∇f|| is the rate of increase in that direction
+
+<span class="keyword">Directional Derivative:</span>
+  D_u f = ∇f · u  (for unit vector u)
+  
+  Maximum when u is parallel to ∇f
+  Minimum when u is anti-parallel to ∇f
+  Zero when u is perpendicular to ∇f
+
+<span class="keyword">Gradient Descent:</span>
+  x_new = x_old - α∇f(x_old)
+  
+  Move opposite to gradient → minimize function</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="python">
+                    <h2>Python Implementation</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Numerical gradient</span>
+<span class="keyword">def</span> <span class="function">numerical_gradient</span>(f, x, eps=<span class="number">1e-5</span>):
+    <span class="string">"""Compute gradient numerically"""</span>
+    grad = np.<span class="function">zeros_like</span>(x)
+    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(<span class="function">len</span>(x)):
+        x_plus = x.<span class="function">copy</span>()
+        x_minus = x.<span class="function">copy</span>()
+        x_plus[i] += eps
+        x_minus[i] -= eps
+        grad[i] = (f(x_plus) - f(x_minus)) / (<span class="number">2</span> * eps)
+    <span class="keyword">return</span> grad
+
+<span class="comment"># Example: f(x,y) = x² + y²</span>
+<span class="keyword">def</span> <span class="function">f</span>(p):
+    <span class="keyword">return</span> p[<span class="number">0</span>]**<span class="number">2</span> + p[<span class="number">1</span>]**<span class="number">2</span>
+
+point = np.<span class="function">array</span>([<span class="number">3.0</span>, <span class="number">4.0</span>])
+grad = <span class="function">numerical_gradient</span>(f, point)
+<span class="keyword">print</span>(grad)  <span class="comment"># [6.0, 8.0]</span>
+
+<span class="comment"># Analytical gradient</span>
+<span class="keyword">def</span> <span class="function">gradient_f</span>(p):
+    <span class="keyword">return</span> np.<span class="function">array</span>([<span class="number">2</span> * p[<span class="number">0</span>], <span class="number">2</span> * p[<span class="number">1</span>]])</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="ml-applications">
+                    <h2>ML Applications</h2>
+                    <ul>
+                        <li><strong>Gradient Descent:</strong> Core optimization algorithm</li>
+                        <li><strong>Backpropagation:</strong> Computing gradients through neural networks</li>
+                        <li><strong>Loss landscape:</strong> Understanding flat vs sharp minima</li>
+                        <li><strong>Feature importance:</strong> Gradient-based attribution</li>
+                    </ul>
+                </section>
+
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="partial-derivatives.html" class="card" style="text-decoration: none;">
+                            <h4>∂ Partial Derivatives</h4>
+                            <p>Building blocks of gradients.</p>
+                        </a>
+                        <a href="../machine-learning/gradient-descent.html" class="card" style="text-decoration: none;">
+                            <h4>⬇️ Gradient Descent</h4>
+                            <p>Using gradients for optimization.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

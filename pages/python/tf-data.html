@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tf.data Pipeline | ML Mastery</title>
+    <meta name="description" content="Build efficient input pipelines with tf.data.Dataset.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="tensorflow.html">TensorFlow</a><span>/</span>
+                <span>tf.data</span>
+            </div>
+            <h1 class="page-title">📦 tf.data Pipeline</h1>
+            <p class="page-subtitle">Build efficient, scalable input pipelines</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <section id="creation">
+                    <h2>Creating Datasets</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> tensorflow <span class="keyword">as</span> tf
+
+<span class="comment"># From arrays</span>
+dataset = tf.data.Dataset.<span class="function">from_tensor_slices</span>((x_train, y_train))
+
+<span class="comment"># Standard pipeline</span>
+dataset = (
+    dataset
+    .<span class="function">shuffle</span>(<span class="number">10000</span>)
+    .<span class="function">map</span>(preprocess, num_parallel_calls=tf.data.AUTOTUNE)
+    .<span class="function">batch</span>(<span class="number">32</span>)
+    .<span class="function">prefetch</span>(tf.data.AUTOTUNE)
+)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="operations">
+                    <h2>Key Operations</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Preprocessing function</span>
+<span class="keyword">def</span> <span class="function">preprocess</span>(x, y):
+    x = tf.<span class="function">cast</span>(x, tf.float32) / <span class="number">255.0</span>
+    <span class="keyword">return</span> x, y
+
+<span class="comment"># Caching (after preprocessing, before shuffle)</span>
+dataset = dataset.<span class="function">cache</span>()
+
+<span class="comment"># Best order:</span>
+<span class="comment"># load → map → cache → shuffle → batch → prefetch</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                        <a href="tf-training.html" class="card" style="text-decoration: none;">
+                            <h4>🔄 Training</h4>
+                            <p>Use datasets in training.</p>
+                        </a>
+                        <a href="pytorch-data.html" class="card" style="text-decoration: none;">
+                            <h4>🔥 PyTorch DataLoader</h4>
+                            <p>Compare approaches.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 ML Mastery.</p>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polynomial Regression | ML Mastery</title>
+    <meta name="description"
+        content="Master polynomial regression: fitting curves, feature transformation, degree selection, and overfitting prevention.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#machine-learning">Machine Learning</a><span>/</span>
+                <a href="regression.html">Regression</a><span>/</span>
+                <span>Polynomial Regression</span>
+            </div>
+            <h1 class="page-title">Polynomial Regression</h1>
+            <p class="page-subtitle">Fitting curves to non-linear data</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <section id="concept">
+                    <h2>Concept</h2>
+                    <div class="formula">
+                        <div class="formula-name">Polynomial Model</div>
+                        y = β₀ + β₁x + β₂x² + β₃x³ + ... + βₙxⁿ
+                        <br><br>Still linear in parameters → use linear regression!
+                    </div>
+
+                    <div class="info-box note">
+                        <div class="info-box-title">💡 Key Insight</div>
+                        <p>Transform features [x] → [x, x², x³, ...], then apply regular linear regression!</p>
+                    </div>
+                </section>
+
+                <section id="python">
+                    <h2>Python Implementation</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> sklearn.preprocessing <span class="keyword">import</span> PolynomialFeatures
+<span class="keyword">from</span> sklearn.linear_model <span class="keyword">import</span> LinearRegression
+<span class="keyword">from</span> sklearn.pipeline <span class="keyword">import</span> make_pipeline
+<span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Sample data</span>
+X = np.<span class="function">array</span>([[<span class="number">1</span>], [<span class="number">2</span>], [<span class="number">3</span>], [<span class="number">4</span>], [<span class="number">5</span>]])
+y = np.<span class="function">array</span>([<span class="number">1</span>, <span class="number">4</span>, <span class="number">9</span>, <span class="number">16</span>, <span class="number">25</span>])  <span class="comment"># y = x²</span>
+
+<span class="comment"># Polynomial features + Linear regression</span>
+model = <span class="function">make_pipeline</span>(
+    <span class="function">PolynomialFeatures</span>(degree=<span class="number">2</span>),
+    <span class="function">LinearRegression</span>()
+)
+model.<span class="function">fit</span>(X, y)
+
+<span class="comment"># Feature transformation example</span>
+poly = <span class="function">PolynomialFeatures</span>(degree=<span class="number">3</span>)
+X_poly = poly.<span class="function">fit_transform</span>([[<span class="number">2</span>]])
+<span class="keyword">print</span>(X_poly)  <span class="comment"># [[1, 2, 4, 8]] → [1, x, x², x³]</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="degree">
+                    <h2>Choosing Degree</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Guide</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Low degree (1-2):</span> May underfit
+<span class="keyword">High degree (>5):</span> Risk of overfitting, wild oscillations
+
+<span class="function">Best practices:</span>
+  • Use cross-validation to select degree
+  • Add regularization (Ridge/Lasso)
+  • Plot learning curves
+  • Consider interaction terms
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="regularization.html" class="card" style="text-decoration: none;">
+                            <h4>🎯 Regularization</h4>
+                            <p>Prevent overfitting.</p>
+                        </a>
+                        <a href="regression.html" class="card" style="text-decoration: none;">
+                            <h4>📈 Regression</h4>
+                            <p>Chapter overview.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

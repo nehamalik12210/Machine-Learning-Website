@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Batch Normalization | ML Mastery</title>
+    <meta name="description"
+        content="Master Batch Normalization: why it works, training vs inference, learnable parameters, and PyTorch implementation.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#deep-learning">Deep Learning</a><span>/</span>
+                <a href="neural-networks.html">Neural Networks</a><span>/</span>
+                <span>Batch Normalization</span>
+            </div>
+            <h1 class="page-title">Batch Normalization</h1>
+            <p class="page-subtitle">Stabilize and accelerate training</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <section id="introduction">
+                    <h2>What is Batch Normalization?</h2>
+                    <p><strong>Batch Normalization (BatchNorm)</strong> normalizes layer inputs to have mean=0 and
+                        variance=1 across the mini-batch, then applies learnable scale and shift.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">BatchNorm Transform</div>
+                        x̂ = (x - μ_B) / √(σ²_B + ε)
+                        <br>y = γx̂ + β
+                        <br><br>μ_B, σ²_B = batch mean and variance
+                        <br>γ, β = learnable scale and shift
+                    </div>
+                </section>
+
+                <section id="why">
+                    <h2>Why It Works</h2>
+                    <ul>
+                        <li><strong>Reduces internal covariate shift</strong>: Layer inputs stay stable</li>
+                        <li><strong>Allows higher learning rates</strong>: Gradients are more stable</li>
+                        <li><strong>Regularization effect</strong>: Batch statistics add noise</li>
+                        <li><strong>Faster training</strong>: Converges in fewer epochs</li>
+                    </ul>
+                </section>
+
+                <section id="train-vs-inference">
+                    <h2>Training vs Inference</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Key Difference</span></div>
+                        <div class="code-content">
+                            <pre>
+TRAINING:
+  Use batch statistics (μ_B, σ²_B)
+  Update running mean/variance with momentum
+
+INFERENCE:
+  Use running mean/variance (accumulated during training)
+  Don't update statistics
+
+→ Always use model.eval() for inference!
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="python">
+                    <h2>PyTorch Implementation</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn
+
+<span class="comment"># CNN with BatchNorm</span>
+<span class="keyword">class</span> <span class="function">ConvNet</span>(nn.Module):
+    <span class="keyword">def</span> <span class="function">__init__</span>(self):
+        <span class="function">super</span>().<span class="function">__init__</span>()
+        self.conv1 = nn.<span class="function">Conv2d</span>(<span class="number">3</span>, <span class="number">64</span>, <span class="number">3</span>)
+        self.bn1 = nn.<span class="function">BatchNorm2d</span>(<span class="number">64</span>)  <span class="comment"># After conv</span>
+        self.relu = nn.<span class="function">ReLU</span>()
+        
+    <span class="keyword">def</span> <span class="function">forward</span>(self, x):
+        x = self.<span class="function">conv1</span>(x)
+        x = self.<span class="function">bn1</span>(x)   <span class="comment"># BN before activation (common)</span>
+        x = self.<span class="function">relu</span>(x)
+        <span class="keyword">return</span> x
+
+<span class="comment"># Layer types:</span>
+<span class="comment"># nn.BatchNorm1d(features) - for fully connected</span>
+<span class="comment"># nn.BatchNorm2d(channels) - for CNNs</span>
+<span class="comment"># nn.LayerNorm(shape) - for Transformers</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="variants">
+                    <h2>Normalization Variants</h2>
+                    <table style="width: 100%; border-collapse: collapse; margin: var(--space-4) 0;">
+                        <tr style="background: var(--color-bg-tertiary);">
+                            <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Type</th>
+                            <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Normalizes Over
+                            </th>
+                            <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Best For</th>
+                        </tr>
+                        <tr>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">BatchNorm</td>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Batch</td>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">CNNs</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">LayerNorm</td>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Features</td>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Transformers,
+                                RNNs</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">GroupNorm</td>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Channel groups
+                            </td>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Small batches
+                            </td>
+                        </tr>
+                    </table>
+                </section>
+
+                <section id="key-takeaways">
+                    <h2>Key Takeaways</h2>
+                    <div class="info-box tip">
+                        <div class="info-box-title">📝 Summary</div>
+                        <ul>
+                            <li>BatchNorm: normalize → scale → shift</li>
+                            <li>Place <strong>before</strong> activation (common practice)</li>
+                            <li>Use <strong>model.eval()</strong> for inference!</li>
+                            <li>Use <strong>LayerNorm</strong> for Transformers</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="dropout.html" class="card" style="text-decoration: none;">
+                            <h4>🎲 Dropout</h4>
+                            <p>Another regularization technique.</p>
+                        </a>
+                        <a href="neural-networks.html" class="card" style="text-decoration: none;">
+                            <h4>🧠 Neural Networks</h4>
+                            <p>Return to the chapter overview.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NumPy Linear Algebra | ML Mastery</title>
+    <meta name="description"
+        content="Master NumPy linear algebra: matrix operations, eigenvalues, SVD, and solving linear systems.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#python">Python</a><span>/</span>
+                <a href="numpy.html">NumPy</a><span>/</span>
+                <span>Linear Algebra</span>
+            </div>
+            <h1 class="page-title">NumPy Linear Algebra</h1>
+            <p class="page-subtitle">Power tools for matrix computations</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <section id="basics">
+                    <h2>Basic Matrix Operations</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+A = np.<span class="function">array</span>([[<span class="number">1</span>, <span class="number">2</span>], [<span class="number">3</span>, <span class="number">4</span>]])
+B = np.<span class="function">array</span>([[<span class="number">5</span>, <span class="number">6</span>], [<span class="number">7</span>, <span class="number">8</span>]])
+
+<span class="comment"># Matrix multiplication</span>
+C = A @ B           <span class="comment"># or np.dot(A, B)</span>
+C = np.<span class="function">matmul</span>(A, B)
+
+<span class="comment"># Element-wise operations</span>
+C = A * B           <span class="comment"># element-wise multiply</span>
+
+<span class="comment"># Transpose</span>
+A_T = A.T           <span class="comment"># or np.transpose(A)</span>
+
+<span class="comment"># Determinant and trace</span>
+det = np.linalg.<span class="function">det</span>(A)
+trace = np.<span class="function">trace</span>(A)
+
+<span class="comment"># Inverse</span>
+A_inv = np.linalg.<span class="function">inv</span>(A)
+
+<span class="comment"># Matrix rank</span>
+rank = np.linalg.<span class="function">matrix_rank</span>(A)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="decompositions">
+                    <h2>Matrix Decompositions</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Eigenvalue decomposition</span>
+eigenvalues, eigenvectors = np.linalg.<span class="function">eig</span>(A)
+<span class="comment"># A @ eigenvectors = eigenvectors @ np.diag(eigenvalues)</span>
+
+<span class="comment"># Singular Value Decomposition (SVD)</span>
+U, S, Vt = np.linalg.<span class="function">svd</span>(A)
+<span class="comment"># A = U @ np.diag(S) @ Vt</span>
+
+<span class="comment"># QR decomposition</span>
+Q, R = np.linalg.<span class="function">qr</span>(A)
+<span class="comment"># A = Q @ R</span>
+
+<span class="comment"># Cholesky (for positive definite)</span>
+L = np.linalg.<span class="function">cholesky</span>(A @ A.T + np.<span class="function">eye</span>(<span class="number">2</span>))
+<span class="comment"># A = L @ L.T</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="solving">
+                    <h2>Solving Linear Systems</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Solve Ax = b</span>
+A = np.<span class="function">array</span>([[<span class="number">3</span>, <span class="number">1</span>], [<span class="number">1</span>, <span class="number">2</span>]])
+b = np.<span class="function">array</span>([<span class="number">9</span>, <span class="number">8</span>])
+
+x = np.linalg.<span class="function">solve</span>(A, b)  <span class="comment"># [2., 3.]</span>
+
+<span class="comment"># Verify solution</span>
+<span class="keyword">print</span>(A @ x)  <span class="comment"># [9., 8.]</span>
+
+<span class="comment"># Least squares (overdetermined system)</span>
+A = np.<span class="function">array</span>([[<span class="number">1</span>, <span class="number">1</span>], [<span class="number">2</span>, <span class="number">1</span>], [<span class="number">3</span>, <span class="number">1</span>]])
+b = np.<span class="function">array</span>([<span class="number">1</span>, <span class="number">2</span>, <span class="number">2</span>])
+x, residuals, rank, s = np.linalg.<span class="function">lstsq</span>(A, b, rcond=<span class="keyword">None</span>)
+
+<span class="comment"># Norm</span>
+norm_2 = np.linalg.<span class="function">norm</span>(x)          <span class="comment"># L2 norm</span>
+norm_1 = np.linalg.<span class="function">norm</span>(x, ord=<span class="number">1</span>)   <span class="comment"># L1 norm</span>
+norm_inf = np.linalg.<span class="function">norm</span>(x, ord=np.inf)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="ml-applications">
+                    <h2>ML Applications</h2>
+                    <ul>
+                        <li><strong>PCA:</strong> Eigendecomposition of covariance matrix</li>
+                        <li><strong>Linear regression:</strong> Normal equation using lstsq</li>
+                        <li><strong>SVD:</strong> Recommendation systems, dimensionality reduction</li>
+                        <li><strong>Weights init:</strong> Orthogonal initialization using QR</li>
+                    </ul>
+                </section>
+
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="../mathematics/linear-algebra.html" class="card" style="text-decoration: none;">
+                            <h4>📐 Linear Algebra</h4>
+                            <p>Mathematical foundations.</p>
+                        </a>
+                        <a href="../machine-learning/pca.html" class="card" style="text-decoration: none;">
+                            <h4>📉 PCA</h4>
+                            <p>Principal Component Analysis.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

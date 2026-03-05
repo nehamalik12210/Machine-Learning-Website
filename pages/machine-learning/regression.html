@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regression | ML Mastery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#machine-learning">Machine Learning</a><span>/</span><span>Regression</span>
+            </div>
+            <h1 class="page-title">📈 Regression</h1>
+            <p class="page-subtitle">Predicting continuous values from input features</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content">
+
+                <!-- Sub-chapters Grid -->
+                <section id="topics">
+                    <h2>📚 Topics in This Chapter</h2>
+                    <p>Click on any topic to learn it in-depth with theory, examples, and Python code:</p>
+
+                    <div class="cards-grid" style="margin-top: var(--space-6);">
+
+                        <a href="linear-regression.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); font-size: 1.5rem;">
+                                📈</div>
+                            <h3 class="card-title">Linear Regression</h3>
+                            <p class="card-description">Fit a line to data. Normal equation, gradient descent, and
+                                scikit-learn.</p>
+                        </a>
+
+                        <a href="polynomial-regression.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); font-size: 1.5rem;">
+                                📉</div>
+                            <h3 class="card-title">Polynomial Regression</h3>
+                            <p class="card-description">Capture non-linear patterns with polynomial features. Balance
+                                bias and variance.</p>
+                        </a>
+
+                        <a href="regularization.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); font-size: 1.5rem;">
+                                🛡️</div>
+                            <h3 class="card-title">Regularization</h3>
+                            <p class="card-description">Ridge (L2) and Lasso (L1) - prevent overfitting by penalizing
+                                large weights.</p>
+                        </a>
+
+                        <a href="regression-metrics.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); font-size: 1.5rem;">
+                                📊</div>
+                            <h3 class="card-title">Regression Metrics</h3>
+                            <p class="card-description">MSE, RMSE, MAE, R² - evaluate model performance quantitatively.
+                            </p>
+                        </a>
+
+                        <a href="feature-scaling.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); font-size: 1.5rem;">
+                                ⚖️</div>
+                            <h3 class="card-title">Feature Scaling</h3>
+                            <p class="card-description">Standardization and normalization. Prepare data for
+                                gradient-based optimization.</p>
+                        </a>
+
+                    </div>
+                </section>
+
+                <section id="linear">
+                    <h2>Linear Regression</h2>
+                    <p>The simplest regression model: fit a line to your data.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Linear Model</div>
+                        ŷ = w₀ + w₁x₁ + w₂x₂ + ... + wₙxₙ = Xw
+                    </div>
+
+                    <div class="formula">
+                        <div class="formula-name">Mean Squared Error Loss</div>
+                        MSE = (1/n) Σ(yᵢ - ŷᵢ)²
+                    </div>
+
+                    <h3>Closed-Form Solution</h3>
+                    <div class="formula">
+                        <div class="formula-name">Normal Equation</div>
+                        w = (XᵀX)⁻¹Xᵀy
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> sklearn.linear_model <span class="keyword">import</span> LinearRegression
+
+model = <span class="function">LinearRegression</span>()
+model.<span class="function">fit</span>(X_train, y_train)
+predictions = model.<span class="function">predict</span>(X_test)
+
+<span class="comment"># Coefficients</span>
+<span class="keyword">print</span>(<span class="string">"Weights:"</span>, model.coef_)
+<span class="keyword">print</span>(<span class="string">"Bias:"</span>, model.intercept_)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="polynomial">
+                    <h2>Polynomial Regression</h2>
+                    <p>Capture non-linear relationships by adding polynomial features.</p>
+                    <div class="formula">
+                        <div class="formula-name">Polynomial Features</div>
+                        ŷ = w₀ + w₁x + w₂x² + w₃x³ + ...
+                    </div>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Overfitting Risk</div>
+                        <p>High-degree polynomials can overfit! Use validation to choose the right degree.</p>
+                    </div>
+                </section>
+
+                <section id="regularization">
+                    <h2>Regularization</h2>
+                    <p>Prevent overfitting by penalizing large weights.</p>
+
+                    <h3>Ridge Regression (L2)</h3>
+                    <div class="formula">
+                        <div class="formula-name">Ridge Loss</div>
+                        Loss = MSE + λ Σwᵢ²
+                    </div>
+                    <p>Shrinks weights toward zero but doesn't eliminate them.</p>
+
+                    <h3>Lasso Regression (L1)</h3>
+                    <div class="formula">
+                        <div class="formula-name">Lasso Loss</div>
+                        Loss = MSE + λ Σ|wᵢ|
+                    </div>
+                    <p>Can set weights exactly to zero → automatic feature selection!</p>
+
+                    <h3>Elastic Net</h3>
+                    <p>Combines L1 and L2 regularization.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> sklearn.linear_model <span class="keyword">import</span> Ridge, Lasso
+
+ridge = <span class="function">Ridge</span>(alpha=<span class="number">1.0</span>)
+ridge.<span class="function">fit</span>(X_train, y_train)
+
+lasso = <span class="function">Lasso</span>(alpha=<span class="number">0.1</span>)
+lasso.<span class="function">fit</span>(X_train, y_train)
+<span class="comment"># Some weights will be exactly 0</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="metrics">
+                    <h2>Evaluation Metrics</h2>
+                    <ul>
+                        <li><strong>MSE:</strong> Mean Squared Error - penalizes large errors</li>
+                        <li><strong>RMSE:</strong> Root MSE - same units as target</li>
+                        <li><strong>MAE:</strong> Mean Absolute Error - robust to outliers</li>
+                        <li><strong>R²:</strong> Coefficient of determination (0 to 1)</li>
+                    </ul>
+                </section>
+
+                <div class="card" style="margin-top: var(--space-12); text-align: center;">
+                    <h3>Continue Learning</h3>
+                    <a href="classification.html" class="btn btn-primary">Next: Classification →</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

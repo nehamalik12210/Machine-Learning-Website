@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transfer Learning | ML Mastery</title>
+    <meta name="description"
+        content="Master transfer learning: pretrained models, fine-tuning strategies, and when to freeze layers.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#deep-learning">Deep Learning</a><span>/</span>
+                <a href="neural-networks.html">Neural Networks</a><span>/</span>
+                <span>Transfer Learning</span>
+            </div>
+            <h1 class="page-title">Transfer Learning</h1>
+            <p class="page-subtitle">Leverage pretrained models for your task</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <section id="concept">
+                    <h2>The Concept</h2>
+                    <div class="info-box note">
+                        <div class="info-box-title">💡 Key Idea</div>
+                        <p>Take a model trained on a large dataset (e.g., ImageNet), replace the final layer, and
+                            fine-tune on your smaller dataset.</p>
+                    </div>
+                </section>
+
+                <section id="strategies">
+                    <h2>Strategies</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Approaches</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Feature Extraction:</span>
+  Freeze all pretrained layers
+  Only train new classifier head
+  Best for: small datasets, similar domains
+
+<span class="function">Fine-Tuning:</span>
+  Unfreeze some/all layers
+  Train with small learning rate
+  Best for: larger datasets, different domains
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="python">
+                    <h2>PyTorch Example</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torchvision.models <span class="keyword">as</span> models
+<span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn
+
+<span class="comment"># Load pretrained ResNet</span>
+model = models.<span class="function">resnet18</span>(pretrained=<span class="keyword">True</span>)
+
+<span class="comment"># Freeze all layers</span>
+<span class="keyword">for</span> param <span class="keyword">in</span> model.<span class="function">parameters</span>():
+    param.requires_grad = <span class="keyword">False</span>
+
+<span class="comment"># Replace final layer for your task</span>
+num_classes = <span class="number">10</span>
+model.fc = nn.<span class="function">Linear</span>(model.fc.in_features, num_classes)
+
+<span class="comment"># Only train the new layer</span>
+optimizer = torch.optim.<span class="function">Adam</span>(model.fc.<span class="function">parameters</span>(), lr=<span class="number">1e-3</span>)
+
+<span class="comment"># Fine-tuning: unfreeze last few layers</span>
+<span class="keyword">for</span> param <span class="keyword">in</span> model.layer4.<span class="function">parameters</span>():
+    param.requires_grad = <span class="keyword">True</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="when">
+                    <h2>When to Use</h2>
+                    <table style="width: 100%; border-collapse: collapse; margin: var(--space-4) 0;">
+                        <tr style="background: var(--color-bg-tertiary);">
+                            <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Data Size</th>
+                            <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Strategy</th>
+                        </tr>
+                        <tr>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Very small (
+                                <1k)< /td>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Feature
+                                extraction only</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Small (1k-10k)
+                            </td>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Fine-tune last
+                                layers</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Medium+ (>10k)
+                            </td>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Fine-tune all
+                                with low LR</td>
+                        </tr>
+                    </table>
+                </section>
+
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="cnn.html" class="card" style="text-decoration: none;">
+                            <h4>🖼️ CNNs</h4>
+                            <p>Common architecture for transfer learning.</p>
+                        </a>
+                        <a href="transformers.html" class="card" style="text-decoration: none;">
+                            <h4>🤖 Transformers</h4>
+                            <p>BERT, GPT pretrained models.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

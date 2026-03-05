@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>t-SNE | ML Mastery</title>
+    <meta name="description"
+        content="Master t-SNE: dimensionality reduction for visualization, perplexity, and Python implementation.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#machine-learning">Machine Learning</a><span>/</span>
+                <a href="clustering.html">Clustering</a><span>/</span>
+                <span>t-SNE</span>
+            </div>
+            <h1 class="page-title">t-SNE</h1>
+            <p class="page-subtitle">Visualizing high-dimensional data</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <section id="concept">
+                    <h2>What is t-SNE?</h2>
+                    <p><strong>t-Distributed Stochastic Neighbor Embedding</strong> reduces high-dimensional data to
+                        2D/3D for visualization while preserving local structure.</p>
+
+                    <div class="info-box note">
+                        <div class="info-box-title">💡 Key Idea</div>
+                        <p>Similar points in high dimensions stay close in the visualization. Great for seeing clusters!
+                        </p>
+                    </div>
+                </section>
+
+                <section id="parameters">
+                    <h2>Key Parameters</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Parameters</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">perplexity (5-50):</span>
+  Roughly how many neighbors to consider
+  Higher = more global structure
+  
+<span class="function">n_iter:</span>
+  Iterations for optimization (1000 default)
+  
+<span class="function">learning_rate:</span>
+  Step size (10-1000, 200 default)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="python">
+                    <h2>Python Implementation</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> sklearn.manifold <span class="keyword">import</span> TSNE
+<span class="keyword">from</span> sklearn.datasets <span class="keyword">import</span> load_digits
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+
+<span class="comment"># Load data</span>
+digits = <span class="function">load_digits</span>()
+X, y = digits.data, digits.target
+
+<span class="comment"># Apply t-SNE</span>
+tsne = <span class="function">TSNE</span>(n_components=<span class="number">2</span>, perplexity=<span class="number">30</span>, random_state=<span class="number">42</span>)
+X_2d = tsne.<span class="function">fit_transform</span>(X)
+
+<span class="comment"># Plot</span>
+plt.<span class="function">scatter</span>(X_2d[:, <span class="number">0</span>], X_2d[:, <span class="number">1</span>], c=y, cmap=<span class="string">'tab10'</span>)
+plt.<span class="function">colorbar</span>()
+plt.<span class="function">show</span>()
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="caveats">
+                    <h2>Important Caveats</h2>
+                    <ul>
+                        <li>❌ Distances in output are NOT meaningful</li>
+                        <li>❌ Cluster sizes are NOT reliable</li>
+                        <li>❌ Non-deterministic (use random_state)</li>
+                        <li>✅ Great for visual exploration only</li>
+                    </ul>
+                </section>
+
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="pca.html" class="card" style="text-decoration: none;">
+                            <h4>📉 PCA</h4>
+                            <p>Linear dimensionality reduction.</p>
+                        </a>
+                        <a href="kmeans-plus-plus.html" class="card" style="text-decoration: none;">
+                            <h4>🎯 K-Means</h4>
+                            <p>Clustering algorithm.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

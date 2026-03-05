@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building Models in PyTorch | ML Mastery</title>
+    <meta name="description"
+        content="Master PyTorch model building: nn.Module, Sequential, common layers, and custom architectures.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#python">Python</a><span>/</span>
+                <a href="pytorch.html">PyTorch</a><span>/</span>
+                <span>Building Models</span>
+            </div>
+            <h1 class="page-title">🏗️ Building Models in PyTorch</h1>
+            <p class="page-subtitle">Design neural network architectures with nn.Module</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <div class="info-box note">
+                    <div class="info-box-title">💡 nn.Module is Everything</div>
+                    <p>All PyTorch models inherit from <code>nn.Module</code>. It provides parameter management,
+                        GPU transfer, serialization, and more. Even individual layers are nn.Modules!</p>
+                </div>
+
+                <!-- Basic nn.Module -->
+                <section id="basic">
+                    <h2>Basic nn.Module Pattern</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch
+<span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn
+
+<span class="keyword">class</span> <span class="function">SimpleNet</span>(nn.Module):
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, input_size, hidden_size, num_classes):
+        <span class="function">super</span>().<span class="function">__init__</span>()  <span class="comment"># MUST call parent __init__</span>
+        
+        <span class="comment"># Define layers as attributes</span>
+        self.fc1 = nn.<span class="function">Linear</span>(input_size, hidden_size)
+        self.fc2 = nn.<span class="function">Linear</span>(hidden_size, num_classes)
+        self.relu = nn.<span class="function">ReLU</span>()
+    
+    <span class="keyword">def</span> <span class="function">forward</span>(self, x):
+        <span class="comment"># Define forward pass</span>
+        x = self.<span class="function">fc1</span>(x)
+        x = self.<span class="function">relu</span>(x)
+        x = self.<span class="function">fc2</span>(x)
+        <span class="keyword">return</span> x
+
+<span class="comment"># Instantiate and use</span>
+model = <span class="function">SimpleNet</span>(<span class="number">784</span>, <span class="number">256</span>, <span class="number">10</span>)
+x = torch.<span class="function">randn</span>(<span class="number">32</span>, <span class="number">784</span>)  <span class="comment"># Batch of 32</span>
+output = <span class="function">model</span>(x)         <span class="comment"># Calls forward()</span>
+<span class="keyword">print</span>(output.shape)       <span class="comment"># torch.Size([32, 10])</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sequential -->
+                <section id="sequential">
+                    <h2>nn.Sequential</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Quick model building with Sequential</span>
+model = nn.<span class="function">Sequential</span>(
+    nn.<span class="function">Linear</span>(<span class="number">784</span>, <span class="number">256</span>),
+    nn.<span class="function">ReLU</span>(),
+    nn.<span class="function">Dropout</span>(<span class="number">0.2</span>),
+    nn.<span class="function">Linear</span>(<span class="number">256</span>, <span class="number">128</span>),
+    nn.<span class="function">ReLU</span>(),
+    nn.<span class="function">Linear</span>(<span class="number">128</span>, <span class="number">10</span>)
+)
+
+<span class="comment"># With named layers (for better debugging)</span>
+<span class="keyword">from</span> collections <span class="keyword">import</span> OrderedDict
+
+model = nn.<span class="function">Sequential</span>(OrderedDict([
+    (<span class="string">'fc1'</span>, nn.<span class="function">Linear</span>(<span class="number">784</span>, <span class="number">256</span>)),
+    (<span class="string">'relu1'</span>, nn.<span class="function">ReLU</span>()),
+    (<span class="string">'fc2'</span>, nn.<span class="function">Linear</span>(<span class="number">256</span>, <span class="number">10</span>))
+]))
+
+<span class="comment"># Access layers by name</span>
+<span class="keyword">print</span>(model.fc1)  <span class="comment"># Linear(in=784, out=256)</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Common Layers -->
+                <section id="layers">
+                    <h2>Common Layers</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Linear (Fully Connected)</span>
+fc = nn.<span class="function">Linear</span>(in_features=<span class="number">100</span>, out_features=<span class="number">50</span>, bias=<span class="keyword">True</span>)
+
+<span class="comment"># Convolutional Layers</span>
+conv = nn.<span class="function">Conv2d</span>(in_channels=<span class="number">3</span>, out_channels=<span class="number">64</span>, kernel_size=<span class="number">3</span>, padding=<span class="number">1</span>)
+conv = nn.<span class="function">Conv1d</span>(in_channels=<span class="number">1</span>, out_channels=<span class="number">32</span>, kernel_size=<span class="number">5</span>)
+
+<span class="comment"># Recurrent Layers</span>
+lstm = nn.<span class="function">LSTM</span>(input_size=<span class="number">100</span>, hidden_size=<span class="number">256</span>, num_layers=<span class="number">2</span>, batch_first=<span class="keyword">True</span>)
+gru = nn.<span class="function">GRU</span>(input_size=<span class="number">100</span>, hidden_size=<span class="number">256</span>, batch_first=<span class="keyword">True</span>)
+
+<span class="comment"># Normalization</span>
+bn = nn.<span class="function">BatchNorm2d</span>(num_features=<span class="number">64</span>)  <span class="comment"># For conv layers</span>
+bn = nn.<span class="function">BatchNorm1d</span>(num_features=<span class="number">256</span>) <span class="comment"># For linear layers</span>
+ln = nn.<span class="function">LayerNorm</span>(normalized_shape=<span class="number">256</span>)
+
+<span class="comment"># Pooling</span>
+pool = nn.<span class="function">MaxPool2d</span>(kernel_size=<span class="number">2</span>, stride=<span class="number">2</span>)
+pool = nn.<span class="function">AvgPool2d</span>(kernel_size=<span class="number">2</span>)
+pool = nn.<span class="function">AdaptiveAvgPool2d</span>((<span class="number">1</span>, <span class="number">1</span>))  <span class="comment"># Output size, not kernel</span>
+
+<span class="comment"># Dropout</span>
+dropout = nn.<span class="function">Dropout</span>(p=<span class="number">0.5</span>)       <span class="comment"># For linear</span>
+dropout = nn.<span class="function">Dropout2d</span>(p=<span class="number">0.2</span>)     <span class="comment"># For conv (drops channels)</span>
+
+<span class="comment"># Embedding (for NLP)</span>
+embed = nn.<span class="function">Embedding</span>(num_embeddings=<span class="number">10000</span>, embedding_dim=<span class="number">300</span>)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Activation Functions -->
+                <section id="activations">
+                    <h2>Activation Functions</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># As modules (for Sequential)</span>
+relu = nn.<span class="function">ReLU</span>()
+leaky = nn.<span class="function">LeakyReLU</span>(negative_slope=<span class="number">0.01</span>)
+elu = nn.<span class="function">ELU</span>()
+gelu = nn.<span class="function">GELU</span>()  <span class="comment"># Used in transformers</span>
+sigmoid = nn.<span class="function">Sigmoid</span>()
+tanh = nn.<span class="function">Tanh</span>()
+softmax = nn.<span class="function">Softmax</span>(dim=<span class="number">1</span>)
+
+<span class="comment"># As functions (for forward())</span>
+<span class="keyword">import</span> torch.nn.functional <span class="keyword">as</span> F
+
+<span class="keyword">def</span> <span class="function">forward</span>(self, x):
+    x = F.<span class="function">relu</span>(self.<span class="function">fc1</span>(x))
+    x = F.<span class="function">dropout</span>(x, p=<span class="number">0.5</span>, training=self.training)
+    x = F.<span class="function">softmax</span>(x, dim=<span class="number">1</span>)
+    <span class="keyword">return</span> x</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CNN Example -->
+                <section id="cnn">
+                    <h2>CNN Example</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">class</span> <span class="function">CNN</span>(nn.Module):
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, num_classes=<span class="number">10</span>):
+        <span class="function">super</span>().<span class="function">__init__</span>()
+        
+        <span class="comment"># Convolutional layers</span>
+        self.conv1 = nn.<span class="function">Conv2d</span>(<span class="number">3</span>, <span class="number">32</span>, kernel_size=<span class="number">3</span>, padding=<span class="number">1</span>)
+        self.conv2 = nn.<span class="function">Conv2d</span>(<span class="number">32</span>, <span class="number">64</span>, kernel_size=<span class="number">3</span>, padding=<span class="number">1</span>)
+        self.conv3 = nn.<span class="function">Conv2d</span>(<span class="number">64</span>, <span class="number">128</span>, kernel_size=<span class="number">3</span>, padding=<span class="number">1</span>)
+        
+        <span class="comment"># Other layers</span>
+        self.pool = nn.<span class="function">MaxPool2d</span>(<span class="number">2</span>, <span class="number">2</span>)
+        self.bn1 = nn.<span class="function">BatchNorm2d</span>(<span class="number">32</span>)
+        self.bn2 = nn.<span class="function">BatchNorm2d</span>(<span class="number">64</span>)
+        self.bn3 = nn.<span class="function">BatchNorm2d</span>(<span class="number">128</span>)
+        
+        <span class="comment"># Classifier</span>
+        self.global_pool = nn.<span class="function">AdaptiveAvgPool2d</span>((<span class="number">1</span>, <span class="number">1</span>))
+        self.fc = nn.<span class="function">Linear</span>(<span class="number">128</span>, num_classes)
+    
+    <span class="keyword">def</span> <span class="function">forward</span>(self, x):
+        <span class="comment"># x: [B, 3, H, W]</span>
+        x = self.<span class="function">pool</span>(F.<span class="function">relu</span>(self.<span class="function">bn1</span>(self.<span class="function">conv1</span>(x))))
+        x = self.<span class="function">pool</span>(F.<span class="function">relu</span>(self.<span class="function">bn2</span>(self.<span class="function">conv2</span>(x))))
+        x = self.<span class="function">pool</span>(F.<span class="function">relu</span>(self.<span class="function">bn3</span>(self.<span class="function">conv3</span>(x))))
+        
+        x = self.<span class="function">global_pool</span>(x)  <span class="comment"># [B, 128, 1, 1]</span>
+        x = x.<span class="function">view</span>(x.size(<span class="number">0</span>), -<span class="number">1</span>)  <span class="comment"># [B, 128]</span>
+        x = self.<span class="function">fc</span>(x)
+        <span class="keyword">return</span> x</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Model Inspection -->
+                <section id="inspection">
+                    <h2>Model Inspection</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre>model = <span class="function">SimpleNet</span>(<span class="number">784</span>, <span class="number">256</span>, <span class="number">10</span>)
+
+<span class="comment"># Print architecture</span>
+<span class="keyword">print</span>(model)
+
+<span class="comment"># Count parameters</span>
+total = <span class="function">sum</span>(p.<span class="function">numel</span>() <span class="keyword">for</span> p <span class="keyword">in</span> model.<span class="function">parameters</span>())
+trainable = <span class="function">sum</span>(p.<span class="function">numel</span>() <span class="keyword">for</span> p <span class="keyword">in</span> model.<span class="function">parameters</span>() <span class="keyword">if</span> p.requires_grad)
+<span class="keyword">print</span>(<span class="string">f"Total: {total:,}, Trainable: {trainable:,}"</span>)
+
+<span class="comment"># Access parameters</span>
+<span class="keyword">for</span> name, param <span class="keyword">in</span> model.<span class="function">named_parameters</span>():
+    <span class="keyword">print</span>(<span class="string">f"{name}: {param.shape}"</span>)
+
+<span class="comment"># Access children modules</span>
+<span class="keyword">for</span> name, module <span class="keyword">in</span> model.<span class="function">named_children</span>():
+    <span class="keyword">print</span>(<span class="string">f"{name}: {module}"</span>)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="pytorch-training.html" class="card" style="text-decoration: none;">
+                            <h4>🔄 Training Loop</h4>
+                            <p>Train your models.</p>
+                        </a>
+                        <a href="../deep-learning/weight-initialization.html" class="card"
+                            style="text-decoration: none;">
+                            <h4>⚖️ Weight Initialization</h4>
+                            <p>Initialize layers properly.</p>
+                        </a>
+                        <a href="../deep-learning/batch-normalization.html" class="card" style="text-decoration: none;">
+                            <h4>📊 Batch Normalization</h4>
+                            <p>Normalize activations.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

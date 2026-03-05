@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forward Propagation | ML Mastery</title>
+    <meta name="description"
+        content="Master forward propagation: how data flows through neural networks layer by layer to produce predictions.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#deep-learning">Deep Learning</a><span>/</span>
+                <a href="neural-networks.html">Neural Networks</a><span>/</span>
+                <span>Forward Propagation</span>
+            </div>
+            <h1 class="page-title">➡️ Forward Propagation</h1>
+            <p class="page-subtitle">How neural networks transform inputs into predictions, layer by layer</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <div class="info-box note">
+                    <div class="info-box-title">💡 Why Forward Propagation Matters</div>
+                    <p>Forward propagation is the "inference" step - how your trained neural network makes predictions.
+                        It's also the first half of training (forward pass → loss → backward pass → update). Every
+                        prediction your model makes, from image classification to language generation, starts with
+                        forward propagation.</p>
+                </div>
+
+                <!-- Section 1: Intuitive Understanding -->
+                <section id="intuition">
+                    <h2>Intuitive Understanding</h2>
+
+                    <h3>The Assembly Line Analogy</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Neural Network as Factory</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Think of a neural network as an assembly line:</span>
+
+    Input (Raw Materials)
+         ↓
+    [Layer 1: Basic Processing]
+         ↓
+    [Layer 2: Refinement]
+         ↓
+    [Layer 3: Final Assembly]
+         ↓
+    Output (Finished Product)
+
+<span class="keyword">Each layer:</span>
+    1. Receives input from previous layer
+    2. Applies weights (importance factors)
+    3. Adds bias (shifts)
+    4. Applies activation (non-linear transformation)
+    5. Passes result to next layer
+
+<span class="function">Key insight:</span>
+    Information flows in ONE direction: input → output
+    No loops, no going back (during forward pass)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2: Mathematical Foundation -->
+                <section id="math">
+                    <h2>Mathematical Foundation</h2>
+
+                    <h3>Single Layer Operation</h3>
+                    <div class="formula">
+                        <div class="formula-name">Layer Computation</div>
+                        <strong>Step 1 - Linear:</strong> z = Wx + b
+                        <br><strong>Step 2 - Activation:</strong> a = σ(z)
+                        <br><br>
+                        W = weight matrix, b = bias vector, σ = activation function
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Dimensions Explained</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">For layer l with:</span>
+    n[l-1] neurons in previous layer
+    n[l] neurons in current layer
+    m samples in batch
+
+<span class="keyword">Shapes:</span>
+    X (input):        (m, n[l-1])
+    W[l] (weights):   (n[l-1], n[l])
+    b[l] (bias):      (1, n[l])  or (n[l],) 
+    Z[l] (pre-act):   (m, n[l])
+    A[l] (activated): (m, n[l])
+
+<span class="function">Matrix multiplication:</span>
+    Z = X @ W + b
+    
+    (m × n[l-1]) @ (n[l-1] × n[l]) → (m × n[l])
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Full Network Forward Pass</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Multi-Layer Forward Pass</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Notation:</span>
+    A[0] = X (input data)
+    A[L] = ŷ (final output/prediction)
+
+<span class="keyword">For layers l = 1, 2, ..., L:</span>
+    Z[l] = A[l-1] @ W[l] + b[l]   (linear)
+    A[l] = σ[l](Z[l])              (activation)
+
+<span class="function">Example 3-layer network:</span>
+    Z[1] = X @ W[1] + b[1]      →  A[1] = ReLU(Z[1])
+    Z[2] = A[1] @ W[2] + b[2]   →  A[2] = ReLU(Z[2])
+    Z[3] = A[2] @ W[3] + b[3]   →  A[3] = softmax(Z[3])
+    
+    ŷ = A[3]  (class probabilities)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 3: Activation Functions -->
+                <section id="activations">
+                    <h2>Role of Activation Functions</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Why We Need Activations</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Without activations:</span>
+    Layer 1: z₁ = W₁x + b₁
+    Layer 2: z₂ = W₂z₁ + b₂ = W₂(W₁x + b₁) + b₂
+                            = (W₂W₁)x + (W₂b₁ + b₂)
+                            = W'x + b'
+    
+    <span class="keyword">Just another linear transformation!</span>
+    Any number of linear layers = single linear layer
+
+<span class="function">With activations (non-linear):</span>
+    Layer 1: a₁ = ReLU(W₁x + b₁)
+    Layer 2: a₂ = ReLU(W₂a₁ + b₂)
+    
+    <span class="keyword">Now the network can learn complex patterns!</span>
+    
+<span class="function">Common activations:</span>
+    Hidden layers: ReLU, LeakyReLU, GELU
+    Output (binary): Sigmoid
+    Output (multi-class): Softmax
+    Output (regression): None (linear)
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">🎯 Key Insight</div>
+                        <p>Activation functions introduce non-linearity, allowing neural networks to learn complex,
+                            non-linear decision boundaries. Without them, a 100-layer network would be no more powerful
+                            than a single layer!</p>
+                    </div>
+                </section>
+
+                <!-- Section 4: Step-by-Step Example -->
+                <section id="example">
+                    <h2>Step-by-Step Example</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Concrete Forward Pass</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Network:</span> 2 inputs → 3 hidden → 2 outputs
+
+<span class="keyword">Input:</span> x = [0.5, 0.8]
+
+<span class="keyword">Layer 1 (Hidden):</span>
+    W1 = [[0.1, 0.4, 0.2],    b1 = [0.1, 0.2, 0.1]
+          [0.3, 0.5, 0.1]]
+    
+    z1 = x @ W1 + b1
+       = [0.5×0.1 + 0.8×0.3, 0.5×0.4 + 0.8×0.5, 0.5×0.2 + 0.8×0.1] + b1
+       = [0.29, 0.60, 0.18] + [0.1, 0.2, 0.1]
+       = [0.39, 0.80, 0.28]
+    
+    a1 = ReLU(z1) = [0.39, 0.80, 0.28]  (all positive, unchanged)
+
+<span class="keyword">Layer 2 (Output):</span>
+    W2 = [[0.2, 0.3],    b2 = [0.1, 0.2]
+          [0.4, 0.1],
+          [0.3, 0.5]]
+    
+    z2 = a1 @ W2 + b2
+       = [0.39×0.2 + 0.80×0.4 + 0.28×0.3, 
+          0.39×0.3 + 0.80×0.1 + 0.28×0.5] + b2
+       = [0.482, 0.337] + [0.1, 0.2]
+       = [0.582, 0.537]
+    
+    ŷ = softmax(z2) = [0.511, 0.489]
+
+<span class="function">Prediction:</span> Class 0 with 51.1% probability
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 5: Python Implementation -->
+                <section id="python">
+                    <h2>Python Implementation</h2>
+
+                    <h3>From Scratch with NumPy</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Activation functions</span>
+<span class="keyword">def</span> <span class="function">relu</span>(z):
+    <span class="keyword">return</span> np.<span class="function">maximum</span>(<span class="number">0</span>, z)
+
+<span class="keyword">def</span> <span class="function">softmax</span>(z):
+    exp_z = np.<span class="function">exp</span>(z - np.<span class="function">max</span>(z, axis=<span class="number">1</span>, keepdims=<span class="keyword">True</span>))  <span class="comment"># Numerical stability</span>
+    <span class="keyword">return</span> exp_z / np.<span class="function">sum</span>(exp_z, axis=<span class="number">1</span>, keepdims=<span class="keyword">True</span>)
+
+<span class="keyword">def</span> <span class="function">sigmoid</span>(z):
+    <span class="keyword">return</span> <span class="number">1</span> / (<span class="number">1</span> + np.<span class="function">exp</span>(-z))
+
+<span class="comment"># Forward propagation for a 3-layer network</span>
+<span class="keyword">def</span> <span class="function">forward_propagation</span>(X, params):
+    <span class="string">"""
+    X: input data (m samples, n features)
+    params: dict with W1, b1, W2, b2, W3, b3
+    Returns: output and cache for backprop
+    """</span>
+    cache = {}
+    
+    <span class="comment"># Layer 1</span>
+    Z1 = X @ params[<span class="string">'W1'</span>] + params[<span class="string">'b1'</span>]
+    A1 = <span class="function">relu</span>(Z1)
+    cache[<span class="string">'Z1'</span>], cache[<span class="string">'A1'</span>] = Z1, A1
+    
+    <span class="comment"># Layer 2</span>
+    Z2 = A1 @ params[<span class="string">'W2'</span>] + params[<span class="string">'b2'</span>]
+    A2 = <span class="function">relu</span>(Z2)
+    cache[<span class="string">'Z2'</span>], cache[<span class="string">'A2'</span>] = Z2, A2
+    
+    <span class="comment"># Output Layer</span>
+    Z3 = A2 @ params[<span class="string">'W3'</span>] + params[<span class="string">'b3'</span>]
+    A3 = <span class="function">softmax</span>(Z3)
+    cache[<span class="string">'Z3'</span>], cache[<span class="string">'A3'</span>] = Z3, A3
+    
+    <span class="keyword">return</span> A3, cache
+
+<span class="comment"># Example usage</span>
+np.random.<span class="function">seed</span>(<span class="number">42</span>)
+
+<span class="comment"># Initialize network: 4 inputs → 8 hidden → 8 hidden → 3 outputs</span>
+params = {
+    <span class="string">'W1'</span>: np.random.<span class="function">randn</span>(<span class="number">4</span>, <span class="number">8</span>) * <span class="number">0.01</span>,
+    <span class="string">'b1'</span>: np.<span class="function">zeros</span>((<span class="number">1</span>, <span class="number">8</span>)),
+    <span class="string">'W2'</span>: np.random.<span class="function">randn</span>(<span class="number">8</span>, <span class="number">8</span>) * <span class="number">0.01</span>,
+    <span class="string">'b2'</span>: np.<span class="function">zeros</span>((<span class="number">1</span>, <span class="number">8</span>)),
+    <span class="string">'W3'</span>: np.random.<span class="function">randn</span>(<span class="number">8</span>, <span class="number">3</span>) * <span class="number">0.01</span>,
+    <span class="string">'b3'</span>: np.<span class="function">zeros</span>((<span class="number">1</span>, <span class="number">3</span>)),
+}
+
+<span class="comment"># Sample input (2 samples, 4 features)</span>
+X = np.random.<span class="function">randn</span>(<span class="number">2</span>, <span class="number">4</span>)
+
+<span class="comment"># Forward pass</span>
+predictions, cache = <span class="function">forward_propagation</span>(X, params)
+<span class="keyword">print</span>(<span class="string">"Input shape:"</span>, X.shape)
+<span class="keyword">print</span>(<span class="string">"Output shape:"</span>, predictions.shape)
+<span class="keyword">print</span>(<span class="string">"Predictions:\n"</span>, predictions)
+<span class="keyword">print</span>(<span class="string">"Sum of probabilities:"</span>, predictions.<span class="function">sum</span>(axis=<span class="number">1</span>))  <span class="comment"># Should be [1, 1]</span></pre>
+                        </div>
+                    </div>
+
+                    <h3>Using PyTorch</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch
+<span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn
+
+<span class="comment"># Define a simple network</span>
+<span class="keyword">class</span> <span class="function">SimpleNet</span>(nn.Module):
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, input_size, hidden_size, output_size):
+        <span class="function">super</span>().<span class="function">__init__</span>()
+        self.layer1 = nn.<span class="function">Linear</span>(input_size, hidden_size)
+        self.layer2 = nn.<span class="function">Linear</span>(hidden_size, hidden_size)
+        self.layer3 = nn.<span class="function">Linear</span>(hidden_size, output_size)
+        self.relu = nn.<span class="function">ReLU</span>()
+    
+    <span class="keyword">def</span> <span class="function">forward</span>(self, x):
+        <span class="comment"># This IS forward propagation!</span>
+        x = self.<span class="function">relu</span>(self.layer1(x))
+        x = self.<span class="function">relu</span>(self.layer2(x))
+        x = self.layer3(x)  <span class="comment"># No activation, use with CrossEntropyLoss</span>
+        <span class="keyword">return</span> x
+
+<span class="comment"># Create model and run forward pass</span>
+model = <span class="function">SimpleNet</span>(<span class="number">4</span>, <span class="number">8</span>, <span class="number">3</span>)
+X = torch.<span class="function">randn</span>(<span class="number">2</span>, <span class="number">4</span>)
+
+<span class="comment"># Forward propagation happens automatically!</span>
+output = model(X)  <span class="comment"># Calls model.forward(X)</span>
+<span class="keyword">print</span>(<span class="string">"Output logits:"</span>, output)
+
+<span class="comment"># Get probabilities</span>
+probs = torch.nn.functional.<span class="function">softmax</span>(output, dim=<span class="number">1</span>)
+<span class="keyword">print</span>(<span class="string">"Probabilities:"</span>, probs)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 6: Common Pitfalls -->
+                <section id="pitfalls">
+                    <h2>Common Pitfalls</h2>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Watch Out For</div>
+                        <ul>
+                            <li><strong>Shape mismatch:</strong> W and X dimensions must align for matrix
+                                multiplication</li>
+                            <li><strong>Forgetting bias:</strong> Bias allows shifting the activation function</li>
+                            <li><strong>Wrong activation on output:</strong> Use sigmoid for binary, softmax for
+                                multi-class, none for regression</li>
+                            <li><strong>Numerical overflow:</strong> Softmax can overflow; subtract max before exp</li>
+                            <li><strong>Missing cache:</strong> Need to store Z and A values for backpropagation</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="backpropagation.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); font-size: 1.5rem;">
+                                🔄</div>
+                            <h4>Backpropagation</h4>
+                            <p>The reverse pass - computing gradients for learning.</p>
+                        </a>
+                        <a href="activation-functions.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); font-size: 1.5rem;">
+                                ⚡</div>
+                            <h4>Activation Functions</h4>
+                            <p>ReLU, Sigmoid, Softmax and why they matter.</p>
+                        </a>
+                        <a href="mlp.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); font-size: 1.5rem;">
+                                🧬</div>
+                            <h4>Multilayer Perceptron</h4>
+                            <p>The foundational fully-connected architecture.</p>
+                        </a>
+                        <a href="weight-initialization.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); font-size: 1.5rem;">
+                                🎚️</div>
+                            <h4>Weight Initialization</h4>
+                            <p>Starting values that enable learning.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

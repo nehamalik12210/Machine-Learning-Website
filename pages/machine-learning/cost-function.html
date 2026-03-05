@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cost Function in Linear Regression (MSE) - Complete Guide | ML Mastery</title>
+    <meta name="description"
+        content="Understand the Mean Squared Error cost function in linear regression. Learn why we use MSE, how to calculate it, and visualize the cost surface.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#machine-learning">Machine Learning</a><span>/</span>
+                <a href="linear-regression.html">Linear Regression</a><span>/</span>
+                <span>Cost Function</span>
+            </div>
+            <h1 class="page-title">Cost Function in Linear Regression</h1>
+            <p class="page-subtitle">Understanding how we measure prediction errors using Mean Squared Error (MSE)</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <!-- Introduction -->
+                <section id="introduction">
+                    <p>In <a href="linear-regression.html">linear regression</a>, the <strong>cost function</strong>
+                        (also called the loss function or objective function) is a measure of how wrong our model's
+                        predictions are. It quantifies the difference between the predicted values and the actual values
+                        in our training data.</p>
+
+                    <p>Think of it this way: if you're trying to hit a target with darts, the cost function measures how
+                        far your darts land from the bullseye. A lower cost means your darts (predictions) are closer to
+                        the bullseye (actual values). Our goal in training a model is to minimize this cost.</p>
+
+                    <div class="info-box note">
+                        <div class="info-box-title">💡 Why Do We Need a Cost Function?</div>
+                        <p>Without a cost function, we'd have no way to know if our model is good or bad, or whether
+                            changes to our parameters make things better or worse. The cost function gives us a single
+                            number that summarizes model performance, and we can use calculus to find the parameters
+                            that minimize it.</p>
+                    </div>
+                </section>
+
+                <!-- What is Mean Squared Error -->
+                <section id="what-is-mse">
+                    <h2>What is Mean Squared Error (MSE)?</h2>
+
+                    <p>The most commonly used cost function for linear regression is <strong>Mean Squared Error
+                            (MSE)</strong>. It calculates the average of the squared differences between predicted and
+                        actual values.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Mean Squared Error Formula</div>
+                        MSE = J(θ) = (1/n) × Σᵢ₌₁ⁿ (yᵢ - ŷᵢ)²
+                    </div>
+
+                    <p>Let's break down each component of this formula:</p>
+
+                    <ul>
+                        <li><strong>J(θ)</strong> — The cost function J as a function of parameters θ (theta). For
+                            simple linear regression, θ includes the slope (m) and intercept (b).</li>
+                        <li><strong>n</strong> — The total number of training examples in our dataset.</li>
+                        <li><strong>yᵢ</strong> — The actual (true) value for the i-th training example. This is what
+                            we're trying to predict.</li>
+                        <li><strong>ŷᵢ</strong> — The predicted value for the i-th example, calculated as ŷᵢ = m × xᵢ +
+                            b.</li>
+                        <li><strong>(yᵢ - ŷᵢ)</strong> — The error (or residual) for one example. This is the difference
+                            between what we predicted and what actually happened.</li>
+                        <li><strong>(yᵢ - ŷᵢ)²</strong> — The squared error. We square it to make all errors positive
+                            and to penalize large errors more heavily.</li>
+                        <li><strong>Σ</strong> — The summation symbol, meaning we add up the squared errors for all n
+                            training examples.</li>
+                        <li><strong>(1/n) × Σ</strong> — We divide by n to get the average (mean) squared error.</li>
+                    </ul>
+                </section>
+
+                <!-- Why We Square the Errors -->
+                <section id="why-square">
+                    <h2>Why Do We Square the Errors?</h2>
+
+                    <p>You might wonder: why not just use the plain errors (yᵢ - ŷᵢ) or absolute errors |yᵢ - ŷᵢ|? There
+                        are several important reasons why we use squared errors:</p>
+
+                    <h3>1. Errors Don't Cancel Out</h3>
+                    <p>If we used plain errors without squaring, positive and negative errors would cancel each other
+                        out. For example:</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Example: Why Plain Errors Don't Work</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+Actual:      [10, 20, 30]
+Predicted:   [15, 15, 30]   <span class="comment"># Too high by 5, too low by 5, perfect</span>
+
+Plain errors: (10-15) + (20-15) + (30-30) = -5 + 5 + 0 = <span class="number">0</span>
+<span class="comment"># This suggests PERFECT predictions, but that's wrong!</span>
+
+Squared errors: 25 + 25 + 0 = <span class="number">50</span>
+<span class="comment"># This correctly shows there are errors</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>2. Penalizes Large Errors More</h3>
+                    <p>Squaring makes big mistakes count more than small ones. An error of 10 contributes 100 to the
+                        cost, while an error of 2 contributes only 4. This is usually desirable because large prediction
+                        errors are often much worse than small ones.</p>
+
+                    <ul>
+                        <li>Error of 1 → Squared error of 1</li>
+                        <li>Error of 2 → Squared error of 4</li>
+                        <li>Error of 5 → Squared error of 25</li>
+                        <li>Error of 10 → Squared error of 100</li>
+                    </ul>
+
+                    <h3>3. Mathematically Convenient</h3>
+                    <p>The squared function is smooth and differentiable everywhere, which makes it perfect for
+                        optimization algorithms like <a href="gradient-descent.html">gradient descent</a>. We can easily
+                        calculate the derivative (gradient) needed to minimize the cost.</p>
+
+                    <p>In contrast, the absolute value function |x| has a "kink" at x=0 where the derivative is
+                        undefined, making optimization more complicated.</p>
+
+                    <h3>4. Statistical Properties</h3>
+                    <p>Under certain assumptions, minimizing MSE gives us the <strong>maximum likelihood
+                            estimate</strong> of the parameters. This connects linear regression to probability theory
+                        and gives it a solid theoretical foundation.</p>
+                </section>
+
+                <!-- Calculating MSE Step by Step -->
+                <section id="calculating-mse">
+                    <h2>Calculating MSE Step by Step</h2>
+
+                    <p>Let's work through a concrete example to understand exactly how MSE is calculated.</p>
+
+                    <h3>Example Data</h3>
+                    <p>Suppose we're predicting house prices (in $1000s) based on house size:</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Example Dataset</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+| House | Size (X) | Actual Price (y) |
+|-------|----------|------------------|
+| 1     | 1000     | 200              |
+| 2     | 1500     | 300              |
+| 3     | 2000     | 350              |
+| 4     | 2500     | 450              |
+| 5     | 3000     | 500              |
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Suppose Our Model Predicts:</h3>
+                    <p>Let's say our current model has m = 0.15 and b = 50, giving us ŷ = 0.15x + 50</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Predictions and Errors</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+| House | Actual (y) | Predicted (ŷ = 0.15x + 50) | Error (y - ŷ) | Squared Error |
+|-------|------------|----------------------------|---------------|---------------|
+| 1     | 200        | 0.15 × 1000 + 50 = 200     | 200 - 200 = 0 | 0             |
+| 2     | 300        | 0.15 × 1500 + 50 = 275     | 300 - 275 = 25| 625           |
+| 3     | 350        | 0.15 × 2000 + 50 = 350     | 350 - 350 = 0 | 0             |
+| 4     | 450        | 0.15 × 2500 + 50 = 425     | 450 - 425 = 25| 625           |
+| 5     | 500        | 0.15 × 3000 + 50 = 500     | 500 - 500 = 0 | 0             |
+|-------|------------|----------------------------|---------------|---------------|
+|       |            |                            | Sum:          | 1250          |
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Final MSE Calculation</h3>
+                    <div class="formula">
+                        <div class="formula-name">MSE for Our Example</div>
+                        MSE = (1/5) × (0 + 625 + 0 + 625 + 0) = (1/5) × 1250 = 250
+                    </div>
+
+                    <p>So our model has an MSE of 250. Lower is better - if we find parameters that give MSE = 100, that
+                        would be a better model!</p>
+                </section>
+
+                <!-- Python Implementation -->
+                <section id="implementation">
+                    <h2>Python Implementation</h2>
+
+                    <h3>Basic MSE Calculation</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="keyword">def</span> <span class="function">mean_squared_error</span>(y_actual, y_predicted):
+    <span class="string">"""
+    Calculate Mean Squared Error between actual and predicted values.
+    
+    Parameters:
+    -----------
+    y_actual : array-like
+        The true target values
+    y_predicted : array-like
+        The predicted values from our model
+    
+    Returns:
+    --------
+    mse : float
+        The mean squared error
+    """</span>
+    <span class="comment"># Convert to numpy arrays for easy math</span>
+    y_actual = np.<span class="function">array</span>(y_actual)
+    y_predicted = np.<span class="function">array</span>(y_predicted)
+    
+    <span class="comment"># Calculate errors (residuals)</span>
+    errors = y_actual - y_predicted
+    
+    <span class="comment"># Square the errors</span>
+    squared_errors = errors ** <span class="number">2</span>
+    
+    <span class="comment"># Calculate the mean</span>
+    mse = np.<span class="function">mean</span>(squared_errors)
+    
+    <span class="keyword">return</span> mse
+
+
+<span class="comment"># Example usage</span>
+y_actual = [<span class="number">200</span>, <span class="number">300</span>, <span class="number">350</span>, <span class="number">450</span>, <span class="number">500</span>]
+y_predicted = [<span class="number">200</span>, <span class="number">275</span>, <span class="number">350</span>, <span class="number">425</span>, <span class="number">500</span>]
+
+mse = <span class="function">mean_squared_error</span>(y_actual, y_predicted)
+<span class="keyword">print</span>(<span class="string">f"Mean Squared Error: {mse}"</span>)
+<span class="comment"># Output: Mean Squared Error: 250.0</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>MSE as a Function of Parameters</h3>
+                    <p>In practice, we want to see how MSE changes as we adjust our model parameters (m and b):</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">def</span> <span class="function">compute_cost</span>(X, y, m, b):
+    <span class="string">"""
+    Compute the cost (MSE) for linear regression given parameters.
+    
+    This is the function we want to minimize during training!
+    
+    Parameters:
+    -----------
+    X : array-like
+        Input features (e.g., house sizes)
+    y : array-like
+        Actual target values (e.g., actual prices)
+    m : float
+        Current slope of the line
+    b : float
+        Current y-intercept of the line
+    
+    Returns:
+    --------
+    cost : float
+        The mean squared error with current parameters
+    """</span>
+    <span class="comment"># Number of training examples</span>
+    n = <span class="function">len</span>(y)
+    
+    <span class="comment"># Make predictions using current parameters</span>
+    predictions = m * X + b
+    
+    <span class="comment"># Calculate MSE</span>
+    cost = (<span class="number">1</span> / n) * np.<span class="function">sum</span>((y - predictions) ** <span class="number">2</span>)
+    
+    <span class="keyword">return</span> cost
+
+
+<span class="comment"># Example: try different parameters and see how cost changes</span>
+X = np.<span class="function">array</span>([<span class="number">1000</span>, <span class="number">1500</span>, <span class="number">2000</span>, <span class="number">2500</span>, <span class="number">3000</span>])
+y = np.<span class="function">array</span>([<span class="number">200</span>, <span class="number">300</span>, <span class="number">350</span>, <span class="number">450</span>, <span class="number">500</span>])
+
+<span class="comment"># Try different parameter combinations</span>
+<span class="keyword">print</span>(<span class="string">"Testing different parameters:"</span>)
+<span class="keyword">print</span>(<span class="string">f"m=0.15, b=50:  Cost = {<span class="function">compute_cost</span>(X, y, <span class="number">0.15</span>, <span class="number">50</span>):.2f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"m=0.10, b=100: Cost = {<span class="function">compute_cost</span>(X, y, <span class="number">0.10</span>, <span class="number">100</span>):.2f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"m=0.18, b=0:   Cost = {<span class="function">compute_cost</span>(X, y, <span class="number">0.18</span>, <span class="number">0</span>):.2f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"m=0.14, b=65:  Cost = {<span class="function">compute_cost</span>(X, y, <span class="number">0.14</span>, <span class="number">65</span>):.2f}"</span>)
+
+<span class="comment"># The parameters with lowest cost are the best!</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Using Scikit-learn</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> sklearn.metrics <span class="keyword">import</span> mean_squared_error
+
+<span class="comment"># Scikit-learn provides MSE built-in</span>
+y_actual = [<span class="number">200</span>, <span class="number">300</span>, <span class="number">350</span>, <span class="number">450</span>, <span class="number">500</span>]
+y_predicted = [<span class="number">200</span>, <span class="number">275</span>, <span class="number">350</span>, <span class="number">425</span>, <span class="number">500</span>]
+
+mse = <span class="function">mean_squared_error</span>(y_actual, y_predicted)
+<span class="keyword">print</span>(<span class="string">f"MSE: {mse}"</span>)
+
+<span class="comment"># You can also get RMSE (Root Mean Squared Error)</span>
+<span class="comment"># RMSE is in the same units as the target variable</span>
+rmse = np.<span class="function">sqrt</span>(mse)
+<span class="keyword">print</span>(<span class="string">f"RMSE: {rmse}"</span>)  <span class="comment"># More interpretable!</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Visualizing the Cost Surface -->
+                <section id="visualization">
+                    <h2>Visualizing the Cost Surface</h2>
+
+                    <p>One powerful way to understand the cost function is to visualize it. Since we have two parameters
+                        (m and b), the cost function creates a 3D surface where:</p>
+                    <ul>
+                        <li>X-axis: values of m (slope)</li>
+                        <li>Y-axis: values of b (intercept)</li>
+                        <li>Z-axis: the cost (MSE) for each combination of m and b</li>
+                    </ul>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+<span class="keyword">from</span> mpl_toolkits.mplot3d <span class="keyword">import</span> Axes3D
+
+<span class="comment"># Our data</span>
+X = np.<span class="function">array</span>([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>])
+y = np.<span class="function">array</span>([<span class="number">2.1</span>, <span class="number">3.9</span>, <span class="number">6.2</span>, <span class="number">8.0</span>, <span class="number">9.8</span>])
+
+<span class="comment"># Create a grid of m and b values</span>
+m_values = np.<span class="function">linspace</span>(<span class="number">0</span>, <span class="number">4</span>, <span class="number">100</span>)
+b_values = np.<span class="function">linspace</span>(-<span class="number">2</span>, <span class="number">2</span>, <span class="number">100</span>)
+M, B = np.<span class="function">meshgrid</span>(m_values, b_values)
+
+<span class="comment"># Calculate cost for each combination</span>
+<span class="keyword">def</span> <span class="function">cost_for_grid</span>(m, b):
+    predictions = m * X + b
+    <span class="keyword">return</span> np.<span class="function">mean</span>((y - predictions) ** <span class="number">2</span>)
+
+<span class="comment"># Vectorize the function</span>
+Cost = np.<span class="function">zeros_like</span>(M)
+<span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(M.shape[<span class="number">0</span>]):
+    <span class="keyword">for</span> j <span class="keyword">in</span> <span class="function">range</span>(M.shape[<span class="number">1</span>]):
+        Cost[i, j] = <span class="function">cost_for_grid</span>(M[i, j], B[i, j])
+
+<span class="comment"># Create 3D plot</span>
+fig = plt.<span class="function">figure</span>(figsize=(<span class="number">12</span>, <span class="number">5</span>))
+
+<span class="comment"># 3D surface</span>
+ax1 = fig.<span class="function">add_subplot</span>(<span class="number">121</span>, projection=<span class="string">'3d'</span>)
+ax1.<span class="function">plot_surface</span>(M, B, Cost, cmap=<span class="string">'viridis'</span>, alpha=<span class="number">0.8</span>)
+ax1.<span class="function">set_xlabel</span>(<span class="string">'Slope (m)'</span>)
+ax1.<span class="function">set_ylabel</span>(<span class="string">'Intercept (b)'</span>)
+ax1.<span class="function">set_zlabel</span>(<span class="string">'Cost (MSE)'</span>)
+ax1.<span class="function">set_title</span>(<span class="string">'Cost Function Surface'</span>)
+
+<span class="comment"># Contour plot (bird's eye view)</span>
+ax2 = fig.<span class="function">add_subplot</span>(<span class="number">122</span>)
+contour = ax2.<span class="function">contour</span>(M, B, Cost, levels=<span class="number">20</span>)
+ax2.<span class="function">clabel</span>(contour, inline=<span class="keyword">True</span>, fontsize=<span class="number">8</span>)
+ax2.<span class="function">set_xlabel</span>(<span class="string">'Slope (m)'</span>)
+ax2.<span class="function">set_ylabel</span>(<span class="string">'Intercept (b)'</span>)
+ax2.<span class="function">set_title</span>(<span class="string">'Cost Contours (Top View)'</span>)
+
+plt.<span class="function">tight_layout</span>()
+plt.<span class="function">show</span>()
+</pre>
+                        </div>
+                    </div>
+
+                    <p>The 3D surface looks like a bowl (for linear regression with MSE). The bottom of the bowl is
+                        where the cost is minimum - that's the optimal values of m and b that we're trying to find!</p>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">🎯 Key Insight</div>
+                        <p>For linear regression with MSE, the cost surface is always a <strong>convex</strong> bowl
+                            shape. This means there's exactly one minimum (no local minima traps), and gradient descent
+                            will always find it!</p>
+                    </div>
+                </section>
+
+                <!-- Other Cost Functions -->
+                <section id="other-cost-functions">
+                    <h2>Other Cost Functions</h2>
+
+                    <p>While MSE is the most common cost function for regression, there are alternatives:</p>
+
+                    <h3>Mean Absolute Error (MAE)</h3>
+                    <div class="formula">
+                        <div class="formula-name">Mean Absolute Error</div>
+                        MAE = (1/n) × Σᵢ₌₁ⁿ |yᵢ - ŷᵢ|
+                    </div>
+                    <p>Uses absolute errors instead of squared. Less sensitive to outliers but harder to optimize (not
+                        differentiable at zero).</p>
+
+                    <h3>Root Mean Squared Error (RMSE)</h3>
+                    <div class="formula">
+                        <div class="formula-name">Root Mean Squared Error</div>
+                        RMSE = √MSE = √[(1/n) × Σᵢ₌₁ⁿ (yᵢ - ŷᵢ)²]
+                    </div>
+                    <p>Same as MSE, but we take the square root. This puts RMSE in the same units as the target
+                        variable, making it more interpretable.</p>
+
+                    <h3>Huber Loss</h3>
+                    <p>A hybrid that uses squared error for small errors and absolute error for large ones. Combines
+                        benefits of both MSE and MAE.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> sklearn.metrics <span class="keyword">import</span> mean_squared_error, mean_absolute_error
+
+y_true = [<span class="number">3</span>, <span class="number">5</span>, <span class="number">2.5</span>, <span class="number">7</span>]
+y_pred = [<span class="number">2.5</span>, <span class="number">5</span>, <span class="number">4</span>, <span class="number">8</span>]
+
+<span class="keyword">print</span>(<span class="string">f"MSE:  {<span class="function">mean_squared_error</span>(y_true, y_pred):.4f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"RMSE: {np.<span class="function">sqrt</span>(<span class="function">mean_squared_error</span>(y_true, y_pred)):.4f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"MAE:  {<span class="function">mean_absolute_error</span>(y_true, y_pred):.4f}"</span>)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Key Takeaways -->
+                <section id="key-takeaways">
+                    <h2>Key Takeaways</h2>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">📝 Summary</div>
+                        <ul style="margin: 0;">
+                            <li>The <strong>cost function</strong> measures how wrong our predictions are</li>
+                            <li><strong>MSE</strong> (Mean Squared Error) is the standard cost function for linear
+                                regression</li>
+                            <li>We <strong>square</strong> errors so they don't cancel out and to penalize large errors
+                                more</li>
+                            <li>The goal of training is to <strong>minimize</strong> the cost function</li>
+                            <li><a href="gradient-descent.html">Gradient descent</a> is the algorithm we use to find the
+                                minimum</li>
+                            <li>For linear regression with MSE, the cost surface is <strong>convex</strong>
+                                (bowl-shaped) with one global minimum</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="gradient-descent.html" class="card" style="text-decoration: none;">
+                            <h4>📉 Gradient Descent</h4>
+                            <p>Learn how to minimize the cost function to find optimal parameters.</p>
+                        </a>
+                        <a href="linear-regression.html" class="card" style="text-decoration: none;">
+                            <h4>📈 Linear Regression</h4>
+                            <p>The full picture of linear regression from basics to implementation.</p>
+                        </a>
+                        <a href="evaluation-metrics.html" class="card" style="text-decoration: none;">
+                            <h4>📊 Evaluation Metrics</h4>
+                            <p>R-squared, RMSE, MAE, and other ways to evaluate regression models.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery. Comprehensive Machine Learning Tutorials.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

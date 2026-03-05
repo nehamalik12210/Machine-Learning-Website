@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NumPy Indexing | ML Mastery</title>
+    <meta name="description"
+        content="Master NumPy indexing: slicing, boolean indexing, fancy indexing, and advanced selection.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#python">Python</a><span>/</span>
+                <a href="numpy.html">NumPy</a><span>/</span>
+                <span>Indexing</span>
+            </div>
+            <h1 class="page-title">NumPy Indexing</h1>
+            <p class="page-subtitle">Select and manipulate array elements</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <section id="basic">
+                    <h2>Basic Indexing</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+arr = np.<span class="function">array</span>([[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>], [<span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>], [<span class="number">7</span>, <span class="number">8</span>, <span class="number">9</span>]])
+
+<span class="comment"># Single elements</span>
+arr[<span class="number">0</span>, <span class="number">1</span>]      <span class="comment"># 2 (row 0, col 1)</span>
+arr[<span class="number">-1</span>, <span class="number">-1</span>]    <span class="comment"># 9 (last element)</span>
+
+<span class="comment"># Slicing [start:stop:step]</span>
+arr[<span class="number">0</span>]         <span class="comment"># [1, 2, 3] (first row)</span>
+arr[:, <span class="number">0</span>]      <span class="comment"># [1, 4, 7] (first column)</span>
+arr[<span class="number">0</span>:<span class="number">2</span>, <span class="number">1</span>:<span class="number">3</span>]  <span class="comment"># [[2, 3], [5, 6]]</span>
+arr[::-<span class="number">1</span>]      <span class="comment"># Reverse rows</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="boolean">
+                    <h2>Boolean Indexing</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Filter with conditions</span>
+arr[arr > <span class="number">5</span>]           <span class="comment"># [6, 7, 8, 9]</span>
+arr[(arr > <span class="number">2</span>) & (arr < <span class="number">8</span>)]  <span class="comment"># [3, 4, 5, 6, 7]</span>
+
+<span class="comment"># Set values</span>
+arr[arr < <span class="number">3</span>] = <span class="number">0</span>       <span class="comment"># Replace values < 3 with 0</span>
+
+<span class="comment"># Common in ML</span>
+X_train = X[mask]      <span class="comment"># Select subset</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="fancy">
+                    <h2>Fancy Indexing</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Index with arrays</span>
+indices = [<span class="number">0</span>, <span class="number">2</span>]
+arr[indices]           <span class="comment"># Select rows 0 and 2</span>
+
+<span class="comment"># Row and column indices</span>
+rows = [<span class="number">0</span>, <span class="number">1</span>, <span class="number">2</span>]
+cols = [<span class="number">2</span>, <span class="number">1</span>, <span class="number">0</span>]
+arr[rows, cols]        <span class="comment"># [3, 5, 7] (diagonal-ish)</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="numpy-arrays.html" class="card" style="text-decoration: none;">
+                            <h4>📦 NumPy Arrays</h4>
+                            <p>Array creation.</p>
+                        </a>
+                        <a href="numpy-operations.html" class="card" style="text-decoration: none;">
+                            <h4>⚡ Operations</h4>
+                            <p>Array computations.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

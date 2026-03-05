@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pandas | ML Mastery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#python">Python</a><span>/</span><span>Pandas</span>
+            </div>
+            <h1 class="page-title">🐼 Pandas</h1>
+            <p class="page-subtitle">Data manipulation and analysis made easy</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content">
+
+                <!-- Sub-chapters Grid -->
+                <section id="topics">
+                    <h2>📚 Topics in This Chapter</h2>
+                    <p>Click on any topic to learn it in-depth:</p>
+
+                    <div class="cards-grid" style="margin-top: var(--space-6);">
+
+                        <a href="dataframes-series.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); font-size: 1.5rem;">
+                                📊</div>
+                            <h3 class="card-title">DataFrames & Series</h3>
+                            <p class="card-description">Core data structures - create, inspect, and understand your
+                                data.</p>
+                        </a>
+
+                        <a href="pandas-selection.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); font-size: 1.5rem;">
+                                🔍</div>
+                            <h3 class="card-title">Selection & Filtering</h3>
+                            <p class="card-description">loc, iloc, boolean indexing, query - slice your data any way.
+                            </p>
+                        </a>
+
+                        <a href="pandas-groupby.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); font-size: 1.5rem;">
+                                📈</div>
+                            <h3 class="card-title">GroupBy Operations</h3>
+                            <p class="card-description">Split-apply-combine for aggregation and data analysis.</p>
+                        </a>
+
+                        <a href="pandas-merging.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); font-size: 1.5rem;">
+                                🔗</div>
+                            <h3 class="card-title">Merging & Joining</h3>
+                            <p class="card-description">Combine DataFrames with merge, join, and concat.</p>
+                        </a>
+
+                        <a href="pandas-missing-data.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); font-size: 1.5rem;">
+                                ❓</div>
+                            <h3 class="card-title">Missing Data</h3>
+                            <p class="card-description">Detect, fill, and drop NaN values for clean datasets.</p>
+                        </a>
+
+                        <a href="pandas-ml.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); font-size: 1.5rem;">
+                                🤖</div>
+                            <h3 class="card-title">Pandas for ML</h3>
+                            <p class="card-description">Data preparation, encoding, and train/test splits.</p>
+                        </a>
+
+                    </div>
+                </section>
+
+                <section id="dataframes">
+                    <h2>DataFrames & Series</h2>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+
+<span class="comment"># Create DataFrame</span>
+df = pd.<span class="function">DataFrame</span>({
+    <span class="string">'name'</span>: [<span class="string">'Alice'</span>, <span class="string">'Bob'</span>, <span class="string">'Charlie'</span>],
+    <span class="string">'age'</span>: [<span class="number">25</span>, <span class="number">30</span>, <span class="number">35</span>],
+    <span class="string">'score'</span>: [<span class="number">85.5</span>, <span class="number">90.0</span>, <span class="number">78.5</span>]
+})
+
+<span class="comment"># Read from file</span>
+df = pd.<span class="function">read_csv</span>(<span class="string">'data.csv'</span>)
+df = pd.<span class="function">read_json</span>(<span class="string">'data.json'</span>)
+df = pd.<span class="function">read_excel</span>(<span class="string">'data.xlsx'</span>)
+
+<span class="comment"># Basic info</span>
+df.<span class="function">head</span>()       <span class="comment"># First 5 rows</span>
+df.<span class="function">info</span>()       <span class="comment"># Column types, non-null counts</span>
+df.<span class="function">describe</span>()   <span class="comment"># Summary statistics</span>
+df.shape        <span class="comment"># (rows, columns)</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="selection">
+                    <h2>Selection & Filtering</h2>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Column selection</span>
+df[<span class="string">'name'</span>]               <span class="comment"># Single column (Series)</span>
+df[[<span class="string">'name'</span>, <span class="string">'age'</span>]]      <span class="comment"># Multiple columns</span>
+
+<span class="comment"># Row selection</span>
+df.<span class="function">loc</span>[<span class="number">0</span>]                 <span class="comment"># By label</span>
+df.<span class="function">iloc</span>[<span class="number">0</span>]                <span class="comment"># By position</span>
+df.<span class="function">loc</span>[<span class="number">0</span>:<span class="number">2</span>, <span class="string">'name'</span>]       <span class="comment"># Rows + column</span>
+
+<span class="comment"># Filtering</span>
+df[df[<span class="string">'age'</span>] > <span class="number">25</span>]        <span class="comment"># Boolean indexing</span>
+df[df[<span class="string">'name'</span>].<span class="function">str.contains</span>(<span class="string">'li'</span>)]
+df.<span class="function">query</span>(<span class="string">'age > 25 and score > 80'</span>)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="manipulation">
+                    <h2>Data Manipulation</h2>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Add/modify columns</span>
+df[<span class="string">'score_pct'</span>] = df[<span class="string">'score'</span>] / <span class="number">100</span>
+df[<span class="string">'grade'</span>] = df[<span class="string">'score'</span>].<span class="function">apply</span>(<span class="keyword">lambda</span> x: <span class="string">'A'</span> <span class="keyword">if</span> x > <span class="number">80</span> <span class="keyword">else</span> <span class="string">'B'</span>)
+
+<span class="comment"># Drop</span>
+df.<span class="function">drop</span>(columns=[<span class="string">'temp'</span>])
+df.<span class="function">drop</span>(index=[<span class="number">0</span>, <span class="number">1</span>])
+
+<span class="comment"># Handle missing data</span>
+df.<span class="function">dropna</span>()                   <span class="comment"># Drop rows with NaN</span>
+df.<span class="function">fillna</span>(<span class="number">0</span>)                  <span class="comment"># Fill NaN with 0</span>
+df.<span class="function">fillna</span>(df.<span class="function">mean</span>())          <span class="comment"># Fill with column means</span>
+
+<span class="comment"># Sort</span>
+df.<span class="function">sort_values</span>(<span class="string">'score'</span>, ascending=<span class="keyword">False</span>)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="groupby">
+                    <h2>Grouping & Aggregation</h2>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Group by</span>
+df.<span class="function">groupby</span>(<span class="string">'category'</span>).<span class="function">mean</span>()
+df.<span class="function">groupby</span>(<span class="string">'category'</span>)[<span class="string">'score'</span>].<span class="function">agg</span>([<span class="string">'mean'</span>, <span class="string">'std'</span>, <span class="string">'count'</span>])
+
+<span class="comment"># Multiple aggregations</span>
+df.<span class="function">groupby</span>(<span class="string">'category'</span>).<span class="function">agg</span>({
+    <span class="string">'score'</span>: [<span class="string">'mean'</span>, <span class="string">'max'</span>],
+    <span class="string">'age'</span>: <span class="string">'median'</span>
+})
+
+<span class="comment"># Pivot tables</span>
+pd.<span class="function">pivot_table</span>(df, values=<span class="string">'score'</span>, 
+               index=<span class="string">'grade'</span>, columns=<span class="string">'category'</span>,
+               aggfunc=<span class="string">'mean'</span>)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="merging">
+                    <h2>Merging & Joining</h2>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Merge (SQL-style join)</span>
+pd.<span class="function">merge</span>(df1, df2, on=<span class="string">'id'</span>)                  <span class="comment"># Inner join</span>
+pd.<span class="function">merge</span>(df1, df2, on=<span class="string">'id'</span>, how=<span class="string">'left'</span>)      <span class="comment"># Left join</span>
+pd.<span class="function">merge</span>(df1, df2, left_on=<span class="string">'a'</span>, right_on=<span class="string">'b'</span>)
+
+<span class="comment"># Concatenate</span>
+pd.<span class="function">concat</span>([df1, df2])                        <span class="comment"># Stack vertically</span>
+pd.<span class="function">concat</span>([df1, df2], axis=<span class="number">1</span>)                <span class="comment"># Side by side</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="ml-prep">
+                    <h2>ML Data Preparation</h2>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># One-hot encoding</span>
+pd.<span class="function">get_dummies</span>(df, columns=[<span class="string">'category'</span>])
+
+<span class="comment"># Convert to numpy for ML</span>
+X = df[[<span class="string">'feature1'</span>, <span class="string">'feature2'</span>]].values
+y = df[<span class="string">'target'</span>].values
+
+<span class="comment"># Train/test split</span>
+<span class="keyword">from</span> sklearn.model_selection <span class="keyword">import</span> train_test_split
+X_train, X_test, y_train, y_test = <span class="function">train_test_split</span>(
+    X, y, test_size=<span class="number">0.2</span>, random_state=<span class="number">42</span>
+)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="card" style="margin-top: var(--space-12); text-align: center;">
+                    <h3>Continue Learning</h3>
+                    <a href="pytorch-tensorflow.html" class="btn btn-primary">Next: PyTorch & TensorFlow →</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

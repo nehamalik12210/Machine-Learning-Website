@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convolution | ML Mastery</title>
+    <meta name="description"
+        content="Master convolution operations: kernels, stride, padding, and how CNNs extract features from images.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#deep-learning">Deep Learning</a><span>/</span>
+                <a href="computer-vision.html">Computer Vision</a><span>/</span>
+                <span>Convolution</span>
+            </div>
+            <h1 class="page-title">Convolution Operation</h1>
+            <p class="page-subtitle">How CNNs detect features</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <section id="introduction">
+                    <h2>What is Convolution?</h2>
+                    <p><strong>Convolution</strong> is an operation that slides a kernel (filter) over an input to
+                        produce a feature map. It's the core operation in Convolutional Neural Networks (CNNs).</p>
+
+                    <div class="formula">
+                        <div class="formula-name">2D Convolution</div>
+                        (I * K)[i,j] = Σₘ Σₙ I[i+m, j+n] × K[m, n]
+                        <br><br>I = Input image, K = Kernel
+                        <br>Slides kernel over image, computing dot products
+                    </div>
+                </section>
+
+                <section id="operation">
+                    <h2>Convolution Operation</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Visualization</span></div>
+                        <div class="code-content">
+                            <pre>
+Input (5×5)                  Kernel (3×3)         Output (3×3)
+┌───────────────┐           ┌─────────┐          ┌─────────┐
+│ 1  2  3  0  1 │           │ 1  0  1 │          │ 8  6  5 │
+│ 0  1  2  3  1 │     *     │ 0  1  0 │    =     │ 7  9  7 │
+│ 1  2  1  0  0 │           │ 1  0  1 │          │ 6  5  8 │
+│ 0  0  1  2  1 │           └─────────┘          └─────────┘
+│ 1  1  0  1  2 │
+└───────────────┘
+
+<span class="function">Stride:</span> Steps kernel moves (usually 1 or 2)
+<span class="function">Padding:</span> Add zeros around input to preserve size
+<span class="function">Output size:</span> (W - K + 2P) / S + 1
+            W=input, K=kernel, P=padding, S=stride</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="python">
+                    <h2>PyTorch Implementation</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch
+<span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn
+
+<span class="comment"># Conv2d layer</span>
+conv = nn.<span class="function">Conv2d</span>(
+    in_channels=<span class="number">3</span>,      <span class="comment"># RGB input</span>
+    out_channels=<span class="number">16</span>,    <span class="comment"># number of filters</span>
+    kernel_size=<span class="number">3</span>,      <span class="comment"># 3x3 kernel</span>
+    stride=<span class="number">1</span>,
+    padding=<span class="number">1</span>           <span class="comment"># 'same' padding</span>
+)
+
+<span class="comment"># Input: (batch, channels, height, width)</span>
+x = torch.<span class="function">randn</span>(<span class="number">1</span>, <span class="number">3</span>, <span class="number">224</span>, <span class="number">224</span>)
+output = <span class="function">conv</span>(x)
+<span class="keyword">print</span>(output.shape)  <span class="comment"># (1, 16, 224, 224)</span>
+
+<span class="comment"># Manual convolution</span>
+kernel = torch.<span class="function">tensor</span>([[[[ <span class="number">1</span>, <span class="number">0</span>, -<span class="number">1</span>],
+                          [ <span class="number">2</span>, <span class="number">0</span>, -<span class="number">2</span>],
+                          [ <span class="number">1</span>, <span class="number">0</span>, -<span class="number">1</span>]]]], dtype=torch.float32)
+<span class="comment"># This is a Sobel edge detector!</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="kernels">
+                    <h2>Common Kernels</h2>
+                    <ul>
+                        <li><strong>Edge detection:</strong> Sobel, Prewitt filters</li>
+                        <li><strong>Blur:</strong> Gaussian, box filter</li>
+                        <li><strong>Sharpen:</strong> Laplacian filter</li>
+                        <li><strong>Learned:</strong> CNN learns optimal kernels!</li>
+                    </ul>
+                </section>
+
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="cnn-layers.html" class="card" style="text-decoration: none;">
+                            <h4>🧱 CNN Layers</h4>
+                            <p>Building blocks of CNNs.</p>
+                        </a>
+                        <a href="cnn.html" class="card" style="text-decoration: none;">
+                            <h4>🖼️ CNN Architecture</h4>
+                            <p>Complete CNN networks.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

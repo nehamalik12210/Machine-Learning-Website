@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Information Gain | ML Mastery</title>
+    <meta name="description"
+        content="Master information gain: entropy, decision tree splits, ID3 algorithm, and connection to cross-entropy.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#machine-learning">Machine Learning</a><span>/</span>
+                <a href="decision-trees.html">Decision Trees</a><span>/</span>
+                <span>Information Gain</span>
+            </div>
+            <h1 class="page-title">📊 Information Gain</h1>
+            <p class="page-subtitle">Measuring how much a split reduces uncertainty</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <div class="info-box note">
+                    <div class="info-box-title">💡 Why Information Gain Matters</div>
+                    <p>Information gain tells us how much "knowledge" we gain by splitting on a feature. It's based on
+                        entropy from information theory—the same concept behind compression and communication. Decision
+                        trees (ID3, C4.5) use it to choose the best split. Higher information gain = better split =
+                        more knowledge extracted.</p>
+                </div>
+
+                <!-- Section 1: Entropy Foundation -->
+                <section id="entropy">
+                    <h2>Entropy: Measuring Uncertainty</h2>
+
+                    <div class="formula">
+                        <div class="formula-name">Entropy (Shannon Entropy)</div>
+                        H(S) = -Σ pᵢ × log₂(pᵢ)
+                        <br><br>
+                        H = 0 bits: No uncertainty (pure set)
+                        <br>H = 1 bit: Maximum uncertainty (binary 50-50)
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Entropy Intuition</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Think of entropy as "surprise":</span>
+    
+    How many yes/no questions do you need to identify a random sample?
+
+<span class="keyword">Example 1: All same class (100% red)</span>
+    No questions needed—you already know!
+    Entropy = -1.0 × log₂(1.0) = 0 bits
+
+<span class="keyword">Example 2: Perfect 50-50 (red/blue)</span>
+    Need 1 question: "Is it red?"
+    Entropy = -0.5×log₂(0.5) - 0.5×log₂(0.5) = 1 bit
+
+<span class="keyword">Example 3: 75% red, 25% blue</span>
+    Usually can guess red, sometimes wrong
+    Entropy = -0.75×log₂(0.75) - 0.25×log₂(0.25) = 0.811 bits
+
+<span class="function">Key insight:</span>
+    Entropy measures average "bits of information" to identify a sample
+    Lower entropy = less uncertainty = purer set
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2: Information Gain Formula -->
+                <section id="ig">
+                    <h2>Information Gain</h2>
+
+                    <div class="formula">
+                        <div class="formula-name">Information Gain</div>
+                        IG(S, A) = H(S) - Σᵥ (|Sᵥ|/|S|) × H(Sᵥ)
+                        <br><br>
+                        = Entropy(parent) - WeightedSum(Entropy(children))
+                        <br>= Reduction in uncertainty after splitting on attribute A
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Information Gain Breakdown</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">What IG measures:</span>
+    How much "information" we gain by knowing attribute A
+    How much entropy decreases after splitting
+
+<span class="keyword">For a binary split:</span>
+    IG = H(parent) - [p_left × H(left) + p_right × H(right)]
+
+<span class="function">Properties:</span>
+    - IG ≥ 0 (splitting can't increase entropy)
+    - IG = 0 if split doesn't help separate classes
+    - Higher IG = better split
+    
+<span class="keyword">Decision tree algorithm:</span>
+    At each node, choose the feature with HIGHEST information gain
+    This is the ID3 algorithm!
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 3: Worked Example -->
+                <section id="example">
+                    <h2>Step-by-Step Example</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Play Tennis Dataset</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Dataset: Should we play tennis?</span>
+    14 samples: 9 Yes, 5 No
+
+<span class="keyword">Step 1: Calculate parent entropy</span>
+    p_yes = 9/14 = 0.643
+    p_no = 5/14 = 0.357
+    
+    H(parent) = -0.643×log₂(0.643) - 0.357×log₂(0.357)
+              = 0.410 + 0.530
+              = <span class="number">0.940 bits</span>
+
+<span class="keyword">Step 2: Calculate IG for "Outlook" feature</span>
+    Sunny (5 samples): 2 Yes, 3 No
+        H(Sunny) = -0.4×log₂(0.4) - 0.6×log₂(0.6) = 0.971
+    
+    Overcast (4 samples): 4 Yes, 0 No  
+        H(Overcast) = 0 (pure!)
+    
+    Rainy (5 samples): 3 Yes, 2 No
+        H(Rainy) = -0.6×log₂(0.6) - 0.4×log₂(0.4) = 0.971
+    
+    Weighted entropy:
+        = (5/14)×0.971 + (4/14)×0 + (5/14)×0.971
+        = 0.347 + 0 + 0.347 = 0.694
+    
+    IG(Outlook) = 0.940 - 0.694 = <span class="number">0.246 bits</span>
+
+<span class="keyword">Step 3: Compare with other features</span>
+    IG(Outlook) = 0.246  ← Best!
+    IG(Humidity) = 0.151
+    IG(Wind) = 0.048
+    IG(Temperature) = 0.029
+    
+<span class="function">Decision: Split on "Outlook" first!</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 4: Python Implementation -->
+                <section id="python">
+                    <h2>Python Implementation</h2>
+
+                    <h3>Entropy and Information Gain</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="keyword">def</span> <span class="function">entropy</span>(y):
+    <span class="string">"""Calculate Shannon entropy of label distribution"""</span>
+    <span class="keyword">if</span> <span class="function">len</span>(y) == <span class="number">0</span>:
+        <span class="keyword">return</span> <span class="number">0</span>
+    
+    <span class="comment"># Get class probabilities</span>
+    _, counts = np.<span class="function">unique</span>(y, return_counts=<span class="keyword">True</span>)
+    probs = counts / <span class="function">len</span>(y)
+    
+    <span class="comment"># Filter zeros to avoid log(0)</span>
+    probs = probs[probs > <span class="number">0</span>]
+    
+    <span class="comment"># H = -Σ p × log₂(p)</span>
+    <span class="keyword">return</span> -np.<span class="function">sum</span>(probs * np.<span class="function">log2</span>(probs))
+
+<span class="keyword">def</span> <span class="function">information_gain</span>(y_parent, y_left, y_right):
+    <span class="string">"""Calculate information gain from a split"""</span>
+    n = <span class="function">len</span>(y_parent)
+    n_left, n_right = <span class="function">len</span>(y_left), <span class="function">len</span>(y_right)
+    
+    <span class="comment"># Parent entropy</span>
+    h_parent = <span class="function">entropy</span>(y_parent)
+    
+    <span class="comment"># Weighted child entropy</span>
+    h_children = (n_left/n) * <span class="function">entropy</span>(y_left) + (n_right/n) * <span class="function">entropy</span>(y_right)
+    
+    <span class="comment"># Information gain = reduction in entropy</span>
+    <span class="keyword">return</span> h_parent - h_children
+
+<span class="comment"># Examples</span>
+y = np.<span class="function">array</span>([<span class="number">1</span>,<span class="number">1</span>,<span class="number">1</span>,<span class="number">1</span>,<span class="number">1</span>,<span class="number">0</span>,<span class="number">0</span>,<span class="number">0</span>,<span class="number">0</span>,<span class="number">0</span>])  <span class="comment"># 50-50 split</span>
+<span class="keyword">print</span>(<span class="string">f"Entropy (50-50): {entropy(y):.4f} bits"</span>)  <span class="comment"># 1.0</span>
+
+y_pure = np.<span class="function">array</span>([<span class="number">1</span>,<span class="number">1</span>,<span class="number">1</span>,<span class="number">1</span>,<span class="number">1</span>])
+<span class="keyword">print</span>(<span class="string">f"Entropy (pure): {entropy(y_pure):.4f} bits"</span>)  <span class="comment"># 0.0</span></pre>
+                        </div>
+                    </div>
+
+                    <h3>Finding Best Split</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">def</span> <span class="function">find_best_split_ig</span>(X, y):
+    <span class="string">"""Find best split using information gain"""</span>
+    best_ig = -<span class="number">1</span>
+    best_feature = <span class="keyword">None</span>
+    best_threshold = <span class="keyword">None</span>
+    
+    n_features = X.shape[<span class="number">1</span>]
+    
+    <span class="keyword">for</span> feature_idx <span class="keyword">in</span> <span class="function">range</span>(n_features):
+        thresholds = np.<span class="function">unique</span>(X[:, feature_idx])
+        
+        <span class="keyword">for</span> threshold <span class="keyword">in</span> thresholds:
+            <span class="comment"># Split data</span>
+            left_mask = X[:, feature_idx] <= threshold
+            y_left = y[left_mask]
+            y_right = y[~left_mask]
+            
+            <span class="comment"># Skip empty splits</span>
+            <span class="keyword">if</span> <span class="function">len</span>(y_left) == <span class="number">0</span> <span class="keyword">or</span> <span class="function">len</span>(y_right) == <span class="number">0</span>:
+                <span class="keyword">continue</span>
+            
+            <span class="comment"># Calculate information gain</span>
+            ig = <span class="function">information_gain</span>(y, y_left, y_right)
+            
+            <span class="keyword">if</span> ig > best_ig:
+                best_ig = ig
+                best_feature = feature_idx
+                best_threshold = threshold
+    
+    <span class="keyword">return</span> best_feature, best_threshold, best_ig
+
+<span class="comment"># Example with sklearn iris-like data</span>
+<span class="keyword">from</span> sklearn.datasets <span class="keyword">import</span> load_iris
+X, y = load_iris(return_X_y=<span class="keyword">True</span>)
+
+feature, threshold, ig = <span class="function">find_best_split_ig</span>(X, y)
+<span class="keyword">print</span>(<span class="string">f"Best feature: {feature}, threshold: {threshold:.2f}, IG: {ig:.4f}"</span>)</pre>
+                        </div>
+                    </div>
+
+                    <h3>Using Scikit-learn</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> sklearn.tree <span class="keyword">import</span> DecisionTreeClassifier
+<span class="keyword">from</span> sklearn.datasets <span class="keyword">import</span> load_iris
+
+<span class="comment"># Use entropy (information gain) instead of Gini</span>
+clf = <span class="function">DecisionTreeClassifier</span>(
+    criterion=<span class="string">'entropy'</span>,  <span class="comment"># Uses information gain</span>
+    max_depth=<span class="number">3</span>
+)
+
+X, y = load_iris(return_X_y=<span class="keyword">True</span>)
+clf.<span class="function">fit</span>(X, y)
+
+<span class="comment"># Feature importances based on information gain</span>
+<span class="keyword">print</span>(<span class="string">"Feature importances:"</span>, clf.feature_importances_)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 5: Connection to Cross-Entropy -->
+                <section id="cross-entropy">
+                    <h2>Connection to Cross-Entropy Loss</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Information Theory in Deep Learning</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Cross-Entropy Loss:</span>
+    L = -Σ y_true × log(y_pred)
+    
+    This is related to entropy!
+
+<span class="keyword">Connection:</span>
+    Entropy: H(p) = -Σ p log(p)       [self-information]
+    Cross-Entropy: H(p,q) = -Σ p log(q) [info about p using q]
+    KL Divergence: D(p||q) = H(p,q) - H(p) [difference]
+
+<span class="function">Why neural networks use cross-entropy:</span>
+    - Measures "surprise" when predicting with wrong distribution
+    - Perfect predictions → cross-entropy = entropy (minimum)
+    - Wrong predictions → higher cross-entropy
+    
+<span class="keyword">Same core idea:</span>
+    Decision trees: minimize entropy after splits
+    Neural networks: minimize cross-entropy between predictions and labels
+    Both: reduce uncertainty, gain information!
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 6: Gain Ratio -->
+                <section id="gain-ratio">
+                    <h2>Gain Ratio (C4.5 Improvement)</h2>
+
+                    <div class="formula">
+                        <div class="formula-name">Gain Ratio</div>
+                        GainRatio(S, A) = IG(S, A) / SplitInfo(S, A)
+                        <br><br>
+                        SplitInfo = -Σ (|Sᵥ|/|S|) × log₂(|Sᵥ|/|S|)
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Why Gain Ratio?</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Problem with Information Gain:</span>
+    IG is biased toward features with many values
+    Example: "StudentID" has unique value per student
+             → Perfect split but useless for generalization!
+
+<span class="keyword">Solution: Normalize by intrinsic information</span>
+    SplitInfo measures how many ways we're splitting
+    More splits → higher SplitInfo → lower GainRatio
+
+<span class="function">C4.5 uses GainRatio instead of IG</span>
+    Penalizes splitting into too many small groups
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 7: Common Pitfalls -->
+                <section id="pitfalls">
+                    <h2>Common Pitfalls</h2>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Watch Out For</div>
+                        <ul>
+                            <li><strong>log(0) undefined:</strong> Filter out zero-probability classes before taking
+                                log</li>
+                            <li><strong>IG bias to many-valued features:</strong> Use GainRatio for categorical
+                                features with many values</li>
+                            <li><strong>Confusing with KL divergence:</strong> IG is entropy reduction, not KL
+                                divergence</li>
+                            <li><strong>Expecting IG > 1:</strong> For binary, max IG = 1 bit; for more classes can be
+                                higher</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="gini-impurity.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); font-size: 1.5rem;">
+                                🎲</div>
+                            <h4>Gini Impurity</h4>
+                            <p>Faster alternative split criterion.</p>
+                        </a>
+                        <a href="decision-trees.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); font-size: 1.5rem;">
+                                🌳</div>
+                            <h4>Decision Trees</h4>
+                            <p>Full tree-building algorithm.</p>
+                        </a>
+                        <a href="cross-entropy.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); font-size: 1.5rem;">
+                                📉</div>
+                            <h4>Cross-Entropy Loss</h4>
+                            <p>Related loss function for neural networks.</p>
+                        </a>
+                        <a href="../mathematics/probability-basics.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); font-size: 1.5rem;">
+                                🎯</div>
+                            <h4>Probability Basics</h4>
+                            <p>Foundation for understanding entropy.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

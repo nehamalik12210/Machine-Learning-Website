@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Embeddings | ML Mastery</title>
+    <meta name="description"
+        content="Master word embeddings: Word2Vec (Skip-gram, CBOW), GloVe, properties and analogies, training from scratch, and using pretrained embeddings in Python.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#deep-learning">Deep Learning</a><span>/</span>
+                <a href="nlp.html">NLP</a><span>/</span>
+                <span>Word Embeddings</span>
+            </div>
+            <h1 class="page-title">Word Embeddings</h1>
+            <p class="page-subtitle">Dense vector representations that capture word meaning</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <!-- Introduction -->
+                <section id="introduction">
+                    <h2>What are Word Embeddings?</h2>
+
+                    <p><strong>Word embeddings</strong> are dense vector representations of words where similar words
+                        have similar vectors. Unlike one-hot encoding (sparse, no meaning), embeddings capture semantic
+                        relationships.</p>
+
+                    <div class="info-box note">
+                        <div class="info-box-title">💡 The Key Insight</div>
+                        <p>"You shall know a word by the company it keeps" - J.R. Firth</p>
+                        <p>Words that appear in similar contexts have similar meanings. Embeddings learn this from data!
+                        </p>
+                    </div>
+
+                    <h3>Why Not One-Hot Encoding?</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">One-Hot vs Embeddings</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">One-Hot Encoding (vocabulary size = 10,000):</span>
+  "king"  = [1, 0, 0, 0, ..., 0, 0]  (10,000 dimensions!)
+  "queen" = [0, 1, 0, 0, ..., 0, 0]
+  "man"   = [0, 0, 1, 0, ..., 0, 0]
+
+  Problems:
+  ✗ Huge vectors (vocabulary size)
+  ✗ All words equally different: cosine("king", "queen") = 0
+  ✗ No meaning captured
+
+<span class="keyword">Word Embeddings (dimension = 300):</span>
+  "king"  = [0.25, -0.8, 0.47, ...]  (300 dimensions)
+  "queen" = [0.27, -0.75, 0.42, ...] ← Similar to king!
+  "apple" = [-0.1, 0.5, -0.9, ...]   ← Very different
+
+  Benefits:
+  ✓ Compact representation
+  ✓ Similar words → similar vectors
+  ✓ Captures semantic meaning
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Properties -->
+                <section id="properties">
+                    <h2>Properties of Embeddings</h2>
+
+                    <h3>Semantic Similarity</h3>
+                    <p>Similar words have high cosine similarity:</p>
+                    <ul>
+                        <li>cos("king", "queen") ≈ 0.7</li>
+                        <li>cos("king", "monarch") ≈ 0.6</li>
+                        <li>cos("king", "banana") ≈ 0.1</li>
+                    </ul>
+
+                    <h3>Word Analogies</h3>
+                    <p>Famous example: king - man + woman ≈ queen</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Vector Arithmetic</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Analogy:</span> "man is to woman as king is to ?"
+
+  vec("king") - vec("man") + vec("woman") ≈ vec("queen")
+  
+         "royalty"              "gender"
+            ↑                      ↑
+  king ─────┼──────────────────────┤
+            │                      │
+            │    - man + woman     │
+            │         ↓            │
+  queen ────┼──────────────────────┤
+            
+<span class="keyword">More examples:</span>
+  Paris - France + Italy      ≈ Rome
+  good - better + worse       ≈ bad
+  walking - walked + swam     ≈ swimming
+  Japan - Tokyo + France      ≈ Paris
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Word2Vec -->
+                <section id="word2vec">
+                    <h2>Word2Vec</h2>
+
+                    <p><strong>Word2Vec</strong> (Google, 2013) learns embeddings by predicting words from their context
+                        or vice versa.</p>
+
+                    <h3>Skip-gram vs CBOW</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Two Architectures</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Sentence:</span> "The quick brown fox jumps"
+<span class="keyword">Window size:</span> 2
+
+<span class="function">Skip-gram:</span> Predict context from center word
+  Input: "fox"
+  Output: "quick", "brown", "jumps"
+  
+  Center → Context
+  
+  Better for rare words, larger datasets
+
+<span class="function">CBOW (Continuous Bag of Words):</span> Predict center from context
+  Input: ["quick", "brown", "jumps"]
+  Output: "fox"
+  
+  Context → Center
+  
+  Faster training, good for frequent words
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Skip-gram Training</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Skip-gram Process</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Training pairs (window=2):</span>
+  Sentence: "The quick brown fox jumps over"
+  
+  Center: "brown"
+  Positive pairs: (brown, quick), (brown, The), (brown, fox), (brown, jumps)
+  
+<span class="keyword">Architecture:</span>
+                    ┌──────────────┐
+  "brown" ────────→ │  Embedding   │ ───→ 300-dim vector
+  (one-hot)         │  (W₁: V×300) │
+                    └──────────────┘
+                            │
+                            ↓
+                    ┌──────────────┐
+                    │   Linear     │ ───→ probability per word
+                    │  (W₂: 300×V) │
+                    └──────────────┘
+
+<span class="keyword">Objective:</span>
+  Maximize P(context | center)
+  = Maximize P("quick" | "brown") × P("fox" | "brown") × ...
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- GloVe -->
+                <section id="glove">
+                    <h2>GloVe</h2>
+
+                    <p><strong>GloVe</strong> (Stanford, 2014) combines count-based and prediction-based methods using a
+                        global co-occurrence matrix.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">GloVe Objective</div>
+                        J = Σᵢⱼ f(Xᵢⱼ)(wᵢᵀw̃ⱼ + bᵢ + b̃ⱼ - log Xᵢⱼ)²
+                        <br><br>
+                        where Xᵢⱼ = co-occurrence count of words i and j
+                    </div>
+
+                    <h3>Word2Vec vs GloVe</h3>
+                    <table style="width: 100%; border-collapse: collapse; margin: var(--space-6) 0;">
+                        <thead>
+                            <tr style="background: var(--color-bg-tertiary);">
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Aspect</th>
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Word2Vec
+                                </th>
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">GloVe</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Method</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Predictive
+                                    (local context)</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Count-based
+                                    (global stats)</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Training
+                                </td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">SGD on word
+                                    pairs</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Matrix
+                                    factorization</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Performance
+                                </td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Similar</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Similar</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Python -->
+                <section id="python">
+                    <h2>Python Implementation</h2>
+
+                    <h3>Using Gensim</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> gensim.models <span class="keyword">import</span> Word2Vec
+<span class="keyword">import</span> gensim.downloader <span class="keyword">as</span> api
+
+<span class="comment"># ========================================</span>
+<span class="comment"># Load pretrained embeddings</span>
+<span class="comment"># ========================================</span>
+
+<span class="comment"># Download pretrained Word2Vec (Google News, 3 billion words)</span>
+model = api.<span class="function">load</span>(<span class="string">'word2vec-google-news-300'</span>)
+
+<span class="comment"># Find similar words</span>
+similar = model.<span class="function">most_similar</span>(<span class="string">'king'</span>, topn=<span class="number">5</span>)
+<span class="keyword">for</span> word, score <span class="keyword">in</span> similar:
+    <span class="keyword">print</span>(<span class="string">f"  {word}: {score:.3f}"</span>)
+
+<span class="comment"># Word analogies: king - man + woman = ?</span>
+result = model.<span class="function">most_similar</span>(
+    positive=[<span class="string">'king'</span>, <span class="string">'woman'</span>],
+    negative=[<span class="string">'man'</span>],
+    topn=<span class="number">1</span>
+)
+<span class="keyword">print</span>(<span class="string">f"king - man + woman = {result[0][0]}"</span>)  <span class="comment"># queen</span>
+
+<span class="comment"># Similarity between two words</span>
+sim = model.<span class="function">similarity</span>(<span class="string">'cat'</span>, <span class="string">'dog'</span>)
+<span class="keyword">print</span>(<span class="string">f"cat-dog similarity: {sim:.3f}"</span>)
+
+<span class="comment"># Get vector</span>
+vec = model[<span class="string">'computer'</span>]
+<span class="keyword">print</span>(<span class="string">f"Vector shape: {vec.shape}"</span>)  <span class="comment"># (300,)</span>
+
+
+<span class="comment"># ========================================</span>
+<span class="comment"># Train your own Word2Vec</span>
+<span class="comment"># ========================================</span>
+
+sentences = [
+    [<span class="string">'machine'</span>, <span class="string">'learning'</span>, <span class="string">'is'</span>, <span class="string">'fascinating'</span>],
+    [<span class="string">'deep'</span>, <span class="string">'learning'</span>, <span class="string">'uses'</span>, <span class="string">'neural'</span>, <span class="string">'networks'</span>],
+    [<span class="string">'neural'</span>, <span class="string">'networks'</span>, <span class="string">'learn'</span>, <span class="string">'representations'</span>],
+    <span class="comment"># ... more sentences</span>
+]
+
+model = <span class="function">Word2Vec</span>(
+    sentences,
+    vector_size=<span class="number">100</span>,   <span class="comment"># Embedding dimension</span>
+    window=<span class="number">5</span>,          <span class="comment"># Context window</span>
+    min_count=<span class="number">1</span>,       <span class="comment"># Ignore words with fewer occurrences</span>
+    workers=<span class="number">4</span>,         <span class="comment"># Parallel training</span>
+    sg=<span class="number">1</span>               <span class="comment"># 1 for Skip-gram, 0 for CBOW</span>
+)
+
+<span class="comment"># Access word vector</span>
+vec = model.wv[<span class="string">'learning'</span>]
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>PyTorch Embedding Layer</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch
+<span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn
+
+<span class="comment"># ========================================</span>
+<span class="comment"># Basic embedding layer</span>
+<span class="comment"># ========================================</span>
+
+vocab_size = <span class="number">10000</span>
+embedding_dim = <span class="number">300</span>
+
+<span class="comment"># Create embedding layer (randomly initialized)</span>
+embedding = nn.<span class="function">Embedding</span>(vocab_size, embedding_dim)
+
+<span class="comment"># Look up embeddings for word indices</span>
+word_indices = torch.<span class="function">tensor</span>([<span class="number">1</span>, <span class="number">45</span>, <span class="number">123</span>, <span class="number">8</span>])  <span class="comment"># 4 words</span>
+vectors = <span class="function">embedding</span>(word_indices)
+<span class="keyword">print</span>(vectors.shape)  <span class="comment"># (4, 300)</span>
+
+
+<span class="comment"># ========================================</span>
+<span class="comment"># Load pretrained embeddings into PyTorch</span>
+<span class="comment"># ========================================</span>
+
+<span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">from</span> gensim.models <span class="keyword">import</span> KeyedVectors
+
+<span class="comment"># Load pretrained (assumes you have the file)</span>
+<span class="comment"># w2v = KeyedVectors.load_word2vec_format('GoogleNews-vectors.bin', binary=True)</span>
+
+<span class="keyword">def</span> <span class="function">load_pretrained_embeddings</span>(w2v_model, vocab, embedding_dim):
+    <span class="string">"""Create embedding matrix from pretrained Word2Vec."""</span>
+    <span class="comment"># vocab: dict mapping word → index</span>
+    
+    embeddings = np.<span class="function">zeros</span>((<span class="function">len</span>(vocab), embedding_dim))
+    
+    <span class="keyword">for</span> word, idx <span class="keyword">in</span> vocab.<span class="function">items</span>():
+        <span class="keyword">if</span> word <span class="keyword">in</span> w2v_model:
+            embeddings[idx] = w2v_model[word]
+        <span class="keyword">else</span>:
+            <span class="comment"># Random initialization for OOV words</span>
+            embeddings[idx] = np.random.<span class="function">normal</span>(scale=<span class="number">0.6</span>, size=(embedding_dim,))
+    
+    <span class="keyword">return</span> torch.<span class="function">FloatTensor</span>(embeddings)
+
+<span class="comment"># Use in model</span>
+<span class="keyword">class</span> <span class="function">TextClassifier</span>(nn.Module):
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, pretrained_weights, freeze=<span class="keyword">True</span>):
+        <span class="function">super</span>().<span class="function">__init__</span>()
+        
+        vocab_size, embed_dim = pretrained_weights.shape
+        
+        self.embedding = nn.<span class="function">Embedding</span>(vocab_size, embed_dim)
+        self.embedding.weight = nn.<span class="function">Parameter</span>(pretrained_weights)
+        
+        <span class="keyword">if</span> freeze:
+            self.embedding.weight.requires_grad = <span class="keyword">False</span>
+        
+        self.fc = nn.<span class="function">Linear</span>(embed_dim, <span class="number">2</span>)
+    
+    <span class="keyword">def</span> <span class="function">forward</span>(self, x):
+        embedded = self.<span class="function">embedding</span>(x)  <span class="comment"># (batch, seq, embed)</span>
+        pooled = embedded.<span class="function">mean</span>(dim=<span class="number">1</span>)   <span class="comment"># Average pooling</span>
+        <span class="keyword">return</span> self.<span class="function">fc</span>(pooled)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Modern Embeddings -->
+                <section id="modern">
+                    <h2>Modern Approaches</h2>
+
+                    <div class="info-box note">
+                        <div class="info-box-title">💡 Evolution of Embeddings</div>
+                        <ul style="margin: 0;">
+                            <li><strong>Word2Vec, GloVe</strong>: Static embeddings (one vector per word)</li>
+                            <li><strong>ELMo</strong>: Contextualized embeddings from bidirectional LSTM</li>
+                            <li><strong>BERT, GPT</strong>: Deep contextualized embeddings from Transformers</li>
+                        </ul>
+                    </div>
+
+                    <p>Modern models like BERT produce <strong>contextualized embeddings</strong> - the same word gets
+                        different vectors depending on context:</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Static vs Contextualized</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Static (Word2Vec):</span>
+  "bank" always has the same vector
+  (whether it's a river bank or a money bank)
+
+<span class="keyword">Contextualized (BERT):</span>
+  "I went to the bank to deposit money"
+    → "bank" = financial institution vector
+  
+  "I sat on the river bank"
+    → "bank" = river edge vector
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Key Takeaways -->
+                <section id="key-takeaways">
+                    <h2>Key Takeaways</h2>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">📝 Summary</div>
+                        <ul style="margin: 0;">
+                            <li><strong>Embeddings</strong> = dense vectors capturing word meaning</li>
+                            <li><strong>Word2Vec</strong>: Skip-gram (center→context) or CBOW (context→center)</li>
+                            <li><strong>GloVe</strong>: Uses global word co-occurrence statistics</li>
+                            <li>Embeddings support <strong>vector arithmetic</strong> (king - man + woman ≈ queen)</li>
+                            <li>Use <strong>pretrained embeddings</strong> when possible, fine-tune if needed</li>
+                            <li>Modern: <strong>BERT/GPT</strong> provide contextualized embeddings</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="transformers.html" class="card" style="text-decoration: none;">
+                            <h4>🤖 Transformers</h4>
+                            <p>Modern architecture for contextual embeddings.</p>
+                        </a>
+                        <a href="rnn-lstm.html" class="card" style="text-decoration: none;">
+                            <h4>🔄 RNN & LSTM</h4>
+                            <p>Sequence models that use embeddings.</p>
+                        </a>
+                        <a href="nlp.html" class="card" style="text-decoration: none;">
+                            <h4>📚 NLP</h4>
+                            <p>Return to the chapter overview.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery. Comprehensive Machine Learning Tutorials.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

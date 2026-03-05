@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saving & Deployment | ML Mastery</title>
+    <meta name="description" content="SavedModel, TensorFlow Serving, TFLite, and model export.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="tensorflow.html">TensorFlow</a><span>/</span>
+                <span>Saving & Deployment</span>
+            </div>
+            <h1 class="page-title">🚀 Saving & Deployment</h1>
+            <p class="page-subtitle">From training to production</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <section id="saving">
+                    <h2>Saving Models</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Keras format (recommended)</span>
+model.<span class="function">save</span>(<span class="string">'model.keras'</span>)
+model = keras.models.<span class="function">load_model</span>(<span class="string">'model.keras'</span>)
+
+<span class="comment"># SavedModel format (for serving)</span>
+model.<span class="function">save</span>(<span class="string">'saved_model/'</span>)
+model = tf.saved_model.<span class="function">load</span>(<span class="string">'saved_model/'</span>)
+
+<span class="comment"># Weights only</span>
+model.<span class="function">save_weights</span>(<span class="string">'weights.h5'</span>)
+model.<span class="function">load_weights</span>(<span class="string">'weights.h5'</span>)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="tflite">
+                    <h2>TensorFlow Lite (Mobile)</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Convert to TFLite</span>
+converter = tf.lite.<span class="function">TFLiteConverter</span>.from_saved_model(<span class="string">'saved_model/'</span>)
+tflite_model = converter.<span class="function">convert</span>()
+
+<span class="comment"># Save</span>
+<span class="keyword">with</span> <span class="function">open</span>(<span class="string">'model.tflite'</span>, <span class="string">'wb'</span>) <span class="keyword">as</span> f:
+    f.<span class="function">write</span>(tflite_model)
+
+<span class="comment"># Quantization for smaller size</span>
+converter.optimizations = [tf.lite.Optimize.DEFAULT]</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="serving">
+                    <h2>TensorFlow Serving</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">bash</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Run TF Serving with Docker</span>
+docker run -p 8501:8501 \
+  --mount type=bind,source=/path/to/saved_model,target=/models/my_model \
+  -e MODEL_NAME=my_model \
+  tensorflow/serving</pre>
+                        </div>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Make predictions via REST API</span>
+<span class="keyword">import</span> requests
+response = requests.<span class="function">post</span>(
+    <span class="string">'http://localhost:8501/v1/models/my_model:predict'</span>,
+    json={<span class="string">'instances'</span>: data.tolist()}
+)
+predictions = response.<span class="function">json</span>()[<span class="string">'predictions'</span>]</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                        <a href="tf-training.html" class="card" style="text-decoration: none;">
+                            <h4>🔄 Training</h4>
+                            <p>Train models before deployment.</p>
+                        </a>
+                        <a href="model-saving.html" class="card" style="text-decoration: none;">
+                            <h4>💾 Model Saving</h4>
+                            <p>General model persistence.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 ML Mastery.</p>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

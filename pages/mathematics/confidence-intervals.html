@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confidence Intervals | ML Mastery</title>
+    <meta name="description"
+        content="Master confidence intervals: interpretation, calculation, margin of error, sample size, and applications in ML model evaluation with Python examples.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#mathematics">Mathematics</a><span>/</span>
+                <a href="statistics.html">Statistics</a><span>/</span>
+                <span>Confidence Intervals</span>
+            </div>
+            <h1 class="page-title">Confidence Intervals</h1>
+            <p class="page-subtitle">Quantifying uncertainty in your estimates</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <!-- Introduction -->
+                <section id="introduction">
+                    <h2>What is a Confidence Interval?</h2>
+
+                    <p>A <strong>confidence interval (CI)</strong> is a range of values that likely contains the true
+                        population parameter. Instead of giving a single point estimate, it provides a range that
+                        accounts for sampling uncertainty.</p>
+
+                    <div class="info-box note">
+                        <div class="info-box-title">💡 The Key Idea</div>
+                        <p>A 95% confidence interval means: if we repeated the sampling process many times, about 95% of
+                            the intervals we construct would contain the true population parameter.</p>
+                    </div>
+
+                    <h3>Why It Matters for ML</h3>
+                    <ul>
+                        <li>How confident are we in our model's accuracy estimate?</li>
+                        <li>Is the difference between two models statistically significant?</li>
+                        <li>What's the uncertainty in our A/B test results?</li>
+                        <li>How reliable are our performance metrics?</li>
+                    </ul>
+
+                    <div class="formula">
+                        <div class="formula-name">Basic Structure</div>
+                        CI = Point Estimate ± Margin of Error
+                        <br><br>
+                        CI = x̄ ± z* × (σ / √n)
+                    </div>
+                </section>
+
+                <!-- Interpretation -->
+                <section id="interpretation">
+                    <h2>Correct Interpretation</h2>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Understanding CIs</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Example:</span> Model accuracy = 85% with 95% CI [82%, 88%]
+
+<span class="function">✓ CORRECT interpretations:</span>
+  • "We are 95% confident that the true accuracy is between 82% and 88%"
+  • "If we repeated this experiment 100 times, about 95 of the 
+     resulting CIs would contain the true accuracy"
+  • "The interval [82%, 88%] was constructed using a method that 
+     captures the true parameter 95% of the time"
+
+<span class="keyword">✗ INCORRECT interpretations:</span>
+  • "There's a 95% probability the true accuracy is in this interval"
+    (The true value is fixed, not random!)
+  • "95% of the data falls in this interval"
+    (CI is about the parameter, not the data)
+  • "The next prediction has 95% chance of being correct"
+    (CI is about the mean, not individual predictions)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Calculation -->
+                <section id="calculation">
+                    <h2>Calculating Confidence Intervals</h2>
+
+                    <h3>For Mean (σ known - Z interval)</h3>
+                    <div class="formula">
+                        <div class="formula-name">CI for Mean (large sample or known σ)</div>
+                        CI = x̄ ± z* × (σ / √n)
+                        <br><br>
+                        Where:
+                        <br>x̄ = sample mean
+                        <br>z* = critical value (1.96 for 95% CI)
+                        <br>σ = population standard deviation
+                        <br>n = sample size
+                    </div>
+
+                    <h3>Common Z-values</h3>
+                    <table style="width: 100%; border-collapse: collapse; margin: var(--space-6) 0;">
+                        <thead>
+                            <tr style="background: var(--color-bg-tertiary);">
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Confidence
+                                    Level</th>
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">z*</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">90%</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">1.645</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">95%</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">1.96</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">99%</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">2.576</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>For Mean (σ unknown - T interval)</h3>
+                    <p>When population σ is unknown (almost always!), use the t-distribution:</p>
+
+                    <div class="formula">
+                        <div class="formula-name">CI for Mean (small sample or unknown σ)</div>
+                        CI = x̄ ± t* × (s / √n)
+                        <br><br>
+                        Where t* comes from t-distribution with (n-1) degrees of freedom
+                    </div>
+
+                    <h3>For Proportions</h3>
+                    <div class="formula">
+                        <div class="formula-name">CI for Proportion</div>
+                        CI = p̂ ± z* × √(p̂(1-p̂) / n)
+                        <br><br>
+                        Where p̂ = sample proportion = successes / n
+                    </div>
+                </section>
+
+                <!-- Step by Step -->
+                <section id="example">
+                    <h2>Step-by-Step Example</h2>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Worked Example</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Problem:</span> We tested our model on 100 samples and got 85% accuracy.
+         What is the 95% CI for the true accuracy?
+
+<span class="keyword">Given:</span>
+  p̂ = 0.85 (sample proportion)
+  n = 100
+  Confidence level = 95% → z* = 1.96
+
+<span class="keyword">Step 1: Calculate Standard Error</span>
+  SE = √(p̂(1-p̂) / n)
+  SE = √(0.85 × 0.15 / 100)
+  SE = √(0.1275 / 100)
+  SE = √0.001275
+  SE = 0.0357
+
+<span class="keyword">Step 2: Calculate Margin of Error</span>
+  ME = z* × SE
+  ME = 1.96 × 0.0357
+  ME = 0.070
+
+<span class="keyword">Step 3: Construct Interval</span>
+  Lower = p̂ - ME = 0.85 - 0.070 = 0.78
+  Upper = p̂ + ME = 0.85 + 0.070 = 0.92
+
+<span class="function">95% CI = [78%, 92%]</span>
+
+<span class="keyword">Interpretation:</span>
+  We are 95% confident that the true model accuracy
+  is between 78% and 92%.
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Python -->
+                <section id="python">
+                    <h2>Python Implementation</h2>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">from</span> scipy <span class="keyword">import</span> stats
+
+<span class="comment"># ========================================</span>
+<span class="comment"># CI for Mean (t-interval)</span>
+<span class="comment"># ========================================</span>
+
+<span class="keyword">def</span> <span class="function">confidence_interval_mean</span>(data, confidence=<span class="number">0.95</span>):
+    <span class="string">"""Calculate confidence interval for the mean."""</span>
+    n = <span class="function">len</span>(data)
+    mean = np.<span class="function">mean</span>(data)
+    se = stats.<span class="function">sem</span>(data)  <span class="comment"># Standard error of mean</span>
+    
+    <span class="comment"># t critical value</span>
+    t_crit = stats.t.<span class="function">ppf</span>((<span class="number">1</span> + confidence) / <span class="number">2</span>, df=n-<span class="number">1</span>)
+    
+    margin = t_crit * se
+    <span class="keyword">return</span> mean - margin, mean + margin
+
+<span class="comment"># Example: Model accuracy scores from cross-validation</span>
+cv_scores = [<span class="number">0.82</span>, <span class="number">0.85</span>, <span class="number">0.79</span>, <span class="number">0.88</span>, <span class="number">0.84</span>, <span class="number">0.86</span>, <span class="number">0.81</span>, <span class="number">0.87</span>, <span class="number">0.83</span>, <span class="number">0.85</span>]
+
+lower, upper = <span class="function">confidence_interval_mean</span>(cv_scores)
+<span class="keyword">print</span>(<span class="string">f"Mean accuracy: {np.mean(cv_scores):.2%}"</span>)
+<span class="keyword">print</span>(<span class="string">f"95% CI: [{lower:.2%}, {upper:.2%}]"</span>)
+
+
+<span class="comment"># ========================================</span>
+<span class="comment"># CI for Proportion</span>
+<span class="comment"># ========================================</span>
+
+<span class="keyword">def</span> <span class="function">confidence_interval_proportion</span>(successes, n, confidence=<span class="number">0.95</span>):
+    <span class="string">"""Calculate confidence interval for a proportion."""</span>
+    p_hat = successes / n
+    z = stats.norm.<span class="function">ppf</span>((<span class="number">1</span> + confidence) / <span class="number">2</span>)
+    
+    se = np.<span class="function">sqrt</span>(p_hat * (<span class="number">1</span> - p_hat) / n)
+    margin = z * se
+    
+    <span class="keyword">return</span> p_hat - margin, p_hat + margin
+
+<span class="comment"># Example: 85 correct out of 100</span>
+lower, upper = <span class="function">confidence_interval_proportion</span>(<span class="number">85</span>, <span class="number">100</span>)
+<span class="keyword">print</span>(<span class="string">f"\nProportion: 85%"</span>)
+<span class="keyword">print</span>(<span class="string">f"95% CI: [{lower:.2%}, {upper:.2%}]"</span>)
+
+
+<span class="comment"># ========================================</span>
+<span class="comment"># Using scipy directly</span>
+<span class="comment"># ========================================</span>
+
+<span class="comment"># T-interval</span>
+data = np.<span class="function">array</span>(cv_scores)
+ci = stats.t.<span class="function">interval</span>(
+    confidence=<span class="number">0.95</span>,
+    df=<span class="function">len</span>(data) - <span class="number">1</span>,
+    loc=np.<span class="function">mean</span>(data),
+    scale=stats.<span class="function">sem</span>(data)
+)
+<span class="keyword">print</span>(<span class="string">f"\nUsing scipy: [{ci[0]:.2%}, {ci[1]:.2%}]"</span>)
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>CI for ML Model Comparison</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> sklearn.model_selection <span class="keyword">import</span> cross_val_score
+<span class="keyword">from</span> sklearn.ensemble <span class="keyword">import</span> RandomForestClassifier, GradientBoostingClassifier
+<span class="keyword">from</span> sklearn.datasets <span class="keyword">import</span> load_breast_cancer
+
+<span class="comment"># Load data</span>
+X, y = <span class="function">load_breast_cancer</span>(return_X_y=<span class="keyword">True</span>)
+
+<span class="comment"># Compare two models with CIs</span>
+rf = <span class="function">RandomForestClassifier</span>(random_state=<span class="number">42</span>)
+gb = <span class="function">GradientBoostingClassifier</span>(random_state=<span class="number">42</span>)
+
+<span class="keyword">def</span> <span class="function">evaluate_with_ci</span>(model, X, y, cv=<span class="number">10</span>):
+    <span class="string">"""Evaluate model and return mean with 95% CI."""</span>
+    scores = <span class="function">cross_val_score</span>(model, X, y, cv=cv)
+    mean = scores.<span class="function">mean</span>()
+    ci = stats.t.<span class="function">interval</span>(
+        confidence=<span class="number">0.95</span>, df=cv-<span class="number">1</span>,
+        loc=mean, scale=stats.<span class="function">sem</span>(scores)
+    )
+    <span class="keyword">return</span> mean, ci, scores
+
+rf_mean, rf_ci, rf_scores = <span class="function">evaluate_with_ci</span>(rf, X, y)
+gb_mean, gb_ci, gb_scores = <span class="function">evaluate_with_ci</span>(gb, X, y)
+
+<span class="keyword">print</span>(<span class="string">"Model Comparison with 95% Confidence Intervals:"</span>)
+<span class="keyword">print</span>(<span class="string">f"Random Forest:      {rf_mean:.2%} [{rf_ci[0]:.2%}, {rf_ci[1]:.2%}]"</span>)
+<span class="keyword">print</span>(<span class="string">f"Gradient Boosting:  {gb_mean:.2%} [{gb_ci[0]:.2%}, {gb_ci[1]:.2%}]"</span>)
+
+<span class="comment"># Check if CIs overlap</span>
+<span class="keyword">if</span> rf_ci[<span class="number">0</span>] > gb_ci[<span class="number">1</span>] <span class="keyword">or</span> gb_ci[<span class="number">0</span>] > rf_ci[<span class="number">1</span>]:
+    <span class="keyword">print</span>(<span class="string">"\n→ CIs don't overlap - likely significant difference"</span>)
+<span class="keyword">else</span>:
+    <span class="keyword">print</span>(<span class="string">"\n→ CIs overlap - difference may not be significant"</span>)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sample Size -->
+                <section id="sample-size">
+                    <h2>Sample Size and CI Width</h2>
+
+                    <p>The width of a confidence interval depends on:</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Factors Affecting CI Width</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">CI Width = 2 × z* × (σ / √n)</span>
+
+<span class="function">Wider CI when:</span>
+  • Higher confidence level (99% vs 95%)
+  • Smaller sample size (n↓ → width↑)
+  • Higher variability (σ↑ → width↑)
+
+<span class="function">Narrower CI when:</span>
+  • Lower confidence level (90% vs 95%)
+  • Larger sample size (n↑ → width↓)
+  • Lower variability (σ↓ → width↓)
+
+<span class="keyword">Key insight:</span>
+  To halve the CI width, you need 4x the sample size!
+  (because width ∝ 1/√n)
+
+  n=100  → CI width = W
+  n=400  → CI width = W/2
+  n=1600 → CI width = W/4
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">def</span> <span class="function">required_sample_size</span>(desired_margin, proportion=<span class="number">0.5</span>, confidence=<span class="number">0.95</span>):
+    <span class="string">"""Calculate sample size needed for desired margin of error."""</span>
+    z = stats.norm.<span class="function">ppf</span>((<span class="number">1</span> + confidence) / <span class="number">2</span>)
+    n = (z**<span class="number">2</span> * proportion * (<span class="number">1</span> - proportion)) / desired_margin**<span class="number">2</span>
+    <span class="keyword">return</span> <span class="function">int</span>(np.<span class="function">ceil</span>(n))
+
+<span class="comment"># How many samples for ±3% margin of error?</span>
+n = <span class="function">required_sample_size</span>(desired_margin=<span class="number">0.03</span>)
+<span class="keyword">print</span>(<span class="string">f"Need {n} samples for ±3% margin"</span>)  <span class="comment"># 1068</span>
+
+<span class="comment"># For ±1% margin?</span>
+n = <span class="function">required_sample_size</span>(desired_margin=<span class="number">0.01</span>)
+<span class="keyword">print</span>(<span class="string">f"Need {n} samples for ±1% margin"</span>)  <span class="comment"># 9604</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Key Takeaways -->
+                <section id="key-takeaways">
+                    <h2>Key Takeaways</h2>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">📝 Summary</div>
+                        <ul style="margin: 0;">
+                            <li><strong>CI = estimate ± margin of error</strong></li>
+                            <li>95% CI means the method works 95% of the time, not 95% probability</li>
+                            <li>Use <strong>t-distribution</strong> when σ is unknown (almost always)</li>
+                            <li><strong>Larger n</strong> → narrower CI (more precision)</li>
+                            <li><strong>Higher confidence</strong> → wider CI (more certainty requires bigger range)
+                            </li>
+                            <li>Non-overlapping CIs suggest significant difference</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="hypothesis-testing.html" class="card" style="text-decoration: none;">
+                            <h4>📊 Hypothesis Testing</h4>
+                            <p>The counterpart to confidence intervals.</p>
+                        </a>
+                        <a href="mean-median-mode.html" class="card" style="text-decoration: none;">
+                            <h4>📈 Mean, Median, Mode</h4>
+                            <p>The point estimates we build CIs around.</p>
+                        </a>
+                        <a href="statistics.html" class="card" style="text-decoration: none;">
+                            <h4>📚 Statistics</h4>
+                            <p>Return to the chapter overview.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery. Comprehensive Machine Learning Tutorials.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

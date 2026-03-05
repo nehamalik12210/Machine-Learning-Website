@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NumPy | ML Mastery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#python">Python</a><span>/</span><span>NumPy</span>
+            </div>
+            <h1 class="page-title">📊 NumPy</h1>
+            <p class="page-subtitle">The foundation of numerical computing in Python</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content">
+                <div class="info-box note">
+                    <div class="info-box-title">💡 Why NumPy?</div>
+                    <p>NumPy arrays are 10-100x faster than Python lists for numerical operations. All ML libraries
+                        (PyTorch, TensorFlow, sklearn) are built on NumPy concepts!</p>
+                </div>
+
+                <!-- Sub-chapters Grid -->
+                <section id="topics">
+                    <h2>📚 Topics in This Chapter</h2>
+                    <p>Click on any topic to learn it in-depth:</p>
+
+                    <div class="cards-grid" style="margin-top: var(--space-6);">
+
+                        <a href="numpy-arrays.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); font-size: 1.5rem;">
+                                📊</div>
+                            <h3 class="card-title">NumPy Arrays</h3>
+                            <p class="card-description">Create and manipulate n-dimensional arrays - the foundation.</p>
+                        </a>
+
+                        <a href="numpy-indexing.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); font-size: 1.5rem;">
+                                🔍</div>
+                            <h3 class="card-title">Indexing & Slicing</h3>
+                            <p class="card-description">Access elements, rows, columns with flexible syntax.</p>
+                        </a>
+
+                        <a href="numpy-operations.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); font-size: 1.5rem;">
+                                ⚙️</div>
+                            <h3 class="card-title">Array Operations</h3>
+                            <p class="card-description">Element-wise math, aggregations, and universal functions.</p>
+                        </a>
+
+                        <a href="numpy-broadcasting.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); font-size: 1.5rem;">
+                                📡</div>
+                            <h3 class="card-title">Broadcasting</h3>
+                            <p class="card-description">Automatic shape expansion for efficient operations.</p>
+                        </a>
+
+                        <a href="numpy-linear-algebra.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); font-size: 1.5rem;">
+                                🔢</div>
+                            <h3 class="card-title">Linear Algebra</h3>
+                            <p class="card-description">Matrix multiplication, decompositions, solving systems.</p>
+                        </a>
+
+                    </div>
+                </section>
+
+                <section id="arrays">
+                    <h2>Creating Arrays</h2>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># From lists</span>
+arr = np.<span class="function">array</span>([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>])
+
+<span class="comment"># Common initializations</span>
+zeros = np.<span class="function">zeros</span>((<span class="number">3</span>, <span class="number">4</span>))      <span class="comment"># 3x4 of zeros</span>
+ones = np.<span class="function">ones</span>((<span class="number">2</span>, <span class="number">3</span>))        <span class="comment"># 2x3 of ones</span>
+identity = np.<span class="function">eye</span>(<span class="number">4</span>)         <span class="comment"># 4x4 identity</span>
+rand = np.random.<span class="function">randn</span>(<span class="number">3</span>, <span class="number">3</span>) <span class="comment"># Random normal</span>
+
+<span class="comment"># Ranges</span>
+seq = np.<span class="function">arange</span>(<span class="number">0</span>, <span class="number">10</span>, <span class="number">2</span>)     <span class="comment"># [0, 2, 4, 6, 8]</span>
+lin = np.<span class="function">linspace</span>(<span class="number">0</span>, <span class="number">1</span>, <span class="number">5</span>)   <span class="comment"># [0, 0.25, 0.5, 0.75, 1]</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="indexing">
+                    <h2>Indexing & Slicing</h2>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>A = np.<span class="function">arange</span>(<span class="number">12</span>).<span class="function">reshape</span>(<span class="number">3</span>, <span class="number">4</span>)
+<span class="comment"># [[ 0,  1,  2,  3],</span>
+<span class="comment">#  [ 4,  5,  6,  7],</span>
+<span class="comment">#  [ 8,  9, 10, 11]]</span>
+
+A[<span class="number">0</span>, <span class="number">0</span>]       <span class="comment"># 0 - single element</span>
+A[<span class="number">0</span>]          <span class="comment"># [0, 1, 2, 3] - first row</span>
+A[:, <span class="number">0</span>]       <span class="comment"># [0, 4, 8] - first column</span>
+A[<span class="number">1</span>:<span class="number">3</span>, <span class="number">2</span>:<span class="number">4</span>]   <span class="comment"># Submatrix</span>
+
+<span class="comment"># Boolean indexing</span>
+A[A > <span class="number">5</span>]      <span class="comment"># [6, 7, 8, 9, 10, 11]</span>
+
+<span class="comment"># Fancy indexing</span>
+A[[<span class="number">0</span>, <span class="number">2</span>], [<span class="number">1</span>, <span class="number">3</span>]]  <span class="comment"># [1, 11]</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="operations">
+                    <h2>Array Operations</h2>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Element-wise operations</span>
+a = np.<span class="function">array</span>([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>])
+b = np.<span class="function">array</span>([<span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>])
+
+a + b         <span class="comment"># [5, 7, 9]</span>
+a * b         <span class="comment"># [4, 10, 18]</span>
+a ** <span class="number">2</span>        <span class="comment"># [1, 4, 9]</span>
+np.<span class="function">exp</span>(a)     <span class="comment"># e^a</span>
+np.<span class="function">log</span>(a)     <span class="comment"># ln(a)</span>
+np.<span class="function">sqrt</span>(a)    <span class="comment"># √a</span>
+
+<span class="comment"># Aggregations</span>
+np.<span class="function">sum</span>(a)     <span class="comment"># 6</span>
+np.<span class="function">mean</span>(a)    <span class="comment"># 2.0</span>
+np.<span class="function">std</span>(a)     <span class="comment"># Standard deviation</span>
+np.<span class="function">max</span>(a)     <span class="comment"># 3</span>
+np.<span class="function">argmax</span>(a)  <span class="comment"># 2 (index of max)</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="broadcasting">
+                    <h2>Broadcasting</h2>
+                    <p>NumPy automatically expands arrays to compatible shapes.</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Scalar broadcast</span>
+A = np.<span class="function">ones</span>((<span class="number">3</span>, <span class="number">3</span>))
+A + <span class="number">5</span>  <span class="comment"># Adds 5 to every element</span>
+
+<span class="comment"># Row/column broadcast</span>
+row = np.<span class="function">array</span>([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>])
+A + row  <span class="comment"># Adds row to each row of A</span>
+
+col = np.<span class="function">array</span>([[<span class="number">1</span>], [<span class="number">2</span>], [<span class="number">3</span>]])
+A + col  <span class="comment"># Adds column to each column</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="linalg">
+                    <h2>Linear Algebra</h2>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Matrix multiplication</span>
+A @ B              <span class="comment"># Preferred syntax</span>
+np.<span class="function">dot</span>(A, B)       <span class="comment"># Also works</span>
+np.<span class="function">matmul</span>(A, B)    <span class="comment"># Explicit</span>
+
+<span class="comment"># Transpose</span>
+A.T
+np.<span class="function">transpose</span>(A)
+
+<span class="comment"># Linear algebra operations</span>
+np.linalg.<span class="function">inv</span>(A)          <span class="comment"># Inverse</span>
+np.linalg.<span class="function">det</span>(A)          <span class="comment"># Determinant</span>
+np.linalg.<span class="function">eig</span>(A)          <span class="comment"># Eigenvalues/vectors</span>
+np.linalg.<span class="function">svd</span>(A)          <span class="comment"># SVD decomposition</span>
+np.linalg.<span class="function">norm</span>(v)         <span class="comment"># Vector norm</span>
+np.linalg.<span class="function">solve</span>(A, b)     <span class="comment"># Solve Ax = b</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="reshape">
+                    <h2>Reshaping</h2>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>A = np.<span class="function">arange</span>(<span class="number">12</span>)
+
+A.<span class="function">reshape</span>(<span class="number">3</span>, <span class="number">4</span>)     <span class="comment"># 3x4 matrix</span>
+A.<span class="function">reshape</span>(<span class="number">-1</span>, <span class="number">4</span>)    <span class="comment"># Infer first dim</span>
+A.<span class="function">flatten</span>()         <span class="comment"># 1D array</span>
+A.<span class="function">ravel</span>()           <span class="comment"># 1D view (no copy)</span>
+
+<span class="comment"># Add dimensions</span>
+A[np.newaxis, :]   <span class="comment"># (1, 12)</span>
+A[:, np.newaxis]   <span class="comment"># (12, 1)</span>
+np.<span class="function">expand_dims</span>(A, <span class="number">0</span>)
+
+<span class="comment"># Stack arrays</span>
+np.<span class="function">vstack</span>([A, A])   <span class="comment"># Vertical</span>
+np.<span class="function">hstack</span>([A, A])   <span class="comment"># Horizontal</span>
+np.<span class="function">concatenate</span>([A, A], axis=<span class="number">0</span>)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="card" style="margin-top: var(--space-12); text-align: center;">
+                    <h3>Continue Learning</h3>
+                    <a href="pandas.html" class="btn btn-primary">Next: Pandas →</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

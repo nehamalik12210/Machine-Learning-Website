@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pandas Selection | ML Mastery</title>
+    <meta name="description"
+        content="Master Pandas data selection: loc, iloc, boolean indexing, and query methods for data filtering.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#python">Python</a><span>/</span>
+                <a href="pandas.html">Pandas</a><span>/</span>
+                <span>Selection</span>
+            </div>
+            <h1 class="page-title">Pandas Selection</h1>
+            <p class="page-subtitle">Access and filter your data</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <section id="loc-iloc">
+                    <h2>loc vs iloc</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+
+df = pd.<span class="function">DataFrame</span>({
+    <span class="string">'name'</span>: [<span class="string">'Alice'</span>, <span class="string">'Bob'</span>, <span class="string">'Charlie'</span>],
+    <span class="string">'age'</span>: [<span class="number">25</span>, <span class="number">30</span>, <span class="number">35</span>],
+    <span class="string">'city'</span>: [<span class="string">'NYC'</span>, <span class="string">'LA'</span>, <span class="string">'SF'</span>]
+}, index=[<span class="string">'a'</span>, <span class="string">'b'</span>, <span class="string">'c'</span>])
+
+<span class="comment"># .loc - label-based selection</span>
+df.<span class="function">loc</span>[<span class="string">'a'</span>]               <span class="comment"># row 'a'</span>
+df.<span class="function">loc</span>[<span class="string">'a'</span>, <span class="string">'name'</span>]        <span class="comment"># 'Alice'</span>
+df.<span class="function">loc</span>[<span class="string">'a'</span>:<span class="string">'b'</span>]            <span class="comment"># rows 'a' to 'b' (inclusive!)</span>
+df.<span class="function">loc</span>[:, <span class="string">'name'</span>:<span class="string">'age'</span>]   <span class="comment"># columns 'name' to 'age'</span>
+
+<span class="comment"># .iloc - integer position-based</span>
+df.<span class="function">iloc</span>[<span class="number">0</span>]                <span class="comment"># first row</span>
+df.<span class="function">iloc</span>[<span class="number">0</span>, <span class="number">1</span>]             <span class="comment"># row 0, column 1 → 25</span>
+df.<span class="function">iloc</span>[<span class="number">0</span>:<span class="number">2</span>]              <span class="comment"># rows 0-1 (exclusive!)</span>
+df.<span class="function">iloc</span>[:, [<span class="number">0</span>, <span class="number">2</span>]]       <span class="comment"># columns 0 and 2</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="boolean">
+                    <h2>Boolean Indexing</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Single condition</span>
+df[df[<span class="string">'age'</span>] > <span class="number">25</span>]          <span class="comment"># rows where age > 25</span>
+
+<span class="comment"># Multiple conditions (use & | ~)</span>
+df[(df[<span class="string">'age'</span>] > <span class="number">25</span>) & (df[<span class="string">'city'</span>] == <span class="string">'LA'</span>)]
+
+<span class="comment"># Using isin()</span>
+df[df[<span class="string">'city'</span>].<span class="function">isin</span>([<span class="string">'NYC'</span>, <span class="string">'SF'</span>])]
+
+<span class="comment"># String methods</span>
+df[df[<span class="string">'name'</span>].str.<span class="function">startswith</span>(<span class="string">'A'</span>)]
+df[df[<span class="string">'name'</span>].str.<span class="function">contains</span>(<span class="string">'li'</span>)]
+
+<span class="comment"># Combine with loc for column selection</span>
+df.<span class="function">loc</span>[df[<span class="string">'age'</span>] > <span class="number">25</span>, [<span class="string">'name'</span>, <span class="string">'city'</span>]]</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="query">
+                    <h2>Query Method</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># More readable filtering</span>
+df.<span class="function">query</span>(<span class="string">'age > 25'</span>)
+df.<span class="function">query</span>(<span class="string">'age > 25 and city == "LA"'</span>)
+
+<span class="comment"># Using variables</span>
+min_age = <span class="number">25</span>
+df.<span class="function">query</span>(<span class="string">'age > @min_age'</span>)
+
+<span class="comment"># Column names with spaces</span>
+df.<span class="function">query</span>(<span class="string">'`column name` > 10'</span>)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="setting">
+                    <h2>Setting Values</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Set single value</span>
+df.<span class="function">loc</span>[<span class="string">'a'</span>, <span class="string">'age'</span>] = <span class="number">26</span>
+
+<span class="comment"># Set multiple values</span>
+df.<span class="function">loc</span>[df[<span class="string">'age'</span>] > <span class="number">30</span>, <span class="string">'city'</span>] = <span class="string">'Senior City'</span>
+
+<span class="comment"># Add new column</span>
+df[<span class="string">'senior'</span>] = df[<span class="string">'age'</span>] > <span class="number">30</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="dataframes-series.html" class="card" style="text-decoration: none;">
+                            <h4>📋 DataFrames & Series</h4>
+                            <p>Core data structures.</p>
+                        </a>
+                        <a href="pandas-groupby.html" class="card" style="text-decoration: none;">
+                            <h4>📊 GroupBy</h4>
+                            <p>Aggregation and grouping.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

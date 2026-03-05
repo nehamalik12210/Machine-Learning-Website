@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Dictionaries | ML Mastery</title>
+    <meta name="description"
+        content="Master Python dictionaries: key-value storage, common operations, and ML config patterns.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#python">Python</a><span>/</span>
+                <a href="python-basics.html">Python Basics</a><span>/</span>
+                <span>Dictionaries</span>
+            </div>
+            <h1 class="page-title">Python Dictionaries</h1>
+            <p class="page-subtitle">Key-value data storage</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <section id="basics">
+                    <h2>Basic Operations</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Create dictionary</span>
+config = {
+    <span class="string">"lr"</span>: <span class="number">0.001</span>,
+    <span class="string">"epochs"</span>: <span class="number">100</span>,
+    <span class="string">"batch_size"</span>: <span class="number">32</span>
+}
+
+<span class="comment"># Access</span>
+config[<span class="string">"lr"</span>]           <span class="comment"># 0.001</span>
+config.<span class="function">get</span>(<span class="string">"lr"</span>, <span class="number">0.01</span>)  <span class="comment"># With default</span>
+
+<span class="comment"># Modify</span>
+config[<span class="string">"lr"</span>] = <span class="number">0.01</span>    <span class="comment"># Update</span>
+config[<span class="string">"new_key"</span>] = <span class="number">5</span>   <span class="comment"># Add</span>
+<span class="keyword">del</span> config[<span class="string">"new_key"</span>]  <span class="comment"># Delete</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="iteration">
+                    <h2>Iteration</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Keys, values, items</span>
+config.<span class="function">keys</span>()     <span class="comment"># dict_keys(['lr', 'epochs', ...])</span>
+config.<span class="function">values</span>()   <span class="comment"># dict_values([0.001, 100, ...])</span>
+config.<span class="function">items</span>()    <span class="comment"># dict_items([('lr', 0.001), ...])</span>
+
+<span class="comment"># Loop</span>
+<span class="keyword">for</span> key, value <span class="keyword">in</span> config.<span class="function">items</span>():
+    <span class="keyword">print</span>(<span class="string">f"{key}: {value}"</span>)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="ml-patterns">
+                    <h2>ML Patterns</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Hyperparameters config</span>
+hparams = {<span class="string">"lr"</span>: <span class="number">1e-4</span>, <span class="string">"weight_decay"</span>: <span class="number">1e-5</span>}
+
+<span class="comment"># Unpack as keyword arguments</span>
+optimizer = <span class="function">Adam</span>(**hparams)
+
+<span class="comment"># Metrics tracking</span>
+history = {<span class="string">"train_loss"</span>: [], <span class="string">"val_loss"</span>: []}
+history[<span class="string">"train_loss"</span>].<span class="function">append</span>(<span class="number">0.5</span>)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="lists-tuples-sets.html" class="card" style="text-decoration: none;">
+                            <h4>📋 Collections</h4>
+                            <p>Lists, tuples, sets.</p>
+                        </a>
+                        <a href="functions.html" class="card" style="text-decoration: none;">
+                            <h4>🔧 Functions</h4>
+                            <p>**kwargs unpacking.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feature Scaling | ML Mastery</title>
+    <meta name="description"
+        content="Master feature scaling: standardization, normalization, when to use each, impact on algorithms, and implementation with scikit-learn examples.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#machine-learning">Machine Learning</a><span>/</span>
+                <a href="optimization.html">Optimization</a><span>/</span>
+                <span>Feature Scaling</span>
+            </div>
+            <h1 class="page-title">Feature Scaling</h1>
+            <p class="page-subtitle">Normalize your features for better ML performance</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <!-- Introduction -->
+                <section id="introduction">
+                    <h2>Why Scale Features?</h2>
+
+                    <p><strong>Feature scaling</strong> transforms features to similar scales, improving algorithm
+                        performance and convergence speed.</p>
+
+                    <div class="info-box note">
+                        <div class="info-box-title">💡 The Problem</div>
+                        <p>Consider predicting house prices with features: <br>
+                            - Bedrooms: 1-10 <br>
+                            - Square feet: 500-10,000 <br>
+                            Without scaling, square feet dominates just because of its larger range!</p>
+                    </div>
+
+                    <h3>When Scaling Matters</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Algorithm Impact</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">✓ Scaling REQUIRED:</span>
+  • Gradient descent (faster convergence)
+  • Neural networks (avoid exploding/vanishing gradients)
+  • KNN (distance-based)
+  • SVM (margin calculation)
+  • K-Means (distance-based)
+  • PCA (based on variance)
+  • Regularization (L1, L2)
+
+<span class="keyword">✗ Scaling NOT needed:</span>
+  • Decision Trees (splits don't care about scale)
+  • Random Forest
+  • Gradient Boosting (XGBoost, LightGBM)
+  • Naive Bayes
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Standardization -->
+                <section id="standardization">
+                    <h2>Standardization (Z-Score)</h2>
+
+                    <p>Transform features to have <strong>mean = 0</strong> and <strong>standard deviation = 1</strong>.
+                    </p>
+
+                    <div class="formula">
+                        <div class="formula-name">Standard Scaling (Z-Score)</div>
+                        z = (x - μ) / σ
+                        <br><br>
+                        Where:
+                        <br>μ = mean of the feature
+                        <br>σ = standard deviation of the feature
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Example</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Original data:</span> [100, 200, 300, 400, 500]
+
+  Mean (μ) = 300
+  Std (σ) = 141.42
+
+<span class="keyword">Standardized:</span>
+  z = (x - 300) / 141.42
+  
+  100 → (100 - 300) / 141.42 = -1.41
+  200 → (200 - 300) / 141.42 = -0.71
+  300 → (300 - 300) / 141.42 =  0.00
+  400 → (400 - 300) / 141.42 =  0.71
+  500 → (500 - 300) / 141.42 =  1.41
+
+<span class="function">Result:</span> [-1.41, -0.71, 0.00, 0.71, 1.41]
+  Mean = 0, Std = 1 ✓
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>When to Use</h3>
+                    <ul>
+                        <li>Most ML algorithms (neural nets, SVM, logistic regression)</li>
+                        <li>When features are normally distributed</li>
+                        <li>When there are outliers (more robust than min-max)</li>
+                    </ul>
+                </section>
+
+                <!-- Normalization -->
+                <section id="normalization">
+                    <h2>Normalization (Min-Max Scaling)</h2>
+
+                    <p>Transform features to a <strong>fixed range</strong>, typically [0, 1].</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Min-Max Scaling</div>
+                        x' = (x - x_min) / (x_max - x_min)
+                        <br><br>
+                        For range [a, b]:
+                        <br>x' = a + (x - x_min)(b - a) / (x_max - x_min)
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Example</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Original data:</span> [100, 200, 300, 400, 500]
+
+  Min = 100
+  Max = 500
+
+<span class="keyword">Normalized to [0, 1]:</span>
+  x' = (x - 100) / (500 - 100)
+  
+  100 → (100 - 100) / 400 = 0.00
+  200 → (200 - 100) / 400 = 0.25
+  300 → (300 - 100) / 400 = 0.50
+  400 → (400 - 100) / 400 = 0.75
+  500 → (500 - 100) / 400 = 1.00
+
+<span class="function">Result:</span> [0.00, 0.25, 0.50, 0.75, 1.00]
+  All values in [0, 1] ✓
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>When to Use</h3>
+                    <ul>
+                        <li>Image pixel values (0-255 → 0-1)</li>
+                        <li>When you need bounded outputs</li>
+                        <li>When features don't have extreme outliers</li>
+                    </ul>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Outlier Sensitivity</div>
+                        <p>Min-max is sensitive to outliers! One extreme value compresses all others:</p>
+                        <p>[1, 2, 3, 4, 1000] → [0.000, 0.001, 0.002, 0.003, 1.000]</p>
+                    </div>
+                </section>
+
+                <!-- Comparison -->
+                <section id="comparison">
+                    <h2>Standardization vs Normalization</h2>
+
+                    <table style="width: 100%; border-collapse: collapse; margin: var(--space-6) 0;">
+                        <thead>
+                            <tr style="background: var(--color-bg-tertiary);">
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Aspect</th>
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    Standardization</th>
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Min-Max</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Output range
+                                </td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Unbounded
+                                    (any real)</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">[0, 1] fixed
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Mean/Std
+                                </td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">μ=0, σ=1
+                                </td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Not
+                                    controlled</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Outliers
+                                </td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">More robust
+                                </td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Very
+                                    sensitive</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Best for
+                                </td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Most ML
+                                    algorithms</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Images,
+                                    bounded outputs</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Python -->
+                <section id="python">
+                    <h2>Python Implementation</h2>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">from</span> sklearn.preprocessing <span class="keyword">import</span> StandardScaler, MinMaxScaler, RobustScaler
+<span class="keyword">from</span> sklearn.model_selection <span class="keyword">import</span> train_test_split
+
+<span class="comment"># Sample data</span>
+X = np.<span class="function">array</span>([
+    [<span class="number">25</span>, <span class="number">50000</span>],    <span class="comment"># age, salary</span>
+    [<span class="number">30</span>, <span class="number">60000</span>],
+    [<span class="number">35</span>, <span class="number">75000</span>],
+    [<span class="number">40</span>, <span class="number">80000</span>],
+    [<span class="number">45</span>, <span class="number">120000</span>],
+])
+
+<span class="comment"># ========================================</span>
+<span class="comment"># StandardScaler (Z-score)</span>
+<span class="comment"># ========================================</span>
+
+scaler = <span class="function">StandardScaler</span>()
+X_scaled = scaler.<span class="function">fit_transform</span>(X)
+
+<span class="keyword">print</span>(<span class="string">"StandardScaler:"</span>)
+<span class="keyword">print</span>(<span class="string">f"Mean: {X_scaled.mean(axis=0)}"</span>)   <span class="comment"># [0, 0]</span>
+<span class="keyword">print</span>(<span class="string">f"Std:  {X_scaled.std(axis=0)}"</span>)    <span class="comment"># [1, 1]</span>
+
+
+<span class="comment"># ========================================</span>
+<span class="comment"># MinMaxScaler</span>
+<span class="comment"># ========================================</span>
+
+scaler = <span class="function">MinMaxScaler</span>()
+X_scaled = scaler.<span class="function">fit_transform</span>(X)
+
+<span class="keyword">print</span>(<span class="string">"\nMinMaxScaler:"</span>)
+<span class="keyword">print</span>(<span class="string">f"Min: {X_scaled.min(axis=0)}"</span>)  <span class="comment"># [0, 0]</span>
+<span class="keyword">print</span>(<span class="string">f"Max: {X_scaled.max(axis=0)}"</span>)  <span class="comment"># [1, 1]</span>
+
+
+<span class="comment"># ========================================</span>
+<span class="comment"># RobustScaler (for outliers)</span>
+<span class="comment"># ========================================</span>
+
+<span class="comment"># Uses median and IQR instead of mean/std</span>
+scaler = <span class="function">RobustScaler</span>()
+X_scaled = scaler.<span class="function">fit_transform</span>(X)
+
+<span class="keyword">print</span>(<span class="string">"\nRobustScaler:"</span>)
+<span class="keyword">print</span>(<span class="string">f"Median after scaling: {np.median(X_scaled, axis=0)}"</span>)  <span class="comment"># [0, 0]</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Critical: Fit on Train Only!</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># CORRECT: Fit on train, transform both</span>
+X_train, X_test, y_train, y_test = <span class="function">train_test_split</span>(X, y, test_size=<span class="number">0.2</span>)
+
+scaler = <span class="function">StandardScaler</span>()
+X_train_scaled = scaler.<span class="function">fit_transform</span>(X_train)  <span class="comment"># Fit HERE</span>
+X_test_scaled = scaler.<span class="function">transform</span>(X_test)          <span class="comment"># Only transform!</span>
+
+
+<span class="comment"># WRONG: Data leakage!</span>
+<span class="comment"># scaler.fit_transform(X_test)  # Never fit on test data!</span>
+
+
+<span class="comment"># ========================================</span>
+<span class="comment"># Best practice: Use Pipeline</span>
+<span class="comment"># ========================================</span>
+
+<span class="keyword">from</span> sklearn.pipeline <span class="keyword">import</span> Pipeline
+<span class="keyword">from</span> sklearn.linear_model <span class="keyword">import</span> LogisticRegression
+
+pipeline = <span class="function">Pipeline</span>([
+    (<span class="string">'scaler'</span>, <span class="function">StandardScaler</span>()),
+    (<span class="string">'classifier'</span>, <span class="function">LogisticRegression</span>())
+])
+
+<span class="comment"># Pipeline handles fit/transform correctly</span>
+pipeline.<span class="function">fit</span>(X_train, y_train)
+predictions = pipeline.<span class="function">predict</span>(X_test)
+
+
+<span class="comment"># Cross-validation with Pipeline (no leakage!)</span>
+<span class="keyword">from</span> sklearn.model_selection <span class="keyword">import</span> cross_val_score
+
+scores = <span class="function">cross_val_score</span>(pipeline, X, y, cv=<span class="number">5</span>)
+<span class="keyword">print</span>(<span class="string">f"CV Accuracy: {scores.mean():.3f} ± {scores.std():.3f}"</span>)
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Data Leakage</div>
+                        <p>If you fit the scaler on the entire dataset (including test), you're "peeking" at test data.
+                            The scaler learns test data statistics, leading to overly optimistic results!</p>
+                    </div>
+                </section>
+
+                <!-- Other Scalers -->
+                <section id="other-scalers">
+                    <h2>Other Scaling Methods</h2>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> sklearn.preprocessing <span class="keyword">import</span> (
+    MaxAbsScaler,      <span class="comment"># Scale by max absolute value [-1, 1]</span>
+    Normalizer,        <span class="comment"># Scale each sample to unit norm</span>
+    PowerTransformer,  <span class="comment"># Make data more Gaussian</span>
+    QuantileTransformer  <span class="comment"># Transform to uniform/normal distribution</span>
+)
+
+<span class="comment"># MaxAbsScaler: Good for sparse data</span>
+scaler = <span class="function">MaxAbsScaler</span>()
+<span class="comment"># [-100, 50, 200] → [-0.5, 0.25, 1.0]</span>
+
+<span class="comment"># Normalizer: Scale each sample (row) to unit length</span>
+scaler = <span class="function">Normalizer</span>()
+<span class="comment"># Good for text (TF-IDF), when direction matters more than magnitude</span>
+
+<span class="comment"># PowerTransformer: Handle skewed data</span>
+scaler = <span class="function">PowerTransformer</span>(method=<span class="string">'yeo-johnson'</span>)
+<span class="comment"># Makes data more Gaussian-like</span>
+
+<span class="comment"># QuantileTransformer: Robust to outliers</span>
+scaler = <span class="function">QuantileTransformer</span>(output_distribution=<span class="string">'normal'</span>)
+<span class="comment"># Forces output to follow normal distribution</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Key Takeaways -->
+                <section id="key-takeaways">
+                    <h2>Key Takeaways</h2>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">📝 Summary</div>
+                        <ul style="margin: 0;">
+                            <li><strong>StandardScaler</strong>: Most common, μ=0, σ=1</li>
+                            <li><strong>MinMaxScaler</strong>: Fixed range [0,1], sensitive to outliers</li>
+                            <li><strong>RobustScaler</strong>: Uses median/IQR, robust to outliers</li>
+                            <li><strong>Always fit on train only</strong>, then transform both train and test</li>
+                            <li>Use <strong>Pipeline</strong> to avoid data leakage</li>
+                            <li>Tree-based models <strong>don't need scaling</strong></li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="gradient-descent.html" class="card" style="text-decoration: none;">
+                            <h4>📉 Gradient Descent</h4>
+                            <p>Converges faster with scaled features.</p>
+                        </a>
+                        <a href="regularization.html" class="card" style="text-decoration: none;">
+                            <h4>🎯 Regularization</h4>
+                            <p>Scaling matters for L1/L2 penalties.</p>
+                        </a>
+                        <a href="optimization.html" class="card" style="text-decoration: none;">
+                            <h4>📚 Optimization</h4>
+                            <p>Return to the chapter overview.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery. Comprehensive Machine Learning Tutorials.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classification Metrics | ML Mastery</title>
+    <meta name="description"
+        content="Master classification metrics: accuracy, precision, recall, F1-score, ROC-AUC, confusion matrix.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#machine-learning">Machine Learning</a><span>/</span>
+                <a href="classification.html">Classification</a><span>/</span>
+                <span>Classification Metrics</span>
+            </div>
+            <h1 class="page-title">Classification Metrics</h1>
+            <p class="page-subtitle">Measuring classifier performance</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <section id="confusion-matrix">
+                    <h2>The Confusion Matrix</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Confusion Matrix</span></div>
+                        <div class="code-content">
+                            <pre>
+                     Predicted
+                 Positive  Negative
+               ┌──────────┬──────────┐
+Actual Positive│   TP     │   FN     │
+               ├──────────┼──────────┤
+       Negative│   FP     │   TN     │
+               └──────────┴──────────┘
+
+TP = True Positive, TN = True Negative
+FP = False Positive (Type I), FN = False Negative (Type II)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="metrics">
+                    <h2>Core Metrics</h2>
+                    <div class="formula">
+                        <div class="formula-name">Accuracy</div>
+                        Accuracy = (TP + TN) / (TP + TN + FP + FN)
+                    </div>
+                    <div class="formula">
+                        <div class="formula-name">Precision</div>
+                        Precision = TP / (TP + FP) — "Of predicted positive, how many correct?"
+                    </div>
+                    <div class="formula">
+                        <div class="formula-name">Recall (Sensitivity)</div>
+                        Recall = TP / (TP + FN) — "Of actual positive, how many caught?"
+                    </div>
+                    <div class="formula">
+                        <div class="formula-name">F1 Score</div>
+                        F1 = 2 × (Precision × Recall) / (Precision + Recall)
+                    </div>
+                </section>
+
+                <section id="python">
+                    <h2>Python Implementation</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> sklearn.metrics <span class="keyword">import</span> (
+    accuracy_score, precision_score, recall_score, f1_score,
+    confusion_matrix, classification_report, roc_auc_score
+)
+
+y_true = [<span class="number">1</span>, <span class="number">1</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">1</span>, <span class="number">0</span>]
+y_pred = [<span class="number">1</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">1</span>, <span class="number">1</span>]
+
+<span class="keyword">print</span>(<span class="string">f"Accuracy:  {accuracy_score(y_true, y_pred):.2%}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Precision: {precision_score(y_true, y_pred):.2%}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Recall:    {recall_score(y_true, y_pred):.2%}"</span>)
+<span class="keyword">print</span>(<span class="string">f"F1:        {f1_score(y_true, y_pred):.2%}"</span>)
+
+<span class="keyword">print</span>(<span class="function">classification_report</span>(y_true, y_pred))
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="key-takeaways">
+                    <h2>Key Takeaways</h2>
+                    <div class="info-box tip">
+                        <div class="info-box-title">📝 Summary</div>
+                        <ul>
+                            <li><strong>Accuracy</strong> fails on imbalanced data</li>
+                            <li><strong>Precision</strong>: minimize false positives</li>
+                            <li><strong>Recall</strong>: minimize false negatives</li>
+                            <li><strong>F1</strong>: balance precision and recall</li>
+                            <li><strong>ROC-AUC</strong>: compare across thresholds</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="gini-impurity.html" class="card" style="text-decoration: none;">
+                            <h4>🌳 Gini Impurity</h4>
+                            <p>Metric for decision tree splits.</p>
+                        </a>
+                        <a href="classification.html" class="card" style="text-decoration: none;">
+                            <h4>📚 Classification</h4>
+                            <p>Return to the chapter overview.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

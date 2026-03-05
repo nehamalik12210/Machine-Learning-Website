@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Master Linear Algebra for Machine Learning - Vectors, Matrices, Transformations, Eigenvalues, and SVD with interactive visualizations.">
+    <title>Linear Algebra | ML Mastery</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div>
+                <span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a>
+                <span>/</span>
+                <a href="../../index.html#mathematics">Mathematics</a>
+                <span>/</span>
+                <span>Linear Algebra</span>
+            </div>
+            <h1 class="page-title">📐 Linear Algebra</h1>
+            <p class="page-subtitle">The mathematical foundation for understanding how data transforms and how
+                algorithms learn</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-content">
+        <div class="container">
+            <div class="sidebar-layout">
+                <!-- Sidebar Navigation -->
+                <aside class="sidebar">
+                    <h4 class="sidebar-title">On This Page</h4>
+                    <ul class="sidebar-nav">
+                        <li><a href="#vectors" class="active">Vectors</a></li>
+                        <li><a href="#matrices">Matrices</a></li>
+                        <li><a href="#transformations">Linear Transformations</a></li>
+                        <li><a href="#eigenvalues">Eigenvalues & Eigenvectors</a></li>
+                        <li><a href="#svd">Singular Value Decomposition</a></li>
+                    </ul>
+
+                    <h4 class="sidebar-title" style="margin-top: var(--space-8);">Other Topics</h4>
+                    <ul class="sidebar-nav">
+                        <li><a href="calculus.html">Calculus</a></li>
+                        <li><a href="probability.html">Probability</a></li>
+                        <li><a href="statistics.html">Statistics</a></li>
+                    </ul>
+                </aside>
+
+                <!-- Content -->
+                <div class="content">
+                    <div class="info-box note">
+                        <div class="info-box-title">💡 Why Linear Algebra?</div>
+                        <p>Linear algebra is everywhere in machine learning. Neural networks are built from matrix
+                            multiplications, images are stored as matrices, and dimensionality reduction relies on
+                            eigenvectors. Master these concepts and you'll deeply understand how ML algorithms work.</p>
+                    </div>
+
+                    <!-- Sub-chapters Grid -->
+                    <section id="topics">
+                        <h2>📚 Topics in This Chapter</h2>
+                        <p>Click on any topic to learn it in-depth with theory, examples, and Python code:</p>
+
+                        <div class="cards-grid" style="margin-top: var(--space-6);">
+
+                            <a href="vectors.html" class="card" style="text-decoration: none;">
+                                <div class="card-icon"
+                                    style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); font-size: 1.5rem;">
+                                    ➡️</div>
+                                <h3 class="card-title">Vectors</h3>
+                                <p class="card-description">Direction and magnitude in n-dimensional space. Dot
+                                    products, norms, and cosine similarity.</p>
+                            </a>
+
+                            <a href="matrices.html" class="card" style="text-decoration: none;">
+                                <div class="card-icon"
+                                    style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); font-size: 1.5rem;">
+                                    📊</div>
+                                <h3 class="card-title">Matrices</h3>
+                                <p class="card-description">2D arrays for data and transformations. Multiplication,
+                                    transpose, inverse, and determinants.</p>
+                            </a>
+
+                            <a href="linear-transformations.html" class="card" style="text-decoration: none;">
+                                <div class="card-icon"
+                                    style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); font-size: 1.5rem;">
+                                    🔄</div>
+                                <h3 class="card-title">Linear Transformations</h3>
+                                <p class="card-description">Rotation, scaling, shearing - how matrices transform data in
+                                    neural network layers.</p>
+                            </a>
+
+                            <a href="eigenvalues.html" class="card" style="text-decoration: none;">
+                                <div class="card-icon"
+                                    style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); font-size: 1.5rem;">
+                                    ⚡</div>
+                                <h3 class="card-title">Eigenvalues & Eigenvectors</h3>
+                                <p class="card-description">The foundation of PCA. Find directions of maximum variance
+                                    and understand matrix behavior.</p>
+                            </a>
+
+                            <a href="svd.html" class="card" style="text-decoration: none;">
+                                <div class="card-icon"
+                                    style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); font-size: 1.5rem;">
+                                    🔢</div>
+                                <h3 class="card-title">Singular Value Decomposition</h3>
+                                <p class="card-description">Matrix factorization for dimensionality reduction,
+                                    compression, and recommendation systems.</p>
+                            </a>
+
+                        </div>
+                    </section>
+
+                    <!-- Vectors Section -->
+                    <section id="vectors">
+                        <h2>Vectors</h2>
+                        <p>A <strong>vector</strong> is an ordered collection of numbers that represents a point or
+                            direction in space. In machine learning, we use vectors to represent data points, features,
+                            weights, and gradients.</p>
+
+                        <h3>Vector Notation</h3>
+                        <p>We typically denote vectors with bold lowercase letters or arrows:</p>
+
+                        <div class="formula">
+                            <div class="formula-name">Vector in ℝⁿ</div>
+                            <strong>v</strong> = [v₁, v₂, ..., vₙ]ᵀ
+                        </div>
+
+                        <h3>Vector Operations</h3>
+                        <p>The fundamental operations on vectors include:</p>
+                        <ul>
+                            <li><strong>Addition:</strong> Add corresponding elements</li>
+                            <li><strong>Scalar Multiplication:</strong> Multiply each element by a scalar</li>
+                            <li><strong>Dot Product:</strong> Sum of element-wise products</li>
+                            <li><strong>Norm:</strong> Measure of vector magnitude</li>
+                        </ul>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Creating vectors</span>
+v1 = np.array([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>])
+v2 = np.array([<span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>])
+
+<span class="comment"># Vector addition</span>
+v_sum = v1 + v2  <span class="comment"># [5, 7, 9]</span>
+
+<span class="comment"># Scalar multiplication</span>
+v_scaled = <span class="number">2</span> * v1  <span class="comment"># [2, 4, 6]</span>
+
+<span class="comment"># Dot product</span>
+dot_product = np.<span class="function">dot</span>(v1, v2)  <span class="comment"># 32</span>
+
+<span class="comment"># L2 Norm (Euclidean distance)</span>
+norm = np.linalg.<span class="function">norm</span>(v1)  <span class="comment"># √14 ≈ 3.74</span>
+</pre>
+                            </div>
+                        </div>
+
+                        <div class="formula">
+                            <div class="formula-name">Dot Product Formula</div>
+                            <strong>a</strong> · <strong>b</strong> = Σᵢ aᵢbᵢ = |<strong>a</strong>|
+                            |<strong>b</strong>| cos(θ)
+                        </div>
+
+                        <div class="info-box tip">
+                            <div class="info-box-title">🎯 ML Application</div>
+                            <p>The dot product measures similarity between vectors. In neural networks, each neuron
+                                computes a weighted sum (dot product) of inputs before applying an activation function.
+                                Cosine similarity, used in recommendation systems, is derived from the dot product!</p>
+                        </div>
+                    </section>
+
+                    <!-- Matrices Section -->
+                    <section id="matrices">
+                        <h2>Matrices</h2>
+                        <p>A <strong>matrix</strong> is a 2D array of numbers arranged in rows and columns. Matrices are
+                            fundamental to ML because they allow us to perform operations on entire datasets at once.
+                        </p>
+
+                        <h3>Matrix Notation</h3>
+                        <div class="formula">
+                            <div class="formula-name">Matrix A ∈ ℝᵐˣⁿ</div>
+                            A = [[a₁₁, a₁₂, ..., a₁ₙ], [a₂₁, a₂₂, ..., a₂ₙ], ..., [aₘ₁, aₘ₂, ..., aₘₙ]]
+                        </div>
+
+                        <h3>Essential Matrix Operations</h3>
+                        <ul>
+                            <li><strong>Matrix Multiplication:</strong> (AB)ᵢⱼ = Σₖ aᵢₖbₖⱼ</li>
+                            <li><strong>Transpose:</strong> Flip rows and columns (Aᵀ)ᵢⱼ = Aⱼᵢ</li>
+                            <li><strong>Inverse:</strong> AA⁻¹ = I (identity matrix)</li>
+                            <li><strong>Determinant:</strong> Scalar value encoding matrix properties</li>
+                        </ul>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Creating matrices</span>
+A = np.array([[<span class="number">1</span>, <span class="number">2</span>], [<span class="number">3</span>, <span class="number">4</span>]])
+B = np.array([[<span class="number">5</span>, <span class="number">6</span>], [<span class="number">7</span>, <span class="number">8</span>]])
+
+<span class="comment"># Matrix multiplication</span>
+C = A @ B  <span class="comment"># or np.matmul(A, B)</span>
+
+<span class="comment"># Transpose</span>
+A_T = A.T
+
+<span class="comment"># Inverse</span>
+A_inv = np.linalg.<span class="function">inv</span>(A)
+
+<span class="comment"># Determinant</span>
+det_A = np.linalg.<span class="function">det</span>(A)  <span class="comment"># -2</span>
+
+<span class="comment"># Verify inverse: A @ A_inv = Identity</span>
+<span class="keyword">print</span>(A @ A_inv)  <span class="comment"># [[1, 0], [0, 1]]</span>
+</pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Linear Transformations -->
+                    <section id="transformations">
+                        <h2>Linear Transformations</h2>
+                        <p>A <strong>linear transformation</strong> is a function that maps vectors to vectors while
+                            preserving addition and scalar multiplication. Every linear transformation can be
+                            represented by a matrix.</p>
+
+                        <h3>Common Transformations</h3>
+                        <ul>
+                            <li><strong>Rotation:</strong> Rotates vectors around the origin</li>
+                            <li><strong>Scaling:</strong> Stretches or shrinks vectors</li>
+                            <li><strong>Shear:</strong> Skews vectors along an axis</li>
+                            <li><strong>Projection:</strong> Projects vectors onto a subspace</li>
+                        </ul>
+
+                        <div class="visualization">
+                            <canvas id="transform-viz" width="500" height="300"></canvas>
+                            <p class="visualization-caption">Interactive: Matrices transform vectors by rotating,
+                                scaling, and shearing</p>
+                        </div>
+
+                        <div class="formula">
+                            <div class="formula-name">2D Rotation Matrix</div>
+                            R(θ) = [[cos(θ), -sin(θ)], [sin(θ), cos(θ)]]
+                        </div>
+
+                        <div class="info-box tip">
+                            <div class="info-box-title">🎯 ML Application</div>
+                            <p>In deep learning, each layer of a neural network performs a linear transformation (matrix
+                                multiplication) followed by a non-linear activation. Understanding transformations helps
+                                you visualize what each layer does to your data!</p>
+                        </div>
+                    </section>
+
+                    <!-- Eigenvalues Section -->
+                    <section id="eigenvalues">
+                        <h2>Eigenvalues & Eigenvectors</h2>
+                        <p>An <strong>eigenvector</strong> of a matrix A is a non-zero vector that, when multiplied by
+                            A, only gets scaled (not rotated). The scaling factor is called the
+                            <strong>eigenvalue</strong>.
+                        </p>
+
+                        <div class="formula">
+                            <div class="formula-name">Eigenvalue Equation</div>
+                            A<strong>v</strong> = λ<strong>v</strong>
+                        </div>
+
+                        <p>Where <strong>v</strong> is the eigenvector and λ (lambda) is the eigenvalue.</p>
+
+                        <h3>Why Eigenvalues Matter</h3>
+                        <ul>
+                            <li><strong>PCA:</strong> Uses eigenvectors to find principal components</li>
+                            <li><strong>Covariance Analysis:</strong> Eigenvectors show directions of maximum variance
+                            </li>
+                            <li><strong>Stability Analysis:</strong> Eigenvalues determine system behavior</li>
+                            <li><strong>PageRank:</strong> Google's algorithm is an eigenvector problem!</li>
+                        </ul>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Example matrix</span>
+A = np.array([[<span class="number">4</span>, <span class="number">2</span>], [<span class="number">1</span>, <span class="number">3</span>]])
+
+<span class="comment"># Compute eigenvalues and eigenvectors</span>
+eigenvalues, eigenvectors = np.linalg.<span class="function">eig</span>(A)
+
+<span class="keyword">print</span>(<span class="string">"Eigenvalues:"</span>, eigenvalues)   <span class="comment"># [5, 2]</span>
+<span class="keyword">print</span>(<span class="string">"Eigenvectors:"</span>)
+<span class="keyword">print</span>(eigenvectors)
+
+<span class="comment"># Verify: A @ v = λ * v</span>
+v = eigenvectors[:, <span class="number">0</span>]
+λ = eigenvalues[<span class="number">0</span>]
+<span class="keyword">print</span>(np.<span class="function">allclose</span>(A @ v, λ * v))  <span class="comment"># True</span>
+</pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SVD Section -->
+                    <section id="svd">
+                        <h2>Singular Value Decomposition (SVD)</h2>
+                        <p><strong>SVD</strong> is one of the most important matrix decompositions in machine learning.
+                            It factorizes any matrix into three matrices that reveal its fundamental structure.</p>
+
+                        <div class="formula">
+                            <div class="formula-name">SVD Decomposition</div>
+                            A = UΣVᵀ
+                        </div>
+
+                        <ul>
+                            <li><strong>U:</strong> Left singular vectors (orthonormal columns)</li>
+                            <li><strong>Σ:</strong> Diagonal matrix of singular values</li>
+                            <li><strong>Vᵀ:</strong> Right singular vectors (orthonormal rows)</li>
+                        </ul>
+
+                        <h3>Applications of SVD</h3>
+                        <ul>
+                            <li><strong>Dimensionality Reduction:</strong> Keep top-k singular values for compression
+                            </li>
+                            <li><strong>Recommendation Systems:</strong> Matrix factorization for collaborative
+                                filtering</li>
+                            <li><strong>Image Compression:</strong> Approximate images with fewer components</li>
+                            <li><strong>Noise Reduction:</strong> Remove small singular values</li>
+                        </ul>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Example matrix</span>
+A = np.array([[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>], [<span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>], [<span class="number">7</span>, <span class="number">8</span>, <span class="number">9</span>]])
+
+<span class="comment"># Compute SVD</span>
+U, s, Vt = np.linalg.<span class="function">svd</span>(A)
+
+<span class="keyword">print</span>(<span class="string">"Singular values:"</span>, s)
+
+<span class="comment"># Reconstruct with top-k components</span>
+k = <span class="number">2</span>
+S_k = np.<span class="function">diag</span>(s[:k])
+A_approx = U[:, :k] @ S_k @ Vt[:k, :]
+<span class="keyword">print</span>(<span class="string">"Approximation error:"</span>, np.linalg.<span class="function">norm</span>(A - A_approx))
+</pre>
+                            </div>
+                        </div>
+
+                        <div class="info-box tip">
+                            <div class="info-box-title">🎯 ML Application</div>
+                            <p>Netflix's recommendation system famously used SVD to win the Netflix Prize! By
+                                decomposing the user-movie rating matrix, SVD discovers latent factors that explain user
+                                preferences and movie characteristics.</p>
+                        </div>
+                    </section>
+
+                    <!-- Next Steps -->
+                    <div class="card" style="margin-top: var(--space-12); text-align: center;">
+                        <h3>Continue Learning</h3>
+                        <p style="margin-bottom: var(--space-6);">Now that you understand linear algebra, explore how
+                            calculus enables learning through optimization.</p>
+                        <a href="calculus.html" class="btn btn-primary">Next: Calculus →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery. Built with ❤️ for learners everywhere.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../app.js"></script>
+</body>
+
+</html>

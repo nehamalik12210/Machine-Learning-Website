@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CNN Architectures | ML Mastery</title>
+    <meta name="description"
+        content="Master famous CNN architectures: LeNet, AlexNet, VGG, ResNet, and modern designs for computer vision.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#deep-learning">Deep Learning</a><span>/</span>
+                <a href="computer-vision.html">Computer Vision</a><span>/</span>
+                <span>CNN Architectures</span>
+            </div>
+            <h1 class="page-title">CNN Architectures</h1>
+            <p class="page-subtitle">Famous designs that shaped deep learning</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <section id="timeline">
+                    <h2>Architecture Evolution</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Timeline</span></div>
+                        <div class="code-content">
+                            <pre>
+1998: <span class="function">LeNet-5</span>      - 7 layers, ~60K params
+2012: <span class="function">AlexNet</span>       - 8 layers, 60M params (ImageNet winner!)
+2014: <span class="function">VGG-16/19</span>     - 16-19 layers, 138M params
+2014: <span class="function">GoogLeNet</span>     - 22 layers, 5M params (Inception modules)
+2015: <span class="function">ResNet</span>        - 50-152 layers (skip connections)
+2017: <span class="function">DenseNet</span>      - Dense connections
+2019: <span class="function">EfficientNet</span>  - NAS-designed, scalable
+2020: <span class="function">ViT</span>           - Vision Transformer</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="vgg">
+                    <h2>VGG (Very Deep)</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># VGG pattern: small 3×3 kernels, deep stacks</span>
+<span class="comment"># [64] × 2 → pool → [128] × 2 → pool → ...</span>
+
+<span class="keyword">import</span> torchvision.models <span class="keyword">as</span> models
+
+vgg16 = models.<span class="function">vgg16</span>(pretrained=<span class="keyword">True</span>)
+<span class="keyword">print</span>(vgg16)
+
+<span class="comment"># Key insight: 2 × 3×3 = 5×5 receptive field</span>
+<span class="comment"># but fewer parameters!</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="resnet">
+                    <h2>ResNet (Skip Connections)</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Residual block: output = F(x) + x</span>
+<span class="keyword">class</span> <span class="function">ResidualBlock</span>(nn.Module):
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, channels):
+        <span class="function">super</span>().<span class="function">__init__</span>()
+        self.conv1 = nn.<span class="function">Conv2d</span>(channels, channels, <span class="number">3</span>, padding=<span class="number">1</span>)
+        self.bn1 = nn.<span class="function">BatchNorm2d</span>(channels)
+        self.conv2 = nn.<span class="function">Conv2d</span>(channels, channels, <span class="number">3</span>, padding=<span class="number">1</span>)
+        self.bn2 = nn.<span class="function">BatchNorm2d</span>(channels)
+    
+    <span class="keyword">def</span> <span class="function">forward</span>(self, x):
+        identity = x  <span class="comment"># skip connection</span>
+        out = F.<span class="function">relu</span>(self.bn1(self.conv1(x)))
+        out = self.bn2(self.conv2(out))
+        out += identity  <span class="comment"># add skip!</span>
+        <span class="keyword">return</span> F.<span class="function">relu</span>(out)
+
+<span class="comment"># Load pretrained</span>
+resnet50 = models.<span class="function">resnet50</span>(pretrained=<span class="keyword">True</span>)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="comparison">
+                    <h2>Quick Comparison</h2>
+                    <ul>
+                        <li><strong>VGG:</strong> Simple, but very large (138M params)</li>
+                        <li><strong>ResNet:</strong> Deep but trainable, great baseline</li>
+                        <li><strong>EfficientNet:</strong> Best accuracy/efficiency trade-off</li>
+                        <li><strong>MobileNet:</strong> Designed for mobile devices</li>
+                    </ul>
+                </section>
+
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="cnn-layers.html" class="card" style="text-decoration: none;">
+                            <h4>🧱 CNN Layers</h4>
+                            <p>Building blocks.</p>
+                        </a>
+                        <a href="transfer-learning.html" class="card" style="text-decoration: none;">
+                            <h4>🔄 Transfer Learning</h4>
+                            <p>Use pretrained models.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

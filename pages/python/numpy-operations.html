@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NumPy Operations | ML Mastery</title>
+    <meta name="description"
+        content="Master NumPy operations: element-wise, aggregation, broadcasting, and linear algebra.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#python">Python</a><span>/</span>
+                <a href="numpy.html">NumPy</a><span>/</span>
+                <span>Operations</span>
+            </div>
+            <h1 class="page-title">NumPy Operations</h1>
+            <p class="page-subtitle">Element-wise and matrix computations</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <section id="elementwise">
+                    <h2>Element-wise Operations</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+a = np.<span class="function">array</span>([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>])
+b = np.<span class="function">array</span>([<span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>])
+
+<span class="comment"># Arithmetic (element-wise)</span>
+a + b    <span class="comment"># [5, 7, 9]</span>
+a * b    <span class="comment"># [4, 10, 18]</span>
+a ** <span class="number">2</span>   <span class="comment"># [1, 4, 9]</span>
+
+<span class="comment"># Math functions</span>
+np.<span class="function">exp</span>(a)      <span class="comment"># e^x</span>
+np.<span class="function">log</span>(a)      <span class="comment"># natural log</span>
+np.<span class="function">sqrt</span>(a)     <span class="comment"># square root</span>
+np.<span class="function">sin</span>(a)      <span class="comment"># trigonometric</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="aggregation">
+                    <h2>Aggregation</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre>arr = np.<span class="function">array</span>([[<span class="number">1</span>, <span class="number">2</span>], [<span class="number">3</span>, <span class="number">4</span>]])
+
+arr.<span class="function">sum</span>()         <span class="comment"># 10 (all elements)</span>
+arr.<span class="function">sum</span>(axis=<span class="number">0</span>)   <span class="comment"># [4, 6] (column sums)</span>
+arr.<span class="function">sum</span>(axis=<span class="number">1</span>)   <span class="comment"># [3, 7] (row sums)</span>
+arr.<span class="function">mean</span>()        <span class="comment"># 2.5</span>
+arr.<span class="function">std</span>()         <span class="comment"># standard deviation</span>
+arr.<span class="function">min</span>(), arr.<span class="function">max</span>()
+arr.<span class="function">argmax</span>()      <span class="comment"># index of max</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="broadcasting">
+                    <h2>Broadcasting</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Scalar broadcast</span>
+arr + <span class="number">10</span>          <span class="comment"># Add 10 to all elements</span>
+
+<span class="comment"># Row broadcast</span>
+arr = np.<span class="function">array</span>([[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>], [<span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>]])
+row = np.<span class="function">array</span>([<span class="number">1</span>, <span class="number">0</span>, <span class="number">1</span>])
+arr + row  <span class="comment"># [[2, 2, 4], [5, 5, 7]]</span>
+
+<span class="comment"># Column broadcast</span>
+col = np.<span class="function">array</span>([[<span class="number">1</span>], [<span class="number">2</span>]])
+arr + col  <span class="comment"># [[2, 3, 4], [6, 7, 8]]</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="linalg">
+                    <h2>Linear Algebra</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre>A = np.<span class="function">array</span>([[<span class="number">1</span>, <span class="number">2</span>], [<span class="number">3</span>, <span class="number">4</span>]])
+
+A @ B                    <span class="comment"># Matrix multiplication</span>
+np.<span class="function">dot</span>(a, b)            <span class="comment"># Dot product</span>
+np.<span class="function">linalg.inv</span>(A)        <span class="comment"># Inverse</span>
+np.<span class="function">linalg.det</span>(A)        <span class="comment"># Determinant</span>
+np.<span class="function">linalg.eig</span>(A)        <span class="comment"># Eigenvalues</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="numpy-indexing.html" class="card" style="text-decoration: none;">
+                            <h4>🎯 Indexing</h4>
+                            <p>Array selection.</p>
+                        </a>
+                        <a href="numpy-arrays.html" class="card" style="text-decoration: none;">
+                            <h4>📦 Arrays</h4>
+                            <p>Array creation.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

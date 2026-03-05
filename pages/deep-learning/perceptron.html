@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Perceptron - First Neural Network | ML Mastery</title>
+    <meta name="description"
+        content="Complete guide to the Perceptron: the foundation of neural networks. Learn the math, algorithm, and build one from scratch in Python.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#deep-learning">Deep Learning</a><span>/</span>
+                <a href="neural-networks.html">Neural Networks</a><span>/</span>
+                <span>Perceptron</span>
+            </div>
+            <h1 class="page-title">The Perceptron</h1>
+            <p class="page-subtitle">The simplest neural network - a single artificial neuron that started it all</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <!-- Introduction -->
+                <section id="introduction">
+                    <h2>What is a Perceptron?</h2>
+
+                    <p>The <strong>Perceptron</strong>, invented by Frank Rosenblatt in 1958, is the simplest form of an
+                        artificial neural network. It's a single "neuron" that takes multiple inputs, processes them,
+                        and produces a single binary output (0 or 1).</p>
+
+                    <p>Think of it as a <strong>decision-making machine</strong>: it looks at input features, weighs
+                        their importance, and makes a yes/no decision.</p>
+
+                    <div class="info-box note">
+                        <div class="info-box-title">💡 Historical Significance</div>
+                        <p>The Perceptron was the first algorithm that could <strong>learn from data</strong>. Before
+                            this, computer programs did exactly what programmers told them. The Perceptron could improve
+                            its own decision-making through training - a revolutionary concept that led to modern deep
+                            learning!</p>
+                    </div>
+
+                    <h3>Real-World Analogy</h3>
+                    <p>Imagine you're deciding whether to go to a movie. You consider several factors:</p>
+                    <ul>
+                        <li>Is it a good genre? (weighted by how much you care about genre)</li>
+                        <li>Are friends going? (weighted by how social you're feeling)</li>
+                        <li>Is it expensive? (weighted by your budget concerns)</li>
+                        <li>Do reviews look good? (weighted by how much you trust critics)</li>
+                    </ul>
+                    <p>You mentally sum up these weighted factors. If the total exceeds your "threshold for going out,"
+                        you go. That's exactly what a Perceptron does!</p>
+                </section>
+
+                <!-- Architecture -->
+                <section id="architecture">
+                    <h2>Perceptron Architecture</h2>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Visual Diagram</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+                    Inputs          Weights
+                    
+                    x₁ ──────(w₁)──────┐
+                                       │
+                    x₂ ──────(w₂)──────┼───► Σ ───► Step ───► Output (0 or 1)
+                                       │    (Sum)  Function
+                    x₃ ──────(w₃)──────┤
+                                       │
+                     1 ──────(b)───────┘
+                   (Bias)
+
+
+Where:
+  • x₁, x₂, x₃ = Input features
+  • w₁, w₂, w₃ = Weights (learned parameters)
+  • b = Bias (learned parameter)
+  • Σ = Weighted sum of inputs
+  • Step Function = Activation (outputs 0 or 1)
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Components Explained</h3>
+
+                    <h4>1. Inputs (x₁, x₂, ..., xₙ)</h4>
+                    <p>These are your features - the data the Perceptron uses to make decisions. For example, in email
+                        spam detection: word count, presence of "FREE", sender reputation, etc.</p>
+
+                    <h4>2. Weights (w₁, w₂, ..., wₙ)</h4>
+                    <p>Each input has an associated weight that determines its importance. Positive weights increase the
+                        chance of a positive output; negative weights decrease it. <strong>Weights are learned during
+                            training.</strong></p>
+
+                    <h4>3. Bias (b)</h4>
+                    <p>The bias is like a "threshold adjuster." It shifts the decision boundary, making the Perceptron
+                        more or less likely to fire regardless of inputs. Think of it as the Perceptron's default
+                        tendency.</p>
+
+                    <h4>4. Step Function (Activation)</h4>
+                    <p>Takes the weighted sum and converts it to a binary output:</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Step Function (Heaviside)</div>
+                        f(z) = { 1, if z ≥ 0
+                        { 0, if z < 0 </div>
+                </section>
+
+                <!-- Mathematics -->
+                <section id="mathematics">
+                    <h2>The Mathematics</h2>
+
+                    <h3>Forward Pass: Making a Prediction</h3>
+
+                    <p>Given inputs x = [x₁, x₂, ..., xₙ], weights w = [w₁, w₂, ..., wₙ], and bias b:</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Step 1: Compute Weighted Sum</div>
+                        z = w₁x₁ + w₂x₂ + ... + wₙxₙ + b = Σᵢ wᵢxᵢ + b = w · x + b
+                    </div>
+
+                    <div class="formula">
+                        <div class="formula-name">Step 2: Apply Activation Function</div>
+                        ŷ = step(z) = { 1, if z ≥ 0
+                        { 0, if z < 0 </div>
+
+                            <h3>Example Calculation</h3>
+                            <div class="code-block">
+                                <div class="code-header">
+                                    <div class="code-dots">
+                                        <div class="code-dot red"></div>
+                                        <div class="code-dot yellow"></div>
+                                        <div class="code-dot green"></div>
+                                    </div>
+                                    <span class="code-language">Step-by-Step Example</span>
+                                </div>
+                                <div class="code-content">
+                                    <pre>
+<span class="keyword">Problem:</span> Should we approve a loan? (1=Yes, 0=No)
+
+Inputs (features):
+  x₁ = 0.8  (credit score, normalized)
+  x₂ = 0.5  (income level, normalized)
+  x₃ = 0.2  (debt ratio, normalized)
+
+Weights (learned):
+  w₁ = 1.5   (credit score is very important)
+  w₂ = 0.8   (income matters somewhat)
+  w₃ = -1.2  (high debt is bad)
+  b  = -0.5  (bias - slightly cautious)
+
+<span class="keyword">Step 1: Weighted Sum</span>
+z = (1.5 × 0.8) + (0.8 × 0.5) + (-1.2 × 0.2) + (-0.5)
+z = 1.2 + 0.4 + (-0.24) + (-0.5)
+z = <span class="number">0.86</span>
+
+<span class="keyword">Step 2: Step Function</span>
+Since z = 0.86 ≥ 0:
+  ŷ = <span class="number">1</span> (Approve the loan!)
+</pre>
+                                </div>
+                            </div>
+
+                            <h3>Geometric Interpretation</h3>
+                            <p>The Perceptron defines a <strong>hyperplane</strong> (a line in 2D, a plane in 3D) that
+                                separates the two classes:</p>
+
+                            <div class="formula">
+                                <div class="formula-name">Decision Boundary</div>
+                                w · x + b = 0
+                            </div>
+
+                            <ul>
+                                <li>If a point is on one side of the line (w·x + b > 0), output is 1</li>
+                                <li>If on the other side (w·x + b < 0), output is 0</li>
+                            </ul>
+
+                            <div class="code-block">
+                                <div class="code-header">
+                                    <div class="code-dots">
+                                        <div class="code-dot red"></div>
+                                        <div class="code-dot yellow"></div>
+                                        <div class="code-dot green"></div>
+                                    </div>
+                                    <span class="code-language">2D Decision Boundary</span>
+                                </div>
+                                <div class="code-content">
+                                    <pre>
+       x₂
+        │
+        │   • (Class 1)    • (Class 1)
+        │       •   •
+        │         ╲  
+        │          ╲← Decision Boundary (w₁x₁ + w₂x₂ + b = 0)
+        │           ╲
+        │    ○       ╲   •
+        │      ○      ╲
+        │ (Class 0)    ╲
+        │   ○    ○      ╲
+        └──────────────────── x₁
+</pre>
+                                </div>
+                            </div>
+                </section>
+
+                <!-- Learning Algorithm -->
+                <section id="learning">
+                    <h2>The Perceptron Learning Algorithm</h2>
+
+                    <p>The magic of the Perceptron is that it can <strong>learn</strong> the weights from training data.
+                        The algorithm is surprisingly simple!</p>
+
+                    <h3>Algorithm Steps</h3>
+                    <ol>
+                        <li><strong>Initialize</strong> weights to small random values (or zeros)</li>
+                        <li><strong>For each training example</strong> (x, y):
+                            <ol type="a">
+                                <li>Compute prediction: ŷ = step(w · x + b)</li>
+                                <li>Calculate error: error = y - ŷ</li>
+                                <li>Update weights: w = w + η × error × x</li>
+                                <li>Update bias: b = b + η × error</li>
+                            </ol>
+                        </li>
+                        <li><strong>Repeat</strong> until all examples are classified correctly (or max iterations)</li>
+                    </ol>
+
+                    <div class="formula">
+                        <div class="formula-name">Weight Update Rule</div>
+                        wᵢ(new) = wᵢ(old) + η × (y - ŷ) × xᵢ
+                        <br><br>
+                        b(new) = b(old) + η × (y - ŷ)
+                    </div>
+
+                    <p>Where:</p>
+                    <ul>
+                        <li><strong>η (eta)</strong> — Learning rate (typically 0.01 to 0.1)</li>
+                        <li><strong>y</strong> — True label (0 or 1)</li>
+                        <li><strong>ŷ</strong> — Predicted label (0 or 1)</li>
+                        <li><strong>(y - ŷ)</strong> — Error (-1, 0, or +1)</li>
+                    </ul>
+
+                    <h3>Understanding the Update Rule</h3>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Update Cases</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Case 1: Correct Prediction</span>
+  y = 1, ŷ = 1 → error = 0 → NO UPDATE (nothing to fix!)
+  y = 0, ŷ = 0 → error = 0 → NO UPDATE
+
+<span class="keyword">Case 2: False Negative</span> (missed a positive)
+  y = 1, ŷ = 0 → error = +1
+  Update: w = w + η × 1 × x = w + η×x
+  <span class="comment">→ INCREASE weights in direction of x (push toward class 1)</span>
+
+<span class="keyword">Case 3: False Positive</span> (false alarm)
+  y = 0, ŷ = 1 → error = -1
+  Update: w = w + η × (-1) × x = w - η×x
+  <span class="comment">→ DECREASE weights in direction of x (push toward class 0)</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">🎯 Intuition</div>
+                        <p>The update rule "nudges" the decision boundary toward misclassified points. If we predicted 0
+                            but should have predicted 1, we increase weights to make the weighted sum larger. If we
+                            incorrectly predicted 1, we decrease weights.</p>
+                    </div>
+                </section>
+
+                <!-- Python Implementation -->
+                <section id="python">
+                    <h2>Python Implementation from Scratch</h2>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="keyword">class</span> <span class="function">Perceptron</span>:
+    <span class="string">"""
+    A simple Perceptron classifier.
+    
+    The Perceptron is a single-layer neural network that learns
+    to classify linearly separable data.
+    """</span>
+    
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, learning_rate=<span class="number">0.01</span>, n_iterations=<span class="number">1000</span>):
+        <span class="string">"""
+        Parameters:
+        -----------
+        learning_rate : float
+            How much to adjust weights on each update (default 0.01)
+        n_iterations : int
+            Maximum training iterations (default 1000)
+        """</span>
+        self.learning_rate = learning_rate
+        self.n_iterations = n_iterations
+        self.weights = <span class="keyword">None</span>
+        self.bias = <span class="keyword">None</span>
+        self.errors = []  <span class="comment"># Track errors per epoch</span>
+    
+    <span class="keyword">def</span> <span class="function">fit</span>(self, X, y):
+        <span class="string">"""
+        Train the Perceptron on data.
+        
+        Parameters:
+        -----------
+        X : numpy array of shape (n_samples, n_features)
+            Training data
+        y : numpy array of shape (n_samples,)
+            Target labels (0 or 1)
+        """</span>
+        n_samples, n_features = X.shape
+        
+        <span class="comment"># Initialize weights to zeros</span>
+        self.weights = np.<span class="function">zeros</span>(n_features)
+        self.bias = <span class="number">0</span>
+        
+        <span class="comment"># Training loop</span>
+        <span class="keyword">for</span> _ <span class="keyword">in</span> <span class="function">range</span>(self.n_iterations):
+            n_errors = <span class="number">0</span>
+            
+            <span class="keyword">for</span> idx <span class="keyword">in</span> <span class="function">range</span>(n_samples):
+                <span class="comment"># Forward pass</span>
+                x_i = X[idx]
+                y_i = y[idx]
+                
+                <span class="comment"># Compute weighted sum + bias</span>
+                z = np.<span class="function">dot</span>(x_i, self.weights) + self.bias
+                
+                <span class="comment"># Apply step function</span>
+                y_pred = <span class="number">1</span> <span class="keyword">if</span> z >= <span class="number">0</span> <span class="keyword">else</span> <span class="number">0</span>
+                
+                <span class="comment"># Calculate error</span>
+                error = y_i - y_pred
+                
+                <span class="comment"># Update weights and bias if prediction is wrong</span>
+                <span class="keyword">if</span> error != <span class="number">0</span>:
+                    self.weights += self.learning_rate * error * x_i
+                    self.bias += self.learning_rate * error
+                    n_errors += <span class="number">1</span>
+            
+            self.errors.<span class="function">append</span>(n_errors)
+            
+            <span class="comment"># Early stopping if no errors</span>
+            <span class="keyword">if</span> n_errors == <span class="number">0</span>:
+                <span class="keyword">print</span>(<span class="string">f"Converged after {_ + 1} iterations!"</span>)
+                <span class="keyword">break</span>
+        
+        <span class="keyword">return</span> self
+    
+    <span class="keyword">def</span> <span class="function">predict</span>(self, X):
+        <span class="string">"""
+        Predict class labels for samples in X.
+        
+        Parameters:
+        -----------
+        X : numpy array of shape (n_samples, n_features)
+            Input samples
+        
+        Returns:
+        --------
+        numpy array of shape (n_samples,)
+            Predicted class labels (0 or 1)
+        """</span>
+        z = np.<span class="function">dot</span>(X, self.weights) + self.bias
+        <span class="keyword">return</span> np.<span class="function">where</span>(z >= <span class="number">0</span>, <span class="number">1</span>, <span class="number">0</span>)
+    
+    <span class="keyword">def</span> <span class="function">accuracy</span>(self, X, y):
+        <span class="string">"""Calculate accuracy on a dataset."""</span>
+        predictions = self.<span class="function">predict</span>(X)
+        <span class="keyword">return</span> np.<span class="function">mean</span>(predictions == y)
+
+
+<span class="comment"># === EXAMPLE: TRAIN ON SIMPLE DATA ===</span>
+
+<span class="comment"># Create linearly separable data</span>
+np.random.<span class="function">seed</span>(<span class="number">42</span>)
+X = np.<span class="function">array</span>([
+    [<span class="number">2</span>, <span class="number">3</span>], [<span class="number">1</span>, <span class="number">4</span>], [<span class="number">2</span>, <span class="number">5</span>], [<span class="number">3</span>, <span class="number">4</span>],  <span class="comment"># Class 1</span>
+    [<span class="number">5</span>, <span class="number">1</span>], [<span class="number">6</span>, <span class="number">2</span>], [<span class="number">7</span>, <span class="number">1</span>], [<span class="number">6</span>, <span class="number">0</span>]   <span class="comment"># Class 0</span>
+])
+y = np.<span class="function">array</span>([<span class="number">1</span>, <span class="number">1</span>, <span class="number">1</span>, <span class="number">1</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>])
+
+<span class="comment"># Train Perceptron</span>
+perceptron = <span class="function">Perceptron</span>(learning_rate=<span class="number">0.1</span>, n_iterations=<span class="number">100</span>)
+perceptron.<span class="function">fit</span>(X, y)
+
+<span class="keyword">print</span>(<span class="string">f"Weights: {perceptron.weights}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Bias: {perceptron.bias}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Accuracy: {perceptron.<span class="function">accuracy</span>(X, y) * 100:.1f}%"</span>)
+
+<span class="comment"># Test prediction</span>
+test_point = np.<span class="function">array</span>([[<span class="number">4</span>, <span class="number">4</span>]])
+<span class="keyword">print</span>(<span class="string">f"Prediction for {test_point[0]}: {perceptron.<span class="function">predict</span>(test_point)[0]}"</span>)
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Visualizing the Decision Boundary</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+<span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="keyword">def</span> <span class="function">plot_decision_boundary</span>(perceptron, X, y):
+    <span class="string">"""Plot data points and decision boundary."""</span>
+    
+    <span class="comment"># Create mesh grid</span>
+    x_min, x_max = X[:, <span class="number">0</span>].min() - <span class="number">1</span>, X[:, <span class="number">0</span>].max() + <span class="number">1</span>
+    y_min, y_max = X[:, <span class="number">1</span>].min() - <span class="number">1</span>, X[:, <span class="number">1</span>].max() + <span class="number">1</span>
+    
+    <span class="comment"># Plot data points</span>
+    plt.<span class="function">figure</span>(figsize=(<span class="number">10</span>, <span class="number">6</span>))
+    plt.<span class="function">scatter</span>(X[y==<span class="number">1</span>, <span class="number">0</span>], X[y==<span class="number">1</span>, <span class="number">1</span>], 
+                c=<span class="string">'blue'</span>, marker=<span class="string">'o'</span>, label=<span class="string">'Class 1'</span>, s=<span class="number">100</span>)
+    plt.<span class="function">scatter</span>(X[y==<span class="number">0</span>, <span class="number">0</span>], X[y==<span class="number">0</span>, <span class="number">1</span>], 
+                c=<span class="string">'red'</span>, marker=<span class="string">'x'</span>, label=<span class="string">'Class 0'</span>, s=<span class="number">100</span>)
+    
+    <span class="comment"># Plot decision boundary: w1*x1 + w2*x2 + b = 0</span>
+    <span class="comment"># Solving for x2: x2 = -(w1*x1 + b) / w2</span>
+    w1, w2 = perceptron.weights
+    b = perceptron.bias
+    
+    x1_vals = np.<span class="function">linspace</span>(x_min, x_max, <span class="number">100</span>)
+    x2_vals = -(w1 * x1_vals + b) / w2
+    
+    plt.<span class="function">plot</span>(x1_vals, x2_vals, <span class="string">'g-'</span>, linewidth=<span class="number">2</span>, label=<span class="string">'Decision Boundary'</span>)
+    
+    plt.<span class="function">xlim</span>(x_min, x_max)
+    plt.<span class="function">ylim</span>(y_min, y_max)
+    plt.<span class="function">xlabel</span>(<span class="string">'Feature 1'</span>)
+    plt.<span class="function">ylabel</span>(<span class="string">'Feature 2'</span>)
+    plt.<span class="function">title</span>(<span class="string">'Perceptron Decision Boundary'</span>)
+    plt.<span class="function">legend</span>()
+    plt.<span class="function">grid</span>(<span class="keyword">True</span>, alpha=<span class="number">0.3</span>)
+    plt.<span class="function">show</span>()
+
+<span class="comment"># Visualize</span>
+<span class="function">plot_decision_boundary</span>(perceptron, X, y)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Limitations -->
+                <section id="limitations">
+                    <h2>Limitations of the Perceptron</h2>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ The XOR Problem</div>
+                        <p>The Perceptron can ONLY solve <strong>linearly separable</strong> problems - those where you
+                            can draw a straight line between the classes. It cannot solve problems like XOR!</p>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">The XOR Problem</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">XOR Truth Table:</span>
+  A | B | A XOR B
+  ──┼───┼────────
+  0 | 0 |   0
+  0 | 1 |   1
+  1 | 0 |   1
+  1 | 1 |   0
+
+<span class="keyword">Visual:</span>
+
+    B
+    │
+  1 │  <span class="keyword">●</span>───────<span class="keyword">○</span>
+    │  (0,1)=1  (1,1)=0
+    │
+  0 │  <span class="keyword">○</span>───────<span class="keyword">●</span>
+    │  (0,0)=0  (1,0)=1
+    └──────────────── A
+       0         1
+
+<span class="comment">There's no single straight line that can separate
+the ●'s (class 1) from the ○'s (class 0)!</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <p>This limitation led to the "AI Winter" in the 1970s when Minsky and Papert proved the XOR problem
+                        couldn't be solved. But the solution was simple: <strong>use multiple layers!</strong> This gave
+                        birth to Multi-Layer Perceptrons (MLPs) and modern neural networks.</p>
+                </section>
+
+                <!-- Key Takeaways -->
+                <section id="key-takeaways">
+                    <h2>Key Takeaways</h2>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">📝 Summary</div>
+                        <ul style="margin: 0;">
+                            <li><strong>Perceptron:</strong> Single neuron that makes binary decisions</li>
+                            <li><strong>Formula:</strong> ŷ = step(w·x + b)</li>
+                            <li><strong>Learning:</strong> Update weights when wrong: w = w + η(y-ŷ)x</li>
+                            <li><strong>Decision Boundary:</strong> A linear hyperplane (w·x + b = 0)</li>
+                            <li><strong>Limitation:</strong> Can only solve linearly separable problems</li>
+                            <li><strong>Solution:</strong> Multi-Layer Perceptron (MLP) for non-linear problems</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="activation-functions.html" class="card" style="text-decoration: none;">
+                            <h4>⚡ Activation Functions</h4>
+                            <p>Beyond step: Sigmoid, ReLU, tanh, and when to use each.</p>
+                        </a>
+                        <a href="mlp.html" class="card" style="text-decoration: none;">
+                            <h4>🧠 Multi-Layer Perceptron</h4>
+                            <p>Stack perceptrons to solve non-linear problems.</p>
+                        </a>
+                        <a href="backpropagation.html" class="card" style="text-decoration: none;">
+                            <h4>🔄 Backpropagation</h4>
+                            <p>How neural networks learn in multiple layers.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery. Comprehensive Machine Learning Tutorials.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

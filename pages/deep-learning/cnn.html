@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convolutional Neural Networks (CNN) | ML Mastery</title>
+    <meta name="description"
+        content="Master CNNs for computer vision: convolutions, filters, pooling, famous architectures (LeNet, AlexNet, VGG, ResNet). With Python and PyTorch examples.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#deep-learning">Deep Learning</a><span>/</span>
+                <a href="computer-vision.html">Computer Vision</a><span>/</span>
+                <span>CNN</span>
+            </div>
+            <h1 class="page-title">Convolutional Neural Networks</h1>
+            <p class="page-subtitle">The architecture that revolutionized computer vision</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <!-- Introduction -->
+                <section id="introduction">
+                    <h2>What is a CNN?</h2>
+
+                    <p>A <strong>Convolutional Neural Network (CNN)</strong> is a type of neural network specifically
+                        designed to process grid-like data, such as images. Instead of connecting every input to every
+                        neuron (like standard MLPs), CNNs use <strong>convolution operations</strong> to detect local
+                        patterns.</p>
+
+                    <div class="info-box note">
+                        <div class="info-box-title">💡 The Key Insight</div>
+                        <p>Images have <strong>spatial structure</strong>. A pattern (like an edge or corner) is useful
+                            regardless of where it appears. CNNs exploit this by using the same small filter across the
+                            entire image.</p>
+                    </div>
+
+                    <h3>Why Not Use Regular Neural Networks?</h3>
+                    <ul>
+                        <li><strong>Too many parameters:</strong> A 224×224 color image = 150,528 inputs. Connecting to
+                            1000 neurons = 150 million weights for just one layer!</li>
+                        <li><strong>No spatial awareness:</strong> MLPs don't know that nearby pixels are related</li>
+                        <li><strong>Not translation invariant:</strong> An MLP trained to detect a cat in center won't
+                            recognize it in the corner</li>
+                    </ul>
+
+                    <h3>CNN Architecture Overview</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Typical CNN Structure</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+  Image → [CONV → ReLU → POOL] × N → [FC] × M → Output
+  
+  ┌───────┐   ┌──────────────────────────────┐   ┌─────────┐
+  │ Input │ → │ Feature Extraction Layers    │ → │ FC Head │ → Predictions
+  │ Image │   │ (Conv, Pool, Conv, Pool...) │   │ (Dense) │
+  └───────┘   └──────────────────────────────┘   └─────────┘
+  
+  Example: 224×224×3 → 112×112×64 → 56×56×128 → 7×7×512 → 4096 → 10 classes
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Convolution -->
+                <section id="convolution">
+                    <h2>Convolution Operation</h2>
+
+                    <p>The core operation in a CNN. A small <strong>filter (kernel)</strong> slides across the image,
+                        computing a dot product at each position to produce a <strong>feature map</strong>.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">2D Convolution Example</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Input Image (5×5):</span>        <span class="keyword">Filter (3×3):</span>
+┌──┬──┬──┬──┬──┐          ┌──┬──┬──┐
+│ 1│ 2│ 3│ 0│ 1│          │ 1│ 0│-1│
+├──┼──┼──┼──┼──┤          ├──┼──┼──┤
+│ 4│ 5│ 6│ 1│ 2│          │ 2│ 0│-2│
+├──┼──┼──┼──┼──┤          ├──┼──┼──┤
+│ 7│ 8│ 9│ 2│ 3│          │ 1│ 0│-1│
+├──┼──┼──┼──┼──┤          └──┴──┴──┘
+│ 2│ 3│ 4│ 5│ 6│
+├──┼──┼──┼──┼──┤          (This is a vertical edge detector!)
+│ 1│ 0│ 1│ 2│ 3│
+└──┴──┴──┴──┴──┘
+
+<span class="keyword">Convolution at position (0,0):</span>
+┌──┬──┬──┐
+│1 │2 │3 │   1×1 + 2×0 + 3×(-1) +
+├──┼──┼──┤   4×2 + 5×0 + 6×(-2) +
+│4 │5 │6 │   7×1 + 8×0 + 9×(-1)
+├──┼──┼──┤
+│7 │8 │9 │   = 1 - 3 + 8 - 12 + 7 - 9 = <span class="number">-8</span>
+└──┴──┴──┘
+
+<span class="keyword">Output Feature Map (3×3):</span>
+┌───┬───┬───┐
+│-8 │-8 │-6 │
+├───┼───┼───┤
+│-8 │-8 │-6 │
+├───┼───┼───┤
+│-8 │-8 │-6 │
+└───┴───┴───┘
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Key Concepts</h3>
+                    <ul>
+                        <li><strong>Filter/Kernel:</strong> Small weight matrix (typically 3×3, 5×5, or 7×7)</li>
+                        <li><strong>Stride:</strong> How many pixels to move the filter each step (usually 1 or 2)</li>
+                        <li><strong>Padding:</strong> Adding zeros around the border to control output size</li>
+                        <li><strong>Feature Map:</strong> The output of applying one filter</li>
+                    </ul>
+
+                    <div class="formula">
+                        <div class="formula-name">Output Size</div>
+                        Output = ((Input - Filter + 2×Padding) / Stride) + 1
+                        <br><br>
+                        Example: (224 - 3 + 2×1) / 1 + 1 = 224
+                        (same size with padding=1)
+                    </div>
+
+                    <h3>Multiple Filters = Multiple Feature Maps</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Channels</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+Input: 224 × 224 × 3 (RGB image)
+Filter: 3 × 3 × 3 × 64 (64 filters, each 3×3×3)
+Output: 224 × 224 × 64 (64 feature maps)
+
+Each filter learns to detect a different pattern!
+- Filter 1 might detect horizontal edges
+- Filter 2 might detect vertical edges
+- Filter 3 might detect corners
+- ...
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Pooling -->
+                <section id="pooling">
+                    <h2>Pooling Layers</h2>
+
+                    <p>Pooling <strong>reduces spatial dimensions</strong> while keeping important features. This
+                        provides translation invariance and reduces computation.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Max Pooling (2×2, stride 2)</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Input (4×4):</span>             <span class="keyword">Max Pool Output (2×2):</span>
+┌──┬──┬──┬──┐            ┌──┬──┐
+│ 1│ 3│ 2│ 1│            │ 4│ 6│  ← max(1,3,0,4) = 4
+├──┼──┼──┼──┤            ├──┼──┤
+│ 0│ 4│ 6│ 5│    →       │ 8│ 7│
+├──┼──┼──┼──┤            └──┴──┘
+│ 8│ 2│ 3│ 7│
+├──┼──┼──┼──┤
+│ 1│ 0│ 1│ 2│
+└──┴──┴──┴──┘
+
+Each 2×2 region → single maximum value
+Size reduced by half!
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Types of Pooling</h3>
+                    <ul>
+                        <li><strong>Max Pooling:</strong> Take the maximum value (most common)</li>
+                        <li><strong>Average Pooling:</strong> Take the average value</li>
+                        <li><strong>Global Average Pooling:</strong> Average over entire feature map (used before final
+                            FC layer)</li>
+                    </ul>
+                </section>
+
+                <!-- PyTorch Implementation -->
+                <section id="pytorch">
+                    <h2>PyTorch Implementation</h2>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch
+<span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn
+<span class="keyword">import</span> torch.nn.functional <span class="keyword">as</span> F
+
+<span class="keyword">class</span> <span class="function">SimpleCNN</span>(nn.Module):
+    <span class="string">"""
+    Simple CNN for CIFAR-10 (32×32 RGB images, 10 classes)
+    """</span>
+    <span class="keyword">def</span> <span class="function">__init__</span>(self):
+        <span class="function">super</span>().<span class="function">__init__</span>()
+        
+        <span class="comment"># Convolutional layers</span>
+        self.conv1 = nn.<span class="function">Conv2d</span>(
+            in_channels=<span class="number">3</span>,     <span class="comment"># RGB input</span>
+            out_channels=<span class="number">32</span>,   <span class="comment"># 32 filters</span>
+            kernel_size=<span class="number">3</span>,     <span class="comment"># 3×3 filter</span>
+            padding=<span class="number">1</span>          <span class="comment"># Same padding</span>
+        )  <span class="comment"># Output: 32×32×32</span>
+        
+        self.conv2 = nn.<span class="function">Conv2d</span>(<span class="number">32</span>, <span class="number">64</span>, <span class="number">3</span>, padding=<span class="number">1</span>)  <span class="comment"># → 32×32×64</span>
+        self.conv3 = nn.<span class="function">Conv2d</span>(<span class="number">64</span>, <span class="number">128</span>, <span class="number">3</span>, padding=<span class="number">1</span>) <span class="comment"># → 16×16×128</span>
+        
+        <span class="comment"># Pooling layer</span>
+        self.pool = nn.<span class="function">MaxPool2d</span>(kernel_size=<span class="number">2</span>, stride=<span class="number">2</span>)
+        
+        <span class="comment"># Fully connected layers</span>
+        self.fc1 = nn.<span class="function">Linear</span>(<span class="number">128</span> * <span class="number">4</span> * <span class="number">4</span>, <span class="number">256</span>)  <span class="comment"># After 3 pools: 32→16→8→4</span>
+        self.fc2 = nn.<span class="function">Linear</span>(<span class="number">256</span>, <span class="number">10</span>)
+        
+        <span class="comment"># Dropout for regularization</span>
+        self.dropout = nn.<span class="function">Dropout</span>(<span class="number">0.5</span>)
+    
+    <span class="keyword">def</span> <span class="function">forward</span>(self, x):
+        <span class="comment"># Conv block 1</span>
+        x = self.<span class="function">pool</span>(F.<span class="function">relu</span>(self.<span class="function">conv1</span>(x)))  <span class="comment"># 32→16</span>
+        
+        <span class="comment"># Conv block 2</span>
+        x = self.<span class="function">pool</span>(F.<span class="function">relu</span>(self.<span class="function">conv2</span>(x)))  <span class="comment"># 16→8</span>
+        
+        <span class="comment"># Conv block 3</span>
+        x = self.<span class="function">pool</span>(F.<span class="function">relu</span>(self.<span class="function">conv3</span>(x)))  <span class="comment"># 8→4</span>
+        
+        <span class="comment"># Flatten</span>
+        x = x.<span class="function">view</span>(-<span class="number">1</span>, <span class="number">128</span> * <span class="number">4</span> * <span class="number">4</span>)
+        
+        <span class="comment"># FC layers</span>
+        x = self.<span class="function">dropout</span>(F.<span class="function">relu</span>(self.<span class="function">fc1</span>(x)))
+        x = self.<span class="function">fc2</span>(x)
+        
+        <span class="keyword">return</span> x
+
+
+<span class="comment"># Create model and print summary</span>
+model = <span class="function">SimpleCNN</span>()
+<span class="keyword">print</span>(model)
+
+<span class="comment"># Count parameters</span>
+total_params = <span class="function">sum</span>(p.<span class="function">numel</span>() <span class="keyword">for</span> p <span class="keyword">in</span> model.<span class="function">parameters</span>())
+<span class="keyword">print</span>(<span class="string">f"\nTotal parameters: {total_params:,}"</span>)
+
+<span class="comment"># Test forward pass</span>
+x = torch.<span class="function">randn</span>(<span class="number">1</span>, <span class="number">3</span>, <span class="number">32</span>, <span class="number">32</span>)  <span class="comment"># (batch, channels, height, width)</span>
+output = <span class="function">model</span>(x)
+<span class="keyword">print</span>(<span class="string">f"Output shape: {output.shape}"</span>)  <span class="comment"># (1, 10)</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Training Loop</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torchvision
+<span class="keyword">import</span> torchvision.transforms <span class="keyword">as</span> transforms
+
+<span class="comment"># Data augmentation and normalization</span>
+transform_train = transforms.<span class="function">Compose</span>([
+    transforms.<span class="function">RandomHorizontalFlip</span>(),
+    transforms.<span class="function">RandomCrop</span>(<span class="number">32</span>, padding=<span class="number">4</span>),
+    transforms.<span class="function">ToTensor</span>(),
+    transforms.<span class="function">Normalize</span>((<span class="number">0.5</span>, <span class="number">0.5</span>, <span class="number">0.5</span>), (<span class="number">0.5</span>, <span class="number">0.5</span>, <span class="number">0.5</span>))
+])
+
+<span class="comment"># Load CIFAR-10</span>
+trainset = torchvision.datasets.<span class="function">CIFAR10</span>(
+    root=<span class="string">'./data'</span>, train=<span class="keyword">True</span>, download=<span class="keyword">True</span>, transform=transform_train
+)
+trainloader = torch.utils.data.<span class="function">DataLoader</span>(trainset, batch_size=<span class="number">64</span>, shuffle=<span class="keyword">True</span>)
+
+<span class="comment"># Loss and optimizer</span>
+criterion = nn.<span class="function">CrossEntropyLoss</span>()
+optimizer = torch.optim.<span class="function">Adam</span>(model.<span class="function">parameters</span>(), lr=<span class="number">0.001</span>)
+
+<span class="comment"># Training loop</span>
+<span class="keyword">for</span> epoch <span class="keyword">in</span> <span class="function">range</span>(<span class="number">10</span>):
+    running_loss = <span class="number">0.0</span>
+    
+    <span class="keyword">for</span> i, (inputs, labels) <span class="keyword">in</span> <span class="function">enumerate</span>(trainloader):
+        optimizer.<span class="function">zero_grad</span>()
+        
+        outputs = <span class="function">model</span>(inputs)
+        loss = <span class="function">criterion</span>(outputs, labels)
+        loss.<span class="function">backward</span>()
+        optimizer.<span class="function">step</span>()
+        
+        running_loss += loss.<span class="function">item</span>()
+        
+        <span class="keyword">if</span> i % <span class="number">100</span> == <span class="number">99</span>:
+            <span class="keyword">print</span>(<span class="string">f'Epoch {epoch+1}, Batch {i+1}: Loss = {running_loss/100:.3f}'</span>)
+            running_loss = <span class="number">0.0</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Famous Architectures -->
+                <section id="architectures">
+                    <h2>Famous CNN Architectures</h2>
+
+                    <table style="width: 100%; border-collapse: collapse; margin: var(--space-6) 0;">
+                        <thead>
+                            <tr style="background: var(--color-bg-tertiary);">
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Architecture
+                                </th>
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Year</th>
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Key
+                                    Innovation</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    <strong>LeNet-5</strong></td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">1998</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">First
+                                    practical CNN (digit recognition)</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    <strong>AlexNet</strong></td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">2012</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">ReLU,
+                                    Dropout, GPU training (won ImageNet)</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    <strong>VGGNet</strong></td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">2014</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">All 3×3
+                                    convolutions, very deep (16-19 layers)</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    <strong>GoogLeNet</strong></td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">2014</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Inception
+                                    modules (parallel conv paths)</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    <strong>ResNet</strong></td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">2015</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Skip
+                                    connections (enables 100+ layers)</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    <strong>EfficientNet</strong></td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">2019</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Compound
+                                    scaling (width, depth, resolution)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>ResNet Skip Connections</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">The key innovation of ResNet</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Regular block:</span>              <span class="keyword">Residual block:</span>
+
+     x                            x ─────────────┐
+     ↓                            ↓              │
+  [Conv]                       [Conv]            │
+     ↓                            ↓              │
+  [ReLU]                       [ReLU]            │
+     ↓                            ↓              │
+  [Conv]                       [Conv]            │
+     ↓                            ↓              │
+  [ReLU]                       [ReLU]            │
+     ↓                            ↓              │
+     y                         [Add] ←───────────┘
+                                  ↓
+                               y = F(x) + x
+
+The network only needs to learn the "residual" F(x) = H(x) - x
+If the optimal function is identity, F(x) = 0 is easy to learn!
+This allows training networks with 100+ layers.
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Transfer Learning -->
+                <section id="transfer-learning">
+                    <h2>Transfer Learning</h2>
+
+                    <p>Don't train from scratch! Use <strong>pretrained models</strong> and fine-tune them on your data:
+                    </p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> torchvision.models <span class="keyword">import</span> resnet18, ResNet18_Weights
+
+<span class="comment"># Load pretrained ResNet18</span>
+model = <span class="function">resnet18</span>(weights=ResNet18_Weights.IMAGENET1K_V1)
+
+<span class="comment"># Freeze feature extraction layers</span>
+<span class="keyword">for</span> param <span class="keyword">in</span> model.<span class="function">parameters</span>():
+    param.requires_grad = <span class="keyword">False</span>
+
+<span class="comment"># Replace final layer for your task</span>
+num_classes = <span class="number">10</span>  <span class="comment"># Your number of classes</span>
+model.fc = nn.<span class="function">Linear</span>(model.fc.in_features, num_classes)
+
+<span class="comment"># Only train the new layer</span>
+optimizer = torch.optim.<span class="function">Adam</span>(model.fc.<span class="function">parameters</span>(), lr=<span class="number">0.001</span>)
+
+<span class="keyword">print</span>(<span class="string">f"Trainable params: {<span class="function">sum</span>(p.<span class="function">numel</span>() <span class="keyword">for</span> p <span class="keyword">in</span> model.<span class="function">parameters</span>() <span class="keyword">if</span> p.requires_grad):,}"</span>)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Key Takeaways -->
+                <section id="key-takeaways">
+                    <h2>Key Takeaways</h2>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">📝 Summary</div>
+                        <ul style="margin: 0;">
+                            <li><strong>Convolution</strong> detects local patterns with learnable filters</li>
+                            <li><strong>Pooling</strong> reduces spatial dimensions and adds translation invariance</li>
+                            <li><strong>Deeper layers</strong> learn more complex, abstract features</li>
+                            <li><strong>Skip connections</strong> (ResNet) enable very deep networks</li>
+                            <li><strong>Transfer learning</strong> is almost always better than training from scratch
+                            </li>
+                            <li>Use <strong>data augmentation</strong> to prevent overfitting</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="neural-networks.html" class="card" style="text-decoration: none;">
+                            <h4>🧠 Neural Networks</h4>
+                            <p>The foundational concepts.</p>
+                        </a>
+                        <a href="backpropagation.html" class="card" style="text-decoration: none;">
+                            <h4>⬅️ Backpropagation</h4>
+                            <p>How gradients flow through CNNs.</p>
+                        </a>
+                        <a href="computer-vision.html" class="card" style="text-decoration: none;">
+                            <h4>📚 Computer Vision</h4>
+                            <p>Return to the chapter overview.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery. Comprehensive Machine Learning Tutorials.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

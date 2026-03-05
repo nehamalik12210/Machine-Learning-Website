@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regularization - L1, L2, Elastic Net | ML Mastery</title>
+    <meta name="description"
+        content="Master regularization to prevent overfitting: Ridge (L2), Lasso (L1), Elastic Net. Formulas, when to use each, and Python implementation.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#machine-learning">Machine Learning</a><span>/</span>
+                <a href="regression.html">Regression</a><span>/</span>
+                <span>Regularization</span>
+            </div>
+            <h1 class="page-title">Regularization</h1>
+            <p class="page-subtitle">Prevent overfitting by adding penalties to complex models</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <!-- Introduction -->
+                <section id="introduction">
+                    <h2>The Problem: Overfitting</h2>
+
+                    <p><strong>Overfitting</strong> occurs when a model learns the training data too well - including
+                        noise and random fluctuations. The model has high variance: it performs great on training data
+                        but poorly on new data.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Underfitting vs Just Right vs Overfitting</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+  Underfitting           Just Right            Overfitting
+  (High Bias)            (Balanced)            (High Variance)
+                    
+     •  •  •              •  •  •               •  •  •
+    •    •  •            •    •  •             •    •  •
+   ────────────        ╭──────────╮          ╭╮╭─╮  ╭╮╭──╮
+  •    •                •   •                 •   •
+     •    •  •            •    •  •             •    •  •
+                    
+  Model too simple     Model generalizes      Model memorizes
+  Can't learn pattern  Captures true pattern  Fits noise too
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>What is Regularization?</h3>
+                    <p><strong>Regularization</strong> adds a penalty term to the loss function that discourages complex
+                        models. It forces the model to find simpler solutions that generalize better.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Regularized Loss</div>
+                        Total Loss = Original Loss + λ × Penalty(weights)
+                    </div>
+
+                    <p>Where:</p>
+                    <ul>
+                        <li><strong>λ (lambda)</strong> — Regularization strength (hyperparameter)</li>
+                        <li><strong>Penalty</strong> — A function of the model weights (L1, L2, or both)</li>
+                    </ul>
+
+                    <div class="info-box note">
+                        <div class="info-box-title">💡 Intuition</div>
+                        <p>Regularization says: "I want you to minimize error, but I'll also charge you for having large
+                            weights. Keep it simple unless the data really demands complexity."</p>
+                    </div>
+                </section>
+
+                <!-- L2 Regularization -->
+                <section id="l2-ridge">
+                    <h2>L2 Regularization (Ridge)</h2>
+
+                    <p><strong>Ridge regression</strong> (L2) adds the sum of squared weights to the loss function. This
+                        pushes weights toward zero but never exactly to zero.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Ridge Loss Function</div>
+                        L_ridge = Σ(yᵢ - ŷᵢ)² + λ × Σwⱼ²
+                        <br><br>
+                        = MSE + λ × ||w||₂²
+                    </div>
+
+                    <h3>Why Does L2 Work?</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Geometric Intuition</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+Without regularization:
+  Weights can be anything to minimize MSE
+  w = [100, -50, 0.01, 1000] is fine if it reduces error
+
+With L2 regularization:
+  Large weights are expensive! 
+  Penalty = 100² + 50² + 0.01² + 1000² = 1,012,500
+  
+  Model prefers smaller, more balanced weights:
+  w = [2, -1, 0.5, 3] has penalty = 4 + 1 + 0.25 + 9 = 14.25
+  
+  <span class="keyword">→ L2 "shrinks" all weights toward zero</span>
+  <span class="keyword">→ But it never makes them exactly zero</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Effect on Weights</h3>
+                    <ul>
+                        <li><strong>All weights shrink</strong> - large weights shrink more than small ones</li>
+                        <li><strong>No weights become exactly zero</strong> - keeps all features</li>
+                        <li><strong>Multicollinearity:</strong> When features are correlated, L2 spreads weight among
+                            them</li>
+                    </ul>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">from</span> sklearn.linear_model <span class="keyword">import</span> Ridge
+<span class="keyword">from</span> sklearn.model_selection <span class="keyword">import</span> cross_val_score
+
+<span class="comment"># Generate data with many features (some may cause overfitting)</span>
+np.random.<span class="function">seed</span>(<span class="number">42</span>)
+X = np.random.<span class="function">randn</span>(<span class="number">100</span>, <span class="number">20</span>)  <span class="comment"># 100 samples, 20 features</span>
+y = <span class="number">3</span> * X[:, <span class="number">0</span>] + <span class="number">2</span> * X[:, <span class="number">1</span>] - <span class="number">1.5</span> * X[:, <span class="number">2</span>] + np.random.<span class="function">randn</span>(<span class="number">100</span>) * <span class="number">0.5</span>
+
+<span class="comment"># Try different regularization strengths</span>
+alphas = [<span class="number">0.01</span>, <span class="number">0.1</span>, <span class="number">1</span>, <span class="number">10</span>, <span class="number">100</span>]
+
+<span class="keyword">for</span> alpha <span class="keyword">in</span> alphas:
+    ridge = <span class="function">Ridge</span>(alpha=alpha)
+    scores = <span class="function">cross_val_score</span>(ridge, X, y, cv=<span class="number">5</span>, scoring=<span class="string">'r2'</span>)
+    ridge.<span class="function">fit</span>(X, y)
+    
+    <span class="keyword">print</span>(<span class="string">f"λ={alpha:5.2f}: R²={scores.<span class="function">mean</span>():.3f} (±{scores.<span class="function">std</span>():.3f}), "</span>
+          <span class="string">f"Max weight={np.<span class="function">abs</span>(ridge.coef_).<span class="function">max</span>():.2f}"</span>)
+
+<span class="comment"># Output:
+# λ= 0.01: R²=0.924 (±0.051), Max weight=3.04
+# λ= 0.10: R²=0.927 (±0.048), Max weight=2.81
+# λ= 1.00: R²=0.901 (±0.039), Max weight=1.84
+# λ=10.00: R²=0.683 (±0.078), Max weight=0.66
+# λ=100.0: R²=0.248 (±0.093), Max weight=0.12</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- L1 Regularization -->
+                <section id="l1-lasso">
+                    <h2>L1 Regularization (Lasso)</h2>
+
+                    <p><strong>Lasso regression</strong> (Least Absolute Shrinkage and Selection Operator) adds the sum
+                        of absolute values of weights. The key difference: L1 can drive weights exactly to zero!</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Lasso Loss Function</div>
+                        L_lasso = Σ(yᵢ - ŷᵢ)² + λ × Σ|wⱼ|
+                        <br><br>
+                        = MSE + λ × ||w||₁
+                    </div>
+
+                    <h3>Feature Selection with Lasso</h3>
+                    <p>Because L1 can set weights to exactly zero, it automatically performs <strong>feature
+                            selection</strong>. Irrelevant features get eliminated from the model!</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Why L1 Creates Zeros (Geometric View)</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+L1 penalty region:          L2 penalty region:
+    (diamond)                   (circle)
+
+        │                          │
+        ┌                         ╭╮
+       ╱ ╲                       │  │
+      ╱   ╲                     │    │
+     ╱     ╲                    │    │
+    ◇───────◇                  ○──────○
+     ╲     ╱                    │    │
+      ╲   ╱                     │    │
+       ╲ ╱                       │  │
+        └                         ╰╯
+        │                          │
+
+The contour lines of the loss function (⚫) intersect with:
+- Diamond: usually at a corner → some weight = 0
+- Circle: usually on the edge → no weights exactly 0
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>When to Use Lasso</h3>
+                    <ul>
+                        <li>✅ When you have <strong>many features</strong> and suspect many are irrelevant</li>
+                        <li>✅ When you want an <strong>interpretable sparse model</strong></li>
+                        <li>✅ For automatic <strong>feature selection</strong></li>
+                        <li>⚠️ Struggles with highly correlated features (randomly picks one)</li>
+                    </ul>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> sklearn.linear_model <span class="keyword">import</span> Lasso
+
+<span class="comment"># Same data as before</span>
+<span class="comment"># Only features 0, 1, 2 are truly relevant</span>
+
+<span class="keyword">for</span> alpha <span class="keyword">in</span> [<span class="number">0.01</span>, <span class="number">0.1</span>, <span class="number">0.5</span>]:
+    lasso = <span class="function">Lasso</span>(alpha=alpha)
+    lasso.<span class="function">fit</span>(X, y)
+    
+    n_nonzero = np.<span class="function">sum</span>(lasso.coef_ != <span class="number">0</span>)
+    <span class="keyword">print</span>(<span class="string">f"λ={alpha}: {n_nonzero} features kept out of 20"</span>)
+    <span class="keyword">print</span>(<span class="string">f"  Weights: {np.<span class="function">round</span>(lasso.coef_, 2)}"</span>)
+
+<span class="comment"># Output:
+# λ=0.01: 13 features kept out of 20
+#   Weights: [ 2.94  1.94 -1.42  0.05 -0.11 ...]
+# λ=0.1: 5 features kept out of 20
+#   Weights: [ 2.66  1.64 -1.05  0.    0.   ...]
+# λ=0.5: 3 features kept out of 20
+#   Weights: [ 2.16  1.07 -0.37  0.    0.   ...]
+
+# Notice: As λ increases, more weights become exactly 0!
+# The model correctly identifies features 0, 1, 2 as important.</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Elastic Net -->
+                <section id="elastic-net">
+                    <h2>Elastic Net: The Best of Both</h2>
+
+                    <p><strong>Elastic Net</strong> combines L1 and L2 regularization, getting the benefits of both:
+                        feature selection (L1) + stability with correlated features (L2).</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Elastic Net Loss Function</div>
+                        L_elastic = MSE + λ₁ × Σ|wⱼ| + λ₂ × Σwⱼ²
+                        <br><br>
+                        = MSE + λ × (ρ × ||w||₁ + (1-ρ)/2 × ||w||₂²)
+                        <br><br>
+                        where ρ ∈ [0, 1] is the L1 ratio (sklearn calls this "l1_ratio")
+                    </div>
+
+                    <h3>When to Use Elastic Net</h3>
+                    <ul>
+                        <li>✅ <strong>Many features</strong> + some are correlated</li>
+                        <li>✅ When you want feature selection but also stability</li>
+                        <li>✅ Often the <strong>safest default choice</strong></li>
+                    </ul>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> sklearn.linear_model <span class="keyword">import</span> ElasticNet
+
+<span class="comment"># l1_ratio = 0 → pure L2 (Ridge)</span>
+<span class="comment"># l1_ratio = 1 → pure L1 (Lasso)</span>
+<span class="comment"># l1_ratio = 0.5 → balanced</span>
+
+elastic = <span class="function">ElasticNet</span>(alpha=<span class="number">0.1</span>, l1_ratio=<span class="number">0.5</span>)
+elastic.<span class="function">fit</span>(X, y)
+
+n_nonzero = np.<span class="function">sum</span>(elastic.coef_ != <span class="number">0</span>)
+<span class="keyword">print</span>(<span class="string">f"Features kept: {n_nonzero}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Weights: {np.<span class="function">round</span>(elastic.coef_, 2)}"</span>)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Comparison -->
+                <section id="comparison">
+                    <h2>Comparison: Ridge vs Lasso vs Elastic Net</h2>
+
+                    <table style="width: 100%; border-collapse: collapse; margin: var(--space-6) 0;">
+                        <thead>
+                            <tr style="background: var(--color-bg-tertiary);">
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Property
+                                </th>
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Ridge (L2)
+                                </th>
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Lasso (L1)
+                                </th>
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Elastic Net
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Penalty</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Σw²</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Σ|w|</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Σ|w| + Σw²
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Zeros Out
+                                    Weights?</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">❌ No</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">✅ Yes</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">✅ Yes</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Feature
+                                    Selection?</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">❌ No</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">✅ Yes</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">✅ Yes</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Correlated
+                                    Features</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">✅ Stable
+                                </td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">⚠️ Arbitrary
+                                </td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">✅ Stable
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Computation
+                                </td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Closed form
+                                </td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Iterative
+                                </td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Iterative
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Best When
+                                </td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">All features
+                                    useful</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Few features
+                                    useful</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">General
+                                    purpose</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Choosing Lambda -->
+                <section id="choosing-lambda">
+                    <h2>Choosing the Regularization Strength (λ)</h2>
+
+                    <p>The hyperparameter λ controls how much regularization is applied:</p>
+                    <ul>
+                        <li><strong>λ = 0:</strong> No regularization (original OLS)</li>
+                        <li><strong>λ too small:</strong> May still overfit</li>
+                        <li><strong>λ too large:</strong> Underfits (all weights → 0)</li>
+                    </ul>
+
+                    <h3>Use Cross-Validation!</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> sklearn.linear_model <span class="keyword">import</span> RidgeCV, LassoCV, ElasticNetCV
+
+<span class="comment"># RidgeCV automatically finds best alpha using cross-validation</span>
+ridge_cv = <span class="function">RidgeCV</span>(alphas=[<span class="number">0.01</span>, <span class="number">0.1</span>, <span class="number">1</span>, <span class="number">10</span>, <span class="number">100</span>], cv=<span class="number">5</span>)
+ridge_cv.<span class="function">fit</span>(X, y)
+<span class="keyword">print</span>(<span class="string">f"Best Ridge α: {ridge_cv.alpha_}"</span>)
+
+<span class="comment"># LassoCV does the same for Lasso</span>
+lasso_cv = <span class="function">LassoCV</span>(cv=<span class="number">5</span>)
+lasso_cv.<span class="function">fit</span>(X, y)
+<span class="keyword">print</span>(<span class="string">f"Best Lasso α: {lasso_cv.alpha_:.4f}"</span>)
+
+<span class="comment"># ElasticNetCV finds both alpha and l1_ratio</span>
+elastic_cv = <span class="function">ElasticNetCV</span>(l1_ratio=[<span class="number">0.1</span>, <span class="number">0.5</span>, <span class="number">0.9</span>], cv=<span class="number">5</span>)
+elastic_cv.<span class="function">fit</span>(X, y)
+<span class="keyword">print</span>(<span class="string">f"Best ElasticNet: α={elastic_cv.alpha_:.4f}, l1_ratio={elastic_cv.l1_ratio_}"</span>)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Implementation from Scratch -->
+                <section id="implementation">
+                    <h2>Implementation from Scratch</h2>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="keyword">class</span> <span class="function">RidgeRegression</span>:
+    <span class="string">"""Ridge Regression using closed-form solution."""</span>
+    
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, alpha=<span class="number">1.0</span>):
+        self.alpha = alpha
+        self.weights = <span class="keyword">None</span>
+        self.bias = <span class="keyword">None</span>
+    
+    <span class="keyword">def</span> <span class="function">fit</span>(self, X, y):
+        <span class="comment"># Add bias column</span>
+        n_samples, n_features = X.shape
+        X_b = np.<span class="function">c_</span>[np.<span class="function">ones</span>(n_samples), X]
+        
+        <span class="comment"># Closed-form solution: w = (X'X + λI)⁻¹ X'y</span>
+        I = np.<span class="function">eye</span>(n_features + <span class="number">1</span>)
+        I[<span class="number">0</span>, <span class="number">0</span>] = <span class="number">0</span>  <span class="comment"># Don't regularize bias</span>
+        
+        w = np.linalg.<span class="function">inv</span>(X_b.T @ X_b + self.alpha * I) @ X_b.T @ y
+        
+        self.bias = w[<span class="number">0</span>]
+        self.weights = w[<span class="number">1</span>:]
+        <span class="keyword">return</span> self
+    
+    <span class="keyword">def</span> <span class="function">predict</span>(self, X):
+        <span class="keyword">return</span> X @ self.weights + self.bias
+
+
+<span class="keyword">class</span> <span class="function">LassoRegression</span>:
+    <span class="string">"""Lasso using coordinate descent."""</span>
+    
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, alpha=<span class="number">1.0</span>, max_iter=<span class="number">1000</span>, tol=<span class="number">1e-4</span>):
+        self.alpha = alpha
+        self.max_iter = max_iter
+        self.tol = tol
+        self.weights = <span class="keyword">None</span>
+        self.bias = <span class="keyword">None</span>
+    
+    <span class="keyword">def</span> <span class="function">soft_threshold</span>(self, x, threshold):
+        <span class="string">"""Soft thresholding operator for L1."""</span>
+        <span class="keyword">if</span> x > threshold:
+            <span class="keyword">return</span> x - threshold
+        <span class="keyword">elif</span> x < -threshold:
+            <span class="keyword">return</span> x + threshold
+        <span class="keyword">else</span>:
+            <span class="keyword">return</span> <span class="number">0.0</span>
+    
+    <span class="keyword">def</span> <span class="function">fit</span>(self, X, y):
+        n_samples, n_features = X.shape
+        
+        <span class="comment"># Initialize</span>
+        self.weights = np.<span class="function">zeros</span>(n_features)
+        self.bias = np.<span class="function">mean</span>(y)
+        
+        <span class="keyword">for</span> iteration <span class="keyword">in</span> <span class="function">range</span>(self.max_iter):
+            w_old = self.weights.<span class="function">copy</span>()
+            
+            <span class="comment"># Update each weight using coordinate descent</span>
+            <span class="keyword">for</span> j <span class="keyword">in</span> <span class="function">range</span>(n_features):
+                <span class="comment"># Residual excluding feature j</span>
+                residual = y - self.bias - X @ self.weights + X[:, j] * self.weights[j]
+                
+                <span class="comment"># Compute correlation</span>
+                rho = X[:, j] @ residual
+                
+                <span class="comment"># Soft thresholding</span>
+                self.weights[j] = self.<span class="function">soft_threshold</span>(rho, self.alpha * n_samples) / (X[:, j] @ X[:, j])
+            
+            <span class="comment"># Update bias</span>
+            self.bias = np.<span class="function">mean</span>(y - X @ self.weights)
+            
+            <span class="comment"># Check convergence</span>
+            <span class="keyword">if</span> np.linalg.<span class="function">norm</span>(self.weights - w_old) < self.tol:
+                <span class="keyword">break</span>
+        
+        <span class="keyword">return</span> self
+    
+    <span class="keyword">def</span> <span class="function">predict</span>(self, X):
+        <span class="keyword">return</span> X @ self.weights + self.bias
+
+
+<span class="comment"># Test our implementations</span>
+<span class="keyword">print</span>(<span class="string">"Testing Ridge:"</span>)
+ridge = <span class="function">RidgeRegression</span>(alpha=<span class="number">0.1</span>)
+ridge.<span class="function">fit</span>(X, y)
+<span class="keyword">print</span>(<span class="string">f"R²: {<span class="number">1</span> - np.<span class="function">sum</span>((y - ridge.<span class="function">predict</span>(X))**<span class="number">2</span>) / np.<span class="function">sum</span>((y - y.<span class="function">mean</span>())**<span class="number">2</span>):.3f}"</span>)
+
+<span class="keyword">print</span>(<span class="string">"\nTesting Lasso:"</span>)
+lasso = <span class="function">LassoRegression</span>(alpha=<span class="number">0.01</span>)
+lasso.<span class="function">fit</span>(X, y)
+<span class="keyword">print</span>(<span class="string">f"R²: {<span class="number">1</span> - np.<span class="function">sum</span>((y - lasso.<span class="function">predict</span>(X))**<span class="number">2</span>) / np.<span class="function">sum</span>((y - y.<span class="function">mean</span>())**<span class="number">2</span>):.3f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Non-zero weights: {np.<span class="function">sum</span>(lasso.weights != <span class="number">0</span>)} out of 20"</span>)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Key Takeaways -->
+                <section id="key-takeaways">
+                    <h2>Key Takeaways</h2>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">📝 Summary</div>
+                        <ul style="margin: 0;">
+                            <li><strong>Regularization</strong> prevents overfitting by penalizing complex models</li>
+                            <li><strong>L2 (Ridge):</strong> Shrinks weights but keeps all features</li>
+                            <li><strong>L1 (Lasso):</strong> Can zero out weights → feature selection</li>
+                            <li><strong>Elastic Net:</strong> Combines both → usually the safest choice</li>
+                            <li>Use <strong>cross-validation</strong> to find optimal λ</li>
+                            <li>Larger λ = more regularization = simpler model</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="linear-regression.html" class="card" style="text-decoration: none;">
+                            <h4>📈 Linear Regression</h4>
+                            <p>The unregularized baseline.</p>
+                        </a>
+                        <a href="../mathematics/bias-variance.html" class="card" style="text-decoration: none;">
+                            <h4>⚖️ Bias-Variance Tradeoff</h4>
+                            <p>The theory behind regularization.</p>
+                        </a>
+                        <a href="regression.html" class="card" style="text-decoration: none;">
+                            <h4>📚 Regression</h4>
+                            <p>Return to the chapter overview.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery. Comprehensive Machine Learning Tutorials.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

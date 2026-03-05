@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silhouette Score | ML Mastery</title>
+    <meta name="description"
+        content="Master silhouette score for clustering evaluation: interpretation, calculation, and Python implementation.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#machine-learning">Machine Learning</a><span>/</span>
+                <a href="clustering.html">Clustering</a><span>/</span>
+                <span>Silhouette Score</span>
+            </div>
+            <h1 class="page-title">Silhouette Score</h1>
+            <p class="page-subtitle">Measuring cluster quality</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <section id="formula">
+                    <h2>Formula</h2>
+                    <div class="formula">
+                        <div class="formula-name">Silhouette Score</div>
+                        s(i) = (b(i) - a(i)) / max(a(i), b(i))
+                        <br><br>a(i) = avg distance to same cluster points
+                        <br>b(i) = avg distance to nearest other cluster
+                    </div>
+                </section>
+
+                <section id="interpretation">
+                    <h2>Interpretation</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Score Ranges</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">s = 1:</span>  Perfect! Point far from other clusters
+<span class="function">s = 0:</span>  On the boundary between clusters
+<span class="function">s = -1:</span> Probably assigned to wrong cluster
+
+<span class="keyword">Average score interpretation:</span>
+  0.71 - 1.00  Strong structure
+  0.51 - 0.70  Reasonable structure  
+  0.26 - 0.50  Weak structure
+  < 0.25       No substantial structure
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="python">
+                    <h2>Python Implementation</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> sklearn.cluster <span class="keyword">import</span> KMeans
+<span class="keyword">from</span> sklearn.metrics <span class="keyword">import</span> silhouette_score, silhouette_samples
+<span class="keyword">from</span> sklearn.datasets <span class="keyword">import</span> make_blobs
+<span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Generate data</span>
+X, _ = <span class="function">make_blobs</span>(n_samples=<span class="number">300</span>, centers=<span class="number">4</span>)
+
+<span class="comment"># Find best K using silhouette</span>
+scores = []
+<span class="keyword">for</span> k <span class="keyword">in</span> <span class="function">range</span>(<span class="number">2</span>, <span class="number">10</span>):
+    kmeans = <span class="function">KMeans</span>(n_clusters=k)
+    labels = kmeans.<span class="function">fit_predict</span>(X)
+    score = <span class="function">silhouette_score</span>(X, labels)
+    scores.<span class="function">append</span>((k, score))
+    <span class="keyword">print</span>(<span class="string">f"K={k}: Silhouette = {score:.3f}"</span>)
+
+best_k = <span class="function">max</span>(scores, key=<span class="keyword">lambda</span> x: x[<span class="number">1</span>])[<span class="number">0</span>]
+<span class="keyword">print</span>(<span class="string">f"Best K: {best_k}"</span>)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="elbow-method.html" class="card" style="text-decoration: none;">
+                            <h4>📐 Elbow Method</h4>
+                            <p>Another way to choose K.</p>
+                        </a>
+                        <a href="kmeans-plus-plus.html" class="card" style="text-decoration: none;">
+                            <h4>🎯 K-Means++</h4>
+                            <p>Better initialization.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

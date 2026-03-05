@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataLoader | ML Mastery</title>
+    <meta name="description" content="Master PyTorch DataLoader: batching, shuffling, workers, and custom datasets.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#python">Python</a><span>/</span>
+                <a href="pytorch-tensorflow.html">PyTorch</a><span>/</span>
+                <span>DataLoader</span>
+            </div>
+            <h1 class="page-title">PyTorch DataLoader</h1>
+            <p class="page-subtitle">Efficient data loading for training</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <section id="basics">
+                    <h2>Basic Usage</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> torch.utils.data <span class="keyword">import</span> DataLoader, TensorDataset
+<span class="keyword">import</span> torch
+
+X = torch.<span class="function">randn</span>(<span class="number">1000</span>, <span class="number">10</span>)
+y = torch.<span class="function">randint</span>(<span class="number">0</span>, <span class="number">2</span>, (<span class="number">1000</span>,))
+
+dataset = <span class="function">TensorDataset</span>(X, y)
+loader = <span class="function">DataLoader</span>(
+    dataset, 
+    batch_size=<span class="number">32</span>,
+    shuffle=<span class="keyword">True</span>,
+    num_workers=<span class="number">4</span>
+)
+
+<span class="keyword">for</span> X_batch, y_batch <span class="keyword">in</span> loader:
+    <span class="keyword">print</span>(X_batch.shape)  <span class="comment"># (32, 10)</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="custom">
+                    <h2>Custom Dataset</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> torch.utils.data <span class="keyword">import</span> Dataset
+
+<span class="keyword">class</span> <span class="function">MyDataset</span>(Dataset):
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, data, labels):
+        self.data = data
+        self.labels = labels
+    
+    <span class="keyword">def</span> <span class="function">__len__</span>(self):
+        <span class="keyword">return</span> <span class="function">len</span>(self.data)
+    
+    <span class="keyword">def</span> <span class="function">__getitem__</span>(self, idx):
+        <span class="keyword">return</span> self.data[idx], self.labels[idx]
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="params">
+                    <h2>Key Parameters</h2>
+                    <ul>
+                        <li><code>batch_size</code>: Samples per batch</li>
+                        <li><code>shuffle</code>: Randomize order each epoch</li>
+                        <li><code>num_workers</code>: Parallel loading processes</li>
+                        <li><code>drop_last</code>: Drop incomplete final batch</li>
+                        <li><code>pin_memory</code>: Faster GPU transfer</li>
+                    </ul>
+                </section>
+
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="training-loop.html" class="card" style="text-decoration: none;">
+                            <h4>🔁 Training Loop</h4>
+                            <p>Using DataLoader in training.</p>
+                        </a>
+                        <a href="tensors.html" class="card" style="text-decoration: none;">
+                            <h4>📦 Tensors</h4>
+                            <p>Data format.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

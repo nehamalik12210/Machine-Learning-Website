@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eigenvalues & Eigenvectors | ML Mastery</title>
+    <meta name="description"
+        content="Master eigenvalues and eigenvectors: definition, computation, PCA connection, and Python implementation.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#mathematics">Mathematics</a><span>/</span>
+                <a href="linear-algebra.html">Linear Algebra</a><span>/</span>
+                <span>Eigenvalues</span>
+            </div>
+            <h1 class="page-title">⚡ Eigenvalues & Eigenvectors</h1>
+            <p class="page-subtitle">The special directions that matrices preserve - foundation of PCA and spectral
+                methods</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <div class="info-box note">
+                    <div class="info-box-title">💡 Why Eigenvalues Matter in ML</div>
+                    <p>Eigenvalues and eigenvectors reveal the <em>intrinsic structure</em> of matrices. They power
+                        <strong>PCA</strong> for dimensionality reduction, <strong>spectral clustering</strong> for
+                        graph analysis, <strong>PageRank</strong> for web search, and help us understand neural
+                        network stability.
+                    </p>
+                </div>
+
+                <!-- Section 1: Intuitive Understanding -->
+                <section id="intuition">
+                    <h2>Intuitive Understanding</h2>
+
+                    <h3>The Stretching Analogy</h3>
+                    <p>Imagine you have a rubber sheet with arrows drawn on it. When you stretch and rotate the sheet
+                        (apply a matrix transformation), most arrows change both direction and length. But some
+                        <em>special</em> arrows only get stretched or compressed - they stay pointed in the same
+                        direction. These are <strong>eigenvectors</strong>!
+                    </p>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Visualization</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Normal vector under transformation A:</span>
+    v → Av (different direction AND magnitude)
+    
+<span class="function">Eigenvector under transformation A:</span>
+    v → Av = λv (SAME direction, scaled by λ)
+
+<span class="keyword">Example:</span>
+    A = | 2  0 |    v = | 1 |    Av = | 2 | = 2 × | 1 |
+        | 0  3 |        | 0 |         | 0 |       | 0 |
+    
+    v stays pointing in same direction, just scaled by λ = 2!
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>What Eigenvalues Tell Us</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Eigenvalue Interpretation</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Magnitude of λ:</span>
+    |λ| > 1  → Eigenvector gets stretched
+    |λ| < 1  → Eigenvector gets compressed
+    |λ| = 1  → Eigenvector length preserved
+
+<span class="function">Sign of λ:</span>
+    λ > 0    → Direction preserved
+    λ < 0    → Direction flipped (180°)
+    λ = 0    → Vector collapses to zero (rank deficient)
+
+<span class="keyword">In ML context:</span>
+    λ₁ > λ₂ > ... > λₙ (sorted eigenvalues)
+    
+    λ₁ = direction of maximum variance (most important)
+    λₙ = direction of minimum variance (least important)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2: Formal Definition -->
+                <section id="definition">
+                    <h2>Formal Definition</h2>
+
+                    <div class="formula">
+                        <div class="formula-name">The Eigenvalue Equation</div>
+                        <strong>Av = λv</strong>
+                        <br><br>
+                        where A is an n×n matrix, v is a non-zero vector (eigenvector), and λ is a scalar (eigenvalue)
+                    </div>
+
+                    <h3>Finding Eigenvalues</h3>
+                    <p>Rearranging: Av - λv = 0 → (A - λI)v = 0. For non-zero v to exist, the matrix (A - λI) must be
+                        singular:</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Characteristic Equation</div>
+                        det(A - λI) = 0
+                        <br><br>
+                        This gives a polynomial in λ. The roots are the eigenvalues.
+                    </div>
+
+                    <h3>Step-by-Step Example</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Finding Eigenvalues of 2×2 Matrix</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Given:</span>
+    A = | 4  1 |
+        | 2  3 |
+
+<span class="function">Step 1:</span> Set up A - λI
+    A - λI = | 4-λ   1  |
+             |  2   3-λ |
+
+<span class="function">Step 2:</span> Compute determinant = 0
+    det = (4-λ)(3-λ) - (1)(2)
+        = 12 - 4λ - 3λ + λ² - 2
+        = λ² - 7λ + 10 = 0
+
+<span class="function">Step 3:</span> Solve the quadratic
+    (λ - 5)(λ - 2) = 0
+    <span class="number">λ₁ = 5, λ₂ = 2</span>
+
+<span class="function">Step 4:</span> Find eigenvectors for each λ
+    For λ = 5: Solve (A - 5I)v = 0
+    | -1   1 | | v₁ |   | 0 |
+    |  2  -2 | | v₂ | = | 0 |
+    
+    → v₁ = v₂ → eigenvector: | 1 |
+                              | 1 |
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 3: Properties -->
+                <section id="properties">
+                    <h2>Important Properties</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Key Properties</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">1. Trace = Sum of Eigenvalues:</span>
+    trace(A) = Σᵢ Aᵢᵢ = Σᵢ λᵢ
+
+<span class="function">2. Determinant = Product of Eigenvalues:</span>
+    det(A) = Πᵢ λᵢ
+
+<span class="function">3. Symmetric Matrices:</span>
+    - All eigenvalues are REAL (not complex)
+    - Eigenvectors are ORTHOGONAL
+    - Can be diagonalized: A = QΛQᵀ
+
+<span class="function">4. Positive Definite Matrices:</span>
+    - ALL eigenvalues are positive (λᵢ > 0)
+    - Examples: covariance matrices, Gram matrices
+
+<span class="function">5. Eigendecomposition:</span>
+    A = VΛV⁻¹  where Λ = diag(λ₁, ..., λₙ)
+    
+    For symmetric A:
+    A = QΛQᵀ  (Q is orthogonal, Q⁻¹ = Qᵀ)
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">🎯 Covariance Matrix Properties</div>
+                        <p>The covariance matrix Σ is always <strong>symmetric</strong> and <strong>positive
+                                semi-definite</strong>. This means:
+                            <br>• All eigenvalues are ≥ 0
+                            <br>• Eigenvectors are orthogonal (perpendicular)
+                            <br>• Perfect for PCA!
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Section 4: ML Applications -->
+                <section id="ml-applications">
+                    <h2>Machine Learning Applications</h2>
+
+                    <h3>1. Principal Component Analysis (PCA)</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">PCA Connection</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">PCA Algorithm:</span>
+    1. Center data: X̃ = X - mean(X)
+    2. Compute covariance: Σ = X̃ᵀX̃ / (n-1)
+    3. Find eigenvalues/vectors of Σ
+    4. Sort by eigenvalue (largest first)
+    5. Project onto top k eigenvectors
+
+<span class="keyword">Interpretation:</span>
+    - Eigenvectors = directions of maximum variance (principal components)
+    - Eigenvalues = amount of variance explained by each component
+    
+    Variance explained by PC_k = λₖ / Σᵢλᵢ
+
+<span class="function">Example:</span>
+    λ₁ = 5.0, λ₂ = 2.0, λ₃ = 0.5
+    
+    PC1 explains: 5.0 / 7.5 = 66.7% of variance
+    PC1 + PC2: 7.0 / 7.5 = 93.3% of variance
+    → Keep only 2 components, discard 3rd!
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>2. Spectral Clustering</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Graph Eigenvectors</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Spectral Clustering:</span>
+    1. Build similarity graph
+    2. Compute Laplacian matrix L = D - W
+    3. Find smallest eigenvectors of L
+    4. Use eigenvectors as features for k-means
+
+<span class="keyword">Key insight:</span>
+    Number of zero eigenvalues = number of connected components
+    Smallest non-zero eigenvector = best "cut" of graph
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>3. PageRank</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Google's Algorithm</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">PageRank:</span>
+    r = Mr (stationary distribution)
+    
+    r is the principal eigenvector of transition matrix M
+    λ = 1 (guaranteed by Perron-Frobenius theorem)
+    
+    Higher r_i means page i is more important!
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>4. Neural Network Stability</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Gradient Flow</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Weight Matrix Analysis:</span>
+    If max(|λᵢ|) > 1 → gradients explode
+    If max(|λᵢ|) < 1 → gradients vanish
+    
+    Ideal: eigenvalues near 1
+    
+<span class="keyword">Orthogonal initialization:</span>
+    W such that WᵀW = I → all |λ| = 1
+    Helps maintain gradient magnitude!
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 5: Python Implementation -->
+                <section id="python">
+                    <h2>Python Implementation</h2>
+
+                    <h3>Basic Eigenvalue Computation</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Define a matrix</span>
+A = np.<span class="function">array</span>([
+    [<span class="number">4</span>, <span class="number">1</span>],
+    [<span class="number">2</span>, <span class="number">3</span>]
+])
+
+<span class="comment"># Compute eigenvalues and eigenvectors</span>
+eigenvalues, eigenvectors = np.linalg.<span class="function">eig</span>(A)
+
+<span class="keyword">print</span>(<span class="string">"Eigenvalues:"</span>, eigenvalues)
+<span class="keyword">print</span>(<span class="string">"Eigenvectors:\n"</span>, eigenvectors)
+
+<span class="comment"># Each column of eigenvectors is an eigenvector</span>
+v1 = eigenvectors[:, <span class="number">0</span>]  <span class="comment"># First eigenvector</span>
+λ1 = eigenvalues[<span class="number">0</span>]       <span class="comment"># First eigenvalue</span>
+
+<span class="comment"># Verify: Av = λv</span>
+<span class="keyword">print</span>(<span class="string">"\nVerification for first eigenvector:"</span>)
+<span class="keyword">print</span>(<span class="string">"A @ v1 ="</span>, A @ v1)
+<span class="keyword">print</span>(<span class="string">"λ1 * v1 ="</span>, λ1 * v1)
+<span class="keyword">print</span>(<span class="string">"Equal?"</span>, np.<span class="function">allclose</span>(A @ v1, λ1 * v1))</pre>
+                        </div>
+                    </div>
+
+                    <h3>Symmetric Matrices (Real Eigenvalues)</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Symmetric matrix (like covariance matrix)</span>
+S = np.<span class="function">array</span>([
+    [<span class="number">4</span>, <span class="number">2</span>, <span class="number">1</span>],
+    [<span class="number">2</span>, <span class="number">5</span>, <span class="number">2</span>],
+    [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>]
+])
+
+<span class="comment"># For symmetric matrices, use eigh (more efficient, guaranteed real)</span>
+eigenvalues, eigenvectors = np.linalg.<span class="function">eigh</span>(S)
+
+<span class="keyword">print</span>(<span class="string">"Eigenvalues (sorted ascending):"</span>, eigenvalues)
+<span class="keyword">print</span>(<span class="string">"\nEigenvectors (orthogonal):\n"</span>, eigenvectors)
+
+<span class="comment"># Verify orthogonality: QᵀQ = I</span>
+Q = eigenvectors
+<span class="keyword">print</span>(<span class="string">"\nQᵀQ (should be identity):\n"</span>, np.<span class="function">round</span>(Q.T @ Q, <span class="number">10</span>))
+
+<span class="comment"># Verify trace and determinant properties</span>
+<span class="keyword">print</span>(<span class="string">"\nTrace of S:"</span>, np.<span class="function">trace</span>(S))
+<span class="keyword">print</span>(<span class="string">"Sum of eigenvalues:"</span>, np.<span class="function">sum</span>(eigenvalues))
+<span class="keyword">print</span>(<span class="string">"Det of S:"</span>, np.linalg.<span class="function">det</span>(S))
+<span class="keyword">print</span>(<span class="string">"Product of eigenvalues:"</span>, np.<span class="function">prod</span>(eigenvalues))</pre>
+                        </div>
+                    </div>
+
+                    <h3>PCA from Scratch</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+
+<span class="comment"># Generate sample data</span>
+np.random.<span class="function">seed</span>(<span class="number">42</span>)
+X = np.random.<span class="function">randn</span>(<span class="number">100</span>, <span class="number">3</span>)
+<span class="comment"># Add correlation</span>
+X[:, <span class="number">1</span>] = X[:, <span class="number">0</span>] * <span class="number">0.8</span> + np.random.<span class="function">randn</span>(<span class="number">100</span>) * <span class="number">0.3</span>
+X[:, <span class="number">2</span>] = X[:, <span class="number">0</span>] * <span class="number">0.5</span> + np.random.<span class="function">randn</span>(<span class="number">100</span>) * <span class="number">0.5</span>
+
+<span class="comment"># Step 1: Center the data</span>
+X_centered = X - X.<span class="function">mean</span>(axis=<span class="number">0</span>)
+
+<span class="comment"># Step 2: Compute covariance matrix</span>
+cov_matrix = (X_centered.T @ X_centered) / (X.shape[<span class="number">0</span>] - <span class="number">1</span>)
+
+<span class="comment"># Step 3: Eigendecomposition</span>
+eigenvalues, eigenvectors = np.linalg.<span class="function">eigh</span>(cov_matrix)
+
+<span class="comment"># Step 4: Sort by eigenvalue (descending)</span>
+idx = np.<span class="function">argsort</span>(eigenvalues)[::-<span class="number">1</span>]
+eigenvalues = eigenvalues[idx]
+eigenvectors = eigenvectors[:, idx]
+
+<span class="comment"># Variance explained</span>
+total_var = np.<span class="function">sum</span>(eigenvalues)
+var_explained = eigenvalues / total_var * <span class="number">100</span>
+
+<span class="keyword">print</span>(<span class="string">"Variance explained by each PC:"</span>)
+<span class="keyword">for</span> i, (val, var) <span class="keyword">in</span> <span class="function">enumerate</span>(<span class="function">zip</span>(eigenvalues, var_explained)):
+    <span class="keyword">print</span>(<span class="string">f"  PC{i+1}: λ={val:.3f}, explains {var:.1f}%"</span>)
+
+<span class="comment"># Step 5: Project onto first 2 PCs</span>
+k = <span class="number">2</span>
+X_pca = X_centered @ eigenvectors[:, :k]
+<span class="keyword">print</span>(<span class="string">f"\nOriginal shape: {X.shape} → PCA shape: {X_pca.shape}"</span>)
+
+<span class="comment"># Compare with sklearn</span>
+<span class="keyword">from</span> sklearn.decomposition <span class="keyword">import</span> PCA
+pca = <span class="function">PCA</span>(n_components=<span class="number">2</span>)
+X_sklearn = pca.<span class="function">fit_transform</span>(X)
+<span class="keyword">print</span>(<span class="string">f"\nVariance explained (sklearn): {pca.explained_variance_ratio_ * 100}"</span>)</pre>
+                        </div>
+                    </div>
+
+                    <h3>Visualizing Eigenvectors</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+
+<span class="comment"># Matrix that stretches more in one direction</span>
+A = np.<span class="function">array</span>([[<span class="number">3</span>, <span class="number">1</span>], [<span class="number">1</span>, <span class="number">2</span>]])
+eigenvalues, eigenvectors = np.linalg.<span class="function">eigh</span>(A)
+
+<span class="comment"># Generate points on unit circle</span>
+theta = np.<span class="function">linspace</span>(<span class="number">0</span>, <span class="number">2</span>*np.pi, <span class="number">100</span>)
+circle = np.<span class="function">array</span>([np.<span class="function">cos</span>(theta), np.<span class="function">sin</span>(theta)])
+
+<span class="comment"># Transform circle by A</span>
+ellipse = A @ circle
+
+<span class="comment"># Plot</span>
+plt.<span class="function">figure</span>(figsize=(<span class="number">10</span>, <span class="number">5</span>))
+
+plt.<span class="function">subplot</span>(<span class="number">1</span>, <span class="number">2</span>, <span class="number">1</span>)
+plt.<span class="function">plot</span>(circle[<span class="number">0</span>], circle[<span class="number">1</span>], <span class="string">'b-'</span>, label=<span class="string">'Unit circle'</span>)
+plt.<span class="function">axis</span>(<span class="string">'equal'</span>)
+plt.<span class="function">grid</span>(<span class="keyword">True</span>)
+plt.<span class="function">title</span>(<span class="string">'Before transformation'</span>)
+
+plt.<span class="function">subplot</span>(<span class="number">1</span>, <span class="number">2</span>, <span class="number">2</span>)
+plt.<span class="function">plot</span>(ellipse[<span class="number">0</span>], ellipse[<span class="number">1</span>], <span class="string">'r-'</span>, label=<span class="string">'Transformed'</span>)
+<span class="comment"># Plot eigenvectors scaled by eigenvalues</span>
+<span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(<span class="number">2</span>):
+    v = eigenvectors[:, i] * eigenvalues[i]
+    plt.<span class="function">arrow</span>(<span class="number">0</span>, <span class="number">0</span>, v[<span class="number">0</span>], v[<span class="number">1</span>], head_width=<span class="number">0.2</span>, color=<span class="string">'green'</span>)
+plt.<span class="function">axis</span>(<span class="string">'equal'</span>)
+plt.<span class="function">grid</span>(<span class="keyword">True</span>)
+plt.<span class="function">title</span>(<span class="string">'After A - eigenvectors show axes'</span>)
+
+plt.<span class="function">tight_layout</span>()
+plt.<span class="function">show</span>()</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 6: Common Pitfalls -->
+                <section id="pitfalls">
+                    <h2>Common Pitfalls</h2>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Watch Out For</div>
+                        <ul>
+                            <li><strong>Complex eigenvalues:</strong> Non-symmetric matrices can have complex
+                                eigenvalues. Use np.linalg.eigh() for symmetric matrices (guaranteed real).</li>
+                            <li><strong>Eigenvector scaling:</strong> Eigenvectors are only unique up to scaling.
+                                [1, 1] and [2, 2] are the same eigenvector.</li>
+                            <li><strong>Numerical precision:</strong> Small eigenvalues might be noise. Consider λ < ε
+                                    as zero.</li>
+                            <li><strong>Eigenvalue order:</strong> np.linalg.eig() doesn't sort! eigh() sorts ascending.
+                                Always check.</li>
+                            <li><strong>Repeated eigenvalues:</strong> Can have infinitely many eigenvectors in that
+                                eigenspace.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="../machine-learning/pca.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); font-size: 1.5rem;">
+                                📉</div>
+                            <h4>PCA</h4>
+                            <p>Dimensionality reduction using eigendecomposition of covariance.</p>
+                        </a>
+                        <a href="svd.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); font-size: 1.5rem;">
+                                🔢</div>
+                            <h4>SVD</h4>
+                            <p>Singular Value Decomposition - works for any matrix, not just square.</p>
+                        </a>
+                        <a href="matrices.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); font-size: 1.5rem;">
+                                📊</div>
+                            <h4>Matrices</h4>
+                            <p>Matrix fundamentals - operations, properties, and types.</p>
+                        </a>
+                        <a href="linear-transformations.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); font-size: 1.5rem;">
+                                🔄</div>
+                            <h4>Linear Transformations</h4>
+                            <p>Understand what matrices DO - eigenvectors are the special directions.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

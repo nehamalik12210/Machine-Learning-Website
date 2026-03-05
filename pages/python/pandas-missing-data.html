@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pandas Missing Data | ML Mastery</title>
+    <meta name="description"
+        content="Master handling missing data in Pandas: detecting, filling, and dropping NaN values for clean datasets.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#python">Python</a><span>/</span>
+                <a href="pandas.html">Pandas</a><span>/</span>
+                <span>Missing Data</span>
+            </div>
+            <h1 class="page-title">Handling Missing Data</h1>
+            <p class="page-subtitle">Detect, fill, and drop NaN values</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <section id="detecting">
+                    <h2>Detecting Missing Values</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+<span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+df = pd.<span class="function">DataFrame</span>({
+    <span class="string">'A'</span>: [<span class="number">1</span>, <span class="number">2</span>, np.nan, <span class="number">4</span>],
+    <span class="string">'B'</span>: [np.nan, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>],
+    <span class="string">'C'</span>: [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, np.nan]
+})
+
+<span class="comment"># Check for missing values</span>
+df.<span class="function">isna</span>()            <span class="comment"># boolean DataFrame</span>
+df.<span class="function">isnull</span>()          <span class="comment"># alias for isna()</span>
+df.<span class="function">notna</span>()           <span class="comment"># opposite</span>
+
+<span class="comment"># Count missing</span>
+df.<span class="function">isna</span>().<span class="function">sum</span>()       <span class="comment"># per column</span>
+df.<span class="function">isna</span>().<span class="function">sum</span>().<span class="function">sum</span>() <span class="comment"># total</span>
+df.<span class="function">isna</span>().<span class="function">any</span>()       <span class="comment"># any missing in column?</span>
+
+<span class="comment"># Percentage missing</span>
+(df.<span class="function">isna</span>().<span class="function">sum</span>() / <span class="function">len</span>(df)) * <span class="number">100</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="dropping">
+                    <h2>Dropping Missing Values</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Drop rows with any NaN</span>
+df.<span class="function">dropna</span>()
+
+<span class="comment"># Drop rows with all NaN</span>
+df.<span class="function">dropna</span>(how=<span class="string">'all'</span>)
+
+<span class="comment"># Drop columns with NaN</span>
+df.<span class="function">dropna</span>(axis=<span class="number">1</span>)
+
+<span class="comment"># Keep rows with at least n non-NaN</span>
+df.<span class="function">dropna</span>(thresh=<span class="number">2</span>)
+
+<span class="comment"># Only consider specific columns</span>
+df.<span class="function">dropna</span>(subset=[<span class="string">'A'</span>, <span class="string">'B'</span>])</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="filling">
+                    <h2>Filling Missing Values</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Fill with constant</span>
+df.<span class="function">fillna</span>(<span class="number">0</span>)
+
+<span class="comment"># Fill with different values per column</span>
+df.<span class="function">fillna</span>({<span class="string">'A'</span>: <span class="number">0</span>, <span class="string">'B'</span>: <span class="number">99</span>})
+
+<span class="comment"># Fill with mean/median</span>
+df[<span class="string">'A'</span>].<span class="function">fillna</span>(df[<span class="string">'A'</span>].<span class="function">mean</span>())
+
+<span class="comment"># Forward fill (propagate last valid)</span>
+df.<span class="function">ffill</span>()     <span class="comment"># or .fillna(method='ffill')</span>
+
+<span class="comment"># Backward fill</span>
+df.<span class="function">bfill</span>()     <span class="comment"># or .fillna(method='bfill')</span>
+
+<span class="comment"># Interpolation</span>
+df.<span class="function">interpolate</span>()              <span class="comment"># linear</span>
+df.<span class="function">interpolate</span>(method=<span class="string">'time'</span>) <span class="comment"># for time series</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="ml-strategies">
+                    <h2>ML Strategies</h2>
+                    <ul>
+                        <li><strong>Drop:</strong> When missing is <5% and random</li>
+                        <li><strong>Mean/Median:</strong> For numerical features</li>
+                        <li><strong>Mode:</strong> For categorical features</li>
+                        <li><strong>Indicator:</strong> Add column flagging missingness</li>
+                        <li><strong>Model-based:</strong> Use KNN or regression to impute</li>
+                    </ul>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># sklearn SimpleImputer</span>
+<span class="keyword">from</span> sklearn.impute <span class="keyword">import</span> SimpleImputer
+
+imputer = SimpleImputer(strategy=<span class="string">'mean'</span>)  <span class="comment"># or 'median', 'most_frequent'</span>
+df_filled = imputer.<span class="function">fit_transform</span>(df)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="pandas-selection.html" class="card" style="text-decoration: none;">
+                            <h4>🔍 Selection</h4>
+                            <p>Filtering data.</p>
+                        </a>
+                        <a href="../machine-learning/feature-scaling.html" class="card" style="text-decoration: none;">
+                            <h4>📏 Feature Scaling</h4>
+                            <p>Data preprocessing.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

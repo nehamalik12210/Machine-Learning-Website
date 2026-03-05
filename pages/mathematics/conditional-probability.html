@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conditional Probability | ML Mastery</title>
+    <meta name="description"
+        content="Master conditional probability for ML: P(A|B), independence, chain rule, and applications in machine learning.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#mathematics">Mathematics</a><span>/</span>
+                <a href="probability.html">Probability</a><span>/</span>
+                <span>Conditional Probability</span>
+            </div>
+            <h1 class="page-title">Conditional Probability</h1>
+            <p class="page-subtitle">Probability given evidence</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <section id="introduction">
+                    <h2>What is Conditional Probability?</h2>
+                    <p><strong>Conditional probability</strong> P(A|B) is the probability of event A occurring given
+                        that event B has already occurred. It's fundamental to Bayesian inference and many ML
+                        algorithms.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Conditional Probability Formula</div>
+                        P(A|B) = P(A ∩ B) / P(B)
+                        <br><br>Read as: "Probability of A given B"
+                        <br>Valid only when P(B) > 0
+                    </div>
+                </section>
+
+                <section id="key-concepts">
+                    <h2>Key Concepts</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Formulas</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Product Rule:</span>
+  P(A ∩ B) = P(A|B) × P(B)
+           = P(B|A) × P(A)
+
+<span class="function">Chain Rule:</span>
+  P(A,B,C) = P(A) × P(B|A) × P(C|A,B)
+
+<span class="keyword">Independence:</span>
+  If A and B are independent:
+  P(A|B) = P(A)
+  P(A ∩ B) = P(A) × P(B)
+
+<span class="keyword">Examples:</span>
+  P(Rain|Clouds) = P(Rain ∩ Clouds) / P(Clouds)
+  P(Spam|"free") = How likely is spam given word "free"?</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="python">
+                    <h2>Python Implementation</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Example: Medical test</span>
+<span class="comment"># P(Disease) = 0.01, P(Positive|Disease) = 0.95</span>
+<span class="comment"># P(Positive|No Disease) = 0.05</span>
+
+P_disease = <span class="number">0.01</span>
+P_positive_given_disease = <span class="number">0.95</span>
+P_positive_given_healthy = <span class="number">0.05</span>
+
+<span class="comment"># P(Positive)</span>
+P_positive = (P_positive_given_disease * P_disease +
+              P_positive_given_healthy * (<span class="number">1</span> - P_disease))
+
+<span class="comment"># P(Disease|Positive) using Bayes</span>
+P_disease_given_positive = (
+    P_positive_given_disease * P_disease / P_positive
+)
+<span class="keyword">print</span>(<span class="string">f"P(Disease|Positive): {P_disease_given_positive:.3f}"</span>)
+<span class="comment"># Output: 0.161</span>
+
+<span class="comment"># Empirical conditional probability</span>
+<span class="keyword">def</span> <span class="function">conditional_prob</span>(data, a_col, b_col, a_val, b_val):
+    <span class="string">"""P(A=a|B=b) from data"""</span>
+    b_mask = data[b_col] == b_val
+    a_and_b = (data[a_col] == a_val) & b_mask
+    <span class="keyword">return</span> a_and_b.<span class="function">sum</span>() / b_mask.<span class="function">sum</span>()</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="ml-applications">
+                    <h2>ML Applications</h2>
+                    <ul>
+                        <li><strong>Naive Bayes:</strong> P(class|features) using conditional independence</li>
+                        <li><strong>Language models:</strong> P(next word | previous words)</li>
+                        <li><strong>HMMs:</strong> P(state | observation)</li>
+                        <li><strong>Graphical models:</strong> Conditional dependencies</li>
+                    </ul>
+                </section>
+
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="bayes-theorem.html" class="card" style="text-decoration: none;">
+                            <h4>🎲 Bayes' Theorem</h4>
+                            <p>Inverting conditional probabilities.</p>
+                        </a>
+                        <a href="probability-basics.html" class="card" style="text-decoration: none;">
+                            <h4>📊 Probability Basics</h4>
+                            <p>Foundation of probability theory.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

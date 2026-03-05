@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regularization in Deep Learning | ML Mastery</title>
+    <meta name="description"
+        content="Master regularization: L1/L2, dropout, early stopping, data augmentation, and when to use each.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#deep-learning">Deep Learning</a><span>/</span>
+                <a href="optimization.html">Optimization</a><span>/</span>
+                <span>Regularization</span>
+            </div>
+            <h1 class="page-title">Regularization in Deep Learning</h1>
+            <p class="page-subtitle">Preventing overfitting in neural networks</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <section id="overview">
+                    <h2>Regularization Techniques</h2>
+                    <table style="width: 100%; border-collapse: collapse; margin: var(--space-4) 0;">
+                        <tr style="background: var(--color-bg-tertiary);">
+                            <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Technique</th>
+                            <th style="padding: var(--space-3); border: 1px solid var(--color-border);">How It Works
+                            </th>
+                        </tr>
+                        <tr>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">L2 (Weight
+                                Decay)</td>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Penalizes large
+                                weights</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Dropout</td>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Randomly drops
+                                neurons</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Early Stopping
+                            </td>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Stop when val
+                                loss rises</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Data
+                                Augmentation</td>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Create more
+                                training data</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Batch
+                                Normalization</td>
+                            <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Normalizes
+                                activations</td>
+                        </tr>
+                    </table>
+                </section>
+
+                <section id="python">
+                    <h2>PyTorch Implementation</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn
+
+<span class="comment"># Weight decay (L2)</span>
+optimizer = torch.optim.<span class="function">Adam</span>(model.<span class="function">parameters</span>(), 
+                              lr=<span class="number">0.001</span>, 
+                              weight_decay=<span class="number">1e-5</span>)
+
+<span class="comment"># Dropout in model</span>
+<span class="keyword">class</span> <span class="function">Model</span>(nn.Module):
+    <span class="keyword">def</span> <span class="function">__init__</span>(self):
+        <span class="function">super</span>().<span class="function">__init__</span>()
+        self.fc1 = nn.<span class="function">Linear</span>(<span class="number">784</span>, <span class="number">256</span>)
+        self.dropout = nn.<span class="function">Dropout</span>(<span class="number">0.5</span>)
+        self.fc2 = nn.<span class="function">Linear</span>(<span class="number">256</span>, <span class="number">10</span>)
+
+<span class="comment"># Early stopping (manual)</span>
+best_loss = <span class="function">float</span>(<span class="string">'inf'</span>)
+patience_counter = <span class="number">0</span>
+<span class="keyword">for</span> epoch <span class="keyword">in</span> <span class="function">range</span>(epochs):
+    val_loss = <span class="function">validate</span>()
+    <span class="keyword">if</span> val_loss < best_loss:
+        best_loss = val_loss
+        patience_counter = <span class="number">0</span>
+    <span class="keyword">else</span>:
+        patience_counter += <span class="number">1</span>
+        <span class="keyword">if</span> patience_counter >= <span class="number">10</span>:
+            <span class="keyword">break</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="dropout.html" class="card" style="text-decoration: none;">
+                            <h4>🎲 Dropout</h4>
+                            <p>Detailed dropout guide.</p>
+                        </a>
+                        <a href="../mathematics/bias-variance.html" class="card" style="text-decoration: none;">
+                            <h4>⚖️ Bias-Variance</h4>
+                            <p>Why regularization helps.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

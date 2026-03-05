@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transformers & Attention | ML Mastery</title>
+    <meta name="description"
+        content="Master the Transformer architecture: self-attention, multi-head attention, positional encoding, and how GPT/BERT work. With step-by-step explanations.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#deep-learning">Deep Learning</a><span>/</span>
+                <a href="nlp.html">NLP</a><span>/</span>
+                <span>Transformers</span>
+            </div>
+            <h1 class="page-title">Transformers & Attention</h1>
+            <p class="page-subtitle">"Attention is all you need" - The architecture behind modern AI</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <!-- Introduction -->
+                <section id="introduction">
+                    <h2>What is a Transformer?</h2>
+
+                    <p>The <strong>Transformer</strong> is a neural network architecture introduced in 2017 that
+                        revolutionized NLP and beyond. Unlike RNNs that process sequences step-by-step, Transformers
+                        process <strong>all positions in parallel</strong> using <strong>self-attention</strong>.</p>
+
+                    <div class="info-box note">
+                        <div class="info-box-title">💡 Why Transformers Won</div>
+                        <ul style="margin: 0;">
+                            <li><strong>Parallelizable:</strong> Process all tokens at once (faster training on GPUs)
+                            </li>
+                            <li><strong>Better at long-range:</strong> Any token can attend to any other directly</li>
+                            <li><strong>Scalable:</strong> Simply add more layers and data</li>
+                        </ul>
+                    </div>
+
+                    <h3>The Impact</h3>
+                    <p>Transformers power virtually all modern language models:</p>
+                    <ul>
+                        <li><strong>GPT</strong> (Chat-GPT, GPT-4) - Decoder-only transformer</li>
+                        <li><strong>BERT</strong> - Encoder-only transformer</li>
+                        <li><strong>T5, BART</strong> - Encoder-decoder transformers</li>
+                        <li><strong>Vision Transformers (ViT)</strong> - Transformers for images</li>
+                    </ul>
+                </section>
+
+                <!-- Attention -->
+                <section id="attention">
+                    <h2>The Attention Mechanism</h2>
+
+                    <p>The core idea: when processing a word, <strong>attend to</strong> (look at) other relevant words
+                        in the sentence.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Attention Intuition</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Sentence:</span> "The animal didn't cross the street because it was too tired."
+                                                        ↑
+                                                       "it"
+
+<span class="keyword">Question:</span> What does "it" refer to?
+
+<span class="keyword">Attention pattern for "it":</span>
+  The     animal  didn't  cross  the   street  because  it   was  too  tired
+  └───────┬───────────────────────────────────────────────┬────────────────┘
+         0.6                                             0.2
+         ↑                                               ↑
+   High attention                                  Some attention
+   ("it" = "animal")                              (context words)
+
+The model learns to attend to "animal" when processing "it"!
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Queries, Keys, and Values</h3>
+                    <p>Attention uses three projections of each token:</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Q, K, V Analogy</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Analogy: Library Search</span>
+
+You have a <span class="function">Query</span> (what you're looking for):
+  "I want books about machine learning"
+
+Each book has a <span class="function">Key</span> (what it's about):
+  Book 1 Key: "deep learning and neural networks"
+  Book 2 Key: "cooking recipes"
+  Book 3 Key: "ML algorithms and applications"
+
+Each book has a <span class="function">Value</span> (the actual content):
+  Book 1 Value: [actual content of book 1]
+  Book 2 Value: [actual content of book 2]
+  Book 3 Value: [actual content of book 3]
+
+<span class="keyword">Process:</span>
+1. Compare your Query to each Key → similarity scores
+2. High similarity = relevant book
+3. Return weighted combination of Values based on similarity
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="formula">
+                        <div class="formula-name">Scaled Dot-Product Attention</div>
+                        Attention(Q, K, V) = softmax(QK^T / √d_k) × V
+                        <br><br>
+                        Where:
+                        <br>Q = query matrix (what am I looking for?)
+                        <br>K = key matrix (what does each position contain?)
+                        <br>V = value matrix (what information to return)
+                        <br>d_k = dimension of keys (for scaling)
+                    </div>
+
+                    <h3>Step-by-Step Example</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Attention Calculation</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Sentence:</span> "I love cats"  (3 tokens)
+
+<span class="keyword">Step 1: Get embeddings (d=4 for simplicity)</span>
+  x₁ = [1, 0, 1, 0]  ("I")
+  x₂ = [0, 1, 0, 1]  ("love")
+  x₃ = [1, 1, 0, 0]  ("cats")
+
+<span class="keyword">Step 2: Create Q, K, V using learned weights</span>
+  Q = X × Wq   (what am I looking for?)
+  K = X × Wk   (what do I contain?)
+  V = X × Wv   (what info do I have?)
+
+<span class="keyword">Step 3: Calculate attention scores</span>
+  Scores = Q × K^T
+  
+        K₁    K₂    K₃
+  Q₁ [ 0.8   0.1   0.2 ]  ← "I" attends mostly to itself
+  Q₂ [ 0.1   0.7   0.3 ]  ← "love" attends to "love" and "cats"
+  Q₃ [ 0.2   0.5   0.6 ]  ← "cats" attends to "love" and "cats"
+
+<span class="keyword">Step 4: Scale by √d_k and apply softmax</span>
+  Weights = softmax(Scores / √4)
+  
+        K₁    K₂    K₃
+  Q₁ [ 0.6   0.2   0.2 ]
+  Q₂ [ 0.1   0.5   0.4 ]
+  Q₃ [ 0.1   0.4   0.5 ]
+
+<span class="keyword">Step 5: Weighted sum of values</span>
+  Output₁ = 0.6×V₁ + 0.2×V₂ + 0.2×V₃
+  Output₂ = 0.1×V₁ + 0.5×V₂ + 0.4×V₃
+  Output₃ = 0.1×V₁ + 0.4×V₂ + 0.5×V₃
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Multi-Head Attention -->
+                <section id="multi-head">
+                    <h2>Multi-Head Attention</h2>
+
+                    <p>Instead of one attention function, use <strong>multiple attention heads</strong> in parallel.
+                        Each head can learn different patterns!</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Multi-Head Attention</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Single Head:</span>
+  Input → [Attention] → Output
+
+<span class="keyword">Multi-Head (h=8 heads):</span>
+                    ┌─→ [Head 1] ─→ looks for subject-verb
+                    ├─→ [Head 2] ─→ looks for adjective-noun
+  Input → Split ────┼─→ [Head 3] ─→ looks for pronouns-referents
+                    ├─→ [Head 4] ─→ looks for negations
+                    ├─→ ...
+                    └─→ [Head 8] ─→ other patterns
+                              ↓
+                         Concatenate
+                              ↓
+                         [Linear]
+                              ↓
+                           Output
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="formula">
+                        <div class="formula-name">Multi-Head Attention</div>
+                        MultiHead(Q, K, V) = Concat(head₁, ..., head_h) × W^O
+                        <br><br>
+                        where head_i = Attention(QW_i^Q, KW_i^K, VW_i^V)
+                    </div>
+                </section>
+
+                <!-- Positional Encoding -->
+                <section id="positional-encoding">
+                    <h2>Positional Encoding</h2>
+
+                    <p>Transformers process all positions in parallel, so they have no inherent sense of order.
+                        <strong>Positional encodings</strong> add position information to embeddings.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Sinusoidal Positional Encoding</div>
+                        PE(pos, 2i) = sin(pos / 10000^(2i/d))
+                        <br>
+                        PE(pos, 2i+1) = cos(pos / 10000^(2i/d))
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch
+<span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="keyword">def</span> <span class="function">positional_encoding</span>(max_seq_len, d_model):
+    <span class="string">"""Create sinusoidal positional encodings."""</span>
+    pe = torch.<span class="function">zeros</span>(max_seq_len, d_model)
+    position = torch.<span class="function">arange</span>(<span class="number">0</span>, max_seq_len).<span class="function">unsqueeze</span>(<span class="number">1</span>).<span class="function">float</span>()
+    
+    <span class="comment"># Compute div_term: 10000^(2i/d_model)</span>
+    div_term = torch.<span class="function">exp</span>(
+        torch.<span class="function">arange</span>(<span class="number">0</span>, d_model, <span class="number">2</span>).<span class="function">float</span>() * 
+        (-np.<span class="function">log</span>(<span class="number">10000.0</span>) / d_model)
+    )
+    
+    <span class="comment"># Apply sin to even indices, cos to odd</span>
+    pe[:, <span class="number">0</span>::<span class="number">2</span>] = torch.<span class="function">sin</span>(position * div_term)
+    pe[:, <span class="number">1</span>::<span class="number">2</span>] = torch.<span class="function">cos</span>(position * div_term)
+    
+    <span class="keyword">return</span> pe
+
+<span class="comment"># Example</span>
+pe = <span class="function">positional_encoding</span>(max_seq_len=<span class="number">100</span>, d_model=<span class="number">512</span>)
+<span class="keyword">print</span>(<span class="string">f"Shape: {pe.shape}"</span>)  <span class="comment"># (100, 512)</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Architecture -->
+                <section id="architecture">
+                    <h2>Full Transformer Architecture</h2>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Transformer Architecture</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">ENCODER (×N):</span>                    <span class="keyword">DECODER (×N):</span>
+
+    Input                             Output (shifted right)
+      ↓                                     ↓
+  [Embed + PE]                         [Embed + PE]
+      ↓                                     ↓
+ ┌────────────┐                       ┌────────────┐
+ │Multi-Head  │                       │ Masked     │
+ │ Attention  │                       │ Multi-Head │
+ └─────┬──────┘                       └─────┬──────┘
+       ↓                                    ↓
+  [Add & Norm]                         [Add & Norm]
+       ↓                                    ↓
+ ┌────────────┐                       ┌─────────────┐
+ │ Feed       │                       │Cross-Attn   │
+ │ Forward    │              Encoder →│(attend to   │
+ └─────┬──────┘              output   │ encoder)    │
+       ↓                              └─────┬───────┘
+  [Add & Norm]                              ↓
+       ↓                              [Add & Norm]
+    Repeat ×N                               ↓
+       ↓                              ┌────────────┐
+  Encoder Output ─────────────────────│Feed Forward│
+                                      └─────┬──────┘
+                                            ↓
+                                       [Add & Norm]
+                                            ↓
+                                        Repeat ×N
+                                            ↓
+                                      [Linear + Softmax]
+                                            ↓
+                                    Output Probabilities
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Key Components</h3>
+                    <ul>
+                        <li><strong>Add & Norm:</strong> Residual connection + Layer Normalization</li>
+                        <li><strong>Feed Forward:</strong> Two linear layers with ReLU (expands, then contracts)</li>
+                        <li><strong>Masked Attention:</strong> Decoder can only see previous positions</li>
+                        <li><strong>Cross-Attention:</strong> Decoder attends to encoder output</li>
+                    </ul>
+                </section>
+
+                <!-- GPT vs BERT -->
+                <section id="gpt-bert">
+                    <h2>GPT vs BERT</h2>
+
+                    <table style="width: 100%; border-collapse: collapse; margin: var(--space-6) 0;">
+                        <thead>
+                            <tr style="background: var(--color-bg-tertiary);">
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Aspect</th>
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">GPT</th>
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">BERT</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Architecture
+                                </td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Decoder-only
+                                </td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Encoder-only
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Attention
+                                </td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Causal
+                                    (left-to-right)</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    Bidirectional</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Training
+                                </td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Predict next
+                                    token</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Predict
+                                    masked token</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Best For
+                                </td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Text
+                                    generation</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    Understanding tasks</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Examples
+                                </td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">ChatGPT,
+                                    GPT-4</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">BERT,
+                                    RoBERTa</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Attention Masks</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">BERT (Bidirectional):</span>        <span class="keyword">GPT (Causal):</span>
+
+"The cat sat"                   "The cat sat"
+
+      The  cat  sat                  The  cat  sat
+The    ✓    ✓    ✓            The    ✓    ✗    ✗
+cat    ✓    ✓    ✓            cat    ✓    ✓    ✗
+sat    ✓    ✓    ✓            sat    ✓    ✓    ✓
+
+Every token sees all           Each token only sees
+other tokens                   previous tokens
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PyTorch Implementation -->
+                <section id="pytorch">
+                    <h2>PyTorch Implementation</h2>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch
+<span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn
+<span class="keyword">import</span> math
+
+<span class="keyword">class</span> <span class="function">SelfAttention</span>(nn.Module):
+    <span class="string">"""Single-head self-attention."""</span>
+    
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, d_model):
+        <span class="function">super</span>().<span class="function">__init__</span>()
+        self.d_model = d_model
+        
+        <span class="comment"># Q, K, V projections</span>
+        self.W_q = nn.<span class="function">Linear</span>(d_model, d_model)
+        self.W_k = nn.<span class="function">Linear</span>(d_model, d_model)
+        self.W_v = nn.<span class="function">Linear</span>(d_model, d_model)
+    
+    <span class="keyword">def</span> <span class="function">forward</span>(self, x, mask=<span class="keyword">None</span>):
+        <span class="comment"># x: (batch, seq_len, d_model)</span>
+        Q = self.<span class="function">W_q</span>(x)
+        K = self.<span class="function">W_k</span>(x)
+        V = self.<span class="function">W_v</span>(x)
+        
+        <span class="comment"># Attention scores: (batch, seq, seq)</span>
+        scores = torch.<span class="function">matmul</span>(Q, K.<span class="function">transpose</span>(-<span class="number">2</span>, -<span class="number">1</span>)) / math.<span class="function">sqrt</span>(self.d_model)
+        
+        <span class="comment"># Apply mask (for causal attention)</span>
+        <span class="keyword">if</span> mask <span class="keyword">is not None</span>:
+            scores = scores.<span class="function">masked_fill</span>(mask == <span class="number">0</span>, <span class="function">float</span>(<span class="string">'-inf'</span>))
+        
+        <span class="comment"># Softmax to get attention weights</span>
+        attention = torch.<span class="function">softmax</span>(scores, dim=-<span class="number">1</span>)
+        
+        <span class="comment"># Weighted sum of values</span>
+        output = torch.<span class="function">matmul</span>(attention, V)
+        
+        <span class="keyword">return</span> output, attention
+
+
+<span class="keyword">class</span> <span class="function">TransformerBlock</span>(nn.Module):
+    <span class="string">"""Single transformer block."""</span>
+    
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, d_model, n_heads, d_ff, dropout=<span class="number">0.1</span>):
+        <span class="function">super</span>().<span class="function">__init__</span>()
+        
+        <span class="comment"># Multi-head attention (using PyTorch's built-in)</span>
+        self.attention = nn.<span class="function">MultiheadAttention</span>(d_model, n_heads, dropout, batch_first=<span class="keyword">True</span>)
+        
+        <span class="comment"># Feed-forward network</span>
+        self.ffn = nn.<span class="function">Sequential</span>(
+            nn.<span class="function">Linear</span>(d_model, d_ff),
+            nn.<span class="function">ReLU</span>(),
+            nn.<span class="function">Dropout</span>(dropout),
+            nn.<span class="function">Linear</span>(d_ff, d_model)
+        )
+        
+        <span class="comment"># Layer norms</span>
+        self.norm1 = nn.<span class="function">LayerNorm</span>(d_model)
+        self.norm2 = nn.<span class="function">LayerNorm</span>(d_model)
+        self.dropout = nn.<span class="function">Dropout</span>(dropout)
+    
+    <span class="keyword">def</span> <span class="function">forward</span>(self, x, mask=<span class="keyword">None</span>):
+        <span class="comment"># Self-attention with residual</span>
+        attn_out, _ = self.<span class="function">attention</span>(x, x, x, attn_mask=mask)
+        x = self.<span class="function">norm1</span>(x + self.<span class="function">dropout</span>(attn_out))
+        
+        <span class="comment"># Feed-forward with residual</span>
+        ffn_out = self.<span class="function">ffn</span>(x)
+        x = self.<span class="function">norm2</span>(x + self.<span class="function">dropout</span>(ffn_out))
+        
+        <span class="keyword">return</span> x
+
+
+<span class="keyword">class</span> <span class="function">GPTModel</span>(nn.Module):
+    <span class="string">"""Simple GPT-style decoder-only transformer."""</span>
+    
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, vocab_size, d_model=<span class="number">512</span>, n_heads=<span class="number">8</span>, n_layers=<span class="number">6</span>, 
+                 d_ff=<span class="number">2048</span>, max_seq_len=<span class="number">512</span>, dropout=<span class="number">0.1</span>):
+        <span class="function">super</span>().<span class="function">__init__</span>()
+        
+        self.embedding = nn.<span class="function">Embedding</span>(vocab_size, d_model)
+        self.pos_encoding = nn.<span class="function">Embedding</span>(max_seq_len, d_model)
+        
+        self.layers = nn.<span class="function">ModuleList</span>([
+            <span class="function">TransformerBlock</span>(d_model, n_heads, d_ff, dropout)
+            <span class="keyword">for</span> _ <span class="keyword">in</span> <span class="function">range</span>(n_layers)
+        ])
+        
+        self.ln_final = nn.<span class="function">LayerNorm</span>(d_model)
+        self.head = nn.<span class="function">Linear</span>(d_model, vocab_size, bias=<span class="keyword">False</span>)
+        
+        self.dropout = nn.<span class="function">Dropout</span>(dropout)
+    
+    <span class="keyword">def</span> <span class="function">forward</span>(self, x):
+        batch, seq_len = x.shape
+        
+        <span class="comment"># Token + position embeddings</span>
+        positions = torch.<span class="function">arange</span>(seq_len, device=x.device)
+        x = self.<span class="function">embedding</span>(x) + self.<span class="function">pos_encoding</span>(positions)
+        x = self.<span class="function">dropout</span>(x)
+        
+        <span class="comment"># Causal mask</span>
+        mask = torch.<span class="function">triu</span>(torch.<span class="function">ones</span>(seq_len, seq_len), diagonal=<span class="number">1</span>).<span class="function">bool</span>().<span class="function">to</span>(x.device)
+        
+        <span class="comment"># Transformer layers</span>
+        <span class="keyword">for</span> layer <span class="keyword">in</span> self.layers:
+            x = <span class="function">layer</span>(x, mask=mask)
+        
+        x = self.<span class="function">ln_final</span>(x)
+        logits = self.<span class="function">head</span>(x)
+        
+        <span class="keyword">return</span> logits
+
+
+<span class="comment"># Create model</span>
+model = <span class="function">GPTModel</span>(vocab_size=<span class="number">50000</span>)
+<span class="keyword">print</span>(<span class="string">f"Parameters: {<span class="function">sum</span>(p.<span class="function">numel</span>() <span class="keyword">for</span> p <span class="keyword">in</span> model.<span class="function">parameters</span>()):,}"</span>)
+
+<span class="comment"># Test</span>
+x = torch.<span class="function">randint</span>(<span class="number">0</span>, <span class="number">50000</span>, (<span class="number">2</span>, <span class="number">100</span>))
+logits = <span class="function">model</span>(x)
+<span class="keyword">print</span>(<span class="string">f"Output: {logits.shape}"</span>)  <span class="comment"># (2, 100, 50000)</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Key Takeaways -->
+                <section id="key-takeaways">
+                    <h2>Key Takeaways</h2>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">📝 Summary</div>
+                        <ul style="margin: 0;">
+                            <li><strong>Attention</strong> lets each token look at all other tokens directly</li>
+                            <li><strong>Q, K, V</strong> are learned projections for queries, keys, and values</li>
+                            <li><strong>Multi-head</strong> attention runs multiple attention patterns in parallel</li>
+                            <li><strong>Positional encoding</strong> adds sequence order information</li>
+                            <li><strong>GPT-style</strong> uses causal attention for generation</li>
+                            <li><strong>BERT-style</strong> uses bidirectional attention for understanding</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="rnn-lstm.html" class="card" style="text-decoration: none;">
+                            <h4>🔄 RNN & LSTM</h4>
+                            <p>The predecessor to transformers.</p>
+                        </a>
+                        <a href="embeddings.html" class="card" style="text-decoration: none;">
+                            <h4>📊 Word Embeddings</h4>
+                            <p>How words become vectors.</p>
+                        </a>
+                        <a href="nlp.html" class="card" style="text-decoration: none;">
+                            <h4>📚 NLP</h4>
+                            <p>Return to the chapter overview.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery. Comprehensive Machine Learning Tutorials.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

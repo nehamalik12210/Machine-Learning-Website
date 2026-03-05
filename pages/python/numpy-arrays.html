@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NumPy Arrays - Complete Guide | ML Mastery</title>
+    <meta name="description"
+        content="Master NumPy arrays: creation, attributes, dtypes, reshaping, and memory layout. The foundation for numerical computing in Python.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#python">Python</a><span>/</span>
+                <a href="numpy.html">NumPy</a><span>/</span>
+                <span>Arrays</span>
+            </div>
+            <h1 class="page-title">NumPy Arrays</h1>
+            <p class="page-subtitle">The ndarray - the powerful N-dimensional array that powers scientific Python</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <!-- Introduction -->
+                <section id="introduction">
+                    <h2>Why NumPy Arrays?</h2>
+
+                    <p>Python lists are flexible but slow for numerical computations. NumPy's <code>ndarray</code>
+                        (N-dimensional array) is:</p>
+                    <ul>
+                        <li><strong>Fast:</strong> Written in C, up to 100x faster than Python loops</li>
+                        <li><strong>Memory efficient:</strong> Uses contiguous memory blocks</li>
+                        <li><strong>Convenient:</strong> Supports vectorized operations (no loops needed)</li>
+                        <li><strong>Foundation:</strong> Used by Pandas, scikit-learn, PyTorch, TensorFlow</li>
+                    </ul>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Python list - slow, flexible types</span>
+python_list = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>]
+
+<span class="comment"># NumPy array - fast, homogeneous types</span>
+numpy_array = np.<span class="function">array</span>([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>])
+
+<span class="keyword">print</span>(<span class="function">type</span>(numpy_array))  <span class="comment"># <class 'numpy.ndarray'></span>
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">💡 Speed Comparison</div>
+                        <p>Adding two lists with 1 million elements:</p>
+                        <ul>
+                            <li>Python loop: ~500ms</li>
+                            <li>NumPy: ~5ms (100x faster!)</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Creating Arrays -->
+                <section id="creation">
+                    <h2>Creating Arrays</h2>
+
+                    <h3>From Python Lists</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># 1D array (vector)</span>
+arr_1d = np.<span class="function">array</span>([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>])
+<span class="keyword">print</span>(arr_1d)  <span class="comment"># [1 2 3 4 5]</span>
+
+<span class="comment"># 2D array (matrix)</span>
+arr_2d = np.<span class="function">array</span>([
+    [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>],
+    [<span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>]
+])
+<span class="keyword">print</span>(arr_2d)
+<span class="comment"># [[1 2 3]
+#  [4 5 6]]</span>
+
+<span class="comment"># 3D array (tensor)</span>
+arr_3d = np.<span class="function">array</span>([
+    [[<span class="number">1</span>, <span class="number">2</span>], [<span class="number">3</span>, <span class="number">4</span>]],
+    [[<span class="number">5</span>, <span class="number">6</span>], [<span class="number">7</span>, <span class="number">8</span>]]
+])
+<span class="keyword">print</span>(arr_3d.shape)  <span class="comment"># (2, 2, 2)</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Using Built-in Functions</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Zeros</span>
+zeros = np.<span class="function">zeros</span>((<span class="number">3</span>, <span class="number">4</span>))  <span class="comment"># 3 rows, 4 columns of zeros</span>
+<span class="keyword">print</span>(zeros)
+<span class="comment"># [[0. 0. 0. 0.]
+#  [0. 0. 0. 0.]
+#  [0. 0. 0. 0.]]</span>
+
+<span class="comment"># Ones</span>
+ones = np.<span class="function">ones</span>((<span class="number">2</span>, <span class="number">3</span>))
+<span class="keyword">print</span>(ones)
+<span class="comment"># [[1. 1. 1.]
+#  [1. 1. 1.]]</span>
+
+<span class="comment"># Full (any value)</span>
+full = np.<span class="function">full</span>((<span class="number">2</span>, <span class="number">2</span>), <span class="number">7</span>)
+<span class="keyword">print</span>(full)
+<span class="comment"># [[7 7]
+#  [7 7]]</span>
+
+<span class="comment"># Empty (uninitialized - faster but contains garbage)</span>
+empty = np.<span class="function">empty</span>((<span class="number">2</span>, <span class="number">3</span>))
+
+<span class="comment"># Identity matrix</span>
+eye = np.<span class="function">eye</span>(<span class="number">3</span>)  <span class="comment"># 3x3 identity</span>
+<span class="keyword">print</span>(eye)
+<span class="comment"># [[1. 0. 0.]
+#  [0. 1. 0.]
+#  [0. 0. 1.]]</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Ranges and Sequences</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># arange (like Python's range, but returns array)</span>
+arr = np.<span class="function">arange</span>(<span class="number">0</span>, <span class="number">10</span>, <span class="number">2</span>)  <span class="comment"># start, stop, step</span>
+<span class="keyword">print</span>(arr)  <span class="comment"># [0 2 4 6 8]</span>
+
+<span class="comment"># linspace (evenly spaced values)</span>
+arr = np.<span class="function">linspace</span>(<span class="number">0</span>, <span class="number">1</span>, <span class="number">5</span>)  <span class="comment"># 5 values from 0 to 1</span>
+<span class="keyword">print</span>(arr)  <span class="comment"># [0.   0.25 0.5  0.75 1.  ]</span>
+
+<span class="comment"># logspace (logarithmically spaced)</span>
+arr = np.<span class="function">logspace</span>(<span class="number">0</span>, <span class="number">3</span>, <span class="number">4</span>)  <span class="comment"># 10^0 to 10^3</span>
+<span class="keyword">print</span>(arr)  <span class="comment"># [   1.   10.  100. 1000.]</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Random Arrays</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Set seed for reproducibility</span>
+np.random.<span class="function">seed</span>(<span class="number">42</span>)
+
+<span class="comment"># Random floats between 0 and 1</span>
+rand = np.random.<span class="function">random</span>((<span class="number">3</span>, <span class="number">3</span>))
+
+<span class="comment"># Random integers</span>
+randint = np.random.<span class="function">randint</span>(<span class="number">0</span>, <span class="number">10</span>, size=(<span class="number">3</span>, <span class="number">3</span>))
+<span class="keyword">print</span>(randint)
+<span class="comment"># [[6 3 7]
+#  [4 6 9]
+#  [2 6 7]]</span>
+
+<span class="comment"># Normal distribution (Gaussian)</span>
+normal = np.random.<span class="function">randn</span>(<span class="number">3</span>, <span class="number">3</span>)  <span class="comment"># mean=0, std=1</span>
+
+<span class="comment"># Normal with custom mean and std</span>
+custom_normal = np.random.<span class="function">normal</span>(loc=<span class="number">100</span>, scale=<span class="number">15</span>, size=(<span class="number">5</span>,))
+<span class="keyword">print</span>(custom_normal)  <span class="comment"># ~IQ scores</span>
+
+<span class="comment"># Uniform distribution</span>
+uniform = np.random.<span class="function">uniform</span>(low=<span class="number">5</span>, high=<span class="number">10</span>, size=(<span class="number">5</span>,))
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Array Attributes -->
+                <section id="attributes">
+                    <h2>Array Attributes</h2>
+
+                    <p>Every NumPy array has important properties you can inspect:</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+arr = np.<span class="function">array</span>([[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>], [<span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>]])
+
+<span class="comment"># Shape: dimensions of the array</span>
+<span class="keyword">print</span>(arr.shape)     <span class="comment"># (2, 3) = 2 rows, 3 columns</span>
+
+<span class="comment"># ndim: number of dimensions</span>
+<span class="keyword">print</span>(arr.ndim)      <span class="comment"># 2</span>
+
+<span class="comment"># size: total number of elements</span>
+<span class="keyword">print</span>(arr.size)      <span class="comment"># 6</span>
+
+<span class="comment"># dtype: data type of elements</span>
+<span class="keyword">print</span>(arr.dtype)     <span class="comment"># int64 (or int32 on Windows)</span>
+
+<span class="comment"># itemsize: bytes per element</span>
+<span class="keyword">print</span>(arr.itemsize)  <span class="comment"># 8 bytes for int64</span>
+
+<span class="comment"># nbytes: total bytes consumed</span>
+<span class="keyword">print</span>(arr.nbytes)    <span class="comment"># 48 (6 elements × 8 bytes)</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <table style="width: 100%; border-collapse: collapse; margin: var(--space-6) 0;">
+                        <thead>
+                            <tr style="background: var(--color-bg-tertiary);">
+                                <th
+                                    style="padding: var(--space-4); text-align: left; border: 1px solid var(--color-border);">
+                                    Attribute</th>
+                                <th
+                                    style="padding: var(--space-4); text-align: left; border: 1px solid var(--color-border);">
+                                    Description</th>
+                                <th
+                                    style="padding: var(--space-4); text-align: left; border: 1px solid var(--color-border);">
+                                    Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: var(--space-4); border: 1px solid var(--color-border);">
+                                    <code>.shape</code></td>
+                                <td style="padding: var(--space-4); border: 1px solid var(--color-border);">Tuple of
+                                    dimensions</td>
+                                <td style="padding: var(--space-4); border: 1px solid var(--color-border);">
+                                    <code>(2, 3)</code></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-4); border: 1px solid var(--color-border);">
+                                    <code>.ndim</code></td>
+                                <td style="padding: var(--space-4); border: 1px solid var(--color-border);">Number of
+                                    dimensions</td>
+                                <td style="padding: var(--space-4); border: 1px solid var(--color-border);">
+                                    <code>2</code></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-4); border: 1px solid var(--color-border);">
+                                    <code>.size</code></td>
+                                <td style="padding: var(--space-4); border: 1px solid var(--color-border);">Total number
+                                    of elements</td>
+                                <td style="padding: var(--space-4); border: 1px solid var(--color-border);">
+                                    <code>6</code></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-4); border: 1px solid var(--color-border);">
+                                    <code>.dtype</code></td>
+                                <td style="padding: var(--space-4); border: 1px solid var(--color-border);">Data type
+                                </td>
+                                <td style="padding: var(--space-4); border: 1px solid var(--color-border);">
+                                    <code>int64</code></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-4); border: 1px solid var(--color-border);">
+                                    <code>.itemsize</code></td>
+                                <td style="padding: var(--space-4); border: 1px solid var(--color-border);">Bytes per
+                                    element</td>
+                                <td style="padding: var(--space-4); border: 1px solid var(--color-border);">
+                                    <code>8</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Data Types -->
+                <section id="dtypes">
+                    <h2>Data Types (dtypes)</h2>
+
+                    <p>Unlike Python lists that can hold mixed types, NumPy arrays are <strong>homogeneous</strong> -
+                        all elements must be the same type. This is what makes them fast!</p>
+
+                    <h3>Common dtypes</h3>
+                    <table style="width: 100%; border-collapse: collapse; margin: var(--space-6) 0;">
+                        <thead>
+                            <tr style="background: var(--color-bg-tertiary);">
+                                <th
+                                    style="padding: var(--space-3); text-align: left; border: 1px solid var(--color-border);">
+                                    dtype</th>
+                                <th
+                                    style="padding: var(--space-3); text-align: left; border: 1px solid var(--color-border);">
+                                    Description</th>
+                                <th
+                                    style="padding: var(--space-3); text-align: left; border: 1px solid var(--color-border);">
+                                    Bytes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    <code>np.int32</code></td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Integer (-2B
+                                    to 2B)</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">4</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    <code>np.int64</code></td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Larger
+                                    integer</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">8</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    <code>np.float32</code></td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Single
+                                    precision float</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">4</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    <code>np.float64</code></td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Double
+                                    precision float (default)</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">8</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    <code>np.bool_</code></td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Boolean
+                                    (True/False)</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">1</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    <code>np.complex64</code></td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Complex
+                                    number</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">8</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Specify dtype at creation</span>
+arr = np.<span class="function">array</span>([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>], dtype=np.float32)
+<span class="keyword">print</span>(arr.dtype)  <span class="comment"># float32</span>
+
+<span class="comment"># Convert dtype</span>
+arr_int = arr.<span class="function">astype</span>(np.int32)
+<span class="keyword">print</span>(arr_int.dtype)  <span class="comment"># int32</span>
+
+<span class="comment"># Be careful with conversions!</span>
+arr_float = np.<span class="function">array</span>([<span class="number">1.9</span>, <span class="number">2.7</span>, <span class="number">3.1</span>])
+arr_int = arr_float.<span class="function">astype</span>(np.int32)
+<span class="keyword">print</span>(arr_int)  <span class="comment"># [1 2 3] - truncates, doesn't round!</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">💡 ML/DL Tip</div>
+                        <p>Deep learning frameworks often use <code>float32</code> instead of <code>float64</code> to
+                            save half the memory and improve speed on GPUs, with minimal precision loss.</p>
+                    </div>
+                </section>
+
+                <!-- Reshaping -->
+                <section id="reshaping">
+                    <h2>Reshaping Arrays</h2>
+
+                    <p>Reshaping changes the dimensions without changing the data. The total size must remain the same!
+                    </p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+arr = np.<span class="function">arange</span>(<span class="number">12</span>)  <span class="comment"># [0 1 2 3 4 5 6 7 8 9 10 11]</span>
+
+<span class="comment"># reshape(rows, cols)</span>
+reshaped = arr.<span class="function">reshape</span>(<span class="number">3</span>, <span class="number">4</span>)
+<span class="keyword">print</span>(reshaped)
+<span class="comment"># [[ 0  1  2  3]
+#  [ 4  5  6  7]
+#  [ 8  9 10 11]]</span>
+
+<span class="comment"># Use -1 to auto-calculate one dimension</span>
+arr.<span class="function">reshape</span>(<span class="number">2</span>, <span class="number">-1</span>)  <span class="comment"># (2, 6) - auto calculates 6</span>
+arr.<span class="function">reshape</span>(<span class="number">-1</span>, <span class="number">3</span>)  <span class="comment"># (4, 3) - auto calculates 4</span>
+
+<span class="comment"># Flatten to 1D</span>
+flat = reshaped.<span class="function">flatten</span>()  <span class="comment"># returns a copy</span>
+<span class="keyword">print</span>(flat)  <span class="comment"># [ 0  1  2 ... 11]</span>
+
+<span class="comment"># ravel() - also flattens, but returns view when possible</span>
+raveled = reshaped.<span class="function">ravel</span>()
+
+<span class="comment"># Transpose</span>
+transposed = reshaped.T
+<span class="keyword">print</span>(transposed.shape)  <span class="comment"># (4, 3)</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Adding/Removing Dimensions</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>arr = np.<span class="function">array</span>([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>])  <span class="comment"># shape: (3,)</span>
+
+<span class="comment"># Add dimension using np.newaxis or None</span>
+row_vector = arr[np.newaxis, :]  <span class="comment"># shape: (1, 3)</span>
+col_vector = arr[:, np.newaxis]  <span class="comment"># shape: (3, 1)</span>
+
+<span class="comment"># Same using reshape</span>
+row_vector = arr.<span class="function">reshape</span>(<span class="number">1</span>, <span class="number">-1</span>)  <span class="comment"># (1, 3)</span>
+col_vector = arr.<span class="function">reshape</span>(<span class="number">-1</span>, <span class="number">1</span>)  <span class="comment"># (3, 1)</span>
+
+<span class="comment"># expand_dims</span>
+expanded = np.<span class="function">expand_dims</span>(arr, axis=<span class="number">0</span>)  <span class="comment"># (1, 3)</span>
+
+<span class="comment"># squeeze - remove dimensions of size 1</span>
+arr = np.<span class="function">array</span>([[[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>]]])  <span class="comment"># shape: (1, 1, 3)</span>
+squeezed = np.<span class="function">squeeze</span>(arr)  <span class="comment"># shape: (3,)</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Copying -->
+                <section id="copying">
+                    <h2>Views vs Copies</h2>
+
+                    <p>Understanding when NumPy creates a <strong>view</strong> (shares memory) vs a
+                        <strong>copy</strong> (independent) is crucial to avoid bugs!</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>arr = np.<span class="function">array</span>([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>])
+
+<span class="comment"># This creates a VIEW (shares memory)</span>
+view = arr[<span class="number">1</span>:<span class="number">4</span>]
+view[<span class="number">0</span>] = <span class="number">999</span>
+<span class="keyword">print</span>(arr)  <span class="comment"># [  1 999   3   4   5] - original changed!</span>
+
+<span class="comment"># Explicitly create a COPY (independent)</span>
+arr = np.<span class="function">array</span>([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>])
+copy = arr[<span class="number">1</span>:<span class="number">4</span>].<span class="function">copy</span>()
+copy[<span class="number">0</span>] = <span class="number">999</span>
+<span class="keyword">print</span>(arr)  <span class="comment"># [1 2 3 4 5] - original unchanged!</span>
+
+<span class="comment"># Check if array shares memory</span>
+<span class="keyword">print</span>(np.<span class="function">shares_memory</span>(arr, view))  <span class="comment"># True</span>
+<span class="keyword">print</span>(np.<span class="function">shares_memory</span>(arr, copy))  <span class="comment"># False</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ When Do You Get Views?</div>
+                        <ul>
+                            <li><strong>Views:</strong> Basic slicing, reshape, transpose, ravel (usually)</li>
+                            <li><strong>Copies:</strong> Fancy indexing (with arrays), flatten, copy()</li>
+                        </ul>
+                        <p>When in doubt, use <code>.copy()</code> to be safe!</p>
+                    </div>
+                </section>
+
+                <!-- ML Context -->
+                <section id="ml-context">
+                    <h2>Arrays in Machine Learning</h2>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Common ML data shapes:</span>
+
+<span class="comment"># Tabular data: (samples, features)</span>
+X = np.random.<span class="function">randn</span>(<span class="number">1000</span>, <span class="number">10</span>)  <span class="comment"># 1000 samples, 10 features</span>
+y = np.random.<span class="function">randint</span>(<span class="number">0</span>, <span class="number">2</span>, <span class="number">1000</span>)  <span class="comment"># 1000 labels</span>
+
+<span class="comment"># Images: (samples, height, width, channels)</span>
+images = np.random.<span class="function">randn</span>(<span class="number">100</span>, <span class="number">64</span>, <span class="number">64</span>, <span class="number">3</span>)  <span class="comment"># 100 RGB images 64x64</span>
+
+<span class="comment"># Sequences (NLP): (samples, sequence_length)</span>
+sequences = np.random.<span class="function">randint</span>(<span class="number">0</span>, <span class="number">10000</span>, (<span class="number">1000</span>, <span class="number">128</span>))  <span class="comment"># 1000 sequences, length 128</span>
+
+<span class="comment"># Weight matrix (neural network layer)</span>
+W = np.random.<span class="function">randn</span>(<span class="number">100</span>, <span class="number">50</span>) * <span class="number">0.01</span>  <span class="comment"># 100 inputs, 50 outputs</span>
+
+<span class="comment"># Bias vector</span>
+b = np.<span class="function">zeros</span>(<span class="number">50</span>)
+
+<span class="comment"># Train/test split</span>
+n_train = <span class="function">int</span>(<span class="number">0.8</span> * <span class="function">len</span>(X))
+X_train, X_test = X[:n_train], X[n_train:]
+y_train, y_test = y[:n_train], y[n_train:]
+
+<span class="keyword">print</span>(<span class="string">f"Training set: {X_train.shape}"</span>)  <span class="comment"># (800, 10)</span>
+<span class="keyword">print</span>(<span class="string">f"Test set: {X_test.shape}"</span>)      <span class="comment"># (200, 10)</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Key Takeaways -->
+                <section id="key-takeaways">
+                    <h2>Key Takeaways</h2>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">📝 Summary</div>
+                        <ul style="margin: 0;">
+                            <li><strong>ndarray:</strong> N-dimensional, homogeneous, fast array</li>
+                            <li><strong>Creation:</strong> array(), zeros(), ones(), arange(), linspace(), random</li>
+                            <li><strong>Attributes:</strong> shape, ndim, size, dtype, itemsize</li>
+                            <li><strong>dtypes:</strong> All elements same type (float64 default for ML)</li>
+                            <li><strong>Reshaping:</strong> reshape(), flatten(), transpose, expand_dims</li>
+                            <li><strong>Views vs Copies:</strong> Slicing creates views; use .copy() when needed</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="numpy-indexing.html" class="card" style="text-decoration: none;">
+                            <h4>🎯 NumPy Indexing</h4>
+                            <p>Slicing, boolean indexing, and fancy indexing.</p>
+                        </a>
+                        <a href="numpy-operations.html" class="card" style="text-decoration: none;">
+                            <h4>➕ NumPy Operations</h4>
+                            <p>Element-wise math, aggregations, and ufuncs.</p>
+                        </a>
+                        <a href="numpy.html" class="card" style="text-decoration: none;">
+                            <h4>📚 NumPy Overview</h4>
+                            <p>Return to the NumPy chapter.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery. Comprehensive Machine Learning Tutorials.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

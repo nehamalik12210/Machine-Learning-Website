@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attention Mechanism | ML Mastery</title>
+    <meta name="description"
+        content="Master attention mechanisms: self-attention, scaled dot-product, multi-head attention, and their use in transformers.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#deep-learning">Deep Learning</a><span>/</span>
+                <a href="nlp.html">NLP</a><span>/</span>
+                <span>Attention Mechanism</span>
+            </div>
+            <h1 class="page-title">👁️ Attention Mechanism</h1>
+            <p class="page-subtitle">The breakthrough that enabled transformers and modern AI</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <div class="info-box note">
+                    <div class="info-box-title">💡 Why Attention Revolutionized AI</div>
+                    <p>Before attention, RNNs processed sequences one step at a time, losing information over long
+                        distances. Attention allows models to look at the entire input at once, deciding what's
+                        relevant for each output. This enables parallelization and captures long-range dependencies.
+                        It's the core of GPT, BERT, and virtually all modern language models.</p>
+                </div>
+
+                <!-- Section 1: Intuitive Understanding -->
+                <section id="intuition">
+                    <h2>Intuitive Understanding</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">The Library Analogy</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Imagine you're researching a question in a library:</span>
+
+    Your Question = Query (Q)
+        "What causes climate change?"
+    
+    Book Titles = Keys (K)
+        ["Cooking 101", "Climate Science", "History of Art", "Carbon Cycle"]
+    
+    Book Contents = Values (V)
+        [cooking info, climate info, art info, carbon info]
+
+<span class="keyword">Attention Process:</span>
+    1. Compare your question to each book title (Q · K)
+    2. Find relevance scores:
+       - "Cooking 101": low score (0.05)
+       - "Climate Science": high score (0.55)
+       - "History of Art": low score (0.05)
+       - "Carbon Cycle": medium-high score (0.35)
+    3. Read books proportionally to scores
+    4. Your answer = weighted combination of book contents
+
+<span class="function">Key Insight:</span>
+    Attention = learnable, content-based retrieval
+    Instead of looking at everything equally, focus on what matters!
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2: Mathematical Foundation -->
+                <section id="math">
+                    <h2>Mathematical Foundation</h2>
+
+                    <h3>Scaled Dot-Product Attention</h3>
+                    <div class="formula">
+                        <div class="formula-name">The Attention Formula</div>
+                        Attention(Q, K, V) = softmax(QK<sup>T</sup> / √d<sub>k</sub>) × V
+                        <br><br>
+                        Q = Query matrix, K = Key matrix, V = Value matrix
+                        <br>d<sub>k</sub> = dimension of keys (scaling factor)
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Step-by-Step Breakdown</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Given:</span>
+    Q: (seq_len, d_k)  - what we're querying
+    K: (seq_len, d_k)  - what we're comparing against
+    V: (seq_len, d_v)  - what we want to retrieve
+
+<span class="keyword">Step 1: Compute similarity scores</span>
+    scores = Q @ K.T
+    Shape: (seq_len, seq_len)
+    Each entry [i,j] = how much query i "matches" key j
+
+<span class="keyword">Step 2: Scale</span>
+    scores_scaled = scores / √d_k
+    
+    Why scale? Without scaling, large d_k makes dot products huge,
+    pushing softmax into saturated regions (gradients vanish)
+
+<span class="keyword">Step 3: Softmax</span>
+    attention_weights = softmax(scores_scaled, dim=-1)
+    
+    Each row sums to 1.0
+    Converts scores to probability distribution
+
+<span class="keyword">Step 4: Weighted sum of values</span>
+    output = attention_weights @ V
+    Shape: (seq_len, d_v)
+    
+    Each output position is a weighted mix of all values
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Worked Example</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Concrete Numbers</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Sentence: "The cat sat"  (3 tokens, d_k=2)</span>
+
+Q = [[1.0, 0.5],     K = [[1.0, 0.5],     V = [[0.1, 0.2],
+     [0.8, 0.3],          [0.8, 0.3],          [0.4, 0.5],
+     [0.2, 0.9]]          [0.2, 0.9]]          [0.7, 0.1]]
+
+<span class="keyword">Step 1: Q @ K.T</span>
+    scores = [[1.25, 0.95, 0.65],
+              [0.89, 0.73, 0.43],
+              [0.65, 0.43, 0.85]]
+
+<span class="keyword">Step 2: Scale by √2 ≈ 1.41</span>
+    scores_scaled = [[0.88, 0.67, 0.46],
+                     [0.63, 0.52, 0.30],
+                     [0.46, 0.30, 0.60]]
+
+<span class="keyword">Step 3: Softmax (row-wise)</span>
+    weights = [[0.39, 0.32, 0.29],
+               [0.38, 0.34, 0.28],
+               [0.30, 0.26, 0.44]]
+
+<span class="keyword">Step 4: weights @ V</span>
+    output = [[0.35, 0.28],  ← "The" attended output
+              [0.34, 0.28],  ← "cat" attended output
+              [0.40, 0.22]]  ← "sat" attended output
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 3: Self-Attention -->
+                <section id="self-attention">
+                    <h2>Self-Attention</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Self vs Cross Attention</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Self-Attention:</span>
+    Q, K, V all come from the SAME sequence
+    Each position attends to all positions (including itself)
+    
+    Example: "The cat sat on the mat"
+    Each word looks at all other words to understand context
+
+<span class="function">Cross-Attention:</span>
+    Q comes from one sequence (decoder)
+    K, V come from another sequence (encoder)
+    
+    Example: Translation
+    French output words attend to English input words
+
+<span class="keyword">In Transformers:</span>
+    Encoder: Self-attention only
+    Decoder: Self-attention + Cross-attention to encoder
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 4: Multi-Head Attention -->
+                <section id="multi-head">
+                    <h2>Multi-Head Attention</h2>
+
+                    <div class="formula">
+                        <div class="formula-name">Multi-Head Attention</div>
+                        MultiHead(Q, K, V) = Concat(head₁, head₂, ..., head<sub>h</sub>) W<sup>O</sup>
+                        <br>where head<sub>i</sub> = Attention(QW<sub>i</sub><sup>Q</sup>, KW<sub>i</sub><sup>K</sup>,
+                        VW<sub>i</sub><sup>V</sup>)
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Why Multiple Heads?</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Single head limitation:</span>
+    One attention pattern per position
+    Might miss different types of relationships
+
+<span class="keyword">Multi-head solution:</span>
+    Split into h parallel attention operations
+    Each head can learn different patterns:
+    
+    Head 1: Syntactic relationships (subject-verb)
+    Head 2: Semantic relationships (synonyms)
+    Head 3: Positional patterns (nearby words)
+    Head 4: Long-range dependencies
+    ...
+
+<span class="function">Typical configuration:</span>
+    d_model = 512   (full embedding dimension)
+    num_heads = 8
+    d_k = d_v = 512/8 = 64  (per-head dimension)
+    
+    Each head sees a 64-dim "view" of the 512-dim space
+    Final: concatenate all heads → back to 512 dims
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 5: Python Implementation -->
+                <section id="python">
+                    <h2>Python Implementation</h2>
+
+                    <h3>Scaled Dot-Product Attention</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch
+<span class="keyword">import</span> torch.nn.functional <span class="keyword">as</span> F
+<span class="keyword">import</span> math
+
+<span class="keyword">def</span> <span class="function">scaled_dot_product_attention</span>(Q, K, V, mask=<span class="keyword">None</span>):
+    <span class="string">"""
+    Q, K, V: (batch, seq_len, d_k)
+    mask: optional (batch, seq_len, seq_len) or (seq_len, seq_len)
+    """</span>
+    d_k = Q.<span class="function">size</span>(-<span class="number">1</span>)
+    
+    <span class="comment"># Step 1: Compute attention scores</span>
+    scores = torch.<span class="function">matmul</span>(Q, K.<span class="function">transpose</span>(-<span class="number">2</span>, -<span class="number">1</span>))  <span class="comment"># (batch, seq, seq)</span>
+    
+    <span class="comment"># Step 2: Scale</span>
+    scores = scores / math.<span class="function">sqrt</span>(d_k)
+    
+    <span class="comment"># Optional: Apply mask (for causal attention)</span>
+    <span class="keyword">if</span> mask <span class="keyword">is not</span> <span class="keyword">None</span>:
+        scores = scores.<span class="function">masked_fill</span>(mask == <span class="number">0</span>, <span class="function">float</span>(<span class="string">'-inf'</span>))
+    
+    <span class="comment"># Step 3: Softmax</span>
+    attention_weights = F.<span class="function">softmax</span>(scores, dim=-<span class="number">1</span>)
+    
+    <span class="comment"># Step 4: Weighted sum of values</span>
+    output = torch.<span class="function">matmul</span>(attention_weights, V)
+    
+    <span class="keyword">return</span> output, attention_weights
+
+<span class="comment"># Example</span>
+batch, seq_len, d_k = <span class="number">2</span>, <span class="number">5</span>, <span class="number">64</span>
+Q = torch.<span class="function">randn</span>(batch, seq_len, d_k)
+K = torch.<span class="function">randn</span>(batch, seq_len, d_k)
+V = torch.<span class="function">randn</span>(batch, seq_len, d_k)
+
+output, weights = <span class="function">scaled_dot_product_attention</span>(Q, K, V)
+<span class="keyword">print</span>(<span class="string">"Output shape:"</span>, output.shape)  <span class="comment"># (2, 5, 64)</span>
+<span class="keyword">print</span>(<span class="string">"Weights shape:"</span>, weights.shape)  <span class="comment"># (2, 5, 5)</span></pre>
+                        </div>
+                    </div>
+
+                    <h3>Multi-Head Attention</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch
+<span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn
+<span class="keyword">import</span> math
+
+<span class="keyword">class</span> <span class="function">MultiHeadAttention</span>(nn.Module):
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, d_model, num_heads, dropout=<span class="number">0.1</span>):
+        <span class="function">super</span>().<span class="function">__init__</span>()
+        <span class="keyword">assert</span> d_model % num_heads == <span class="number">0</span>
+        
+        self.d_model = d_model
+        self.num_heads = num_heads
+        self.d_k = d_model // num_heads
+        
+        <span class="comment"># Linear projections for Q, K, V</span>
+        self.W_q = nn.<span class="function">Linear</span>(d_model, d_model)
+        self.W_k = nn.<span class="function">Linear</span>(d_model, d_model)
+        self.W_v = nn.<span class="function">Linear</span>(d_model, d_model)
+        
+        <span class="comment"># Output projection</span>
+        self.W_o = nn.<span class="function">Linear</span>(d_model, d_model)
+        self.dropout = nn.<span class="function">Dropout</span>(dropout)
+    
+    <span class="keyword">def</span> <span class="function">forward</span>(self, Q, K, V, mask=<span class="keyword">None</span>):
+        batch_size = Q.<span class="function">size</span>(<span class="number">0</span>)
+        
+        <span class="comment"># 1. Linear projections and reshape for multi-head</span>
+        Q = self.<span class="function">W_q</span>(Q).<span class="function">view</span>(batch_size, -<span class="number">1</span>, self.num_heads, self.d_k).<span class="function">transpose</span>(<span class="number">1</span>, <span class="number">2</span>)
+        K = self.<span class="function">W_k</span>(K).<span class="function">view</span>(batch_size, -<span class="number">1</span>, self.num_heads, self.d_k).<span class="function">transpose</span>(<span class="number">1</span>, <span class="number">2</span>)
+        V = self.<span class="function">W_v</span>(V).<span class="function">view</span>(batch_size, -<span class="number">1</span>, self.num_heads, self.d_k).<span class="function">transpose</span>(<span class="number">1</span>, <span class="number">2</span>)
+        <span class="comment"># Shape: (batch, heads, seq_len, d_k)</span>
+        
+        <span class="comment"># 2. Scaled dot-product attention</span>
+        scores = torch.<span class="function">matmul</span>(Q, K.<span class="function">transpose</span>(-<span class="number">2</span>, -<span class="number">1</span>)) / math.<span class="function">sqrt</span>(self.d_k)
+        
+        <span class="keyword">if</span> mask <span class="keyword">is not</span> <span class="keyword">None</span>:
+            scores = scores.<span class="function">masked_fill</span>(mask == <span class="number">0</span>, <span class="function">float</span>(<span class="string">'-inf'</span>))
+        
+        attn_weights = torch.nn.functional.<span class="function">softmax</span>(scores, dim=-<span class="number">1</span>)
+        attn_weights = self.<span class="function">dropout</span>(attn_weights)
+        
+        attn_output = torch.<span class="function">matmul</span>(attn_weights, V)
+        
+        <span class="comment"># 3. Concatenate heads and project</span>
+        attn_output = attn_output.<span class="function">transpose</span>(<span class="number">1</span>, <span class="number">2</span>).<span class="function">contiguous</span>().<span class="function">view</span>(batch_size, -<span class="number">1</span>, self.d_model)
+        output = self.<span class="function">W_o</span>(attn_output)
+        
+        <span class="keyword">return</span> output
+
+<span class="comment"># Usage</span>
+mha = <span class="function">MultiHeadAttention</span>(d_model=<span class="number">512</span>, num_heads=<span class="number">8</span>)
+x = torch.<span class="function">randn</span>(<span class="number">2</span>, <span class="number">10</span>, <span class="number">512</span>)  <span class="comment"># (batch, seq_len, d_model)</span>
+output = mha(x, x, x)  <span class="comment"># Self-attention: Q=K=V=x</span>
+<span class="keyword">print</span>(<span class="string">"Output shape:"</span>, output.shape)  <span class="comment"># (2, 10, 512)</span></pre>
+                        </div>
+                    </div>
+
+                    <h3>Using PyTorch Built-in</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn
+
+<span class="comment"># PyTorch's efficient implementation</span>
+mha = nn.<span class="function">MultiheadAttention</span>(
+    embed_dim=<span class="number">512</span>,
+    num_heads=<span class="number">8</span>,
+    dropout=<span class="number">0.1</span>,
+    batch_first=<span class="keyword">True</span>  <span class="comment"># Input: (batch, seq, dim)</span>
+)
+
+<span class="comment"># Self-attention</span>
+x = torch.<span class="function">randn</span>(<span class="number">2</span>, <span class="number">10</span>, <span class="number">512</span>)
+output, attn_weights = mha(x, x, x)
+
+<span class="comment"># Cross-attention (decoder attending to encoder)</span>
+encoder_output = torch.<span class="function">randn</span>(<span class="number">2</span>, <span class="number">20</span>, <span class="number">512</span>)
+decoder_state = torch.<span class="function">randn</span>(<span class="number">2</span>, <span class="number">10</span>, <span class="number">512</span>)
+output, _ = mha(decoder_state, encoder_output, encoder_output)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 6: Attention Patterns -->
+                <section id="patterns">
+                    <h2>Attention Patterns</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Types of Attention</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">1. Bidirectional Attention (Encoder)</span>
+    Every position attends to every position
+    Used in: BERT, encoder-only models
+    
+    [CLS] The cat sat [SEP]
+      ↕    ↕   ↕   ↕    ↕
+    Full connections everywhere
+
+<span class="function">2. Causal (Masked) Attention (Decoder)</span>
+    Each position only attends to previous positions
+    Used in: GPT, decoder-only, autoregressive generation
+    
+    The  → [attend to: The]
+    cat  → [attend to: The, cat]
+    sat  → [attend to: The, cat, sat]
+    
+    Implemented with causal mask (upper triangle = -inf)
+
+<span class="function">3. Cross-Attention</span>
+    Query from one sequence, Key/Value from another
+    Used in: Translation, image captioning
+    
+    Decoder query: "Le chat"
+    Attends to encoder: "The cat sat"
+
+<span class="function">4. Sparse Attention</span>
+    Only attend to subset of positions (local + global)
+    Used in: Longformer, BigBird (long sequences)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 7: Common Pitfalls -->
+                <section id="pitfalls">
+                    <h2>Common Pitfalls</h2>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Watch Out For</div>
+                        <ul>
+                            <li><strong>Forgetting to scale:</strong> Without √d<sub>k</sub>, softmax saturates and
+                                gradients vanish</li>
+                            <li><strong>Wrong mask:</strong> Causal mask must be upper triangular of -inf, not 0</li>
+                            <li><strong>Dimension mismatch:</strong> d_model must be divisible by num_heads</li>
+                            <li><strong>Memory explosion:</strong> Attention is O(n²) in sequence length</li>
+                            <li><strong>Missing dropout:</strong> Attention weights should have dropout during training
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="transformers.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); font-size: 1.5rem;">
+                                🤖</div>
+                            <h4>Transformers</h4>
+                            <p>Full architecture built on attention.</p>
+                        </a>
+                        <a href="word-embeddings.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); font-size: 1.5rem;">
+                                📝</div>
+                            <h4>Word Embeddings</h4>
+                            <p>Vector representations of words - attention inputs.</p>
+                        </a>
+                        <a href="positional-encoding.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); font-size: 1.5rem;">
+                                📍</div>
+                            <h4>Positional Encoding</h4>
+                            <p>How transformers know word order.</p>
+                        </a>
+                        <a href="../mathematics/matrices.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); font-size: 1.5rem;">
+                                🔢</div>
+                            <h4>Matrices</h4>
+                            <p>Matrix operations underlying attention.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

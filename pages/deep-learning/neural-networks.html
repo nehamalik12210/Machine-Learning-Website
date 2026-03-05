@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neural Networks | ML Mastery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#deep-learning">Deep Learning</a><span>/</span><span>Neural Networks</span>
+            </div>
+            <h1 class="page-title">🧬 Neural Networks</h1>
+            <p class="page-subtitle">The building blocks of deep learning</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content">
+
+                <!-- Sub-chapters Grid -->
+                <section id="topics">
+                    <h2>📚 Topics in This Chapter</h2>
+                    <p>Click on any topic to learn it in-depth with theory, examples, and Python code:</p>
+
+                    <div class="cards-grid" style="margin-top: var(--space-6);">
+
+                        <a href="perceptron.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); font-size: 1.5rem;">
+                                🔵</div>
+                            <h3 class="card-title">Perceptron</h3>
+                            <p class="card-description">The simplest neural unit. Linear classification and weight
+                                updates.</p>
+                        </a>
+
+                        <a href="mlp.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); font-size: 1.5rem;">
+                                🧠</div>
+                            <h3 class="card-title">Multi-Layer Perceptron</h3>
+                            <p class="card-description">Stack layers for universal function approximation.</p>
+                        </a>
+
+                        <a href="activation-functions.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); font-size: 1.5rem;">
+                                ⚡</div>
+                            <h3 class="card-title">Activation Functions</h3>
+                            <p class="card-description">ReLU, sigmoid, tanh, GELU - add non-linearity to networks.</p>
+                        </a>
+
+                        <a href="forward-propagation.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); font-size: 1.5rem;">
+                                ➡️</div>
+                            <h3 class="card-title">Forward Propagation</h3>
+                            <p class="card-description">Data flows forward through layers to produce predictions.</p>
+                        </a>
+
+                        <a href="backpropagation.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); font-size: 1.5rem;">
+                                ⬅️</div>
+                            <h3 class="card-title">Backpropagation</h3>
+                            <p class="card-description">Chain rule in action. Compute gradients to update weights.</p>
+                        </a>
+
+                        <a href="cross-entropy.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); font-size: 1.5rem;">
+                                📉</div>
+                            <h3 class="card-title">Cross-Entropy Loss</h3>
+                            <p class="card-description">Loss function for classification. Measures prediction
+                                confidence.</p>
+                        </a>
+
+                        <a href="batch-normalization.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); font-size: 1.5rem;">
+                                📊</div>
+                            <h3 class="card-title">Batch Normalization</h3>
+                            <p class="card-description">Normalize activations for faster, more stable training.</p>
+                        </a>
+
+                        <a href="dropout.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); font-size: 1.5rem;">
+                                🎲</div>
+                            <h3 class="card-title">Dropout</h3>
+                            <p class="card-description">Randomly zero neurons to prevent overfitting. Essential
+                                regularization.</p>
+                        </a>
+
+                        <a href="weight-initialization.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); font-size: 1.5rem;">
+                                🎯</div>
+                            <h3 class="card-title">Weight Initialization</h3>
+                            <p class="card-description">Xavier and He initialization. Start training on the right foot.
+                            </p>
+                        </a>
+
+                    </div>
+                </section>
+
+                <section id="perceptron">
+                    <h2>The Perceptron</h2>
+                    <p>The simplest neural network: a single neuron with weighted inputs.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Perceptron</div>
+                        output = activation(Σ wᵢxᵢ + b)
+                    </div>
+
+                    <div class="visualization">
+                        <canvas id="nn-viz" width="500" height="300"></canvas>
+                        <p class="visualization-caption">Neural network with information flowing through layers</p>
+                    </div>
+                </section>
+
+                <section id="activations">
+                    <h2>Activation Functions</h2>
+                    <p>Non-linear functions that enable networks to learn complex patterns.</p>
+
+                    <h3>Common Activations</h3>
+                    <ul>
+                        <li><strong>Sigmoid:</strong> σ(x) = 1/(1+e⁻ˣ) — outputs 0-1, vanishing gradients</li>
+                        <li><strong>Tanh:</strong> tanh(x) — outputs -1 to 1, zero-centered</li>
+                        <li><strong>ReLU:</strong> max(0, x) — most popular, fast, can "die"</li>
+                        <li><strong>Leaky ReLU:</strong> max(0.01x, x) — prevents dying neurons</li>
+                        <li><strong>GELU:</strong> Used in transformers, smooth approximation</li>
+                    </ul>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn
+
+<span class="comment"># Activation functions in PyTorch</span>
+relu = nn.<span class="function">ReLU</span>()
+sigmoid = nn.<span class="function">Sigmoid</span>()
+tanh = nn.<span class="function">Tanh</span>()
+gelu = nn.<span class="function">GELU</span>()
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="forward">
+                    <h2>Forward Propagation</h2>
+                    <p>Data flows forward through layers, each applying linear transformation + activation.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Layer Computation</div>
+                        h = activation(Wx + b)
+                    </div>
+                </section>
+
+                <section id="backprop">
+                    <h2>Backpropagation</h2>
+                    <p>The algorithm that enables neural networks to learn. Uses chain rule to compute gradients!</p>
+
+                    <h3>Steps</h3>
+                    <ol>
+                        <li>Forward pass: compute predictions</li>
+                        <li>Compute loss</li>
+                        <li>Backward pass: compute gradients using chain rule</li>
+                        <li>Update weights: w = w - α·∇w</li>
+                    </ol>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch
+<span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn
+
+<span class="comment"># Define a simple network</span>
+model = nn.<span class="function">Sequential</span>(
+    nn.<span class="function">Linear</span>(<span class="number">784</span>, <span class="number">128</span>),
+    nn.<span class="function">ReLU</span>(),
+    nn.<span class="function">Linear</span>(<span class="number">128</span>, <span class="number">10</span>)
+)
+
+<span class="comment"># Training loop</span>
+optimizer = torch.optim.<span class="function">Adam</span>(model.parameters())
+criterion = nn.<span class="function">CrossEntropyLoss</span>()
+
+<span class="keyword">for</span> epoch <span class="keyword">in</span> <span class="function">range</span>(epochs):
+    <span class="keyword">for</span> x, y <span class="keyword">in</span> dataloader:
+        optimizer.<span class="function">zero_grad</span>()
+        output = <span class="function">model</span>(x)
+        loss = <span class="function">criterion</span>(output, y)
+        loss.<span class="function">backward</span>()  <span class="comment"># Backprop!</span>
+        optimizer.<span class="function">step</span>()
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="architectures">
+                    <h2>Common Architectures</h2>
+                    <ul>
+                        <li><strong>MLP:</strong> Fully connected layers - general purpose</li>
+                        <li><strong>CNN:</strong> Convolutional layers - images, spatial data</li>
+                        <li><strong>RNN/LSTM:</strong> Recurrent layers - sequences</li>
+                        <li><strong>Transformer:</strong> Attention - state of the art for most tasks</li>
+                    </ul>
+                </section>
+
+                <section id="training-tips">
+                    <h2>Training Tips</h2>
+                    <ul>
+                        <li><strong>Batch Normalization:</strong> Normalize activations, speeds training</li>
+                        <li><strong>Dropout:</strong> Randomly zero neurons, prevents overfitting</li>
+                        <li><strong>Weight Initialization:</strong> Xavier/He initialization</li>
+                        <li><strong>Gradient Clipping:</strong> Prevent exploding gradients</li>
+                    </ul>
+                </section>
+
+                <div class="card" style="margin-top: var(--space-12); text-align: center;">
+                    <h3>Continue Learning</h3>
+                    <a href="nlp.html" class="btn btn-primary">Next: NLP & Transformers →</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof MLVisualizations !== 'undefined') {
+                const nn = new MLVisualizations.NeuralNetworkViz('nn-viz', [4, 6, 6, 3]);
+                nn.animate();
+            }
+        });
+    </script>
+</body>
+
+</html>

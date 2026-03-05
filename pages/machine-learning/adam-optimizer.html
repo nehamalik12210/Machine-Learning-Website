@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adam Optimizer | ML Mastery</title>
+    <meta name="description"
+        content="Master Adam optimizer: adaptive learning rates, momentum + RMSprop combination, hyperparameters (beta1, beta2), bias correction, and when to use Adam vs SGD.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#machine-learning">Machine Learning</a><span>/</span>
+                <a href="optimization.html">Optimization</a><span>/</span>
+                <span>Adam Optimizer</span>
+            </div>
+            <h1 class="page-title">Adam Optimizer</h1>
+            <p class="page-subtitle">Adaptive Moment Estimation for faster convergence</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <!-- Introduction -->
+                <section id="introduction">
+                    <h2>What is Adam?</h2>
+
+                    <p><strong>Adam (Adaptive Moment Estimation)</strong> combines the best of two worlds:
+                        <strong>momentum</strong> (from SGD with momentum) and <strong>adaptive learning rates</strong>
+                        (from RMSprop). It's the default optimizer for most deep learning tasks.</p>
+
+                    <div class="info-box note">
+                        <div class="info-box-title">💡 The Key Insight</div>
+                        <p>Adam maintains per-parameter learning rates that adapt based on both the first moment (mean)
+                            and second moment (variance) of past gradients.</p>
+                    </div>
+
+                    <h3>Why Adam Works So Well</h3>
+                    <ul>
+                        <li><strong>Fast convergence</strong>: Momentum helps overcome local minima</li>
+                        <li><strong>Automatic learning rate</strong>: No need to tune LR per parameter</li>
+                        <li><strong>Sparse gradient handling</strong>: Works well with embeddings and NLP</li>
+                        <li><strong>Low memory</strong>: Only stores two values per parameter</li>
+                    </ul>
+                </section>
+
+                <!-- Building Blocks -->
+                <section id="building-blocks">
+                    <h2>Building Blocks</h2>
+
+                    <h3>1. Momentum</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">SGD with Momentum</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Problem with vanilla SGD:</span>
+  Updates are noisy, oscillating back and forth
+
+<span class="keyword">Solution - Momentum:</span>
+  Keep a "velocity" that accumulates past gradients
+  
+  vₜ = β₁ × vₜ₋₁ + (1 - β₁) × gₜ
+  θₜ = θₜ₋₁ - α × vₜ
+  
+  Like a ball rolling downhill - keeps going even at bumps!
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>2. RMSprop</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">RMSprop</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Problem:</span>
+  Same learning rate for all parameters is suboptimal
+
+<span class="keyword">Solution - RMSprop:</span>
+  Keep track of squared gradients (second moment)
+  Divide update by √(squared gradient)
+  
+  sₜ = β₂ × sₜ₋₁ + (1 - β₂) × gₜ²
+  θₜ = θₜ₋₁ - α × gₜ / √(sₜ + ε)
+  
+  Parameters with large gradients → smaller updates
+  Parameters with small gradients → larger updates
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Adam Algorithm -->
+                <section id="algorithm">
+                    <h2>The Adam Algorithm</h2>
+
+                    <div class="formula">
+                        <div class="formula-name">Adam Update Rules</div>
+                        <strong>First moment (momentum):</strong>
+                        <br>mₜ = β₁ × mₜ₋₁ + (1 - β₁) × gₜ
+                        <br><br>
+                        <strong>Second moment (RMSprop):</strong>
+                        <br>vₜ = β₂ × vₜ₋₁ + (1 - β₂) × gₜ²
+                        <br><br>
+                        <strong>Bias correction:</strong>
+                        <br>m̂ₜ = mₜ / (1 - β₁ᵗ)
+                        <br>v̂ₜ = vₜ / (1 - β₂ᵗ)
+                        <br><br>
+                        <strong>Parameter update:</strong>
+                        <br>θₜ = θₜ₋₁ - α × m̂ₜ / (√v̂ₜ + ε)
+                    </div>
+
+                    <h3>Step-by-Step Example</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Worked Example</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Hyperparameters:</span>
+  α = 0.001 (learning rate)
+  β₁ = 0.9, β₂ = 0.999
+  ε = 1e-8
+
+<span class="keyword">At t=1:</span>
+  Gradient g₁ = 2.0
+  
+  m₁ = 0.9 × 0 + 0.1 × 2.0 = 0.2
+  v₁ = 0.999 × 0 + 0.001 × 4.0 = 0.004
+  
+  <span class="comment"># Bias correction (important early on!)</span>
+  m̂₁ = 0.2 / (1 - 0.9¹) = 0.2 / 0.1 = 2.0
+  v̂₁ = 0.004 / (1 - 0.999¹) = 0.004 / 0.001 = 4.0
+  
+  Δθ = 0.001 × 2.0 / (√4.0 + 1e-8)
+      = 0.001 × 2.0 / 2.0
+      = 0.001
+
+<span class="keyword">At t=2:</span>
+  Gradient g₂ = 1.5
+  
+  m₂ = 0.9 × 0.2 + 0.1 × 1.5 = 0.33
+  v₂ = 0.999 × 0.004 + 0.001 × 2.25 = 0.00625
+  
+  m̂₂ = 0.33 / (1 - 0.81) = 1.74
+  v̂₂ = 0.00625 / (1 - 0.998) = 3.125
+  
+  Δθ = 0.001 × 1.74 / (√3.125 + 1e-8) = 0.00098
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Why Bias Correction?</h3>
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ The Initialization Problem</div>
+                        <p>m and v are initialized to 0. At early timesteps, they're biased toward 0. Bias correction
+                            compensates for this. As t → ∞, the correction factor → 1 (no effect).</p>
+                    </div>
+                </section>
+
+                <!-- Hyperparameters -->
+                <section id="hyperparameters">
+                    <h2>Hyperparameters</h2>
+
+                    <table style="width: 100%; border-collapse: collapse; margin: var(--space-6) 0;">
+                        <thead>
+                            <tr style="background: var(--color-bg-tertiary);">
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Parameter
+                                </th>
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Default</th>
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);"><strong>α
+                                        (lr)</strong></td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">0.001</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Step size -
+                                    often the only one you tune</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    <strong>β₁</strong></td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">0.9</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Momentum
+                                    decay - how much past gradients matter</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    <strong>β₂</strong></td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">0.999</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">RMSprop
+                                    decay - longer memory for variance</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    <strong>ε</strong></td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">1e-8</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Numerical
+                                    stability (prevent division by 0)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">💡 Practical Tips</div>
+                        <ul style="margin: 0;">
+                            <li>Start with defaults (0.001, 0.9, 0.999)</li>
+                            <li>If training is unstable, try α = 3e-4 or 1e-4</li>
+                            <li>For Transformers, common: α = 1e-4 or 5e-5</li>
+                            <li>Use weight decay = 0.01 for AdamW</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Python -->
+                <section id="python">
+                    <h2>Python Implementation</h2>
+
+                    <h3>From Scratch</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="keyword">class</span> <span class="function">Adam</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, params, lr=<span class="number">0.001</span>, beta1=<span class="number">0.9</span>, beta2=<span class="number">0.999</span>, eps=<span class="number">1e-8</span>):
+        self.params = params
+        self.lr = lr
+        self.beta1 = beta1
+        self.beta2 = beta2
+        self.eps = eps
+        self.t = <span class="number">0</span>
+        
+        <span class="comment"># Initialize moment estimates</span>
+        self.m = [np.<span class="function">zeros_like</span>(p) <span class="keyword">for</span> p <span class="keyword">in</span> params]
+        self.v = [np.<span class="function">zeros_like</span>(p) <span class="keyword">for</span> p <span class="keyword">in</span> params]
+    
+    <span class="keyword">def</span> <span class="function">step</span>(self, grads):
+        self.t += <span class="number">1</span>
+        
+        <span class="keyword">for</span> i, (param, grad) <span class="keyword">in</span> <span class="function">enumerate</span>(<span class="function">zip</span>(self.params, grads)):
+            <span class="comment"># Update first moment (momentum)</span>
+            self.m[i] = self.beta1 * self.m[i] + (<span class="number">1</span> - self.beta1) * grad
+            
+            <span class="comment"># Update second moment (RMSprop)</span>
+            self.v[i] = self.beta2 * self.v[i] + (<span class="number">1</span> - self.beta2) * grad**<span class="number">2</span>
+            
+            <span class="comment"># Bias correction</span>
+            m_hat = self.m[i] / (<span class="number">1</span> - self.beta1**self.t)
+            v_hat = self.v[i] / (<span class="number">1</span> - self.beta2**self.t)
+            
+            <span class="comment"># Update parameters</span>
+            param -= self.lr * m_hat / (np.<span class="function">sqrt</span>(v_hat) + self.eps)
+
+
+<span class="comment"># Example: minimize f(x) = x²</span>
+x = np.<span class="function">array</span>([<span class="number">10.0</span>])
+optimizer = <span class="function">Adam</span>([x], lr=<span class="number">0.5</span>)
+
+<span class="keyword">for</span> step <span class="keyword">in</span> <span class="function">range</span>(<span class="number">50</span>):
+    grad = <span class="number">2</span> * x  <span class="comment"># df/dx = 2x</span>
+    optimizer.<span class="function">step</span>([grad])
+    <span class="keyword">if</span> step % <span class="number">10</span> == <span class="number">0</span>:
+        <span class="keyword">print</span>(<span class="string">f"Step {step}: x = {x[0]:.4f}"</span>)
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>PyTorch</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch
+<span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn
+
+model = nn.<span class="function">Linear</span>(<span class="number">10</span>, <span class="number">1</span>)
+
+<span class="comment"># Standard Adam</span>
+optimizer = torch.optim.<span class="function">Adam</span>(model.<span class="function">parameters</span>(), lr=<span class="number">0.001</span>)
+
+<span class="comment"># AdamW (Adam with decoupled weight decay) - recommended!</span>
+optimizer = torch.optim.<span class="function">AdamW</span>(
+    model.<span class="function">parameters</span>(),
+    lr=<span class="number">1e-4</span>,
+    weight_decay=<span class="number">0.01</span>,  <span class="comment"># L2 regularization</span>
+    betas=(<span class="number">0.9</span>, <span class="number">0.999</span>)
+)
+
+<span class="comment"># Training loop</span>
+<span class="keyword">for</span> epoch <span class="keyword">in</span> <span class="function">range</span>(epochs):
+    <span class="keyword">for</span> batch <span class="keyword">in</span> dataloader:
+        optimizer.<span class="function">zero_grad</span>()
+        loss = <span class="function">compute_loss</span>(model, batch)
+        loss.<span class="function">backward</span>()
+        optimizer.<span class="function">step</span>()
+
+
+<span class="comment"># With learning rate scheduler</span>
+<span class="keyword">from</span> torch.optim.lr_scheduler <span class="keyword">import</span> CosineAnnealingLR
+
+scheduler = <span class="function">CosineAnnealingLR</span>(optimizer, T_max=<span class="number">100</span>)
+
+<span class="keyword">for</span> epoch <span class="keyword">in</span> <span class="function">range</span>(<span class="number">100</span>):
+    <span class="function">train_one_epoch</span>(model, optimizer)
+    scheduler.<span class="function">step</span>()  <span class="comment"># Update learning rate</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Adam Variants -->
+                <section id="variants">
+                    <h2>Adam Variants</h2>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Adam Variants</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">AdamW (Adam with decoupled Weight decay)</span>
+  Fixes weight decay regularization
+  Recommended for most uses
+  torch.optim.AdamW
+
+<span class="function">AMSGrad</span>
+  Uses max of past squared gradients
+  More theoretically sound convergence
+  Adam(..., amsgrad=True)
+
+<span class="function">NAdam (Nesterov Adam)</span>
+  Incorporates Nesterov momentum
+  Slightly faster convergence
+  torch.optim.NAdam
+
+<span class="function">RAdam (Rectified Adam)</span>
+  No warmup needed
+  Better out-of-the-box
+  torch.optim.RAdam
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Adam vs SGD -->
+                <section id="vs-sgd">
+                    <h2>Adam vs SGD</h2>
+
+                    <table style="width: 100%; border-collapse: collapse; margin: var(--space-6) 0;">
+                        <thead>
+                            <tr style="background: var(--color-bg-tertiary);">
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Aspect</th>
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Adam</th>
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">SGD +
+                                    Momentum</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Convergence
+                                    speed</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Faster</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Slower but
+                                    stable</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Final
+                                    accuracy</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Good</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Often better
+                                    (CNNs)</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">LR tuning
+                                </td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Less
+                                    sensitive</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Requires
+                                    careful tuning</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Best for
+                                </td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    Transformers, NLP, quick experiments</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">CNNs,
+                                    competition-winning models</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">💡 Practical Guidance</div>
+                        <ul style="margin: 0;">
+                            <li><strong>Quick prototyping:</strong> Use Adam/AdamW</li>
+                            <li><strong>Best ImageNet accuracy:</strong> SGD + momentum + LR schedule</li>
+                            <li><strong>Transformers (BERT, GPT):</strong> AdamW is standard</li>
+                            <li><strong>When unsure:</strong> Start with AdamW, lr=1e-4</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Key Takeaways -->
+                <section id="key-takeaways">
+                    <h2>Key Takeaways</h2>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">📝 Summary</div>
+                        <ul style="margin: 0;">
+                            <li><strong>Adam = Momentum + RMSprop</strong> with bias correction</li>
+                            <li>Default hyperparameters usually work: lr=0.001, β₁=0.9, β₂=0.999</li>
+                            <li>Use <strong>AdamW</strong> for proper weight decay</li>
+                            <li>Adam converges faster but SGD may find better optima for CNNs</li>
+                            <li>Required for Transformers (BERT, GPT, etc.)</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="gradient-descent.html" class="card" style="text-decoration: none;">
+                            <h4>📉 Gradient Descent</h4>
+                            <p>The foundational optimization algorithm.</p>
+                        </a>
+                        <a href="feature-scaling.html" class="card" style="text-decoration: none;">
+                            <h4>📊 Feature Scaling</h4>
+                            <p>Important for optimizer convergence.</p>
+                        </a>
+                        <a href="optimization.html" class="card" style="text-decoration: none;">
+                            <h4>📚 Optimization</h4>
+                            <p>Return to the chapter overview.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery. Comprehensive Machine Learning Tutorials.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

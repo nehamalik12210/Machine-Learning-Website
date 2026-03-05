@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrices | ML Mastery</title>
+    <meta name="description"
+        content="Master matrices for ML: matrix operations, multiplication, transpose, inverse, determinant, and Python implementation with NumPy.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#mathematics">Mathematics</a><span>/</span>
+                <a href="linear-algebra.html">Linear Algebra</a><span>/</span>
+                <span>Matrices</span>
+            </div>
+            <h1 class="page-title">📊 Matrices</h1>
+            <p class="page-subtitle">2D arrays that power all of machine learning - from data to neural networks</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <div class="info-box note">
+                    <div class="info-box-title">💡 Matrices Are Everywhere in ML</div>
+                    <p>Your dataset is a matrix. Every neural network layer is a matrix multiplication. Attention
+                        mechanisms compute matrix products. Understanding matrices means understanding how ML
+                        algorithms process and transform data.</p>
+                </div>
+
+                <!-- Section 1: What is a Matrix -->
+                <section id="introduction">
+                    <h2>What is a Matrix?</h2>
+                    <p>A <strong>matrix</strong> is a rectangular array of numbers arranged in rows and columns. Think
+                        of it as a table of values or a collection of vectors stacked together.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Matrix Notation</div>
+                        A ∈ ℝᵐˣⁿ means A has m rows and n columns
+                        <br><br>
+                        Aᵢⱼ = element at row i, column j (1-indexed in math, 0-indexed in code)
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Matrix Structure</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Example:</span> A ∈ ℝ²ˣ³ (2 rows, 3 columns)
+
+    A = | 1  2  3 |
+        | 4  5  6 |
+
+    A₁₁ = 1, A₁₂ = 2, A₂₃ = 6
+
+<span class="keyword">ML Context:</span>
+    Dataset X ∈ ℝⁿˣᵈ (n samples, d features)
+    
+    X = | sample₁ features |     | 1500  3  2  1990 |  <span class="comment"># House 1</span>
+        | sample₂ features |  =  | 2000  4  3  2005 |  <span class="comment"># House 2</span>
+        | sample₃ features |     | 1200  2  1  1985 |  <span class="comment"># House 3</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2: Types of Matrices -->
+                <section id="types">
+                    <h2>Types of Matrices</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Special Matrix Types</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Square Matrix:</span> m = n (same rows and columns)
+    | 1  2 |
+    | 3  4 |
+
+<span class="function">Identity Matrix I:</span> Diagonal 1s, zeros elsewhere
+    | 1  0  0 |
+    | 0  1  0 |  →  A × I = I × A = A (no change!)
+    | 0  0  1 |
+
+<span class="function">Diagonal Matrix:</span> Non-zero only on diagonal
+    | 2  0  0 |
+    | 0  5  0 |  →  Scales each dimension independently
+    | 0  0  3 |
+
+<span class="function">Symmetric Matrix:</span> A = Aᵀ (equal to its transpose)
+    | 1  2  3 |
+    | 2  4  5 |  →  Common in: covariance matrices, Hessians
+    | 3  5  6 |
+
+<span class="function">Orthogonal Matrix:</span> Q × Qᵀ = I (inverse = transpose)
+    Properties: Preserves lengths and angles
+    Used in: PCA, rotation matrices
+
+<span class="keyword">Zero Matrix:</span> All elements are 0
+<span class="keyword">Sparse Matrix:</span> Most elements are 0 (efficient storage)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 3: Basic Operations -->
+                <section id="operations">
+                    <h2>Matrix Operations</h2>
+
+                    <h3>Addition and Scalar Multiplication</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Element-wise Operations</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Addition:</span> (requires same shape)
+    | 1  2 |   | 5  6 |   | 6   8  |
+    | 3  4 | + | 7  8 | = | 10  12 |
+
+<span class="function">Scalar Multiplication:</span>
+    2 × | 1  2 | = | 2   4  |
+        | 3  4 |   | 6   8  |
+
+<span class="function">Element-wise Multiplication (Hadamard):</span>
+    | 1  2 |   | 5  6 |   | 5   12 |
+    | 3  4 | ⊙ | 7  8 | = | 21  32 |
+    
+    <span class="comment">Note: This is NOT matrix multiplication!</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Transpose</h3>
+                    <div class="formula">
+                        <div class="formula-name">Transpose: Swap Rows and Columns</div>
+                        (Aᵀ)ᵢⱼ = Aⱼᵢ
+                        <br><br>
+                        If A is m×n, then Aᵀ is n×m
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Transpose Properties</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Example:</span>
+    A = | 1  2  3 |      Aᵀ = | 1  4 |
+        | 4  5  6 |           | 2  5 |
+                              | 3  6 |
+
+<span class="function">Properties:</span>
+    (Aᵀ)ᵀ = A
+    (A + B)ᵀ = Aᵀ + Bᵀ
+    (AB)ᵀ = BᵀAᵀ        <span class="comment"># Note: order reverses!</span>
+    (cA)ᵀ = cAᵀ
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 4: Matrix Multiplication -->
+                <section id="multiplication">
+                    <h2>Matrix Multiplication</h2>
+                    <p>This is THE most important operation in ML. Every neural network layer is a matrix
+                        multiplication!</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Matrix Multiplication Rule</div>
+                        If A is m×n and B is n×p, then C = AB is m×p
+                        <br><br>
+                        Cᵢⱼ = Σₖ Aᵢₖ × Bₖⱼ (dot product of row i of A with column j of B)
+                        <br><br>
+                        <strong>Inner dimensions must match!</strong> (n = n)
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Step-by-Step Example</span></div>
+                        <div class="code-content">
+                            <pre>
+A = | 1  2 |  (2×2)    B = | 5  6 |  (2×2)
+    | 3  4 |               | 7  8 |
+
+C = A × B = | (1×5+2×7)  (1×6+2×8) |   | 19  22 |
+            | (3×5+4×7)  (3×6+4×8) | = | 43  50 |
+
+<span class="keyword">Breaking down C₁₁:</span>
+    Row 1 of A: [1, 2]
+    Col 1 of B: [5, 7]
+    Dot product: 1×5 + 2×7 = 5 + 14 = 19
+
+<span class="function">Neural Network Interpretation:</span>
+    Input x = [x₁, x₂]  (1×2 row vector)
+    Weights W = | w₁₁  w₁₂  w₁₃ |  (2×3)
+                | w₂₁  w₂₂  w₂₃ |
+    
+    Output = x × W = [y₁, y₂, y₃]  (1×3)
+    Each yⱼ = weighted sum of inputs!
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Matrix Multiplication is NOT Commutative</div>
+                        <p>AB ≠ BA in general! The order matters. In fact, if AB exists, BA might not even be
+                            defined (different dimensions).</p>
+                    </div>
+                </section>
+
+                <!-- Section 5: Determinant and Inverse -->
+                <section id="determinant-inverse">
+                    <h2>Determinant and Inverse</h2>
+
+                    <h3>Determinant</h3>
+                    <p>The determinant is a scalar value that tells us about the matrix's properties:</p>
+
+                    <div class="formula">
+                        <div class="formula-name">2×2 Determinant</div>
+                        det(A) = |A| = ad - bc for A = | a b |
+                        <br> | c d |
+                        <br><br>
+                        det = 0 means the matrix is singular (no inverse exists)
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Determinant Interpretation</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">Geometric Meaning:</span>
+    det(A) = scaling factor of area/volume under transformation
+    
+    |det(A)| = 2 means the transformation doubles the area
+    det(A) < 0 means the transformation flips orientation
+    det(A) = 0 means the transformation collapses a dimension
+
+<span class="function">Example:</span>
+    A = | 2  0 |    det(A) = 2×2 - 0×0 = 4
+        | 0  2 |    
+    <span class="comment"># Doubles both dimensions → area scales by 4</span>
+
+<span class="keyword">ML Usage:</span>
+    - Multivariate Gaussian: det(Σ) in normalization constant
+    - Checking if matrix is invertible
+    - Volume element in probability distributions
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Matrix Inverse</h3>
+                    <div class="formula">
+                        <div class="formula-name">Inverse Definition</div>
+                        A⁻¹ is the inverse of A if: A × A⁻¹ = A⁻¹ × A = I
+                        <br><br>
+                        Only exists if det(A) ≠ 0 (matrix is non-singular)
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">2×2 Inverse Formula</span></div>
+                        <div class="code-content">
+                            <pre>
+For A = | a  b |
+        | c  d |
+
+A⁻¹ = (1/det(A)) × |  d  -b |
+                    | -c   a |
+
+<span class="function">Example:</span>
+    A = | 4  7 |    det(A) = 4×2 - 7×1 = 1
+        | 1  2 |
+    
+    A⁻¹ = |  2  -7 |
+          | -1   4 |
+    
+    <span class="comment"># Verify: A × A⁻¹ = I</span>
+
+<span class="keyword">ML Usage:</span>
+    - Solving linear systems: x = A⁻¹b
+    - Linear regression: (XᵀX)⁻¹Xᵀy
+    - Whitening transformations
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 6: ML Applications -->
+                <section id="ml-applications">
+                    <h2>Machine Learning Applications</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">Matrices in ML</span></div>
+                        <div class="code-content">
+                            <pre>
+<span class="function">1. Data Representation:</span>
+    X ∈ ℝⁿˣᵈ: n samples, d features
+    y ∈ ℝⁿˣ¹: n labels
+
+<span class="function">2. Neural Network Layer:</span>
+    output = activation(input × W + b)
+    
+    input: (batch_size × input_features)
+    W:     (input_features × output_features)
+    output: (batch_size × output_features)
+
+<span class="function">3. Linear Regression (Closed Form):</span>
+    θ = (XᵀX)⁻¹Xᵀy
+    <span class="comment"># Requires matrix multiplication and inverse</span>
+
+<span class="function">4. Covariance Matrix:</span>
+    Σᵢⱼ = Cov(Xᵢ, Xⱼ)
+    Used in: PCA, Gaussian distributions, Mahalanobis distance
+
+<span class="function">5. Attention Mechanism:</span>
+    Attention(Q, K, V) = softmax(QKᵀ/√d) × V
+    <span class="comment"># Multiple matrix multiplications!</span>
+
+<span class="function">6. Batch Operations:</span>
+    All samples processed simultaneously via matrix multiplication
+    <span class="comment"># Much faster than processing one at a time!</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 7: Python Implementation -->
+                <section id="python">
+                    <h2>Python Implementation</h2>
+
+                    <h3>Basic Operations with NumPy</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Creating matrices</span>
+A = np.<span class="function">array</span>([[<span class="number">1</span>, <span class="number">2</span>], [<span class="number">3</span>, <span class="number">4</span>]])
+B = np.<span class="function">array</span>([[<span class="number">5</span>, <span class="number">6</span>], [<span class="number">7</span>, <span class="number">8</span>]])
+
+<span class="comment"># Basic operations</span>
+<span class="keyword">print</span>(<span class="string">"Addition:\n"</span>, A + B)
+<span class="keyword">print</span>(<span class="string">"Scalar mult:\n"</span>, <span class="number">2</span> * A)
+<span class="keyword">print</span>(<span class="string">"Element-wise:\n"</span>, A * B)
+
+<span class="comment"># Matrix multiplication (3 equivalent ways)</span>
+C1 = A @ B                    <span class="comment"># Python 3.5+ operator (preferred)</span>
+C2 = np.<span class="function">dot</span>(A, B)             <span class="comment"># NumPy function</span>
+C3 = np.<span class="function">matmul</span>(A, B)          <span class="comment"># NumPy function</span>
+<span class="keyword">print</span>(<span class="string">"Matrix multiplication:\n"</span>, C1)
+
+<span class="comment"># Transpose</span>
+<span class="keyword">print</span>(<span class="string">"Transpose:\n"</span>, A.T)
+
+<span class="comment"># Determinant and inverse</span>
+<span class="keyword">print</span>(<span class="string">"Determinant:"</span>, np.linalg.<span class="function">det</span>(A))
+<span class="keyword">print</span>(<span class="string">"Inverse:\n"</span>, np.linalg.<span class="function">inv</span>(A))
+
+<span class="comment"># Verify inverse: A × A⁻¹ = I</span>
+<span class="keyword">print</span>(<span class="string">"A × A⁻¹:\n"</span>, A @ np.linalg.<span class="function">inv</span>(A))</pre>
+                        </div>
+                    </div>
+
+                    <h3>Special Matrices</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Identity matrix</span>
+I = np.<span class="function">eye</span>(<span class="number">3</span>)
+<span class="keyword">print</span>(<span class="string">"Identity 3×3:\n"</span>, I)
+
+<span class="comment"># Zero matrix</span>
+Z = np.<span class="function">zeros</span>((<span class="number">2</span>, <span class="number">3</span>))
+<span class="keyword">print</span>(<span class="string">"Zeros 2×3:\n"</span>, Z)
+
+<span class="comment"># Ones matrix</span>
+O = np.<span class="function">ones</span>((<span class="number">3</span>, <span class="number">2</span>))
+<span class="keyword">print</span>(<span class="string">"Ones 3×2:\n"</span>, O)
+
+<span class="comment"># Diagonal matrix</span>
+D = np.<span class="function">diag</span>([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>])
+<span class="keyword">print</span>(<span class="string">"Diagonal:\n"</span>, D)
+
+<span class="comment"># Random matrices</span>
+R = np.random.<span class="function">randn</span>(<span class="number">3</span>, <span class="number">3</span>)  <span class="comment"># Standard normal</span>
+<span class="keyword">print</span>(<span class="string">"Random 3×3:\n"</span>, R)
+
+<span class="comment"># Check if symmetric: A = Aᵀ</span>
+S = np.<span class="function">array</span>([[<span class="number">1</span>, <span class="number">2</span>], [<span class="number">2</span>, <span class="number">4</span>]])
+is_symmetric = np.<span class="function">allclose</span>(S, S.T)
+<span class="keyword">print</span>(<span class="string">"Is symmetric:"</span>, is_symmetric)</pre>
+                        </div>
+                    </div>
+
+                    <h3>Neural Network Layer Simulation</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Simulating a neural network layer</span>
+<span class="comment"># Input: 4 samples, 3 features each</span>
+X = np.<span class="function">array</span>([
+    [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>],
+    [<span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>],
+    [<span class="number">7</span>, <span class="number">8</span>, <span class="number">9</span>],
+    [<span class="number">10</span>, <span class="number">11</span>, <span class="number">12</span>]
+])
+
+<span class="comment"># Weight matrix: 3 inputs → 2 outputs</span>
+W = np.random.<span class="function">randn</span>(<span class="number">3</span>, <span class="number">2</span>) * <span class="number">0.1</span>
+b = np.<span class="function">zeros</span>((<span class="number">1</span>, <span class="number">2</span>))
+
+<span class="keyword">def</span> <span class="function">relu</span>(x):
+    <span class="keyword">return</span> np.<span class="function">maximum</span>(<span class="number">0</span>, x)
+
+<span class="comment"># Forward pass - THIS is what neural networks do!</span>
+z = X @ W + b           <span class="comment"># (4×3) @ (3×2) + (1×2) = (4×2)</span>
+output = <span class="function">relu</span>(z)
+
+<span class="keyword">print</span>(<span class="string">"Input shape:"</span>, X.shape)
+<span class="keyword">print</span>(<span class="string">"Weight shape:"</span>, W.shape)
+<span class="keyword">print</span>(<span class="string">"Output shape:"</span>, output.shape)
+<span class="keyword">print</span>(<span class="string">"\nOutput:\n"</span>, output)</pre>
+                        </div>
+                    </div>
+
+                    <h3>Linear Regression with Matrices</h3>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Linear regression: y = Xθ</span>
+<span class="comment"># Closed-form solution: θ = (XᵀX)⁻¹Xᵀy</span>
+
+<span class="comment"># Sample data</span>
+X = np.<span class="function">array</span>([
+    [<span class="number">1</span>, <span class="number">1</span>],  <span class="comment"># [bias, feature]</span>
+    [<span class="number">1</span>, <span class="number">2</span>],
+    [<span class="number">1</span>, <span class="number">3</span>],
+    [<span class="number">1</span>, <span class="number">4</span>],
+    [<span class="number">1</span>, <span class="number">5</span>]
+])
+y = np.<span class="function">array</span>([[<span class="number">2</span>], [<span class="number">4</span>], [<span class="number">5</span>], [<span class="number">4</span>], [<span class="number">5</span>]])  <span class="comment"># Targets</span>
+
+<span class="comment"># Closed-form solution (Normal Equation)</span>
+theta = np.linalg.<span class="function">inv</span>(X.T @ X) @ X.T @ y
+<span class="keyword">print</span>(<span class="string">"Optimal parameters θ:\n"</span>, theta)
+
+<span class="comment"># Make predictions</span>
+predictions = X @ theta
+<span class="keyword">print</span>(<span class="string">"Predictions:\n"</span>, predictions.flatten())
+<span class="keyword">print</span>(<span class="string">"Actual:\n"</span>, y.flatten())</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 8: Common Pitfalls -->
+                <section id="pitfalls">
+                    <h2>Common Pitfalls</h2>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Watch Out For</div>
+                        <ul>
+                            <li><strong>Dimension mismatch:</strong> (m×n) @ (p×q) requires n = p</li>
+                            <li><strong>Element-wise vs matrix mult:</strong> A * B ≠ A @ B</li>
+                            <li><strong>Singular matrices:</strong> No inverse exists if det = 0</li>
+                            <li><strong>Transpose order:</strong> (AB)ᵀ = BᵀAᵀ (reverses!)</li>
+                            <li><strong>Row vs column vectors:</strong> Shape (n,) vs (n, 1) vs (1, n) matters</li>
+                            <li><strong>Broadcasting confusion:</strong> NumPy auto-broadcasts, which can hide
+                                errors</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="vectors.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); font-size: 1.5rem;">
+                                ➡️</div>
+                            <h4>Vectors</h4>
+                            <p>The building blocks - 1D arrays that make up matrix rows/columns.</p>
+                        </a>
+                        <a href="linear-transformations.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); font-size: 1.5rem;">
+                                🔄</div>
+                            <h4>Linear Transformations</h4>
+                            <p>What matrices actually DO - rotate, scale, shear, project.</p>
+                        </a>
+                        <a href="eigenvalues.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); font-size: 1.5rem;">
+                                ⚡</div>
+                            <h4>Eigenvalues & Eigenvectors</h4>
+                            <p>Decomposing matrices into their fundamental components.</p>
+                        </a>
+                        <a href="svd.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); font-size: 1.5rem;">
+                                🔢</div>
+                            <h4>SVD</h4>
+                            <p>Singular Value Decomposition - the most powerful matrix factorization.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

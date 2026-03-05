@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logistic Regression - Complete Guide | ML Mastery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#machine-learning">Machine Learning</a><span>/</span>
+                <a href="classification.html">Classification</a><span>/</span>
+                <span>Logistic Regression</span>
+            </div>
+            <h1 class="page-title">🎯 Logistic Regression - Complete Guide</h1>
+            <p class="page-subtitle">Master the fundamental algorithm for binary and multi-class classification</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="sidebar-layout">
+                <aside class="sidebar">
+                    <nav class="sidebar-nav">
+                        <h3>On This Page</h3>
+                        <ul>
+                            <li><a href="#introduction">Introduction</a></li>
+                            <li><a href="#why-not-linear">Why Not Linear Regression?</a></li>
+                            <li><a href="#sigmoid">Sigmoid Function</a></li>
+                            <li><a href="#hypothesis">Hypothesis Function</a></li>
+                            <li><a href="#decision-boundary">Decision Boundary</a></li>
+                            <li><a href="#cost-function">Cost Function</a></li>
+                            <li><a href="#gradient-descent">Gradient Descent</a></li>
+                            <li><a href="#multiclass">Multi-class Classification</a></li>
+                            <li><a href="#implementation">Python Implementation</a></li>
+                            <li><a href="#evaluation">Evaluation Metrics</a></li>
+                            <li><a href="#regularization">Regularization</a></li>
+                            <li><a href="#real-world">Real-World Applications</a></li>
+                        </ul>
+                        <h3>Related Topics</h3>
+                        <ul>
+                            <li><a href="decision-trees.html">Decision Trees</a></li>
+                            <li><a href="svm.html">Support Vector Machines</a></li>
+                            <li><a href="linear-regression.html">Linear Regression</a></li>
+                        </ul>
+                    </nav>
+                </aside>
+
+                <div class="content">
+                    <!-- Introduction -->
+                    <section id="introduction">
+                        <h2>What is Logistic Regression?</h2>
+
+                        <p><strong>Logistic Regression</strong> is a supervised machine learning algorithm used for
+                            <strong>classification problems</strong> where the goal is to predict the probability that
+                            an instance belongs to a particular class.</p>
+
+                        <div class="info-box note">
+                            <div class="info-box-title">💡 Despite the Name...</div>
+                            <p>Despite having "Regression" in its name, Logistic Regression is actually a
+                                <strong>classification algorithm</strong>! The name comes from the fact that it uses a
+                                logistic (sigmoid) function to model the probability.</p>
+                        </div>
+
+                        <h3>Types of Classification Problems</h3>
+                        <ul>
+                            <li><strong>Binary Classification:</strong> Two classes (Yes/No, Spam/Not Spam,
+                                Malignant/Benign)</li>
+                            <li><strong>Multi-class Classification:</strong> More than two classes (Cat/Dog/Bird, Digit
+                                0-9)</li>
+                        </ul>
+
+                        <h3>Real-World Examples</h3>
+                        <ul>
+                            <li><strong>Email Spam Detection:</strong> Classify email as spam or not spam</li>
+                            <li><strong>Disease Diagnosis:</strong> Predict if a tumor is malignant or benign</li>
+                            <li><strong>Credit Risk:</strong> Predict if a customer will default on a loan</li>
+                            <li><strong>Customer Churn:</strong> Predict if a customer will leave</li>
+                            <li><strong>Sentiment Analysis:</strong> Classify text as positive, negative, or neutral
+                            </li>
+                        </ul>
+                    </section>
+
+                    <!-- Why Not Linear Regression -->
+                    <section id="why-not-linear">
+                        <h2>Why Can't We Use Linear Regression?</h2>
+
+                        <p>You might wonder: why not just use linear regression for classification? Let's see why it
+                            fails:</p>
+
+                        <h3>Problem 1: Output Range</h3>
+                        <p>Linear regression outputs any value from -∞ to +∞. But for classification, we need
+                            probabilities between 0 and 1.</p>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">Example Problem</span>
+                            </div>
+                            <div class="code-content">
+                                <pre>
+<span class="comment"># Linear regression might predict:</span>
+y = -0.5   <span class="comment"># What does this mean? -50% probability?</span>
+y = 1.3    <span class="comment"># 130% probability? Impossible!</span>
+
+<span class="comment"># We need outputs between 0 and 1</span>
+y = 0.75   <span class="comment"># 75% probability of belonging to class 1</span>
+</pre>
+                            </div>
+                        </div>
+
+                        <h3>Problem 2: Sensitivity to Outliers</h3>
+                        <p>A single outlier can drastically shift the decision boundary in linear regression, but barely
+                            affects logistic regression.</p>
+
+                        <h3>Problem 3: Non-Linear Relationship</h3>
+                        <p>The relationship between features and probability is typically S-shaped, not linear.</p>
+
+                        <div class="info-box tip">
+                            <div class="info-box-title">🎯 Solution</div>
+                            <p>We use the <strong>Sigmoid function</strong> to squash the output of linear regression
+                                into the range [0, 1], giving us probabilities!</p>
+                        </div>
+                    </section>
+
+                    <!-- Sigmoid Function -->
+                    <section id="sigmoid">
+                        <h2>The Sigmoid Function</h2>
+
+                        <p>The <strong>sigmoid function</strong> (also called logistic function) is the heart of
+                            logistic regression. It converts any real number to a value between 0 and 1.</p>
+
+                        <div class="formula">
+                            <div class="formula-name">Sigmoid Function</div>
+                            σ(z) = 1 / (1 + e⁻ᶻ)
+                        </div>
+
+                        <h3>Properties of Sigmoid</h3>
+                        <ul>
+                            <li><strong>Range:</strong> Output is always between 0 and 1</li>
+                            <li><strong>When z = 0:</strong> σ(0) = 0.5</li>
+                            <li><strong>When z → +∞:</strong> σ(z) → 1</li>
+                            <li><strong>When z → -∞:</strong> σ(z) → 0</li>
+                            <li><strong>Symmetric:</strong> σ(-z) = 1 - σ(z)</li>
+                            <li><strong>Derivative:</strong> σ'(z) = σ(z)(1 - σ(z)) — beautiful property!</li>
+                        </ul>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+
+<span class="keyword">def</span> <span class="function">sigmoid</span>(z):
+    <span class="string">"""
+    Compute the sigmoid function.
+    
+    σ(z) = 1 / (1 + e^(-z))
+    """</span>
+    <span class="keyword">return</span> <span class="number">1</span> / (<span class="number">1</span> + np.<span class="function">exp</span>(-z))
+
+<span class="comment"># Test sigmoid at different values</span>
+test_values = [-<span class="number">10</span>, -<span class="number">5</span>, -<span class="number">1</span>, <span class="number">0</span>, <span class="number">1</span>, <span class="number">5</span>, <span class="number">10</span>]
+<span class="keyword">for</span> z <span class="keyword">in</span> test_values:
+    <span class="keyword">print</span>(<span class="string">f"σ({z:3d}) = {sigmoid(z):.6f}"</span>)
+
+<span class="comment"># Output:</span>
+<span class="comment"># σ(-10) = 0.000045</span>
+<span class="comment"># σ( -5) = 0.006693</span>
+<span class="comment"># σ( -1) = 0.268941</span>
+<span class="comment"># σ(  0) = 0.500000</span>
+<span class="comment"># σ(  1) = 0.731059</span>
+<span class="comment"># σ(  5) = 0.993307</span>
+<span class="comment"># σ( 10) = 0.999955</span>
+
+<span class="comment"># Plot sigmoid curve</span>
+z = np.<span class="function">linspace</span>(-<span class="number">10</span>, <span class="number">10</span>, <span class="number">100</span>)
+plt.<span class="function">figure</span>(figsize=(<span class="number">10</span>, <span class="number">6</span>))
+plt.<span class="function">plot</span>(z, <span class="function">sigmoid</span>(z), <span class="string">'b-'</span>, linewidth=<span class="number">2</span>)
+plt.<span class="function">axhline</span>(y=<span class="number">0.5</span>, color=<span class="string">'r'</span>, linestyle=<span class="string">'--'</span>, label=<span class="string">'Threshold = 0.5'</span>)
+plt.<span class="function">axvline</span>(x=<span class="number">0</span>, color=<span class="string">'gray'</span>, linestyle=<span class="string">'--'</span>)
+plt.<span class="function">xlabel</span>(<span class="string">'z'</span>)
+plt.<span class="function">ylabel</span>(<span class="string">'σ(z)'</span>)
+plt.<span class="function">title</span>(<span class="string">'Sigmoid Function'</span>)
+plt.<span class="function">legend</span>()
+plt.<span class="function">grid</span>(<span class="keyword">True</span>)
+plt.<span class="function">show</span>()
+</pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Hypothesis Function -->
+                    <section id="hypothesis">
+                        <h2>The Logistic Regression Hypothesis</h2>
+
+                        <p>In logistic regression, we first compute a linear combination of features, then pass it
+                            through the sigmoid function:</p>
+
+                        <div class="formula">
+                            <div class="formula-name">Linear Part</div>
+                            z = θ₀ + θ₁x₁ + θ₂x₂ + ... + θₙxₙ = θᵀx
+                        </div>
+
+                        <div class="formula">
+                            <div class="formula-name">Logistic Hypothesis</div>
+                            h(x) = σ(θᵀx) = 1 / (1 + e^(-θᵀx))
+                        </div>
+
+                        <h3>Interpretation</h3>
+                        <p>The output h(x) represents the <strong>probability</strong> that y = 1 given x:</p>
+
+                        <div class="formula">
+                            <div class="formula-name">Probability Interpretation</div>
+                            h(x) = P(y = 1 | x; θ)
+                        </div>
+
+                        <p>Therefore:</p>
+                        <ul>
+                            <li>P(y = 1 | x) = h(x)</li>
+                            <li>P(y = 0 | x) = 1 - h(x)</li>
+                        </ul>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">Example</span>
+                            </div>
+                            <div class="code-content">
+                                <pre>
+<span class="comment"># If h(x) = 0.7 for an email</span>
+<span class="comment"># Interpretation: There is a 70% probability this email is spam</span>
+
+<span class="comment"># To make a prediction, use threshold (usually 0.5):</span>
+<span class="keyword">if</span> h(x) >= <span class="number">0.5</span>:
+    prediction = <span class="number">1</span>  <span class="comment"># Spam</span>
+<span class="keyword">else</span>:
+    prediction = <span class="number">0</span>  <span class="comment"># Not Spam</span>
+</pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Decision Boundary -->
+                    <section id="decision-boundary">
+                        <h2>Decision Boundary</h2>
+
+                        <p>The <strong>decision boundary</strong> is the line (or surface) that separates the two
+                            classes. It's where h(x) = 0.5.</p>
+
+                        <h3>Linear Decision Boundary</h3>
+                        <p>Since σ(z) = 0.5 when z = 0, the decision boundary occurs when:</p>
+
+                        <div class="formula">
+                            <div class="formula-name">Decision Boundary Condition</div>
+                            θ₀ + θ₁x₁ + θ₂x₂ = 0
+                        </div>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+
+<span class="comment"># Generate sample data</span>
+np.random.<span class="function">seed</span>(<span class="number">42</span>)
+X_class0 = np.random.<span class="function">randn</span>(<span class="number">50</span>, <span class="number">2</span>) + np.<span class="function">array</span>([-<span class="number">2</span>, -<span class="number">2</span>])
+X_class1 = np.random.<span class="function">randn</span>(<span class="number">50</span>, <span class="number">2</span>) + np.<span class="function">array</span>([<span class="number">2</span>, <span class="number">2</span>])
+
+<span class="comment"># Suppose we've learned these parameters</span>
+theta = np.<span class="function">array</span>([<span class="number">0</span>, <span class="number">1</span>, <span class="number">1</span>])  <span class="comment"># θ₀ + θ₁x₁ + θ₂x₂ = x₁ + x₂</span>
+
+<span class="comment"># Decision boundary: x₁ + x₂ = 0 → x₂ = -x₁</span>
+x1_boundary = np.<span class="function">linspace</span>(-<span class="number">5</span>, <span class="number">5</span>, <span class="number">100</span>)
+x2_boundary = -x1_boundary  <span class="comment"># From θ₁x₁ + θ₂x₂ = 0</span>
+
+<span class="comment"># Plot</span>
+plt.<span class="function">figure</span>(figsize=(<span class="number">10</span>, <span class="number">8</span>))
+plt.<span class="function">scatter</span>(X_class0[:, <span class="number">0</span>], X_class0[:, <span class="number">1</span>], c=<span class="string">'blue'</span>, label=<span class="string">'Class 0'</span>, alpha=<span class="number">0.7</span>)
+plt.<span class="function">scatter</span>(X_class1[:, <span class="number">0</span>], X_class1[:, <span class="number">1</span>], c=<span class="string">'red'</span>, label=<span class="string">'Class 1'</span>, alpha=<span class="number">0.7</span>)
+plt.<span class="function">plot</span>(x1_boundary, x2_boundary, <span class="string">'g-'</span>, linewidth=<span class="number">2</span>, label=<span class="string">'Decision Boundary'</span>)
+plt.<span class="function">fill_between</span>(x1_boundary, x2_boundary, <span class="number">5</span>, alpha=<span class="number">0.1</span>, color=<span class="string">'red'</span>)
+plt.<span class="function">fill_between</span>(x1_boundary, x2_boundary, -<span class="number">5</span>, alpha=<span class="number">0.1</span>, color=<span class="string">'blue'</span>)
+plt.<span class="function">xlabel</span>(<span class="string">'x₁'</span>)
+plt.<span class="function">ylabel</span>(<span class="string">'x₂'</span>)
+plt.<span class="function">legend</span>()
+plt.<span class="function">title</span>(<span class="string">'Linear Decision Boundary'</span>)
+plt.<span class="function">xlim</span>(-<span class="number">5</span>, <span class="number">5</span>)
+plt.<span class="function">ylim</span>(-<span class="number">5</span>, <span class="number">5</span>)
+plt.<span class="function">show</span>()
+</pre>
+                            </div>
+                        </div>
+
+                        <h3>Non-Linear Decision Boundaries</h3>
+                        <p>By adding polynomial features, logistic regression can learn complex, non-linear decision
+                            boundaries:</p>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">from</span> sklearn.preprocessing <span class="keyword">import</span> PolynomialFeatures
+
+<span class="comment"># Original features: [x₁, x₂]</span>
+<span class="comment"># Polynomial features (degree 2): [1, x₁, x₂, x₁², x₁x₂, x₂²]</span>
+
+poly = <span class="function">PolynomialFeatures</span>(degree=<span class="number">2</span>)
+X_poly = poly.<span class="function">fit_transform</span>(X)
+
+<span class="comment"># Now the hypothesis becomes:</span>
+<span class="comment"># h(x) = σ(θ₀ + θ₁x₁ + θ₂x₂ + θ₃x₁² + θ₄x₁x₂ + θ₅x₂²)</span>
+<span class="comment"># This can create circular or elliptical decision boundaries!</span>
+</pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Cost Function -->
+                    <section id="cost-function">
+                        <h2>Cost Function</h2>
+
+                        <p>We can't use MSE (Mean Squared Error) for logistic regression because it creates a non-convex
+                            function with many local minima. Instead, we use <strong>Binary Cross-Entropy Loss</strong>
+                            (also called Log Loss).</p>
+
+                        <h3>Why Not MSE?</h3>
+                        <div class="info-box warning">
+                            <div class="info-box-title">⚠️ Problem with MSE</div>
+                            <p>MSE + sigmoid creates a non-convex function. Gradient descent might get stuck in local
+                                minima and never find the global optimum!</p>
+                        </div>
+
+                        <h3>Binary Cross-Entropy Loss</h3>
+                        <p>For a single training example:</p>
+
+                        <div class="formula">
+                            <div class="formula-name">Loss for Single Example</div>
+                            L(h(x), y) = -[y·log(h(x)) + (1-y)·log(1-h(x))]
+                        </div>
+
+                        <p>Let's understand this:</p>
+                        <ul>
+                            <li><strong>When y = 1:</strong> Loss = -log(h(x))
+                                <ul>
+                                    <li>If h(x) → 1: Loss → 0 (correct prediction, low loss)</li>
+                                    <li>If h(x) → 0: Loss → ∞ (wrong prediction, high loss)</li>
+                                </ul>
+                            </li>
+                            <li><strong>When y = 0:</strong> Loss = -log(1-h(x))
+                                <ul>
+                                    <li>If h(x) → 0: Loss → 0 (correct prediction, low loss)</li>
+                                    <li>If h(x) → 1: Loss → ∞ (wrong prediction, high loss)</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                        <h3>Full Cost Function</h3>
+                        <p>For all m training examples:</p>
+
+                        <div class="formula">
+                            <div class="formula-name">Binary Cross-Entropy Cost</div>
+                            J(θ) = -(1/m) Σᵢ₌₁ᵐ [yⁱ·log(h(xⁱ)) + (1-yⁱ)·log(1-h(xⁱ))]
+                        </div>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">def</span> <span class="function">compute_cost</span>(X, y, theta):
+    <span class="string">"""
+    Compute Binary Cross-Entropy cost.
+    
+    Parameters:
+    -----------
+    X : numpy array of shape (m, n+1)
+        Design matrix with bias column
+    y : numpy array of shape (m,)
+        Binary labels (0 or 1)
+    theta : numpy array of shape (n+1,)
+        Model parameters
+    
+    Returns:
+    --------
+    cost : float
+        Binary cross-entropy cost
+    """</span>
+    m = <span class="function">len</span>(y)
+    
+    <span class="comment"># Compute hypothesis</span>
+    z = X @ theta
+    h = <span class="function">sigmoid</span>(z)
+    
+    <span class="comment"># Clip values to avoid log(0)</span>
+    epsilon = <span class="number">1e-7</span>
+    h = np.<span class="function">clip</span>(h, epsilon, <span class="number">1</span> - epsilon)
+    
+    <span class="comment"># Compute cost</span>
+    cost = -(<span class="number">1</span> / m) * np.<span class="function">sum</span>(
+        y * np.<span class="function">log</span>(h) + (<span class="number">1</span> - y) * np.<span class="function">log</span>(<span class="number">1</span> - h)
+    )
+    
+    <span class="keyword">return</span> cost
+</pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Gradient Descent -->
+                    <section id="gradient-descent">
+                        <h2>Gradient Descent for Logistic Regression</h2>
+
+                        <p>The update rule looks identical to linear regression, but the hypothesis h(x) is different!
+                        </p>
+
+                        <div class="formula">
+                            <div class="formula-name">Gradient Descent Update</div>
+                            θⱼ := θⱼ - α × (1/m) × Σᵢ₌₁ᵐ (h(xⁱ) - yⁱ) × xⱼⁱ
+                        </div>
+
+                        <p>In vectorized form:</p>
+                        <div class="formula">
+                            <div class="formula-name">Vectorized Update</div>
+                            θ := θ - (α/m) × Xᵀ(h(X) - y)
+                        </div>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">def</span> <span class="function">gradient_descent</span>(X, y, theta, alpha, num_iterations):
+    <span class="string">"""
+    Perform gradient descent for logistic regression.
+    
+    Parameters:
+    -----------
+    X : numpy array of shape (m, n+1)
+        Design matrix with bias column
+    y : numpy array of shape (m,)
+        Binary labels
+    theta : numpy array of shape (n+1,)
+        Initial parameters
+    alpha : float
+        Learning rate
+    num_iterations : int
+        Number of iterations
+    
+    Returns:
+    --------
+    theta : numpy array
+        Optimized parameters
+    cost_history : list
+        Cost at each iteration
+    """</span>
+    m = <span class="function">len</span>(y)
+    cost_history = []
+    
+    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(num_iterations):
+        <span class="comment"># Forward pass: compute predictions</span>
+        z = X @ theta
+        h = <span class="function">sigmoid</span>(z)
+        
+        <span class="comment"># Compute gradient</span>
+        gradient = (<span class="number">1</span> / m) * (X.T @ (h - y))
+        
+        <span class="comment"># Update parameters</span>
+        theta = theta - alpha * gradient
+        
+        <span class="comment"># Track cost</span>
+        cost = <span class="function">compute_cost</span>(X, y, theta)
+        cost_history.<span class="function">append</span>(cost)
+        
+        <span class="keyword">if</span> i % <span class="number">1000</span> == <span class="number">0</span>:
+            <span class="keyword">print</span>(<span class="string">f"Iteration {i}: Cost = {cost:.4f}"</span>)
+    
+    <span class="keyword">return</span> theta, cost_history
+
+<span class="comment"># Example usage</span>
+np.random.<span class="function">seed</span>(<span class="number">42</span>)
+
+<span class="comment"># Generate binary classification data</span>
+X_class0 = np.random.<span class="function">randn</span>(<span class="number">50</span>, <span class="number">2</span>) + np.<span class="function">array</span>([-<span class="number">1</span>, -<span class="number">1</span>])
+X_class1 = np.random.<span class="function">randn</span>(<span class="number">50</span>, <span class="number">2</span>) + np.<span class="function">array</span>([<span class="number">1</span>, <span class="number">1</span>])
+X = np.<span class="function">vstack</span>([X_class0, X_class1])
+y = np.<span class="function">array</span>([<span class="number">0</span>] * <span class="number">50</span> + [<span class="number">1</span>] * <span class="number">50</span>)
+
+<span class="comment"># Add bias column</span>
+X_b = np.<span class="function">column_stack</span>([np.<span class="function">ones</span>(<span class="function">len</span>(X)), X])
+
+<span class="comment"># Train</span>
+theta_init = np.<span class="function">zeros</span>(<span class="number">3</span>)
+theta_final, history = <span class="function">gradient_descent</span>(X_b, y, theta_init, alpha=<span class="number">0.1</span>, num_iterations=<span class="number">5000</span>)
+
+<span class="keyword">print</span>(<span class="string">f"\nLearned parameters: {theta_final}"</span>)
+</pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Multiclass -->
+                    <section id="multiclass">
+                        <h2>Multi-class Classification</h2>
+
+                        <p>Logistic regression naturally handles binary classification. For multi-class problems, we
+                            have two main approaches:</p>
+
+                        <h3>1. One-vs-Rest (OvR) / One-vs-All (OvA)</h3>
+                        <p>Train K separate binary classifiers, one for each class. Each classifier distinguishes "class
+                            k" from "all other classes".</p>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">Example: 3-class problem</span>
+                            </div>
+                            <div class="code-content">
+                                <pre>
+<span class="comment"># For classes: Cat, Dog, Bird</span>
+
+<span class="comment"># Classifier 1: Cat vs (Dog, Bird)</span>
+<span class="comment"># Classifier 2: Dog vs (Cat, Bird)</span>
+<span class="comment"># Classifier 3: Bird vs (Cat, Dog)</span>
+
+<span class="comment"># Prediction: Choose class with highest probability</span>
+<span class="comment"># if P(Cat) = 0.7, P(Dog) = 0.5, P(Bird) = 0.3</span>
+<span class="comment"># → Predict: Cat</span>
+</pre>
+                            </div>
+                        </div>
+
+                        <h3>2. Softmax Regression (Multinomial Logistic Regression)</h3>
+                        <p>Direct generalization of logistic regression to multiple classes. Uses the <strong>Softmax
+                                function</strong>:</p>
+
+                        <div class="formula">
+                            <div class="formula-name">Softmax Function</div>
+                            P(y = k | x) = e^(θₖᵀx) / Σⱼ₌₁ᴷ e^(θⱼᵀx)
+                        </div>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">from</span> sklearn.linear_model <span class="keyword">import</span> LogisticRegression
+
+<span class="comment"># One-vs-Rest (default)</span>
+clf_ovr = <span class="function">LogisticRegression</span>(multi_class=<span class="string">'ovr'</span>)
+clf_ovr.<span class="function">fit</span>(X_train, y_train)
+
+<span class="comment"># Softmax (multinomial)</span>
+clf_softmax = <span class="function">LogisticRegression</span>(multi_class=<span class="string">'multinomial'</span>, solver=<span class="string">'lbfgs'</span>)
+clf_softmax.<span class="function">fit</span>(X_train, y_train)
+
+<span class="comment"># Both give class probabilities that sum to 1</span>
+probabilities = clf_softmax.<span class="function">predict_proba</span>(X_test)
+<span class="keyword">print</span>(probabilities[<span class="number">0</span>])  <span class="comment"># e.g., [0.1, 0.7, 0.2] for 3 classes</span>
+</pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Implementation -->
+                    <section id="implementation">
+                        <h2>Complete Python Implementation</h2>
+
+                        <h3>From Scratch</h3>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="keyword">class</span> <span class="function">LogisticRegressionFromScratch</span>:
+    <span class="string">"""Logistic Regression implementation from scratch."""</span>
+    
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, learning_rate=<span class="number">0.01</span>, n_iterations=<span class="number">1000</span>, threshold=<span class="number">0.5</span>):
+        self.learning_rate = learning_rate
+        self.n_iterations = n_iterations
+        self.threshold = threshold
+        self.theta = <span class="keyword">None</span>
+        self.cost_history = []
+    
+    <span class="keyword">def</span> <span class="function">_sigmoid</span>(self, z):
+        <span class="string">"""Sigmoid activation function."""</span>
+        <span class="keyword">return</span> <span class="number">1</span> / (<span class="number">1</span> + np.<span class="function">exp</span>(-np.<span class="function">clip</span>(z, -<span class="number">500</span>, <span class="number">500</span>)))
+    
+    <span class="keyword">def</span> <span class="function">_compute_cost</span>(self, h, y):
+        <span class="string">"""Compute binary cross-entropy cost."""</span>
+        m = <span class="function">len</span>(y)
+        epsilon = <span class="number">1e-7</span>
+        h = np.<span class="function">clip</span>(h, epsilon, <span class="number">1</span> - epsilon)
+        cost = -(<span class="number">1</span> / m) * np.<span class="function">sum</span>(y * np.<span class="function">log</span>(h) + (<span class="number">1</span> - y) * np.<span class="function">log</span>(<span class="number">1</span> - h))
+        <span class="keyword">return</span> cost
+    
+    <span class="keyword">def</span> <span class="function">fit</span>(self, X, y):
+        <span class="string">"""Train the model using gradient descent."""</span>
+        <span class="comment"># Add bias column</span>
+        X_b = np.<span class="function">column_stack</span>([np.<span class="function">ones</span>(<span class="function">len</span>(X)), X])
+        m, n = X_b.shape
+        
+        <span class="comment"># Initialize parameters</span>
+        self.theta = np.<span class="function">zeros</span>(n)
+        
+        <span class="comment"># Gradient descent</span>
+        <span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(self.n_iterations):
+            <span class="comment"># Forward pass</span>
+            z = X_b @ self.theta
+            h = self.<span class="function">_sigmoid</span>(z)
+            
+            <span class="comment"># Compute gradient</span>
+            gradient = (<span class="number">1</span> / m) * (X_b.T @ (h - y))
+            
+            <span class="comment"># Update weights</span>
+            self.theta -= self.learning_rate * gradient
+            
+            <span class="comment"># Track cost</span>
+            cost = self.<span class="function">_compute_cost</span>(h, y)
+            self.cost_history.<span class="function">append</span>(cost)
+        
+        <span class="keyword">return</span> self
+    
+    <span class="keyword">def</span> <span class="function">predict_proba</span>(self, X):
+        <span class="string">"""Return probability predictions."""</span>
+        X_b = np.<span class="function">column_stack</span>([np.<span class="function">ones</span>(<span class="function">len</span>(X)), X])
+        <span class="keyword">return</span> self.<span class="function">_sigmoid</span>(X_b @ self.theta)
+    
+    <span class="keyword">def</span> <span class="function">predict</span>(self, X):
+        <span class="string">"""Return class predictions."""</span>
+        <span class="keyword">return</span> (self.<span class="function">predict_proba</span>(X) >= self.threshold).<span class="function">astype</span>(<span class="keyword">int</span>)
+    
+    <span class="keyword">def</span> <span class="function">score</span>(self, X, y):
+        <span class="string">"""Return accuracy score."""</span>
+        predictions = self.<span class="function">predict</span>(X)
+        <span class="keyword">return</span> np.<span class="function">mean</span>(predictions == y)
+
+<span class="comment"># Example usage</span>
+np.random.<span class="function">seed</span>(<span class="number">42</span>)
+
+<span class="comment"># Generate data</span>
+X_class0 = np.random.<span class="function">randn</span>(<span class="number">100</span>, <span class="number">2</span>) + np.<span class="function">array</span>([-<span class="number">1</span>, -<span class="number">1</span>])
+X_class1 = np.random.<span class="function">randn</span>(<span class="number">100</span>, <span class="number">2</span>) + np.<span class="function">array</span>([<span class="number">1</span>, <span class="number">1</span>])
+X = np.<span class="function">vstack</span>([X_class0, X_class1])
+y = np.<span class="function">array</span>([<span class="number">0</span>] * <span class="number">100</span> + [<span class="number">1</span>] * <span class="number">100</span>)
+
+<span class="comment"># Shuffle data</span>
+indices = np.random.<span class="function">permutation</span>(<span class="function">len</span>(X))
+X, y = X[indices], y[indices]
+
+<span class="comment"># Split</span>
+X_train, X_test = X[:<span class="number">160</span>], X[<span class="number">160</span>:]
+y_train, y_test = y[:<span class="number">160</span>], y[<span class="number">160</span>:]
+
+<span class="comment"># Train</span>
+model = <span class="function">LogisticRegressionFromScratch</span>(learning_rate=<span class="number">0.1</span>, n_iterations=<span class="number">5000</span>)
+model.<span class="function">fit</span>(X_train, y_train)
+
+<span class="keyword">print</span>(<span class="string">f"Training Accuracy: {model.score(X_train, y_train):.4f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Test Accuracy: {model.score(X_test, y_test):.4f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Parameters: {model.theta}"</span>)
+</pre>
+                            </div>
+                        </div>
+
+                        <h3>Using Scikit-Learn</h3>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">from</span> sklearn.linear_model <span class="keyword">import</span> LogisticRegression
+<span class="keyword">from</span> sklearn.model_selection <span class="keyword">import</span> train_test_split
+<span class="keyword">from</span> sklearn.preprocessing <span class="keyword">import</span> StandardScaler
+<span class="keyword">from</span> sklearn.metrics <span class="keyword">import</span> accuracy_score, classification_report, confusion_matrix
+
+<span class="comment"># Load and prepare data</span>
+X_train, X_test, y_train, y_test = <span class="function">train_test_split</span>(
+    X, y, test_size=<span class="number">0.2</span>, random_state=<span class="number">42</span>
+)
+
+<span class="comment"># Scale features</span>
+scaler = <span class="function">StandardScaler</span>()
+X_train_scaled = scaler.<span class="function">fit_transform</span>(X_train)
+X_test_scaled = scaler.<span class="function">transform</span>(X_test)
+
+<span class="comment"># Train model</span>
+model = <span class="function">LogisticRegression</span>(random_state=<span class="number">42</span>)
+model.<span class="function">fit</span>(X_train_scaled, y_train)
+
+<span class="comment"># Predictions</span>
+y_pred = model.<span class="function">predict</span>(X_test_scaled)
+y_proba = model.<span class="function">predict_proba</span>(X_test_scaled)
+
+<span class="comment"># Evaluation</span>
+<span class="keyword">print</span>(<span class="string">"Accuracy:"</span>, <span class="function">accuracy_score</span>(y_test, y_pred))
+<span class="keyword">print</span>(<span class="string">"\nClassification Report:"</span>)
+<span class="keyword">print</span>(<span class="function">classification_report</span>(y_test, y_pred))
+<span class="keyword">print</span>(<span class="string">"\nConfusion Matrix:"</span>)
+<span class="keyword">print</span>(<span class="function">confusion_matrix</span>(y_test, y_pred))
+</pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Evaluation Metrics -->
+                    <section id="evaluation">
+                        <h2>Evaluation Metrics for Classification</h2>
+
+                        <h3>Confusion Matrix</h3>
+                        <p>A table showing actual vs predicted classes:</p>
+
+                        <table style="width: 100%; border-collapse: collapse; margin: var(--space-6) 0;">
+                            <thead>
+                                <tr style="background: var(--surface-2);">
+                                    <th style="padding: var(--space-4); border: 1px solid var(--border);"></th>
+                                    <th style="padding: var(--space-4); border: 1px solid var(--border);">Predicted
+                                        Negative</th>
+                                    <th style="padding: var(--space-4); border: 1px solid var(--border);">Predicted
+                                        Positive</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td
+                                        style="padding: var(--space-4); border: 1px solid var(--border); font-weight: bold;">
+                                        Actual Negative</td>
+                                    <td
+                                        style="padding: var(--space-4); border: 1px solid var(--border); background: rgba(0,255,0,0.1);">
+                                        True Negative (TN)</td>
+                                    <td
+                                        style="padding: var(--space-4); border: 1px solid var(--border); background: rgba(255,0,0,0.1);">
+                                        False Positive (FP)</td>
+                                </tr>
+                                <tr>
+                                    <td
+                                        style="padding: var(--space-4); border: 1px solid var(--border); font-weight: bold;">
+                                        Actual Positive</td>
+                                    <td
+                                        style="padding: var(--space-4); border: 1px solid var(--border); background: rgba(255,0,0,0.1);">
+                                        False Negative (FN)</td>
+                                    <td
+                                        style="padding: var(--space-4); border: 1px solid var(--border); background: rgba(0,255,0,0.1);">
+                                        True Positive (TP)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h3>Key Metrics</h3>
+
+                        <div class="formula">
+                            <div class="formula-name">Accuracy</div>
+                            Accuracy = (TP + TN) / (TP + TN + FP + FN)
+                        </div>
+                        <p><strong>When to use:</strong> Balanced classes. <strong>Limitation:</strong> Misleading for
+                            imbalanced data!</p>
+
+                        <div class="formula">
+                            <div class="formula-name">Precision</div>
+                            Precision = TP / (TP + FP)
+                        </div>
+                        <p><strong>Interpretation:</strong> "Of all predicted positives, how many were correct?"</p>
+                        <p><strong>When to focus on:</strong> When false positives are costly (spam detection)</p>
+
+                        <div class="formula">
+                            <div class="formula-name">Recall (Sensitivity)</div>
+                            Recall = TP / (TP + FN)
+                        </div>
+                        <p><strong>Interpretation:</strong> "Of all actual positives, how many did we catch?"</p>
+                        <p><strong>When to focus on:</strong> When false negatives are costly (cancer detection)</p>
+
+                        <div class="formula">
+                            <div class="formula-name">F1 Score</div>
+                            F1 = 2 × (Precision × Recall) / (Precision + Recall)
+                        </div>
+                        <p><strong>Interpretation:</strong> Harmonic mean of precision and recall. Good balanced metric.
+                        </p>
+
+                        <h3>ROC Curve and AUC</h3>
+                        <p>The <strong>ROC curve</strong> plots True Positive Rate vs False Positive Rate at various
+                            thresholds.</p>
+                        <p><strong>AUC (Area Under Curve):</strong> Higher is better. AUC = 1 is perfect, AUC = 0.5 is
+                            random guessing.</p>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">from</span> sklearn.metrics <span class="keyword">import</span> roc_curve, auc
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+
+<span class="comment"># Get probabilities for positive class</span>
+y_proba = model.<span class="function">predict_proba</span>(X_test_scaled)[:, <span class="number">1</span>]
+
+<span class="comment"># Compute ROC curve</span>
+fpr, tpr, thresholds = <span class="function">roc_curve</span>(y_test, y_proba)
+roc_auc = <span class="function">auc</span>(fpr, tpr)
+
+<span class="comment"># Plot</span>
+plt.<span class="function">figure</span>(figsize=(<span class="number">8</span>, <span class="number">6</span>))
+plt.<span class="function">plot</span>(fpr, tpr, color=<span class="string">'blue'</span>, label=<span class="string">f'ROC Curve (AUC = {roc_auc:.2f})'</span>)
+plt.<span class="function">plot</span>([<span class="number">0</span>, <span class="number">1</span>], [<span class="number">0</span>, <span class="number">1</span>], color=<span class="string">'gray'</span>, linestyle=<span class="string">'--'</span>, label=<span class="string">'Random Classifier'</span>)
+plt.<span class="function">xlabel</span>(<span class="string">'False Positive Rate'</span>)
+plt.<span class="function">ylabel</span>(<span class="string">'True Positive Rate'</span>)
+plt.<span class="function">title</span>(<span class="string">'ROC Curve'</span>)
+plt.<span class="function">legend</span>()
+plt.<span class="function">show</span>()
+</pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Regularization -->
+                    <section id="regularization">
+                        <h2>Regularization</h2>
+
+                        <p>Regularization prevents overfitting by penalizing large coefficients.</p>
+
+                        <h3>L2 Regularization (Ridge)</h3>
+                        <div class="formula">
+                            <div class="formula-name">L2 Regularized Cost</div>
+                            J(θ) = -[log-likelihood] + (λ/2m) Σθⱼ²
+                        </div>
+
+                        <h3>L1 Regularization (Lasso)</h3>
+                        <div class="formula">
+                            <div class="formula-name">L1 Regularized Cost</div>
+                            J(θ) = -[log-likelihood] + (λ/m) Σ|θⱼ|
+                        </div>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">from</span> sklearn.linear_model <span class="keyword">import</span> LogisticRegression
+
+<span class="comment"># L2 regularization (default)</span>
+model_l2 = <span class="function">LogisticRegression</span>(penalty=<span class="string">'l2'</span>, C=<span class="number">1.0</span>)  <span class="comment"># C = 1/λ</span>
+
+<span class="comment"># L1 regularization</span>
+model_l1 = <span class="function">LogisticRegression</span>(penalty=<span class="string">'l1'</span>, C=<span class="number">1.0</span>, solver=<span class="string">'saga'</span>)
+
+<span class="comment"># Elastic Net (L1 + L2)</span>
+model_elastic = <span class="function">LogisticRegression</span>(penalty=<span class="string">'elasticnet'</span>, C=<span class="number">1.0</span>, 
+                                    solver=<span class="string">'saga'</span>, l1_ratio=<span class="number">0.5</span>)
+
+<span class="comment"># Stronger regularization (smaller C = larger λ)</span>
+model_strong = <span class="function">LogisticRegression</span>(C=<span class="number">0.01</span>)  <span class="comment"># More regularization</span>
+</pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Real World -->
+                    <section id="real-world">
+                        <h2>Real-World Applications</h2>
+
+                        <h3>Example: Credit Card Fraud Detection</h3>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">from</span> sklearn.linear_model <span class="keyword">import</span> LogisticRegression
+<span class="keyword">from</span> sklearn.model_selection <span class="keyword">import</span> train_test_split
+<span class="keyword">from</span> sklearn.preprocessing <span class="keyword">import</span> StandardScaler
+<span class="keyword">from</span> sklearn.metrics <span class="keyword">import</span> classification_report, roc_auc_score
+<span class="keyword">from</span> imblearn.over_sampling <span class="keyword">import</span> SMOTE
+
+<span class="comment"># Suppose we have credit card transaction data</span>
+<span class="comment"># X = transaction features (amount, time, etc.)</span>
+<span class="comment"># y = 0 (legitimate) or 1 (fraud)</span>
+
+<span class="comment"># Split data</span>
+X_train, X_test, y_train, y_test = <span class="function">train_test_split</span>(
+    X, y, test_size=<span class="number">0.2</span>, random_state=<span class="number">42</span>, stratify=y
+)
+
+<span class="comment"># Handle class imbalance (fraud is rare)</span>
+smote = <span class="function">SMOTE</span>(random_state=<span class="number">42</span>)
+X_train_balanced, y_train_balanced = smote.<span class="function">fit_resample</span>(X_train, y_train)
+
+<span class="comment"># Scale features</span>
+scaler = <span class="function">StandardScaler</span>()
+X_train_scaled = scaler.<span class="function">fit_transform</span>(X_train_balanced)
+X_test_scaled = scaler.<span class="function">transform</span>(X_test)
+
+<span class="comment"># Train with class weights</span>
+model = <span class="function">LogisticRegression</span>(
+    class_weight=<span class="string">'balanced'</span>,  <span class="comment"># Handle imbalance</span>
+    C=<span class="number">0.1</span>,                     <span class="comment"># Regularization</span>
+    max_iter=<span class="number">1000</span>
+)
+model.<span class="function">fit</span>(X_train_scaled, y_train_balanced)
+
+<span class="comment"># Evaluate</span>
+y_pred = model.<span class="function">predict</span>(X_test_scaled)
+y_proba = model.<span class="function">predict_proba</span>(X_test_scaled)[:, <span class="number">1</span>]
+
+<span class="keyword">print</span>(<span class="string">"Classification Report:"</span>)
+<span class="keyword">print</span>(<span class="function">classification_report</span>(y_test, y_pred))
+<span class="keyword">print</span>(<span class="string">f"ROC-AUC: {roc_auc_score(y_test, y_proba):.4f}"</span>)
+
+<span class="comment"># For fraud detection, we might lower threshold to catch more fraud</span>
+y_pred_adjusted = (y_proba >= <span class="number">0.3</span>).<span class="function">astype</span>(<span class="keyword">int</span>)  <span class="comment"># Lower threshold</span>
+</pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Navigation -->
+                    <div class="card" style="margin-top: var(--space-12); text-align: center;">
+                        <h3>Continue Learning</h3>
+                        <div style="display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap;">
+                            <a href="decision-trees.html" class="btn btn-primary">Decision Trees →</a>
+                            <a href="svm.html" class="btn btn-secondary">Support Vector Machines →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

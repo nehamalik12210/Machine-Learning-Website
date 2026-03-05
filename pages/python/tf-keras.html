@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keras API | ML Mastery</title>
+    <meta name="description"
+        content="Master Keras: Sequential API, Functional API, custom layers, and model building patterns.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#python">Python</a><span>/</span>
+                <a href="tensorflow.html">TensorFlow</a><span>/</span>
+                <span>Keras API</span>
+            </div>
+            <h1 class="page-title">🏗️ Keras API</h1>
+            <p class="page-subtitle">Build neural networks with TensorFlow's high-level API</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <div class="info-box note">
+                    <div class="info-box-title">💡 Three Ways to Build Models</div>
+                    <p>Keras offers three APIs: <strong>Sequential</strong> (simple stacks),
+                        <strong>Functional</strong> (complex architectures), and <strong>Subclassing</strong>
+                        (full control). Choose based on your needs.
+                    </p>
+                </div>
+
+                <!-- Sequential API -->
+                <section id="sequential">
+                    <h2>Sequential API</h2>
+                    <p>Best for simple, linear stacks of layers. Most common for beginners.</p>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> tensorflow <span class="keyword">import</span> keras
+<span class="keyword">from</span> tensorflow.keras <span class="keyword">import</span> layers
+
+<span class="comment"># Method 1: Pass list of layers</span>
+model = keras.<span class="function">Sequential</span>([
+    layers.<span class="function">Dense</span>(<span class="number">256</span>, activation=<span class="string">'relu'</span>, input_shape=(<span class="number">784</span>,)),
+    layers.<span class="function">Dropout</span>(<span class="number">0.3</span>),
+    layers.<span class="function">Dense</span>(<span class="number">128</span>, activation=<span class="string">'relu'</span>),
+    layers.<span class="function">Dropout</span>(<span class="number">0.2</span>),
+    layers.<span class="function">Dense</span>(<span class="number">10</span>, activation=<span class="string">'softmax'</span>)
+])
+
+<span class="comment"># Method 2: Add layers incrementally</span>
+model = keras.<span class="function">Sequential</span>()
+model.<span class="function">add</span>(layers.<span class="function">Dense</span>(<span class="number">256</span>, activation=<span class="string">'relu'</span>, input_shape=(<span class="number">784</span>,)))
+model.<span class="function">add</span>(layers.<span class="function">Dense</span>(<span class="number">10</span>, activation=<span class="string">'softmax'</span>))
+
+<span class="comment"># View model summary</span>
+model.<span class="function">summary</span>()</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Functional API -->
+                <section id="functional">
+                    <h2>Functional API</h2>
+                    <p>For complex architectures: multi-input/output, skip connections, shared layers.</p>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Define inputs</span>
+inputs = keras.<span class="function">Input</span>(shape=(<span class="number">784</span>,))
+
+<span class="comment"># Build the graph</span>
+x = layers.<span class="function">Dense</span>(<span class="number">256</span>, activation=<span class="string">'relu'</span>)(inputs)
+x = layers.<span class="function">Dropout</span>(<span class="number">0.3</span>)(x)
+x = layers.<span class="function">Dense</span>(<span class="number">128</span>, activation=<span class="string">'relu'</span>)(x)
+outputs = layers.<span class="function">Dense</span>(<span class="number">10</span>, activation=<span class="string">'softmax'</span>)(x)
+
+<span class="comment"># Create model</span>
+model = keras.<span class="function">Model</span>(inputs=inputs, outputs=outputs)
+
+<span class="comment"># Example: Skip connection (ResNet-style)</span>
+inputs = keras.<span class="function">Input</span>(shape=(<span class="number">256</span>,))
+x = layers.<span class="function">Dense</span>(<span class="number">256</span>, activation=<span class="string">'relu'</span>)(inputs)
+x = layers.<span class="function">Dense</span>(<span class="number">256</span>)(x)
+x = layers.<span class="function">Add</span>()([x, inputs])  <span class="comment"># Skip connection!</span>
+x = layers.<span class="function">Activation</span>(<span class="string">'relu'</span>)(x)
+outputs = layers.<span class="function">Dense</span>(<span class="number">10</span>, activation=<span class="string">'softmax'</span>)(x)
+model = keras.<span class="function">Model</span>(inputs, outputs)
+
+<span class="comment"># Example: Multi-input</span>
+text_input = keras.<span class="function">Input</span>(shape=(<span class="number">100</span>,), name=<span class="string">'text'</span>)
+image_input = keras.<span class="function">Input</span>(shape=(<span class="number">64</span>, <span class="number">64</span>, <span class="number">3</span>), name=<span class="string">'image'</span>)
+
+text_features = layers.<span class="function">Dense</span>(<span class="number">64</span>)(text_input)
+image_features = layers.<span class="function">Flatten</span>()(image_input)
+image_features = layers.<span class="function">Dense</span>(<span class="number">64</span>)(image_features)
+
+combined = layers.<span class="function">Concatenate</span>()([text_features, image_features])
+outputs = layers.<span class="function">Dense</span>(<span class="number">1</span>, activation=<span class="string">'sigmoid'</span>)(combined)
+
+model = keras.<span class="function">Model</span>(inputs=[text_input, image_input], outputs=outputs)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Common Layers -->
+                <section id="layers">
+                    <h2>Common Layers</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Dense (Fully Connected)</span>
+layers.<span class="function">Dense</span>(units=<span class="number">128</span>, activation=<span class="string">'relu'</span>)
+
+<span class="comment"># Convolutional</span>
+layers.<span class="function">Conv2D</span>(filters=<span class="number">64</span>, kernel_size=<span class="number">3</span>, padding=<span class="string">'same'</span>, activation=<span class="string">'relu'</span>)
+layers.<span class="function">Conv1D</span>(filters=<span class="number">32</span>, kernel_size=<span class="number">5</span>)
+
+<span class="comment"># Pooling</span>
+layers.<span class="function">MaxPooling2D</span>(pool_size=(<span class="number">2</span>, <span class="number">2</span>))
+layers.<span class="function">GlobalAveragePooling2D</span>()
+
+<span class="comment"># Recurrent</span>
+layers.<span class="function">LSTM</span>(units=<span class="number">128</span>, return_sequences=<span class="keyword">True</span>)
+layers.<span class="function">GRU</span>(units=<span class="number">64</span>)
+layers.<span class="function">Bidirectional</span>(layers.<span class="function">LSTM</span>(<span class="number">64</span>))
+
+<span class="comment"># Normalization & Regularization</span>
+layers.<span class="function">BatchNormalization</span>()
+layers.<span class="function">LayerNormalization</span>()
+layers.<span class="function">Dropout</span>(<span class="number">0.3</span>)
+layers.<span class="function">SpatialDropout2D</span>(<span class="number">0.2</span>)
+
+<span class="comment"># Reshaping</span>
+layers.<span class="function">Flatten</span>()
+layers.<span class="function">Reshape</span>(target_shape=(<span class="number">8</span>, <span class="number">8</span>, <span class="number">64</span>))
+
+<span class="comment"># Embedding (for NLP)</span>
+layers.<span class="function">Embedding</span>(input_dim=<span class="number">10000</span>, output_dim=<span class="number">128</span>)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CNN Example -->
+                <section id="cnn">
+                    <h2>CNN Example</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Image classification CNN</span>
+model = keras.<span class="function">Sequential</span>([
+    <span class="comment"># Block 1</span>
+    layers.<span class="function">Conv2D</span>(<span class="number">32</span>, <span class="number">3</span>, padding=<span class="string">'same'</span>, activation=<span class="string">'relu'</span>, 
+                 input_shape=(<span class="number">224</span>, <span class="number">224</span>, <span class="number">3</span>)),
+    layers.<span class="function">BatchNormalization</span>(),
+    layers.<span class="function">MaxPooling2D</span>(),
+    
+    <span class="comment"># Block 2</span>
+    layers.<span class="function">Conv2D</span>(<span class="number">64</span>, <span class="number">3</span>, padding=<span class="string">'same'</span>, activation=<span class="string">'relu'</span>),
+    layers.<span class="function">BatchNormalization</span>(),
+    layers.<span class="function">MaxPooling2D</span>(),
+    
+    <span class="comment"># Block 3</span>
+    layers.<span class="function">Conv2D</span>(<span class="number">128</span>, <span class="number">3</span>, padding=<span class="string">'same'</span>, activation=<span class="string">'relu'</span>),
+    layers.<span class="function">BatchNormalization</span>(),
+    layers.<span class="function">GlobalAveragePooling2D</span>(),
+    
+    <span class="comment"># Classifier</span>
+    layers.<span class="function">Dense</span>(<span class="number">256</span>, activation=<span class="string">'relu'</span>),
+    layers.<span class="function">Dropout</span>(<span class="number">0.5</span>),
+    layers.<span class="function">Dense</span>(<span class="number">10</span>, activation=<span class="string">'softmax'</span>)
+])</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Model Subclassing -->
+                <section id="subclassing">
+                    <h2>Model Subclassing</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">class</span> <span class="function">MyModel</span>(keras.Model):
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, num_classes=<span class="number">10</span>):
+        <span class="function">super</span>().<span class="function">__init__</span>()
+        self.dense1 = layers.<span class="function">Dense</span>(<span class="number">256</span>, activation=<span class="string">'relu'</span>)
+        self.dense2 = layers.<span class="function">Dense</span>(<span class="number">128</span>, activation=<span class="string">'relu'</span>)
+        self.classifier = layers.<span class="function">Dense</span>(num_classes, activation=<span class="string">'softmax'</span>)
+        self.dropout = layers.<span class="function">Dropout</span>(<span class="number">0.3</span>)
+    
+    <span class="keyword">def</span> <span class="function">call</span>(self, inputs, training=<span class="keyword">False</span>):
+        x = self.<span class="function">dense1</span>(inputs)
+        <span class="keyword">if</span> training:
+            x = self.<span class="function">dropout</span>(x)
+        x = self.<span class="function">dense2</span>(x)
+        <span class="keyword">return</span> self.<span class="function">classifier</span>(x)
+
+<span class="comment"># Use like any other model</span>
+model = <span class="function">MyModel</span>(num_classes=<span class="number">10</span>)
+model.<span class="function">compile</span>(optimizer=<span class="string">'adam'</span>, loss=<span class="string">'sparse_categorical_crossentropy'</span>)
+model.<span class="function">fit</span>(x_train, y_train, epochs=<span class="number">10</span>)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="tf-training.html" class="card" style="text-decoration: none;">
+                            <h4>🔄 Training</h4>
+                            <p>Compile and train models.</p>
+                        </a>
+                        <a href="pytorch-models.html" class="card" style="text-decoration: none;">
+                            <h4>🔥 PyTorch Models</h4>
+                            <p>Compare with nn.Module.</p>
+                        </a>
+                        <a href="../deep-learning/cnn.html" class="card" style="text-decoration: none;">
+                            <h4>🖼️ CNNs</h4>
+                            <p>Convolutional networks.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

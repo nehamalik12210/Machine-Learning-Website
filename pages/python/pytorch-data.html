@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PyTorch Data Loading | ML Mastery</title>
+    <meta name="description"
+        content="Master PyTorch data loading: Dataset, DataLoader, transforms, and efficient batching.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#python">Python</a><span>/</span>
+                <a href="pytorch.html">PyTorch</a><span>/</span>
+                <span>Data Loading</span>
+            </div>
+            <h1 class="page-title">📦 PyTorch Data Loading</h1>
+            <p class="page-subtitle">Efficient data pipelines with Dataset and DataLoader</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <div class="info-box note">
+                    <div class="info-box-title">💡 Why Data Loading Matters</div>
+                    <p>Efficient data loading prevents GPU idle time. PyTorch's DataLoader handles batching,
+                        shuffling, parallel loading, and automatic memory pinning for GPU transfer.</p>
+                </div>
+
+                <!-- Custom Dataset -->
+                <section id="dataset">
+                    <h2>Custom Dataset</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> torch.utils.data <span class="keyword">import</span> Dataset, DataLoader
+
+<span class="keyword">class</span> <span class="function">CustomDataset</span>(Dataset):
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, data, labels, transform=<span class="keyword">None</span>):
+        self.data = data
+        self.labels = labels
+        self.transform = transform
+    
+    <span class="keyword">def</span> <span class="function">__len__</span>(self):
+        <span class="comment"># Required: return dataset size</span>
+        <span class="keyword">return</span> <span class="function">len</span>(self.data)
+    
+    <span class="keyword">def</span> <span class="function">__getitem__</span>(self, idx):
+        <span class="comment"># Required: return single sample</span>
+        x = self.data[idx]
+        y = self.labels[idx]
+        
+        <span class="keyword">if</span> self.transform:
+            x = self.<span class="function">transform</span>(x)
+        
+        <span class="keyword">return</span> x, y
+
+<span class="comment"># Usage</span>
+dataset = <span class="function">CustomDataset</span>(X_train, y_train)
+<span class="keyword">print</span>(<span class="function">len</span>(dataset))     <span class="comment"># Dataset size</span>
+<span class="keyword">print</span>(dataset[<span class="number">0</span>])       <span class="comment"># First sample (x, y)</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Image Dataset Example -->
+                <section id="image-dataset">
+                    <h2>Image Dataset Example</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> os
+<span class="keyword">from</span> PIL <span class="keyword">import</span> Image
+<span class="keyword">import</span> torchvision.transforms <span class="keyword">as</span> T
+
+<span class="keyword">class</span> <span class="function">ImageDataset</span>(Dataset):
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, root_dir, transform=<span class="keyword">None</span>):
+        self.root_dir = root_dir
+        self.transform = transform
+        
+        <span class="comment"># Get all image paths</span>
+        self.images = []
+        self.labels = []
+        
+        <span class="keyword">for</span> class_idx, class_name <span class="keyword">in</span> <span class="function">enumerate</span>(os.<span class="function">listdir</span>(root_dir)):
+            class_path = os.path.<span class="function">join</span>(root_dir, class_name)
+            <span class="keyword">for</span> img_name <span class="keyword">in</span> os.<span class="function">listdir</span>(class_path):
+                self.images.<span class="function">append</span>(os.path.<span class="function">join</span>(class_path, img_name))
+                self.labels.<span class="function">append</span>(class_idx)
+    
+    <span class="keyword">def</span> <span class="function">__len__</span>(self):
+        <span class="keyword">return</span> <span class="function">len</span>(self.images)
+    
+    <span class="keyword">def</span> <span class="function">__getitem__</span>(self, idx):
+        img_path = self.images[idx]
+        image = Image.<span class="function">open</span>(img_path).<span class="function">convert</span>(<span class="string">'RGB'</span>)
+        label = self.labels[idx]
+        
+        <span class="keyword">if</span> self.transform:
+            image = self.<span class="function">transform</span>(image)
+        
+        <span class="keyword">return</span> image, label
+
+<span class="comment"># With transforms</span>
+transform = T.<span class="function">Compose</span>([
+    T.<span class="function">Resize</span>((<span class="number">224</span>, <span class="number">224</span>)),
+    T.<span class="function">ToTensor</span>(),
+    T.<span class="function">Normalize</span>(mean=[<span class="number">0.485</span>, <span class="number">0.456</span>, <span class="number">0.406</span>], 
+                std=[<span class="number">0.229</span>, <span class="number">0.224</span>, <span class="number">0.225</span>])
+])
+
+dataset = <span class="function">ImageDataset</span>(<span class="string">'data/train'</span>, transform=transform)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- DataLoader -->
+                <section id="dataloader">
+                    <h2>DataLoader</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> torch.utils.data <span class="keyword">import</span> DataLoader
+
+<span class="comment"># Create DataLoader</span>
+train_loader = <span class="function">DataLoader</span>(
+    dataset,
+    batch_size=<span class="number">32</span>,         <span class="comment"># Samples per batch</span>
+    shuffle=<span class="keyword">True</span>,           <span class="comment"># Shuffle every epoch</span>
+    num_workers=<span class="number">4</span>,          <span class="comment"># Parallel data loading</span>
+    pin_memory=<span class="keyword">True</span>,        <span class="comment"># Faster GPU transfer</span>
+    drop_last=<span class="keyword">True</span>          <span class="comment"># Drop incomplete last batch</span>
+)
+
+<span class="comment"># Iterate over batches</span>
+<span class="keyword">for</span> batch_idx, (inputs, targets) <span class="keyword">in</span> <span class="function">enumerate</span>(train_loader):
+    <span class="keyword">print</span>(<span class="string">f"Batch {batch_idx}: {inputs.shape}, {targets.shape}"</span>)
+    <span class="comment"># inputs: [32, C, H, W]</span>
+    <span class="comment"># targets: [32]</span>
+
+<span class="comment"># Validation loader (no shuffle)</span>
+val_loader = <span class="function">DataLoader</span>(
+    val_dataset,
+    batch_size=<span class="number">64</span>,          <span class="comment"># Can use larger batch for inference</span>
+    shuffle=<span class="keyword">False</span>,          <span class="comment"># Don't shuffle validation data</span>
+    num_workers=<span class="number">4</span>,
+    pin_memory=<span class="keyword">True</span>
+)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Transforms -->
+                <section id="transforms">
+                    <h2>Transforms</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torchvision.transforms <span class="keyword">as</span> T
+
+<span class="comment"># Training transforms (with augmentation)</span>
+train_transform = T.<span class="function">Compose</span>([
+    T.<span class="function">RandomResizedCrop</span>(<span class="number">224</span>),
+    T.<span class="function">RandomHorizontalFlip</span>(),
+    T.<span class="function">ColorJitter</span>(brightness=<span class="number">0.2</span>, contrast=<span class="number">0.2</span>),
+    T.<span class="function">RandomRotation</span>(<span class="number">15</span>),
+    T.<span class="function">ToTensor</span>(),
+    T.<span class="function">Normalize</span>(mean=[<span class="number">0.485</span>, <span class="number">0.456</span>, <span class="number">0.406</span>],
+                std=[<span class="number">0.229</span>, <span class="number">0.224</span>, <span class="number">0.225</span>])
+])
+
+<span class="comment"># Validation transforms (no augmentation)</span>
+val_transform = T.<span class="function">Compose</span>([
+    T.<span class="function">Resize</span>(<span class="number">256</span>),
+    T.<span class="function">CenterCrop</span>(<span class="number">224</span>),
+    T.<span class="function">ToTensor</span>(),
+    T.<span class="function">Normalize</span>(mean=[<span class="number">0.485</span>, <span class="number">0.456</span>, <span class="number">0.406</span>],
+                std=[<span class="number">0.229</span>, <span class="number">0.224</span>, <span class="number">0.225</span>])
+])
+
+<span class="comment"># Common transforms</span>
+<span class="comment"># T.ToTensor() - PIL/numpy → tensor, scales to [0, 1]</span>
+<span class="comment"># T.Normalize(mean, std) - standardize</span>
+<span class="comment"># T.Resize((H, W)) - resize image</span>
+<span class="comment"># T.CenterCrop(size) - crop center</span>
+<span class="comment"># T.RandomCrop(size) - random crop</span>
+<span class="comment"># T.RandomHorizontalFlip(p=0.5) - flip horizontally</span>
+<span class="comment"># T.RandomRotation(degrees) - rotate</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Built-in Datasets -->
+                <section id="builtin">
+                    <h2>Built-in Datasets</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torchvision.datasets <span class="keyword">as</span> datasets
+
+<span class="comment"># MNIST</span>
+train_data = datasets.<span class="function">MNIST</span>(
+    root=<span class="string">'./data'</span>,
+    train=<span class="keyword">True</span>,
+    download=<span class="keyword">True</span>,
+    transform=T.<span class="function">ToTensor</span>()
+)
+
+<span class="comment"># CIFAR-10</span>
+train_data = datasets.<span class="function">CIFAR10</span>(
+    root=<span class="string">'./data'</span>, train=<span class="keyword">True</span>, download=<span class="keyword">True</span>,
+    transform=train_transform
+)
+
+<span class="comment"># ImageFolder (for custom directories)</span>
+<span class="comment"># Structure: root/class1/img1.jpg, root/class2/img2.jpg</span>
+train_data = datasets.<span class="function">ImageFolder</span>(
+    root=<span class="string">'data/train'</span>,
+    transform=train_transform
+)
+<span class="keyword">print</span>(train_data.classes)       <span class="comment"># ['cat', 'dog']</span>
+<span class="keyword">print</span>(train_data.class_to_idx)  <span class="comment"># {'cat': 0, 'dog': 1}</span></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Train/Val Split -->
+                <section id="split">
+                    <h2>Train/Validation Split</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> torch.utils.data <span class="keyword">import</span> random_split, Subset
+
+<span class="comment"># Random split</span>
+dataset = datasets.<span class="function">MNIST</span>(<span class="string">'./data'</span>, train=<span class="keyword">True</span>, transform=T.<span class="function">ToTensor</span>())
+
+train_size = <span class="function">int</span>(<span class="number">0.8</span> * <span class="function">len</span>(dataset))
+val_size = <span class="function">len</span>(dataset) - train_size
+
+train_dataset, val_dataset = <span class="function">random_split</span>(
+    dataset, [train_size, val_size]
+)
+
+<span class="keyword">print</span>(<span class="function">len</span>(train_dataset))  <span class="comment"># 48000</span>
+<span class="keyword">print</span>(<span class="function">len</span>(val_dataset))    <span class="comment"># 12000</span>
+
+<span class="comment"># With fixed seed for reproducibility</span>
+generator = torch.<span class="function">Generator</span>().<span class="function">manual_seed</span>(<span class="number">42</span>)
+train_dataset, val_dataset = <span class="function">random_split</span>(
+    dataset, [train_size, val_size], generator=generator
+)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="pytorch-training.html" class="card" style="text-decoration: none;">
+                            <h4>🔄 Training Loop</h4>
+                            <p>Use DataLoader in training.</p>
+                        </a>
+                        <a href="pytorch-gpu.html" class="card" style="text-decoration: none;">
+                            <h4>🚀 GPU & Performance</h4>
+                            <p>Optimize data loading for GPU.</p>
+                        </a>
+                        <a href="../machine-learning/feature-scaling.html" class="card" style="text-decoration: none;">
+                            <h4>⚖️ Feature Scaling</h4>
+                            <p>Why we normalize data.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Master Calculus for Machine Learning - Derivatives, Gradients, Chain Rule, and Optimization fundamentals.">
+    <title>Calculus | ML Mastery</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div>
+                <span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a>
+                <span>/</span>
+                <a href="../../index.html#mathematics">Mathematics</a>
+                <span>/</span>
+                <span>Calculus</span>
+            </div>
+            <h1 class="page-title">∫ Calculus</h1>
+            <p class="page-subtitle">The mathematics of change that enables machines to learn through optimization</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="sidebar-layout">
+                <aside class="sidebar">
+                    <h4 class="sidebar-title">On This Page</h4>
+                    <ul class="sidebar-nav">
+                        <li><a href="#derivatives" class="active">Derivatives</a></li>
+                        <li><a href="#partial-derivatives">Partial Derivatives</a></li>
+                        <li><a href="#gradients">Gradients</a></li>
+                        <li><a href="#chain-rule">Chain Rule</a></li>
+                        <li><a href="#optimization">Optimization</a></li>
+                    </ul>
+                </aside>
+
+                <div class="content">
+                    <div class="info-box note">
+                        <div class="info-box-title">💡 Why Calculus?</div>
+                        <p>Calculus is the engine that powers machine learning. Every time a neural network "learns", it
+                            uses derivatives to figure out how to adjust its weights. Without calculus, there would be
+                            no gradient descent, no backpropagation, and no modern AI.</p>
+                    </div>
+
+                    <!-- Sub-chapters Grid -->
+                    <section id="topics">
+                        <h2>📚 Topics in This Chapter</h2>
+                        <p>Click on any topic to learn it in-depth with theory, examples, and Python code:</p>
+
+                        <div class="cards-grid" style="margin-top: var(--space-6);">
+
+                            <a href="derivatives.html" class="card" style="text-decoration: none;">
+                                <div class="card-icon"
+                                    style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); font-size: 1.5rem;">
+                                    📈</div>
+                                <h3 class="card-title">Derivatives</h3>
+                                <p class="card-description">Rate of change and slopes. Power rule, exponentials, and how
+                                    neural networks learn.</p>
+                            </a>
+
+                            <a href="partial-derivatives.html" class="card" style="text-decoration: none;">
+                                <div class="card-icon"
+                                    style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); font-size: 1.5rem;">
+                                    📐</div>
+                                <h3 class="card-title">Partial Derivatives</h3>
+                                <p class="card-description">Differentiate with respect to one variable. Essential for
+                                    multi-variable loss functions.</p>
+                            </a>
+
+                            <a href="gradients.html" class="card" style="text-decoration: none;">
+                                <div class="card-icon"
+                                    style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); font-size: 1.5rem;">
+                                    🧭</div>
+                                <h3 class="card-title">Gradients</h3>
+                                <p class="card-description">Vector of all partial derivatives. Points toward steepest
+                                    ascent on the loss surface.</p>
+                            </a>
+
+                            <a href="chain-rule.html" class="card" style="text-decoration: none;">
+                                <div class="card-icon"
+                                    style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); font-size: 1.5rem;">
+                                    🔗</div>
+                                <h3 class="card-title">Chain Rule</h3>
+                                <p class="card-description">Derivatives of composite functions. The mathematical
+                                    foundation of backpropagation!</p>
+                            </a>
+
+                        </div>
+                    </section>
+
+                    <section id="derivatives">
+                        <h2>Derivatives</h2>
+                        <p>A <strong>derivative</strong> measures how a function changes as its input changes. It tells
+                            us the instantaneous rate of change or the slope of a function at any point.</p>
+
+                        <div class="formula">
+                            <div class="formula-name">Definition of Derivative</div>
+                            f'(x) = lim[h→0] (f(x + h) - f(x)) / h
+                        </div>
+
+                        <h3>Common Derivatives</h3>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">math</span>
+                            </div>
+                            <div class="code-content">
+                                <pre>d/dx [x^n]     = n·x^(n-1)     <span class="comment"># Power rule</span>
+d/dx [e^x]     = e^x           <span class="comment"># Exponential</span>
+d/dx [ln(x)]   = 1/x           <span class="comment"># Natural log</span>
+d/dx [sin(x)]  = cos(x)        <span class="comment"># Trigonometric</span>
+d/dx [cos(x)]  = -sin(x)       <span class="comment"># Trigonometric</span>
+</pre>
+                            </div>
+                        </div>
+
+                        <div class="info-box tip">
+                            <div class="info-box-title">🎯 ML Application</div>
+                            <p>When training a neural network, we compute the derivative of the loss function with
+                                respect to each weight. This tells us which direction to adjust each weight to reduce
+                                the error!</p>
+                        </div>
+                    </section>
+
+                    <section id="partial-derivatives">
+                        <h2>Partial Derivatives</h2>
+                        <p>When a function has multiple variables, a <strong>partial derivative</strong> measures change
+                            with respect to one variable while treating others as constants.</p>
+
+                        <div class="formula">
+                            <div class="formula-name">Partial Derivative Notation</div>
+                            ∂f/∂x = the derivative of f with respect to x, treating y as constant
+                        </div>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="comment"># Example: f(x, y) = x² + 2xy + y²</span>
+
+<span class="comment"># Partial derivative with respect to x:</span>
+<span class="comment"># ∂f/∂x = 2x + 2y  (treating y as constant)</span>
+
+<span class="comment"># Partial derivative with respect to y:</span>
+<span class="comment"># ∂f/∂y = 2x + 2y  (treating x as constant)</span>
+
+<span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="keyword">def</span> <span class="function">f</span>(x, y):
+    <span class="keyword">return</span> x**<span class="number">2</span> + <span class="number">2</span>*x*y + y**<span class="number">2</span>
+
+<span class="keyword">def</span> <span class="function">df_dx</span>(x, y):
+    <span class="keyword">return</span> <span class="number">2</span>*x + <span class="number">2</span>*y
+
+<span class="keyword">def</span> <span class="function">df_dy</span>(x, y):
+    <span class="keyword">return</span> <span class="number">2</span>*x + <span class="number">2</span>*y
+</pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="gradients">
+                        <h2>Gradients</h2>
+                        <p>The <strong>gradient</strong> is a vector containing all partial derivatives of a function.
+                            It points in the direction of steepest increase.</p>
+
+                        <div class="formula">
+                            <div class="formula-name">Gradient Vector</div>
+                            ∇f = [∂f/∂x₁, ∂f/∂x₂, ..., ∂f/∂xₙ]ᵀ
+                        </div>
+
+                        <p>Key properties of gradients:</p>
+                        <ul>
+                            <li><strong>Direction:</strong> Points toward the steepest ascent</li>
+                            <li><strong>Magnitude:</strong> Indicates how steep the slope is</li>
+                            <li><strong>Optimization:</strong> We move opposite to gradient to minimize</li>
+                        </ul>
+
+                        <div class="visualization">
+                            <canvas id="gradient-viz" width="500" height="300"></canvas>
+                            <p class="visualization-caption">Gradient vectors point in the direction of steepest
+                                increase on a loss surface</p>
+                        </div>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Example: f(x, y) = x² + y²</span>
+<span class="keyword">def</span> <span class="function">gradient</span>(x, y):
+    <span class="string">"""Returns the gradient [∂f/∂x, ∂f/∂y]"""</span>
+    df_dx = <span class="number">2</span> * x
+    df_dy = <span class="number">2</span> * y
+    <span class="keyword">return</span> np.array([df_dx, df_dy])
+
+<span class="comment"># At point (3, 4), gradient is [6, 8]</span>
+<span class="comment"># This points toward steepest ascent</span>
+grad = <span class="function">gradient</span>(<span class="number">3</span>, <span class="number">4</span>)
+<span class="keyword">print</span>(grad)  <span class="comment"># [6, 8]</span>
+
+<span class="comment"># To minimize, we move OPPOSITE to gradient</span>
+<span class="comment"># new_point = old_point - learning_rate * gradient</span>
+</pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="chain-rule">
+                        <h2>Chain Rule</h2>
+                        <p>The <strong>chain rule</strong> is essential for computing derivatives of composite
+                            functions. It's the mathematical foundation of backpropagation.</p>
+
+                        <div class="formula">
+                            <div class="formula-name">Chain Rule</div>
+                            d/dx [f(g(x))] = f'(g(x)) · g'(x)
+                        </div>
+
+                        <p>In words: The derivative of a composite function is the outer derivative times the inner
+                            derivative.</p>
+
+                        <h3>Chain Rule Example</h3>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-language">python</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><span class="comment"># Example: h(x) = (3x + 2)²</span>
+<span class="comment"># Let f(u) = u², g(x) = 3x + 2</span>
+<span class="comment"># h(x) = f(g(x))</span>
+
+<span class="comment"># By chain rule:</span>
+<span class="comment"># h'(x) = f'(g(x)) · g'(x)</span>
+<span class="comment">#       = 2(3x + 2) · 3</span>
+<span class="comment">#       = 6(3x + 2)</span>
+
+<span class="keyword">def</span> <span class="function">h</span>(x):
+    <span class="keyword">return</span> (<span class="number">3</span>*x + <span class="number">2</span>)**<span class="number">2</span>
+
+<span class="keyword">def</span> <span class="function">h_derivative</span>(x):
+    <span class="keyword">return</span> <span class="number">6</span> * (<span class="number">3</span>*x + <span class="number">2</span>)
+
+<span class="comment"># Numerical verification</span>
+x = <span class="number">1.0</span>
+eps = <span class="number">1e-7</span>
+numerical = (<span class="function">h</span>(x + eps) - <span class="function">h</span>(x)) / eps
+analytical = <span class="function">h_derivative</span>(x)
+<span class="keyword">print</span>(<span class="string">f"Numerical: {numerical:.4f}"</span>)   <span class="comment"># 30.0</span>
+<span class="keyword">print</span>(<span class="string">f"Analytical: {analytical:.4f}"</span>)  <span class="comment"># 30.0</span>
+</pre>
+                            </div>
+                        </div>
+
+                        <div class="info-box tip">
+                            <div class="info-box-title">🎯 ML Application</div>
+                            <p>Backpropagation is just the chain rule applied repeatedly! When computing gradients
+                                through multiple layers, we multiply the derivatives of each layer together, working
+                                backwards from the loss.</p>
+                        </div>
+                    </section>
+
+                    <section id="optimization">
+                        <h2>Optimization & Critical Points</h2>
+                        <p>In ML, we want to find inputs that minimize (or maximize) a function. Critical points occur
+                            where the gradient is zero.</p>
+
+                        <div class="formula">
+                            <div class="formula-name">Finding Critical Points</div>
+                            ∇f(x*) = 0
+                        </div>
+
+                        <h3>Types of Critical Points</h3>
+                        <ul>
+                            <li><strong>Local Minimum:</strong> Function is lowest at this point (compared to neighbors)
+                            </li>
+                            <li><strong>Local Maximum:</strong> Function is highest at this point</li>
+                            <li><strong>Saddle Point:</strong> Not a min or max; gradient is zero but it's a "pass"</li>
+                        </ul>
+
+                        <p>The <strong>second derivative test</strong> helps classify critical points:</p>
+                        <ul>
+                            <li>f''(x) > 0: Local minimum (concave up)</li>
+                            <li>f''(x) < 0: Local maximum (concave down)</li>
+                            <li>f''(x) = 0: Inconclusive (could be inflection point)</li>
+                        </ul>
+                    </section>
+
+                    <div class="card" style="margin-top: var(--space-12); text-align: center;">
+                        <h3>Continue Learning</h3>
+                        <p style="margin-bottom: var(--space-6);">Ready to add uncertainty to your knowledge?
+                            Probability theory is next!</p>
+                        <a href="probability.html" class="btn btn-primary">Next: Probability →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery. Built with ❤️ for learners everywhere.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../app.js"></script>
+</body>
+
+</html>

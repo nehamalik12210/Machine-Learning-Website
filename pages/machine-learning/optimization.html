@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optimization | ML Mastery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#machine-learning">Machine Learning</a><span>/</span><span>Optimization</span>
+            </div>
+            <h1 class="page-title">⚡ Optimization</h1>
+            <p class="page-subtitle">How machines learn by minimizing loss functions</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content">
+                <div class="info-box note">
+                    <div class="info-box-title">💡 The Core Idea</div>
+                    <p>Learning = Finding parameters that minimize prediction errors. Optimization algorithms are the
+                        engines that drive all ML training!</p>
+                </div>
+
+                <!-- Sub-chapters Grid -->
+                <section id="topics">
+                    <h2>📚 Topics in This Chapter</h2>
+                    <p>Click on any topic to learn it in-depth with theory, examples, and Python code:</p>
+
+                    <div class="cards-grid" style="margin-top: var(--space-6);">
+
+                        <a href="gradient-descent.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); font-size: 1.5rem;">
+                                📉</div>
+                            <h3 class="card-title">Gradient Descent</h3>
+                            <p class="card-description">The core algorithm. Move downhill on the loss surface.</p>
+                        </a>
+
+                        <a href="sgd.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); font-size: 1.5rem;">
+                                🎲</div>
+                            <h3 class="card-title">Stochastic Gradient Descent</h3>
+                            <p class="card-description">Use single samples for faster, noisier updates.</p>
+                        </a>
+
+                        <a href="adam-optimizer.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); font-size: 1.5rem;">
+                                🚀</div>
+                            <h3 class="card-title">Adam Optimizer</h3>
+                            <p class="card-description">Adaptive learning rates + momentum. The default choice.</p>
+                        </a>
+
+                        <a href="learning-rate.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); font-size: 1.5rem;">
+                                ⚙️</div>
+                            <h3 class="card-title">Learning Rate</h3>
+                            <p class="card-description">Step size control. Schedules, warmup, and tuning.</p>
+                        </a>
+
+                        <a href="cost-function.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); font-size: 1.5rem;">
+                                📊</div>
+                            <h3 class="card-title">Cost Function</h3>
+                            <p class="card-description">What we minimize. MSE, cross-entropy, and more.</p>
+                        </a>
+
+                    </div>
+                </section>
+
+                <section id="gradient-descent">
+                    <h2>Gradient Descent</h2>
+                    <p>The fundamental optimization algorithm. Iteratively move in the direction opposite to the
+                        gradient.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Gradient Descent Update</div>
+                        θ = θ - α · ∇L(θ)
+                    </div>
+
+                    <ul>
+                        <li><strong>θ:</strong> Model parameters (weights)</li>
+                        <li><strong>α:</strong> Learning rate (step size)</li>
+                        <li><strong>∇L:</strong> Gradient of loss function</li>
+                    </ul>
+
+                    <div class="visualization">
+                        <canvas id="gd-viz" width="500" height="300"></canvas>
+                        <p class="visualization-caption">Gradient descent finding the minimum of a loss function</p>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">def</span> <span class="function">gradient_descent</span>(X, y, lr=<span class="number">0.01</span>, epochs=<span class="number">1000</span>):
+    w = np.<span class="function">zeros</span>(X.shape[<span class="number">1</span>])
+    
+    <span class="keyword">for</span> _ <span class="keyword">in</span> <span class="function">range</span>(epochs):
+        predictions = X @ w
+        error = predictions - y
+        gradient = (<span class="number">2</span>/len(y)) * X.T @ error
+        w = w - lr * gradient
+    
+    <span class="keyword">return</span> w
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="variants">
+                    <h2>Gradient Descent Variants</h2>
+
+                    <h3>Batch Gradient Descent</h3>
+                    <p>Uses entire dataset for each update. Stable but slow for large datasets.</p>
+
+                    <h3>Stochastic Gradient Descent (SGD)</h3>
+                    <p>Uses single sample per update. Fast but noisy - can help escape local minima!</p>
+
+                    <h3>Mini-batch Gradient Descent</h3>
+                    <p>Best of both worlds. Uses small batches (32-256 samples). Most common in practice.</p>
+                </section>
+
+                <section id="advanced">
+                    <h2>Advanced Optimizers</h2>
+
+                    <h3>Momentum</h3>
+                    <p>Accumulates velocity to accelerate through flat regions and dampen oscillations.</p>
+                    <div class="formula">
+                        <div class="formula-name">Momentum Update</div>
+                        v = βv + ∇L(θ) &nbsp;&nbsp; θ = θ - αv
+                    </div>
+
+                    <h3>Adam (Adaptive Moment Estimation)</h3>
+                    <p>Combines momentum with adaptive learning rates. The default choice for most tasks!</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch.optim <span class="keyword">as</span> optim
+
+<span class="comment"># Different optimizers in PyTorch</span>
+sgd = optim.<span class="function">SGD</span>(model.parameters(), lr=<span class="number">0.01</span>)
+sgd_momentum = optim.<span class="function">SGD</span>(model.parameters(), lr=<span class="number">0.01</span>, momentum=<span class="number">0.9</span>)
+adam = optim.<span class="function">Adam</span>(model.parameters(), lr=<span class="number">0.001</span>)
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">🎯 Practical Tip</div>
+                        <p>Start with Adam (lr=0.001). If training is unstable, try reducing learning rate. For
+                            fine-tuning, SGD with momentum often works better!</p>
+                    </div>
+                </section>
+
+                <section id="learning-rate">
+                    <h2>Learning Rate Scheduling</h2>
+                    <p>Adjusting learning rate during training can improve convergence.</p>
+                    <ul>
+                        <li><strong>Step Decay:</strong> Reduce by factor every N epochs</li>
+                        <li><strong>Exponential Decay:</strong> α = α₀ · e^(-kt)</li>
+                        <li><strong>Cosine Annealing:</strong> Smooth decay following cosine curve</li>
+                        <li><strong>Warmup:</strong> Start small, increase, then decay</li>
+                    </ul>
+                </section>
+
+                <div class="card" style="margin-top: var(--space-12); text-align: center;">
+                    <h3>Continue Learning</h3>
+                    <a href="regression.html" class="btn btn-primary">Next: Regression →</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof MLVisualizations !== 'undefined') {
+                const gd = new MLVisualizations.GradientDescentViz('gd-viz');
+                setTimeout(() => gd.start(), 1000);
+            }
+        });
+    </script>
+</body>
+
+</html>

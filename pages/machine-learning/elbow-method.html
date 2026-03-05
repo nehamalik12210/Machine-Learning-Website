@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elbow Method | ML Mastery</title>
+    <meta name="description"
+        content="Master the Elbow Method for choosing optimal K in K-Means clustering with step-by-step examples and Python implementation.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#machine-learning">Machine Learning</a><span>/</span>
+                <a href="clustering.html">Clustering</a><span>/</span>
+                <span>Elbow Method</span>
+            </div>
+            <h1 class="page-title">Elbow Method</h1>
+            <p class="page-subtitle">Finding the optimal number of clusters</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <section id="introduction">
+                    <h2>What is the Elbow Method?</h2>
+                    <p>The <strong>Elbow Method</strong> helps choose the optimal K for K-Means by plotting inertia
+                        (within-cluster sum of squares) vs number of clusters. Pick K where the curve bends like an
+                        elbow.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Inertia (WCSS)</div>
+                        Inertia = Σᵢ Σₓ∈Cᵢ ||x - μᵢ||²
+                        <br><br>Sum of squared distances from each point to its cluster centroid
+                    </div>
+                </section>
+
+                <section id="how-it-works">
+                    <h2>How It Works</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">The Elbow Curve</span></div>
+                        <div class="code-content">
+                            <pre>
+Inertia
+  │
+  │●
+  │ ●
+  │  ●
+  │   ●●           ← Elbow here (K=4)
+  │     ●●●●●
+  └─────────────── K
+   1 2 3 4 5 6 7
+
+At K=1: High inertia (all points far from single center)
+As K↑: Inertia↓ (points closer to cluster centers)
+At K=n: Inertia=0 (each point is its own cluster)
+
+Pick K at the "elbow" where improvement slows significantly
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="python">
+                    <h2>Python Implementation</h2>
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+<span class="keyword">from</span> sklearn.cluster <span class="keyword">import</span> KMeans
+<span class="keyword">from</span> sklearn.datasets <span class="keyword">import</span> make_blobs
+
+<span class="comment"># Generate sample data</span>
+X, _ = <span class="function">make_blobs</span>(n_samples=<span class="number">300</span>, centers=<span class="number">4</span>, random_state=<span class="number">42</span>)
+
+<span class="comment"># Calculate inertia for different K values</span>
+inertias = []
+K_range = <span class="function">range</span>(<span class="number">1</span>, <span class="number">11</span>)
+
+<span class="keyword">for</span> k <span class="keyword">in</span> K_range:
+    kmeans = <span class="function">KMeans</span>(n_clusters=k, random_state=<span class="number">42</span>)
+    kmeans.<span class="function">fit</span>(X)
+    inertias.<span class="function">append</span>(kmeans.inertia_)
+
+<span class="comment"># Plot the elbow curve</span>
+plt.<span class="function">figure</span>(figsize=(<span class="number">8</span>, <span class="number">5</span>))
+plt.<span class="function">plot</span>(K_range, inertias, <span class="string">'bo-'</span>)
+plt.<span class="function">xlabel</span>(<span class="string">'Number of Clusters (K)'</span>)
+plt.<span class="function">ylabel</span>(<span class="string">'Inertia (WCSS)'</span>)
+plt.<span class="function">title</span>(<span class="string">'Elbow Method'</span>)
+plt.<span class="function">show</span>()
+
+<span class="comment"># Automatic elbow detection (kneed library)</span>
+<span class="keyword">from</span> kneed <span class="keyword">import</span> KneeLocator
+kl = <span class="function">KneeLocator</span>(K_range, inertias, curve=<span class="string">'convex'</span>, direction=<span class="string">'decreasing'</span>)
+<span class="keyword">print</span>(<span class="string">f"Optimal K: {kl.elbow}"</span>)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="limitations">
+                    <h2>Limitations</h2>
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ When Elbow Fails</div>
+                        <ul>
+                            <li>Sometimes no clear elbow exists (gradual curve)</li>
+                            <li>Subjective - different people may pick different K</li>
+                            <li>Consider using <strong>Silhouette Score</strong> as alternative</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="kmeans-plus-plus.html" class="card" style="text-decoration: none;">
+                            <h4>🎯 K-Means++</h4>
+                            <p>Better initialization for K-Means.</p>
+                        </a>
+                        <a href="clustering.html" class="card" style="text-decoration: none;">
+                            <h4>📚 Clustering</h4>
+                            <p>Return to the chapter overview.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mean, Median, Mode - Measures of Central Tendency | ML Mastery</title>
+    <meta name="description"
+        content="Complete guide to measures of central tendency: Mean, Median, and Mode. When to use each, formulas, examples, and Python implementation.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#mathematics">Mathematics</a><span>/</span>
+                <a href="statistics.html">Statistics</a><span>/</span>
+                <span>Mean, Median, Mode</span>
+            </div>
+            <h1 class="page-title">Mean, Median, and Mode</h1>
+            <p class="page-subtitle">Understanding the three measures of central tendency in statistics</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <!-- Introduction -->
+                <section id="introduction">
+                    <h2>What are Measures of Central Tendency?</h2>
+
+                    <p>In statistics, <strong>measures of central tendency</strong> are values that attempt to describe
+                        a dataset by identifying the central position within that set of data. They represent a
+                        "typical" or "average" value around which the data clusters.</p>
+
+                    <p>Imagine you have test scores from a class of 30 students. You want to answer the question: "How
+                        did the class perform overall?" You could list all 30 scores, but that's hard to comprehend.
+                        Instead, you can summarize the data with a single number that represents the "center" of the
+                        data.</p>
+
+                    <p>There are three main measures of central tendency:</p>
+                    <ul>
+                        <li><strong>Mean (Arithmetic Average)</strong> — Add up all values, divide by the count</li>
+                        <li><strong>Median</strong> — The middle value when data is sorted</li>
+                        <li><strong>Mode</strong> — The most frequently occurring value</li>
+                    </ul>
+
+                    <div class="info-box note">
+                        <div class="info-box-title">💡 Why Do We Need Three Different Measures?</div>
+                        <p>Each measure has its strengths and weaknesses. The mean is great for symmetric data but can
+                            be skewed by outliers. The median is robust to outliers. The mode is useful for categorical
+                            data. Understanding when to use each is crucial!</p>
+                    </div>
+                </section>
+
+                <!-- Mean -->
+                <section id="mean">
+                    <h2>Mean (Arithmetic Average)</h2>
+
+                    <p>The <strong>mean</strong>, often called the "average," is the most commonly used measure of
+                        central tendency. It's calculated by adding up all the values in a dataset and dividing by the
+                        number of values.</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Mean Formula</div>
+                        x̄ = (1/n) × Σᵢ₌₁ⁿ xᵢ = (x₁ + x₂ + ... + xₙ) / n
+                    </div>
+
+                    <p>Where:</p>
+                    <ul>
+                        <li><strong>x̄</strong> (pronounced "x-bar") — The mean</li>
+                        <li><strong>n</strong> — The number of values in the dataset</li>
+                        <li><strong>xᵢ</strong> — Each individual value</li>
+                        <li><strong>Σ</strong> — The sum of all values</li>
+                    </ul>
+
+                    <h3>Step-by-Step Example</h3>
+                    <p>Consider the following test scores: 85, 90, 78, 92, 88</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Calculation</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+Step 1: Add all values
+Sum = 85 + 90 + 78 + 92 + 88 = <span class="number">433</span>
+
+Step 2: Count the number of values
+n = <span class="number">5</span>
+
+Step 3: Divide sum by count
+Mean = 433 / 5 = <span class="number">86.6</span>
+
+The mean test score is 86.6
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Properties of the Mean</h3>
+                    <ul>
+                        <li><strong>Uses all data points:</strong> Every value contributes to the mean</li>
+                        <li><strong>Affected by outliers:</strong> Extreme values can significantly shift the mean</li>
+                        <li><strong>Sum of deviations is zero:</strong> Σ(xᵢ - x̄) = 0 always</li>
+                        <li><strong>Minimizes squared deviations:</strong> The mean minimizes Σ(xᵢ - c)² for any
+                            constant c</li>
+                    </ul>
+
+                    <h3>The Problem with Outliers</h3>
+                    <p>The mean is sensitive to extreme values (outliers). Consider this example:</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Outlier Example</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+Salaries at a small company (in $1000s):
+Employee 1: $50
+Employee 2: $55
+Employee 3: $60
+Employee 4: $52
+CEO: $500  <span class="comment">← Outlier!</span>
+
+Mean salary = (50 + 55 + 60 + 52 + 500) / 5 = 717 / 5 = <span class="number">$143.4k</span>
+
+But most employees earn around $50-60k! 
+The CEO's salary skews the mean significantly.
+
+<span class="keyword">Without the CEO:</span>
+Mean = (50 + 55 + 60 + 52) / 4 = <span class="number">$54.25k</span>
+
+This is much more representative of typical employee salaries.
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ When NOT to Use the Mean</div>
+                        <p>Avoid using the mean when your data has significant outliers or is heavily skewed. Income,
+                            house prices, and wealth data are classic examples where the mean can be misleading.</p>
+                    </div>
+
+                    <h3>Types of Means</h3>
+
+                    <h4>1. Arithmetic Mean</h4>
+                    <p>What we've been discussing - the simple average. Used for most applications.</p>
+
+                    <h4>2. Geometric Mean</h4>
+                    <p>The nth root of the product of n values. Used for rates of change and percentages.</p>
+                    <div class="formula">
+                        <div class="formula-name">Geometric Mean</div>
+                        Geometric Mean = (x₁ × x₂ × ... × xₙ)^(1/n)
+                    </div>
+                    <p><strong>Use case:</strong> If an investment grows 10%, then 20%, then 30% over three years, use
+                        geometric mean to find the average growth rate.</p>
+
+                    <h4>3. Harmonic Mean</h4>
+                    <p>The reciprocal of the arithmetic mean of the reciprocals. Used for rates and ratios.</p>
+                    <div class="formula">
+                        <div class="formula-name">Harmonic Mean</div>
+                        Harmonic Mean = n / (1/x₁ + 1/x₂ + ... + 1/xₙ)
+                    </div>
+                    <p><strong>Use case:</strong> If you drive 60 mph for half the distance and 40 mph for the other
+                        half, use harmonic mean to find average speed.</p>
+
+                    <h4>4. Weighted Mean</h4>
+                    <p>When different values have different importance (weights).</p>
+                    <div class="formula">
+                        <div class="formula-name">Weighted Mean</div>
+                        Weighted Mean = Σ(wᵢ × xᵢ) / Σwᵢ
+                    </div>
+                    <p><strong>Use case:</strong> GPA calculation where courses have different credit hours.</p>
+                </section>
+
+                <!-- Median -->
+                <section id="median">
+                    <h2>Median</h2>
+
+                    <p>The <strong>median</strong> is the middle value of a dataset when the values are arranged in
+                        order (ascending or descending). It divides the data into two equal halves - 50% of values are
+                        below the median and 50% are above.</p>
+
+                    <h3>How to Find the Median</h3>
+
+                    <h4>Step 1: Sort the Data</h4>
+                    <p>Arrange all values in order from smallest to largest (or largest to smallest).</p>
+
+                    <h4>Step 2: Find the Middle</h4>
+                    <ul>
+                        <li><strong>Odd number of values:</strong> The median is the single middle value</li>
+                        <li><strong>Even number of values:</strong> The median is the average of the two middle values
+                        </li>
+                    </ul>
+
+                    <div class="formula">
+                        <div class="formula-name">Median Position</div>
+                        Odd n: Median position = (n + 1) / 2<br>
+                        Even n: Median = average of positions n/2 and (n/2) + 1
+                    </div>
+
+                    <h3>Example 1: Odd Number of Values</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Example - Odd Count</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+Data: 23, 45, 12, 67, 34
+
+Step 1: Sort the data
+Sorted: 12, 23, 34, 45, 67
+         1   2  <span class="keyword">3</span>   4   5    (positions)
+
+Step 2: Find middle position
+n = 5 (odd)
+Middle position = (5 + 1) / 2 = 3
+
+Step 3: Get the value at that position
+Median = value at position 3 = <span class="number">34</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Example 2: Even Number of Values</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Example - Even Count</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+Data: 23, 45, 12, 67, 34, 89
+
+Step 1: Sort the data
+Sorted: 12, 23, 34, 45, 67, 89
+         1   2  <span class="keyword">3   4</span>   5   6    (positions)
+
+Step 2: Find middle positions
+n = 6 (even)
+Middle positions = 6/2 = 3 and 4
+
+Step 3: Average of the two middle values
+Median = (34 + 45) / 2 = <span class="number">39.5</span>
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Median vs Mean for Skewed Data</h3>
+                    <p>Let's revisit the salary example:</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Median vs Mean</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+Salaries (sorted): $50k, $52k, $55k, $60k, $500k
+
+Mean = $143.4k  <span class="comment">← Inflated by CEO salary</span>
+
+Median = $55k   <span class="comment">← Middle value, unaffected by outlier!</span>
+
+The median ($55k) is much more representative of 
+a "typical" employee's salary than the mean ($143.4k).
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Properties of the Median</h3>
+                    <ul>
+                        <li><strong>Robust to outliers:</strong> Extreme values don't affect the median much</li>
+                        <li><strong>Based on position:</strong> Only uses the middle value(s), not all data points</li>
+                        <li><strong>Works for ordinal data:</strong> Can be used when data has a natural order but no
+                            numerical meaning</li>
+                        <li><strong>Minimizes absolute deviations:</strong> The median minimizes Σ|xᵢ - c| for any
+                            constant c</li>
+                    </ul>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">🎯 When to Use the Median</div>
+                        <p>Use the median when:
+                        <ul style="margin: var(--space-2) 0 0 var(--space-4);">
+                            <li>Your data has outliers</li>
+                            <li>Your data is skewed (not symmetric)</li>
+                            <li>You want a "typical" value</li>
+                            <li>Data is ordinal (rankings, ratings)</li>
+                        </ul>
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Mode -->
+                <section id="mode">
+                    <h2>Mode</h2>
+
+                    <p>The <strong>mode</strong> is the value that appears most frequently in a dataset. Unlike mean and
+                        median, the mode can be used with categorical (non-numerical) data as well as numerical data.
+                    </p>
+
+                    <h3>Examples</h3>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Mode Examples</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Example 1: Unimodal (One Mode)</span>
+Data: 2, 3, 3, 3, 4, 5, 6
+Mode = <span class="number">3</span> (appears 3 times)
+
+<span class="keyword">Example 2: Bimodal (Two Modes)</span>
+Data: 1, 2, 2, 3, 4, 4, 5
+Modes = <span class="number">2 and 4</span> (each appears twice)
+
+<span class="keyword">Example 3: Multimodal (Multiple Modes)</span>
+Data: 1, 1, 2, 2, 3, 3
+Modes = <span class="number">1, 2, and 3</span> (each appears twice)
+
+<span class="keyword">Example 4: No Mode</span>
+Data: 1, 2, 3, 4, 5
+Mode = <span class="number">None</span> (all values appear equally)
+
+<span class="keyword">Example 5: Categorical Data</span>
+Favorite colors: Red, Blue, Blue, Green, Blue, Red
+Mode = <span class="number">Blue</span> (appears 3 times)
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Properties of the Mode</h3>
+                    <ul>
+                        <li><strong>Works with categorical data:</strong> The only central tendency measure that does
+                        </li>
+                        <li><strong>Can have multiple modes:</strong> Unlike mean and median</li>
+                        <li><strong>May not exist:</strong> If all values appear with equal frequency</li>
+                        <li><strong>Not affected by extreme values:</strong> Robust to outliers</li>
+                        <li><strong>Actual data point:</strong> The mode is always an actual value in the dataset</li>
+                    </ul>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">🎯 When to Use the Mode</div>
+                        <p>Use the mode when:
+                        <ul style="margin: var(--space-2) 0 0 var(--space-4);">
+                            <li>Data is categorical (colors, brands, categories)</li>
+                            <li>You want the most "popular" or common value</li>
+                            <li>Data is discrete with repeated values</li>
+                            <li>Mean and median don't make sense (e.g., shirt sizes)</li>
+                        </ul>
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Comparison -->
+                <section id="comparison">
+                    <h2>Comparison: When to Use Which?</h2>
+
+                    <table style="width: 100%; border-collapse: collapse; margin: var(--space-6) 0;">
+                        <thead>
+                            <tr style="background: var(--color-bg-tertiary);">
+                                <th
+                                    style="padding: var(--space-4); text-align: left; border: 1px solid var(--color-border);">
+                                    Measure</th>
+                                <th
+                                    style="padding: var(--space-4); text-align: left; border: 1px solid var(--color-border);">
+                                    Best For</th>
+                                <th
+                                    style="padding: var(--space-4); text-align: left; border: 1px solid var(--color-border);">
+                                    Avoid When</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: var(--space-4); border: 1px solid var(--color-border);">
+                                    <strong>Mean</strong></td>
+                                <td style="padding: var(--space-4); border: 1px solid var(--color-border);">Symmetric,
+                                    normally distributed data; when you need to use all data points</td>
+                                <td style="padding: var(--space-4); border: 1px solid var(--color-border);">Data has
+                                    outliers; data is skewed</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-4); border: 1px solid var(--color-border);">
+                                    <strong>Median</strong></td>
+                                <td style="padding: var(--space-4); border: 1px solid var(--color-border);">Skewed data;
+                                    data with outliers; ordinal data</td>
+                                <td style="padding: var(--space-4); border: 1px solid var(--color-border);">You need to
+                                    use all data points in calculations</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-4); border: 1px solid var(--color-border);">
+                                    <strong>Mode</strong></td>
+                                <td style="padding: var(--space-4); border: 1px solid var(--color-border);">Categorical
+                                    data; finding most common value; discrete data</td>
+                                <td style="padding: var(--space-4); border: 1px solid var(--color-border);">Continuous
+                                    data; all values are unique</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Relationship in Symmetric vs Skewed Distributions</h3>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Distribution Shapes</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Symmetric Distribution (Normal):</span>
+Mean ≈ Median ≈ Mode
+    
+         ▲
+        /|\
+       / | \
+      /  |  \
+     /   |   \
+    /    |    \
+   ----------------
+        ↑
+   (All three here)
+
+
+<span class="keyword">Right-Skewed (Positive Skew):</span>
+Mean > Median > Mode
+
+   ▲
+   |\
+   | \
+   |  \
+   |   \__
+   |      \___
+   ---------------
+   ↑   ↑    ↑
+ Mode Med  Mean
+
+
+<span class="keyword">Left-Skewed (Negative Skew):</span>
+Mean < Median < Mode
+
+              ▲
+             /|
+            / |
+           /  |
+        __/   |
+     __/      |
+    ---------------
+       ↑   ↑   ↑
+     Mean Med Mode
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Python Implementation -->
+                <section id="python">
+                    <h2>Python Implementation</h2>
+
+                    <h3>From Scratch</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">def</span> <span class="function">mean</span>(data):
+    <span class="string">"""
+    Calculate the arithmetic mean.
+    
+    Parameters:
+    -----------
+    data : list
+        A list of numerical values
+    
+    Returns:
+    --------
+    float
+        The arithmetic mean
+    
+    Example:
+    --------
+    >>> mean([1, 2, 3, 4, 5])
+    3.0
+    """</span>
+    <span class="keyword">if</span> <span class="function">len</span>(data) == <span class="number">0</span>:
+        <span class="keyword">raise</span> <span class="function">ValueError</span>(<span class="string">"Cannot calculate mean of empty list"</span>)
+    
+    <span class="keyword">return</span> <span class="function">sum</span>(data) / <span class="function">len</span>(data)
+
+
+<span class="keyword">def</span> <span class="function">median</span>(data):
+    <span class="string">"""
+    Calculate the median.
+    
+    Parameters:
+    -----------
+    data : list
+        A list of numerical values
+    
+    Returns:
+    --------
+    float
+        The median value
+    
+    Example:
+    --------
+    >>> median([1, 2, 3, 4, 5])
+    3
+    >>> median([1, 2, 3, 4])
+    2.5
+    """</span>
+    <span class="keyword">if</span> <span class="function">len</span>(data) == <span class="number">0</span>:
+        <span class="keyword">raise</span> <span class="function">ValueError</span>(<span class="string">"Cannot calculate median of empty list"</span>)
+    
+    <span class="comment"># Sort the data</span>
+    sorted_data = <span class="function">sorted</span>(data)
+    n = <span class="function">len</span>(sorted_data)
+    
+    <span class="comment"># Find middle index/indices</span>
+    mid = n // <span class="number">2</span>
+    
+    <span class="keyword">if</span> n % <span class="number">2</span> == <span class="number">0</span>:
+        <span class="comment"># Even number of elements: average of two middle values</span>
+        <span class="keyword">return</span> (sorted_data[mid - <span class="number">1</span>] + sorted_data[mid]) / <span class="number">2</span>
+    <span class="keyword">else</span>:
+        <span class="comment"># Odd number of elements: return middle value</span>
+        <span class="keyword">return</span> sorted_data[mid]
+
+
+<span class="keyword">def</span> <span class="function">mode</span>(data):
+    <span class="string">"""
+    Calculate the mode(s).
+    
+    Parameters:
+    -----------
+    data : list
+        A list of values (can be numerical or categorical)
+    
+    Returns:
+    --------
+    list
+        A list of mode(s) - may contain multiple values
+    
+    Example:
+    --------
+    >>> mode([1, 2, 2, 3, 3, 3])
+    [3]
+    >>> mode([1, 1, 2, 2, 3])
+    [1, 2]
+    """</span>
+    <span class="keyword">if</span> <span class="function">len</span>(data) == <span class="number">0</span>:
+        <span class="keyword">raise</span> <span class="function">ValueError</span>(<span class="string">"Cannot calculate mode of empty list"</span>)
+    
+    <span class="comment"># Count frequency of each value</span>
+    frequency = {}
+    <span class="keyword">for</span> value <span class="keyword">in</span> data:
+        frequency[value] = frequency.<span class="function">get</span>(value, <span class="number">0</span>) + <span class="number">1</span>
+    
+    <span class="comment"># Find the maximum frequency</span>
+    max_freq = <span class="function">max</span>(frequency.<span class="function">values</span>())
+    
+    <span class="comment"># If all values appear equally, there's no mode</span>
+    <span class="keyword">if</span> max_freq == <span class="number">1</span>:
+        <span class="keyword">return</span> []  <span class="comment"># No mode</span>
+    
+    <span class="comment"># Return all values with maximum frequency</span>
+    modes = [value <span class="keyword">for</span> value, freq <span class="keyword">in</span> frequency.<span class="function">items</span>() <span class="keyword">if</span> freq == max_freq]
+    
+    <span class="keyword">return</span> <span class="function">sorted</span>(modes)
+
+
+<span class="comment"># === TEST THE FUNCTIONS ===</span>
+<span class="keyword">print</span>(<span class="string">"Testing Central Tendency Functions"</span>)
+<span class="keyword">print</span>(<span class="string">"=" * 40</span>)
+
+<span class="comment"># Test data</span>
+test_data = [<span class="number">85</span>, <span class="number">90</span>, <span class="number">78</span>, <span class="number">92</span>, <span class="number">88</span>, <span class="number">85</span>, <span class="number">90</span>, <span class="number">85</span>]
+
+<span class="keyword">print</span>(<span class="string">f"Data: {test_data}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Mean: {<span class="function">mean</span>(test_data):.2f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Median: {<span class="function">median</span>(test_data)}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Mode: {<span class="function">mode</span>(test_data)}"</span>)
+
+<span class="comment"># Test with outlier</span>
+<span class="keyword">print</span>(<span class="string">"\nWith outlier:"</span>)
+data_with_outlier = [<span class="number">50</span>, <span class="number">52</span>, <span class="number">55</span>, <span class="number">60</span>, <span class="number">500</span>]
+<span class="keyword">print</span>(<span class="string">f"Data: {data_with_outlier}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Mean: {<span class="function">mean</span>(data_with_outlier):.2f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Median: {<span class="function">median</span>(data_with_outlier)}"</span>)
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Using NumPy and SciPy</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">from</span> scipy <span class="keyword">import</span> stats
+
+<span class="comment"># Sample data</span>
+data = np.<span class="function">array</span>([<span class="number">85</span>, <span class="number">90</span>, <span class="number">78</span>, <span class="number">92</span>, <span class="number">88</span>, <span class="number">85</span>, <span class="number">90</span>, <span class="number">85</span>])
+
+<span class="comment"># Mean</span>
+mean_value = np.<span class="function">mean</span>(data)
+<span class="keyword">print</span>(<span class="string">f"Mean: {mean_value:.2f}"</span>)
+
+<span class="comment"># Median</span>
+median_value = np.<span class="function">median</span>(data)
+<span class="keyword">print</span>(<span class="string">f"Median: {median_value}"</span>)
+
+<span class="comment"># Mode (using scipy)</span>
+mode_result = stats.<span class="function">mode</span>(data, keepdims=<span class="keyword">True</span>)
+<span class="keyword">print</span>(<span class="string">f"Mode: {mode_result.mode[0]} (appears {mode_result.count[0]} times)"</span>)
+
+<span class="comment"># Weighted mean</span>
+data = np.<span class="function">array</span>([<span class="number">85</span>, <span class="number">90</span>, <span class="number">78</span>])
+weights = np.<span class="function">array</span>([<span class="number">3</span>, <span class="number">4</span>, <span class="number">2</span>])  <span class="comment"># Credit hours</span>
+weighted_mean = np.<span class="function">average</span>(data, weights=weights)
+<span class="keyword">print</span>(<span class="string">f"Weighted Mean (GPA style): {weighted_mean:.2f}"</span>)
+
+<span class="comment"># Geometric mean</span>
+growth_rates = np.<span class="function">array</span>([<span class="number">1.10</span>, <span class="number">1.20</span>, <span class="number">1.05</span>])  <span class="comment"># 10%, 20%, 5% growth</span>
+geo_mean = stats.<span class="function">gmean</span>(growth_rates)
+<span class="keyword">print</span>(<span class="string">f"Geometric Mean: {geo_mean:.4f}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Average growth rate: {(geo_mean - 1) * 100:.2f}%"</span>)
+
+<span class="comment"># Harmonic mean</span>
+speeds = np.<span class="function">array</span>([<span class="number">60</span>, <span class="number">40</span>])  <span class="comment"># mph</span>
+harm_mean = stats.<span class="function">hmean</span>(speeds)
+<span class="keyword">print</span>(<span class="string">f"Harmonic Mean Speed: {harm_mean:.2f} mph"</span>)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ML Applications -->
+                <section id="ml-applications">
+                    <h2>Applications in Machine Learning</h2>
+
+                    <ul>
+                        <li><strong>Mean:</strong> Used in calculating MSE (Mean Squared Error), batch normalization,
+                            feature scaling</li>
+                        <li><strong>Median:</strong> Useful for robust data preprocessing, handling outliers, median
+                            imputation for missing values</li>
+                        <li><strong>Mode:</strong> Used for categorical feature imputation, finding most common class in
+                            classification</li>
+                    </ul>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">from</span> sklearn.impute <span class="keyword">import</span> SimpleImputer
+
+<span class="comment"># Imputing missing values with different strategies</span>
+data_with_nan = np.<span class="function">array</span>([[<span class="number">1</span>, <span class="number">2</span>], [np.nan, <span class="number">3</span>], [<span class="number">7</span>, <span class="number">6</span>], [<span class="number">4</span>, np.nan]])
+
+<span class="comment"># Mean imputation</span>
+mean_imputer = <span class="function">SimpleImputer</span>(strategy=<span class="string">'mean'</span>)
+data_mean_imputed = mean_imputer.<span class="function">fit_transform</span>(data_with_nan)
+<span class="keyword">print</span>(<span class="string">"Mean imputed:"</span>)
+<span class="keyword">print</span>(data_mean_imputed)
+
+<span class="comment"># Median imputation (robust to outliers)</span>
+median_imputer = <span class="function">SimpleImputer</span>(strategy=<span class="string">'median'</span>)
+data_median_imputed = median_imputer.<span class="function">fit_transform</span>(data_with_nan)
+<span class="keyword">print</span>(<span class="string">"\nMedian imputed:"</span>)
+<span class="keyword">print</span>(data_median_imputed)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Key Takeaways -->
+                <section id="key-takeaways">
+                    <h2>Key Takeaways</h2>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">📝 Summary</div>
+                        <ul style="margin: 0;">
+                            <li><strong>Mean:</strong> Sum ÷ Count. Uses all data. Sensitive to outliers.</li>
+                            <li><strong>Median:</strong> Middle value when sorted. Robust to outliers.</li>
+                            <li><strong>Mode:</strong> Most frequent value. Works with categorical data.</li>
+                            <li>For <strong>symmetric data:</strong> Mean ≈ Median ≈ Mode</li>
+                            <li>For <strong>skewed data:</strong> Use median over mean</li>
+                            <li>For <strong>categorical data:</strong> Use mode</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="variance-std.html" class="card" style="text-decoration: none;">
+                            <h4>📊 Variance & Standard Deviation</h4>
+                            <p>Measures of spread that tell you how dispersed your data is.</p>
+                        </a>
+                        <a href="statistics.html" class="card" style="text-decoration: none;">
+                            <h4>📈 Statistics Overview</h4>
+                            <p>Return to the main statistics page.</p>
+                        </a>
+                        <a href="hypothesis-testing.html" class="card" style="text-decoration: none;">
+                            <h4>🔬 Hypothesis Testing</h4>
+                            <p>Using statistics to make decisions about populations.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery. Comprehensive Machine Learning Tutorials.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Vector Machines (SVM) - Complete Guide | ML Mastery</title>
+    <meta name="description"
+        content="Master Support Vector Machines: hyperplanes, margins, kernels, and the kernel trick. From theory to Python implementation.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#machine-learning">Machine Learning</a><span>/</span>
+                <a href="classification.html">Classification</a><span>/</span>
+                <span>SVM</span>
+            </div>
+            <h1 class="page-title">Support Vector Machines</h1>
+            <p class="page-subtitle">Finding the optimal decision boundary with maximum margin</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <!-- Introduction -->
+                <section id="introduction">
+                    <h2>What is an SVM?</h2>
+
+                    <p>A <strong>Support Vector Machine (SVM)</strong> is a powerful classification algorithm that finds
+                        the best hyperplane to separate different classes. But what makes it special is <em>how</em> it
+                        chooses this hyperplane: it picks the one with the <strong>maximum margin</strong>.</p>
+
+                    <div class="info-box note">
+                        <div class="info-box-title">💡 The Key Idea</div>
+                        <p>Many lines can separate two classes. SVM chooses the line that stays as far as possible from
+                            the nearest points of each class. This "widest street" approach leads to better
+                            generalization!</p>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Visual Intuition</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+   Many possible separating lines:    SVM chooses maximum margin:
+
+        │ • •          • •                  │ • •          • •
+        │   •  •      •                     │   •  •      •
+        │      •  \  •                      │      • ╲    •
+        │         \                         │        ║╲
+        │          \                        │   ═════╬═════  ← margin
+        │    ○      \   •                   │        ║╲
+        │      ○     \                      │    ○   ║ ╲   •
+        │        ○    \                     │      ○ ╲  ╲
+        │          ○                        │        ○╲
+        └──────────────                     └──────────────
+                                                    ↑
+                                            Support Vectors
+                                            (points on margin)
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Key Terms</h3>
+                    <ul>
+                        <li><strong>Hyperplane:</strong> Decision boundary (line in 2D, plane in 3D)</li>
+                        <li><strong>Margin:</strong> Distance between the hyperplane and nearest data points</li>
+                        <li><strong>Support Vectors:</strong> The data points closest to the hyperplane that define the
+                            margin</li>
+                    </ul>
+                </section>
+
+                <!-- Mathematics -->
+                <section id="mathematics">
+                    <h2>The Mathematics of SVM</h2>
+
+                    <h3>Hyperplane Equation</h3>
+                    <p>A hyperplane in n dimensions is defined as:</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Hyperplane</div>
+                        w · x + b = 0
+                        <br><br>
+                        where:
+                        w = weight vector (normal to hyperplane)
+                        x = input feature vector
+                        b = bias (offset from origin)
+                    </div>
+
+                    <h3>Classification Rule</h3>
+                    <p>Given a new point x, we classify it based on which side of the hyperplane it falls:</p>
+
+                    <div class="formula">
+                        <div class="formula-name">Decision Function</div>
+                        y = sign(w · x + b) = { +1 if w · x + b > 0
+                        { -1 if w · x + b < 0 </div>
+
+                            <h3>Margin Width</h3>
+                            <p>For a point x, the distance to the hyperplane is:</p>
+
+                            <div class="formula">
+                                <div class="formula-name">Distance to Hyperplane</div>
+                                distance = |w · x + b| / ||w||
+                            </div>
+
+                            <p>The margin is twice the distance from the hyperplane to the nearest points:</p>
+
+                            <div class="formula">
+                                <div class="formula-name">Margin</div>
+                                margin = 2 / ||w||
+                            </div>
+
+                            <h3>The Optimization Problem</h3>
+                            <p>SVM wants to <strong>maximize the margin</strong> (minimize ||w||) while correctly
+                                classifying all points:</p>
+
+                            <div class="formula">
+                                <div class="formula-name">Hard Margin SVM (Linearly Separable)</div>
+                                Minimize: (1/2) ||w||²
+                                <br><br>
+                                Subject to: yᵢ(w · xᵢ + b) ≥ 1 for all i
+                            </div>
+
+                            <div class="info-box tip">
+                                <div class="info-box-title">🎯 Why (1/2)||w||²?</div>
+                                <p>Minimizing (1/2)||w||² is equivalent to maximizing the margin 2/||w||, but the
+                                    squared form is easier to optimize (it's convex and differentiable).</p>
+                            </div>
+                </section>
+
+                <!-- Soft Margin -->
+                <section id="soft-margin">
+                    <h2>Soft Margin SVM</h2>
+
+                    <p>Real data is rarely perfectly separable. <strong>Soft margin SVM</strong> allows some
+                        misclassifications by introducing "slack variables" ξᵢ:</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">Hard vs Soft Margin</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+Hard Margin (perfect separation):    Soft Margin (allows slack):
+
+     • •                                  • •
+       •  •                                 •  • 
+         •╲                                   •╲
+          ╲                                ○   ╲ ← this ○ is allowed
+    ○      ╲                                ○   ╲   (with penalty)
+      ○     ╲                                 ○  ╲
+        ○                                       ○
+
+  Works only if data is             Works on noisy, overlapping
+  perfectly separable               data (most real problems!)
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="formula">
+                        <div class="formula-name">Soft Margin SVM</div>
+                        Minimize: (1/2) ||w||² + C × Σξᵢ
+                        <br><br>
+                        Subject to: yᵢ(w · xᵢ + b) ≥ 1 - ξᵢ
+                        <br>
+                        and: ξᵢ ≥ 0 for all i
+                    </div>
+
+                    <h3>The C Parameter</h3>
+                    <ul>
+                        <li><strong>C is large:</strong> Small margin, few misclassifications (may overfit)</li>
+                        <li><strong>C is small:</strong> Large margin, allows more misclassifications (may underfit)
+                        </li>
+                    </ul>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> sklearn.svm <span class="keyword">import</span> SVC
+<span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Generate sample data</span>
+np.random.<span class="function">seed</span>(<span class="number">42</span>)
+X = np.random.<span class="function">randn</span>(<span class="number">100</span>, <span class="number">2</span>)
+y = (X[:, <span class="number">0</span>] + X[:, <span class="number">1</span>] > <span class="number">0</span>).<span class="function">astype</span>(<span class="function">int</span>)
+
+<span class="comment"># Try different C values</span>
+<span class="keyword">for</span> C <span class="keyword">in</span> [<span class="number">0.1</span>, <span class="number">1</span>, <span class="number">100</span>]:
+    svm = <span class="function">SVC</span>(kernel=<span class="string">'linear'</span>, C=C)
+    svm.<span class="function">fit</span>(X, y)
+    <span class="keyword">print</span>(<span class="string">f"C={C:5.1f}: {<span class="function">len</span>(svm.support_)} support vectors, "</span>
+          <span class="string">f"accuracy={svm.<span class="function">score</span>(X, y):.2%}"</span>)
+
+<span class="comment"># Output:
+# C=  0.1: 41 support vectors, accuracy=97.00%
+# C=  1.0: 17 support vectors, accuracy=99.00%
+# C=100.0:  8 support vectors, accuracy=100.00%</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Kernel Trick -->
+                <section id="kernel-trick">
+                    <h2>The Kernel Trick</h2>
+
+                    <p>What if data isn't linearly separable even with soft margins? SVM can still work by using
+                        <strong>kernels</strong> to implicitly map data to a higher-dimensional space where it becomes
+                        separable!</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">The Kernel Trick Intuition</span>
+                        </div>
+                        <div class="code-content">
+                            <pre>
+<span class="keyword">Original 2D space (not separable):</span>
+
+           ● ● ●
+         ●       ●
+        ●    ○    ●
+        ●   ○ ○   ●
+        ●    ○    ●
+         ●       ●
+           ● ● ●
+
+    Inner circle (○) vs outer ring (●)
+    No straight line can separate them!
+
+<span class="keyword">Mapped to 3D (now separable!):</span>
+
+    z = x² + y²   (add a height dimension)
+
+             ●  ●
+           ●      ●
+         ●    ●     ●    ← outer points go high
+        ─────────────────  ← plane separates!
+           ○  ○  ○        ← inner points stay low
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box note">
+                        <div class="info-box-title">💡 Why "Trick"?</div>
+                        <p>The magic is that we never actually compute the high-dimensional coordinates! Kernels compute
+                            the dot product in the high-dimensional space directly from the original coordinates. This
+                            is called the <strong>kernel trick</strong>.</p>
+                    </div>
+
+                    <h3>Common Kernels</h3>
+
+                    <table style="width: 100%; border-collapse: collapse; margin: var(--space-6) 0;">
+                        <thead>
+                            <tr style="background: var(--color-bg-tertiary);">
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Kernel</th>
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Formula K(x,
+                                    x')</th>
+                                <th style="padding: var(--space-3); border: 1px solid var(--color-border);">Use Case
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    <strong>Linear</strong></td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">x · x'</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Linearly
+                                    separable, text classification</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    <strong>Polynomial</strong></td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">(γ × x·x' +
+                                    r)ᵈ</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Image
+                                    processing, NLP</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);"><strong>RBF
+                                        (Gaussian)</strong></td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">exp(-γ||x -
+                                    x'||²)</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">General
+                                    purpose, default choice</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">
+                                    <strong>Sigmoid</strong></td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">tanh(γ ×
+                                    x·x' + r)</td>
+                                <td style="padding: var(--space-3); border: 1px solid var(--color-border);">Neural
+                                    network-like behavior</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>RBF Kernel: The Default Choice</h3>
+                    <p>The <strong>Radial Basis Function (RBF)</strong> kernel is the most popular because it can model
+                        any smooth boundary:</p>
+
+                    <div class="formula">
+                        <div class="formula-name">RBF Kernel</div>
+                        K(x, x') = exp(-γ ||x - x'||²)
+                        <br><br>
+                        γ = 1 / (2σ²) controls the "reach" of each point
+                    </div>
+
+                    <ul>
+                        <li><strong>High γ:</strong> Each point influences only nearby points (may overfit)</li>
+                        <li><strong>Low γ:</strong> Each point influences far away points (may underfit)</li>
+                    </ul>
+                </section>
+
+                <!-- Python Implementation -->
+                <section id="python">
+                    <h2>Python Implementation</h2>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> sklearn.svm <span class="keyword">import</span> SVC
+<span class="keyword">from</span> sklearn.model_selection <span class="keyword">import</span> train_test_split, GridSearchCV
+<span class="keyword">from</span> sklearn.preprocessing <span class="keyword">import</span> StandardScaler
+<span class="keyword">from</span> sklearn.datasets <span class="keyword">import</span> make_moons
+<span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Create non-linearly separable data</span>
+X, y = <span class="function">make_moons</span>(n_samples=<span class="number">200</span>, noise=<span class="number">0.2</span>, random_state=<span class="number">42</span>)
+
+<span class="comment"># Split data</span>
+X_train, X_test, y_train, y_test = <span class="function">train_test_split</span>(
+    X, y, test_size=<span class="number">0.2</span>, random_state=<span class="number">42</span>
+)
+
+<span class="comment"># IMPORTANT: Scale features for SVM!</span>
+scaler = <span class="function">StandardScaler</span>()
+X_train_scaled = scaler.<span class="function">fit_transform</span>(X_train)
+X_test_scaled = scaler.<span class="function">transform</span>(X_test)
+
+<span class="comment"># === Linear Kernel ===</span>
+svm_linear = <span class="function">SVC</span>(kernel=<span class="string">'linear'</span>, C=<span class="number">1.0</span>)
+svm_linear.<span class="function">fit</span>(X_train_scaled, y_train)
+<span class="keyword">print</span>(<span class="string">f"Linear SVM: {svm_linear.<span class="function">score</span>(X_test_scaled, y_test):.2%}"</span>)
+
+<span class="comment"># === RBF Kernel (default) ===</span>
+svm_rbf = <span class="function">SVC</span>(kernel=<span class="string">'rbf'</span>, C=<span class="number">1.0</span>, gamma=<span class="string">'scale'</span>)
+svm_rbf.<span class="function">fit</span>(X_train_scaled, y_train)
+<span class="keyword">print</span>(<span class="string">f"RBF SVM: {svm_rbf.<span class="function">score</span>(X_test_scaled, y_test):.2%}"</span>)
+
+<span class="comment"># === Grid Search for Best Parameters ===</span>
+param_grid = {
+    <span class="string">'C'</span>: [<span class="number">0.1</span>, <span class="number">1</span>, <span class="number">10</span>, <span class="number">100</span>],
+    <span class="string">'gamma'</span>: [<span class="string">'scale'</span>, <span class="string">'auto'</span>, <span class="number">0.1</span>, <span class="number">1</span>]
+}
+
+grid_search = <span class="function">GridSearchCV</span>(
+    <span class="function">SVC</span>(kernel=<span class="string">'rbf'</span>), 
+    param_grid, 
+    cv=<span class="number">5</span>, 
+    scoring=<span class="string">'accuracy'</span>
+)
+grid_search.<span class="function">fit</span>(X_train_scaled, y_train)
+
+<span class="keyword">print</span>(<span class="string">f"\nBest params: {grid_search.best_params_}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Best CV score: {grid_search.best_score_:.2%}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Test score: {grid_search.<span class="function">score</span>(X_test_scaled, y_test):.2%}"</span>)
+
+<span class="comment"># === Examine Support Vectors ===</span>
+best_svm = grid_search.best_estimator_
+<span class="keyword">print</span>(<span class="string">f"\nNumber of support vectors: {<span class="function">len</span>(best_svm.support_)}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Support vectors per class: {best_svm.n_support_}"</span>)
+</pre>
+                        </div>
+                    </div>
+
+                    <h3>Visualizing the Decision Boundary</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+
+<span class="keyword">def</span> <span class="function">plot_svm_decision_boundary</span>(svm, X, y, title):
+    <span class="comment"># Create mesh grid</span>
+    x_min, x_max = X[:, <span class="number">0</span>].min() - <span class="number">0.5</span>, X[:, <span class="number">0</span>].max() + <span class="number">0.5</span>
+    y_min, y_max = X[:, <span class="number">1</span>].min() - <span class="number">0.5</span>, X[:, <span class="number">1</span>].max() + <span class="number">0.5</span>
+    xx, yy = np.<span class="function">meshgrid</span>(np.<span class="function">linspace</span>(x_min, x_max, <span class="number">200</span>),
+                         np.<span class="function">linspace</span>(y_min, y_max, <span class="number">200</span>))
+    
+    <span class="comment"># Predict for mesh points</span>
+    Z = svm.<span class="function">predict</span>(np.<span class="function">c_</span>[xx.ravel(), yy.ravel()])
+    Z = Z.<span class="function">reshape</span>(xx.shape)
+    
+    plt.<span class="function">figure</span>(figsize=(<span class="number">8</span>, <span class="number">6</span>))
+    plt.<span class="function">contourf</span>(xx, yy, Z, alpha=<span class="number">0.3</span>, cmap=<span class="string">'coolwarm'</span>)
+    plt.<span class="function">scatter</span>(X[:, <span class="number">0</span>], X[:, <span class="number">1</span>], c=y, cmap=<span class="string">'coolwarm'</span>, edgecolors=<span class="string">'black'</span>)
+    
+    <span class="comment"># Highlight support vectors</span>
+    plt.<span class="function">scatter</span>(svm.support_vectors_[:, <span class="number">0</span>], svm.support_vectors_[:, <span class="number">1</span>],
+                s=<span class="number">200</span>, facecolors=<span class="string">'none'</span>, edgecolors=<span class="string">'black'</span>, linewidths=<span class="number">2</span>)
+    
+    plt.<span class="function">title</span>(title)
+    plt.<span class="function">xlabel</span>(<span class="string">'Feature 1'</span>)
+    plt.<span class="function">ylabel</span>(<span class="string">'Feature 2'</span>)
+    plt.<span class="function">show</span>()
+
+<span class="comment"># Plot linear vs RBF</span>
+<span class="function">plot_svm_decision_boundary</span>(svm_linear, X_train_scaled, y_train, <span class="string">"Linear SVM"</span>)
+<span class="function">plot_svm_decision_boundary</span>(svm_rbf, X_train_scaled, y_train, <span class="string">"RBF SVM"</span>)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- When to Use SVM -->
+                <section id="when-to-use">
+                    <h2>When to Use SVM</h2>
+
+                    <h3>✅ SVM Works Well When:</h3>
+                    <ul>
+                        <li>High-dimensional data (e.g., text classification with bag-of-words)</li>
+                        <li>Number of features > number of samples</li>
+                        <li>Clear margin of separation exists</li>
+                        <li>You need a robust classifier with regularization built-in</li>
+                    </ul>
+
+                    <h3>❌ SVM Struggles When:</h3>
+                    <ul>
+                        <li>Very large datasets (training is O(n²) to O(n³) complexity)</li>
+                        <li>Noisy data with lots of overlapping classes</li>
+                        <li>You need probability estimates (SVM gives yes/no, not probabilities)</li>
+                    </ul>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">🎯 Practical Tips</div>
+                        <ul style="margin: 0;">
+                            <li><strong>Always scale your features!</strong> SVM is sensitive to feature magnitudes</li>
+                            <li>Start with RBF kernel (most flexible)</li>
+                            <li>Use GridSearchCV to tune C and gamma</li>
+                            <li>For probabilities, set <code>probability=True</code> (uses Platt scaling)</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Key Takeaways -->
+                <section id="key-takeaways">
+                    <h2>Key Takeaways</h2>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">📝 Summary</div>
+                        <ul style="margin: 0;">
+                            <li><strong>SVM</strong> finds the hyperplane with maximum margin</li>
+                            <li><strong>Support vectors</strong> are the critical points that define the margin</li>
+                            <li><strong>Soft margin (C)</strong> allows misclassifications for noisy data</li>
+                            <li><strong>Kernel trick</strong> handles non-linear boundaries without explicit
+                                transformation</li>
+                            <li><strong>RBF kernel</strong> is the default choice for most problems</li>
+                            <li><strong>Always scale features</strong> before using SVM!</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="logistic-regression.html" class="card" style="text-decoration: none;">
+                            <h4>📊 Logistic Regression</h4>
+                            <p>Simpler linear classifier with probabilities.</p>
+                        </a>
+                        <a href="decision-trees.html" class="card" style="text-decoration: none;">
+                            <h4>🌳 Decision Trees</h4>
+                            <p>Non-linear classifier without kernels.</p>
+                        </a>
+                        <a href="classification.html" class="card" style="text-decoration: none;">
+                            <h4>📚 Classification</h4>
+                            <p>Return to the chapter overview.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery. Comprehensive Machine Learning Tutorials.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

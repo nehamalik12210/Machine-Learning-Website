@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Vision | ML Mastery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#deep-learning">Deep Learning</a><span>/</span><span>Computer Vision</span>
+            </div>
+            <h1 class="page-title">👁️ Computer Vision</h1>
+            <p class="page-subtitle">Teaching machines to see and understand images</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content">
+
+                <!-- Sub-chapters Grid -->
+                <section id="topics">
+                    <h2>📚 Topics in This Chapter</h2>
+                    <p>Click on any topic to learn it in-depth:</p>
+
+                    <div class="cards-grid" style="margin-top: var(--space-6);">
+
+                        <a href="convolution.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%); font-size: 1.5rem;">
+                                🔲</div>
+                            <h3 class="card-title">Convolution Operation</h3>
+                            <p class="card-description">Kernels, stride, padding - the core operation for feature
+                                detection.</p>
+                        </a>
+
+                        <a href="cnn-layers.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%); font-size: 1.5rem;">
+                                🧱</div>
+                            <h3 class="card-title">CNN Layers</h3>
+                            <p class="card-description">Convolutional, pooling, batch norm - building blocks of CNNs.
+                            </p>
+                        </a>
+
+                        <a href="cnn-architectures.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%); font-size: 1.5rem;">
+                                🏗️</div>
+                            <h3 class="card-title">CNN Architectures</h3>
+                            <p class="card-description">VGG, ResNet, EfficientNet - famous designs that changed vision.
+                            </p>
+                        </a>
+
+                        <a href="object-detection.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%); font-size: 1.5rem;">
+                                🎯</div>
+                            <h3 class="card-title">Object Detection</h3>
+                            <p class="card-description">YOLO, Faster R-CNN - finding and classifying objects in images.
+                            </p>
+                        </a>
+
+                        <a href="transfer-learning.html" class="card" style="text-decoration: none;">
+                            <div class="card-icon"
+                                style="background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%); font-size: 1.5rem;">
+                                🔄</div>
+                            <h3 class="card-title">Transfer Learning</h3>
+                            <p class="card-description">Use pre-trained models for your tasks - the practical approach.
+                            </p>
+                        </a>
+
+                    </div>
+                </section>
+
+                <section id="convolutions">
+                    <h2>Convolutional Neural Networks</h2>
+                    <p>CNNs use learnable filters to detect patterns in images.</p>
+
+                    <h3>Convolution Operation</h3>
+                    <p>Slide a filter (kernel) across the image, computing dot products:</p>
+                    <ul>
+                        <li><strong>Filter:</strong> Small matrix (e.g., 3×3) that detects features</li>
+                        <li><strong>Stride:</strong> Step size when sliding</li>
+                        <li><strong>Padding:</strong> Add borders to preserve spatial dimensions</li>
+                    </ul>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn
+
+<span class="comment"># Convolutional layer</span>
+conv = nn.<span class="function">Conv2d</span>(
+    in_channels=<span class="number">3</span>,   <span class="comment"># RGB input</span>
+    out_channels=<span class="number">64</span>, <span class="comment"># Number of filters</span>
+    kernel_size=<span class="number">3</span>,   <span class="comment"># 3x3 filter</span>
+    padding=<span class="number">1</span>
+)
+
+<span class="comment"># Output shape: [batch, 64, H, W]</span>
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="pooling">
+                    <h2>Pooling Layers</h2>
+                    <p>Reduce spatial dimensions while retaining important information.</p>
+
+                    <ul>
+                        <li><strong>Max Pooling:</strong> Take maximum value in window</li>
+                        <li><strong>Average Pooling:</strong> Take average value</li>
+                        <li><strong>Global Pooling:</strong> Reduce entire feature map to single value</li>
+                    </ul>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">🎯 Why Pool?</div>
+                        <p>Reduce computation, provide translation invariance, and control overfitting!</p>
+                    </div>
+                </section>
+
+                <section id="architectures">
+                    <h2>Famous Architectures</h2>
+
+                    <h3>LeNet (1998)</h3>
+                    <p>The original CNN for digit recognition.</p>
+
+                    <h3>AlexNet (2012)</h3>
+                    <p>Won ImageNet, sparked the deep learning revolution. Introduced ReLU, dropout.</p>
+
+                    <h3>VGGNet (2014)</h3>
+                    <p>Very deep (16-19 layers), simple 3×3 convolutions throughout.</p>
+
+                    <h3>ResNet (2015)</h3>
+                    <p>Introduced residual connections, enabling 100+ layer networks!</p>
+                    <div class="formula">
+                        <div class="formula-name">Residual Connection</div>
+                        output = F(x) + x
+                    </div>
+
+                    <h3>EfficientNet (2019)</h3>
+                    <p>Compound scaling of depth, width, and resolution.</p>
+
+                    <h3>Vision Transformer (ViT, 2020)</h3>
+                    <p>Apply transformers to image patches. Competitive with CNNs!</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-language">python</span>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torchvision.models <span class="keyword">as</span> models
+
+<span class="comment"># Pre-trained ResNet</span>
+resnet = models.<span class="function">resnet50</span>(pretrained=<span class="keyword">True</span>)
+
+<span class="comment"># Modify for your task</span>
+resnet.fc = nn.<span class="function">Linear</span>(<span class="number">2048</span>, num_classes)
+</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="tasks">
+                    <h2>Vision Tasks</h2>
+
+                    <h3>Image Classification</h3>
+                    <p>Assign label to entire image. Use softmax + cross-entropy.</p>
+
+                    <h3>Object Detection</h3>
+                    <p>Locate and classify objects with bounding boxes. YOLO, Faster R-CNN.</p>
+
+                    <h3>Semantic Segmentation</h3>
+                    <p>Classify every pixel. U-Net, DeepLab.</p>
+
+                    <h3>Instance Segmentation</h3>
+                    <p>Separate individual objects at pixel level. Mask R-CNN.</p>
+                </section>
+
+                <section id="transfer">
+                    <h2>Transfer Learning</h2>
+                    <p>Use pre-trained models as starting point. The most practical approach!</p>
+
+                    <ol>
+                        <li>Load pre-trained weights (e.g., ImageNet)</li>
+                        <li>Freeze early layers (generic features)</li>
+                        <li>Fine-tune later layers on your data</li>
+                    </ol>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">🎯 Practical Tip</div>
+                        <p>Almost always start with transfer learning! Training from scratch requires millions of
+                            images.</p>
+                    </div>
+                </section>
+
+                <div class="card" style="margin-top: var(--space-12); text-align: center;">
+                    <h3>Learn the Tools</h3>
+                    <p style="margin-bottom: var(--space-6);">Master Python and ML libraries to implement everything
+                        you've learned!</p>
+                    <a href="../python/python-basics.html" class="btn btn-primary">Learn Python & Libraries →</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>

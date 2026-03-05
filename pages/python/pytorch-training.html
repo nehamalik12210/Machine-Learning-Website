@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PyTorch Training Loop | ML Mastery</title>
+    <meta name="description"
+        content="Master PyTorch training: loss functions, optimizers, learning rate schedulers, and complete training loops.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">🧠</div><span>ML Mastery</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html#mathematics" class="nav-link">Mathematics</a></li>
+                <li><a href="../../index.html#machine-learning" class="nav-link">Machine Learning</a></li>
+                <li><a href="../../index.html#deep-learning" class="nav-link">Deep Learning</a></li>
+                <li><a href="../../index.html#python" class="nav-link">Python</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a><span>/</span>
+                <a href="../../index.html#python">Python</a><span>/</span>
+                <a href="pytorch.html">PyTorch</a><span>/</span>
+                <span>Training Loop</span>
+            </div>
+            <h1 class="page-title">🔄 PyTorch Training Loop</h1>
+            <p class="page-subtitle">The complete training pipeline: forward, backward, optimize</p>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="content" style="max-width: 900px;">
+
+                <div class="info-box note">
+                    <div class="info-box-title">💡 The Training Cycle</div>
+                    <p>Every training iteration follows the same pattern: (1) forward pass to compute predictions,
+                        (2) compute loss, (3) backward pass to compute gradients, (4) optimizer step to update
+                        weights.</p>
+                </div>
+
+                <!-- Basic Training Loop -->
+                <section id="basic">
+                    <h2>Complete Training Loop</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">import</span> torch
+<span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn
+<span class="keyword">from</span> torch.utils.data <span class="keyword">import</span> DataLoader
+
+<span class="comment"># Setup</span>
+device = torch.<span class="function">device</span>(<span class="string">'cuda'</span> <span class="keyword">if</span> torch.cuda.<span class="function">is_available</span>() <span class="keyword">else</span> <span class="string">'cpu'</span>)
+model = <span class="function">MyModel</span>().<span class="function">to</span>(device)
+criterion = nn.<span class="function">CrossEntropyLoss</span>()
+optimizer = torch.optim.<span class="function">Adam</span>(model.<span class="function">parameters</span>(), lr=<span class="number">0.001</span>)
+
+<span class="comment"># Training loop</span>
+num_epochs = <span class="number">10</span>
+<span class="keyword">for</span> epoch <span class="keyword">in</span> <span class="function">range</span>(num_epochs):
+    model.<span class="function">train</span>()  <span class="comment"># Set to training mode</span>
+    running_loss = <span class="number">0.0</span>
+    
+    <span class="keyword">for</span> batch_idx, (inputs, targets) <span class="keyword">in</span> <span class="function">enumerate</span>(train_loader):
+        <span class="comment"># Move to device</span>
+        inputs = inputs.<span class="function">to</span>(device)
+        targets = targets.<span class="function">to</span>(device)
+        
+        <span class="comment"># 1. Zero gradients</span>
+        optimizer.<span class="function">zero_grad</span>()
+        
+        <span class="comment"># 2. Forward pass</span>
+        outputs = <span class="function">model</span>(inputs)
+        
+        <span class="comment"># 3. Compute loss</span>
+        loss = <span class="function">criterion</span>(outputs, targets)
+        
+        <span class="comment"># 4. Backward pass</span>
+        loss.<span class="function">backward</span>()
+        
+        <span class="comment"># 5. Update weights</span>
+        optimizer.<span class="function">step</span>()
+        
+        running_loss += loss.<span class="function">item</span>()
+    
+    <span class="comment"># Print epoch stats</span>
+    avg_loss = running_loss / <span class="function">len</span>(train_loader)
+    <span class="keyword">print</span>(<span class="string">f"Epoch {epoch+1}/{num_epochs}, Loss: {avg_loss:.4f}"</span>)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Loss Functions -->
+                <section id="loss">
+                    <h2>Loss Functions</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Classification</span>
+criterion = nn.<span class="function">CrossEntropyLoss</span>()        <span class="comment"># Multi-class (includes softmax)</span>
+criterion = nn.<span class="function">BCEWithLogitsLoss</span>()      <span class="comment"># Binary (includes sigmoid)</span>
+criterion = nn.<span class="function">NLLLoss</span>()                 <span class="comment"># Use with log_softmax output</span>
+
+<span class="comment"># Regression</span>
+criterion = nn.<span class="function">MSELoss</span>()                  <span class="comment"># Mean Squared Error</span>
+criterion = nn.<span class="function">L1Loss</span>()                   <span class="comment"># Mean Absolute Error</span>
+criterion = nn.<span class="function">SmoothL1Loss</span>()             <span class="comment"># Huber loss</span>
+
+<span class="comment"># Usage</span>
+<span class="comment"># CrossEntropyLoss expects: outputs [B, C], targets [B]</span>
+outputs = model(inputs)  <span class="comment"># [32, 10] - raw logits</span>
+targets = labels         <span class="comment"># [32] - class indices (0-9)</span>
+loss = <span class="function">criterion</span>(outputs, targets)
+
+<span class="comment"># BCEWithLogitsLoss expects: outputs [B, 1], targets [B, 1]</span>
+outputs = model(inputs)  <span class="comment"># [32, 1] - raw logits</span>
+targets = labels.<span class="function">float</span>().<span class="function">unsqueeze</span>(<span class="number">1</span>)  <span class="comment"># [32, 1] - 0.0 or 1.0</span>
+loss = <span class="function">criterion</span>(outputs, targets)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Optimizers -->
+                <section id="optimizers">
+                    <h2>Optimizers</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Common optimizers</span>
+optimizer = torch.optim.<span class="function">SGD</span>(model.<span class="function">parameters</span>(), lr=<span class="number">0.01</span>, momentum=<span class="number">0.9</span>)
+optimizer = torch.optim.<span class="function">Adam</span>(model.<span class="function">parameters</span>(), lr=<span class="number">0.001</span>)  <span class="comment"># Most popular</span>
+optimizer = torch.optim.<span class="function">AdamW</span>(model.<span class="function">parameters</span>(), lr=<span class="number">0.001</span>, weight_decay=<span class="number">0.01</span>)
+optimizer = torch.optim.<span class="function">RMSprop</span>(model.<span class="function">parameters</span>(), lr=<span class="number">0.001</span>)
+
+<span class="comment"># Different learning rates per layer group</span>
+optimizer = torch.optim.<span class="function">Adam</span>([
+    {<span class="string">'params'</span>: model.backbone.<span class="function">parameters</span>(), <span class="string">'lr'</span>: <span class="number">1e-5</span>},  <span class="comment"># Pretrained</span>
+    {<span class="string">'params'</span>: model.head.<span class="function">parameters</span>(), <span class="string">'lr'</span>: <span class="number">1e-3</span>}      <span class="comment"># New layers</span>
+])
+
+<span class="comment"># Weight decay (L2 regularization)</span>
+optimizer = torch.optim.<span class="function">Adam</span>(model.<span class="function">parameters</span>(), lr=<span class="number">0.001</span>, weight_decay=<span class="number">1e-4</span>)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Learning Rate Schedulers -->
+                <section id="schedulers">
+                    <h2>Learning Rate Schedulers</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">from</span> torch.optim.lr_scheduler <span class="keyword">import</span> (
+    StepLR, ExponentialLR, CosineAnnealingLR, 
+    ReduceLROnPlateau, OneCycleLR
+)
+
+<span class="comment"># Step decay: multiply LR by gamma every step_size epochs</span>
+scheduler = <span class="function">StepLR</span>(optimizer, step_size=<span class="number">30</span>, gamma=<span class="number">0.1</span>)
+
+<span class="comment"># Cosine annealing: smooth decay to 0</span>
+scheduler = <span class="function">CosineAnnealingLR</span>(optimizer, T_max=<span class="number">100</span>)
+
+<span class="comment"># Reduce on plateau: reduce when metric stops improving</span>
+scheduler = <span class="function">ReduceLROnPlateau</span>(optimizer, mode=<span class="string">'min'</span>, patience=<span class="number">10</span>)
+
+<span class="comment"># One cycle (fast.ai style): warmup then decay</span>
+scheduler = <span class="function">OneCycleLR</span>(optimizer, max_lr=<span class="number">0.01</span>, total_steps=total_steps)
+
+<span class="comment"># Usage in training loop</span>
+<span class="keyword">for</span> epoch <span class="keyword">in</span> <span class="function">range</span>(num_epochs):
+    <span class="function">train_one_epoch</span>()
+    val_loss = <span class="function">validate</span>()
+    
+    <span class="comment"># Step scheduler (end of epoch)</span>
+    scheduler.<span class="function">step</span>()  <span class="comment"># Most schedulers</span>
+    <span class="comment"># scheduler.step(val_loss)  # ReduceLROnPlateau needs metric</span>
+    
+    <span class="keyword">print</span>(<span class="string">f"LR: {optimizer.param_groups[0]['lr']}"</span>)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Validation Loop -->
+                <section id="validation">
+                    <h2>Validation Loop</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="keyword">def</span> <span class="function">validate</span>(model, val_loader, criterion, device):
+    model.<span class="function">eval</span>()  <span class="comment"># Important: set to eval mode</span>
+    total_loss = <span class="number">0.0</span>
+    correct = <span class="number">0</span>
+    total = <span class="number">0</span>
+    
+    <span class="keyword">with</span> torch.<span class="function">no_grad</span>():  <span class="comment"># Disable gradients</span>
+        <span class="keyword">for</span> inputs, targets <span class="keyword">in</span> val_loader:
+            inputs = inputs.<span class="function">to</span>(device)
+            targets = targets.<span class="function">to</span>(device)
+            
+            outputs = <span class="function">model</span>(inputs)
+            loss = <span class="function">criterion</span>(outputs, targets)
+            
+            total_loss += loss.<span class="function">item</span>()
+            
+            <span class="comment"># Accuracy</span>
+            _, predicted = outputs.<span class="function">max</span>(<span class="number">1</span>)
+            correct += predicted.<span class="function">eq</span>(targets).<span class="function">sum</span>().<span class="function">item</span>()
+            total += targets.<span class="function">size</span>(<span class="number">0</span>)
+    
+    avg_loss = total_loss / <span class="function">len</span>(val_loader)
+    accuracy = <span class="number">100</span> * correct / total
+    
+    <span class="keyword">return</span> avg_loss, accuracy</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Checkpointing -->
+                <section id="checkpointing">
+                    <h2>Model Checkpointing</h2>
+
+                    <div class="code-block">
+                        <div class="code-header"><span class="code-language">python</span></div>
+                        <div class="code-content">
+                            <pre><span class="comment"># Save checkpoint</span>
+<span class="keyword">def</span> <span class="function">save_checkpoint</span>(model, optimizer, epoch, loss, path):
+    torch.<span class="function">save</span>({
+        <span class="string">'epoch'</span>: epoch,
+        <span class="string">'model_state_dict'</span>: model.<span class="function">state_dict</span>(),
+        <span class="string">'optimizer_state_dict'</span>: optimizer.<span class="function">state_dict</span>(),
+        <span class="string">'loss'</span>: loss
+    }, path)
+
+<span class="comment"># Load checkpoint</span>
+<span class="keyword">def</span> <span class="function">load_checkpoint</span>(model, optimizer, path):
+    checkpoint = torch.<span class="function">load</span>(path)
+    model.<span class="function">load_state_dict</span>(checkpoint[<span class="string">'model_state_dict'</span>])
+    optimizer.<span class="function">load_state_dict</span>(checkpoint[<span class="string">'optimizer_state_dict'</span>])
+    <span class="keyword">return</span> checkpoint[<span class="string">'epoch'</span>], checkpoint[<span class="string">'loss'</span>]
+
+<span class="comment"># Save best model during training</span>
+best_val_loss = <span class="function">float</span>(<span class="string">'inf'</span>)
+<span class="keyword">for</span> epoch <span class="keyword">in</span> <span class="function">range</span>(num_epochs):
+    <span class="function">train</span>()
+    val_loss, val_acc = <span class="function">validate</span>(...)
+    
+    <span class="keyword">if</span> val_loss < best_val_loss:
+        best_val_loss = val_loss
+        <span class="function">save_checkpoint</span>(model, optimizer, epoch, val_loss, <span class="string">'best_model.pth'</span>)
+        <span class="keyword">print</span>(<span class="string">f"Saved best model with loss: {val_loss:.4f}"</span>)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Related Topics -->
+                <section id="related">
+                    <h2>Related Topics</h2>
+                    <div class="cards-grid"
+                        style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4);">
+                        <a href="pytorch-autograd.html" class="card" style="text-decoration: none;">
+                            <h4>⚡ Autograd</h4>
+                            <p>How gradients are computed.</p>
+                        </a>
+                        <a href="pytorch-data.html" class="card" style="text-decoration: none;">
+                            <h4>📦 Data Loading</h4>
+                            <p>Efficient data pipelines.</p>
+                        </a>
+                        <a href="../machine-learning/learning-rate.html" class="card" style="text-decoration: none;">
+                            <h4>📈 Learning Rate</h4>
+                            <p>Choosing the right LR.</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 ML Mastery.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../app.js"></script>
+</body>
+
+</html>
